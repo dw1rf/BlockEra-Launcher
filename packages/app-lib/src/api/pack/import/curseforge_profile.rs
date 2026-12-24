@@ -294,65 +294,52 @@ pub async fn import_curseforge_profile(
     })
     .await?;
 
-    // Create a temporary directory to extract overrides
-    let temp_dir = state
-        .directories
-        .caches_dir()
-        .join(format!("curseforge_profile_{}", profile_code));
-    tokio::fs::create_dir_all(&temp_dir).await?;
+    // Extract into an isolated temporary directory unrelated to caller input.
+    let temp_dir = tempfile::Builder::new()
+        .prefix("curseforge_profile_")
+        .tempdir_in(state.directories.caches_dir())?;
 
-    // Extract overrides directory if it exists
     crate::event::emit::emit_loading(
-        &loading_bar,
-        10.0,
-        Some("Extracting profile files..."),
+        &loading_bar, 10.0, Some("Extracting profile files..."),
     )?;
-    let overrides_dir = temp_dir.join(&manifest.overrides);
+
+    let overrides = manifest.overrides.trim_end_matches('/');
+    crate::util::paths::validate_relative(overrides)?;
+    let overrides_dir = crate::util::paths::checked_child(temp_dir.path(), overrides, true)?;
     tokio::fs::create_dir_all(&overrides_dir).await?;
 
-    // Extract all files that are in the overrides directory
-    // First collect the entries we need to extract to avoid borrowing conflicts
-    let entries_to_extract: Vec<(usize, String)> = {
-        let zip_file = zip_reader.file();
-        zip_file
-            .entries()
-            .iter()
-            .enumerate()
-            .filter_map(|(index, entry)| {
-                let file_path = entry.filename().as_str().unwrap_or_default();
-                if file_path.starts_with(&format!("{}/", manifest.overrides)) {
-                    Some((index, file_path.to_string()))
-                } else {
-                    None
-                }
-            })
-            .collect()
-    };
+    // Validate all selected ZIP paths before writing any file; explicitly
+    // skip directory entries, and never materialize archive symlinks.
+    let prefix = format!("{overrides}/");
+    let mut entries_to_extract = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    for (index, entry) in zip_reader.file().entries().iter().enumerate() {
+        let file_path = entry.filename().as_str().map_err(|_| {
+            crate::ErrorKind::InputError("Invalid archive entry filename".into())
+        })?;
+        let Some(relative) = file_path.strip_prefix(&prefix) else { continue; };
+        let relative = relative.trim_end_matches('/');
+        if relative.is_empty() {
+            continue;
+        }
+        crate::util::paths::validate_relative(relative)?;
+        if file_path.ends_with('/') {
+            continue;
+        }
+        if !seen.insert(relative.to_lowercase()) {
+            return Err(crate::ErrorKind::InputError("Duplicate archive entry".into()).into());
+        }
+        entries_to_extract.push((index, relative.to_string()));
+    }
 
-    // Now extract each file
-    for (index, file_path) in entries_to_extract {
-        let relative_path = file_path
-            .strip_prefix(&format!("{}/", manifest.overrides))
-            .unwrap();
-        let output_path = overrides_dir.join(relative_path);
-
-        // Create parent directories
+    for (index, relative) in entries_to_extract {
+        let output_path = crate::util::paths::checked_child(&overrides_dir, &relative, true)?;
         if let Some(parent) = output_path.parent() {
             tokio::fs::create_dir_all(parent).await?;
         }
-
-        // Extract file
-        let mut reader =
-            zip_reader.reader_with_entry(index).await.map_err(|e| {
-                crate::ErrorKind::InputError(format!(
-                    "Failed to read file {}: {}",
-                    file_path, e
-                ))
-            })?;
-
+        let mut reader = zip_reader.reader_with_entry(index).await?;
         let mut file_content = Vec::new();
         reader.read_to_end_checked(&mut file_content).await?;
-
         tokio::fs::write(&output_path, file_content).await?;
     }
 
@@ -384,8 +371,8 @@ pub async fn import_curseforge_profile(
     )
     .await?;
 
-    // Clean up temporary directory
-    tokio::fs::remove_dir_all(&temp_dir).await.ok();
+    // TempDir cleanup is scoped to the randomly allocated staging directory.
+    drop(temp_dir);
 
     // Install Minecraft if needed
     crate::event::emit::emit_loading(
@@ -502,7 +489,7 @@ async fn download_curseforge_mod(
     // Get profile path and create mods directory first
     let profile_full_path =
         crate::api::profile::get_full_path(profile_path).await?;
-    let mods_dir = profile_full_path.join("mods");
+    let mods_dir = crate::util::paths::checked_child(&profile_full_path, "mods", true)?;
     tokio::fs::create_dir_all(&mods_dir).await?;
 
     // First, get the file metadata to get the correct filename
@@ -579,7 +566,8 @@ async fn download_curseforge_mod(
     }
 
     // Write the file with its original name
-    let final_path = mods_dir.join(&original_filename);
+    crate::util::paths::validate_component(&original_filename)?;
+    let final_path = crate::util::paths::checked_child(&mods_dir, &original_filename, true)?;
     let bytes = response.bytes().await.map_err(|e| {
         crate::ErrorKind::InputError(format!(
             "Failed to read response bytes for mod {}/{}: {}",
