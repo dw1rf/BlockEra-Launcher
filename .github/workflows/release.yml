@@ -45,6 +45,10 @@ jobs:
     needs: [native-toolchain-smoke, frontend-validation]
     runs-on: windows-latest
     timeout-minutes: 100
+    # Keep line-number backtraces, but do not produce full debugger symbols
+    # for disposable CI test binaries. The signed release profile is unchanged.
+    env:
+      CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'
     permissions:
       contents: write
 
@@ -103,7 +107,7 @@ jobs:
         run: pnpm turbo run build --filter=@modrinth/app-frontend
 
       - name: Horizon regression tests
-        run: 'cargo test --locked -p theseus --lib horizon:: -- --nocapture'
+        run: 'cargo test --locked -p theseus --lib --timings horizon:: -- --nocapture'
 
       - name: World backup regression tests
         run: cargo test --locked -p theseus --lib api::worlds::tests -- --nocapture
@@ -120,8 +124,14 @@ jobs:
       - name: Java download diagnostics regression tests
         run: cargo test --locked -p theseus --lib java_download_ -- --nocapture
 
+      - name: Launcher native path safety regression tests
+        run: cargo test --locked -p theseus --lib util::paths::tests -- --nocapture
+
+      - name: Launcher credential destination regression tests
+        run: cargo test --locked -p theseus --lib credential_destination_tests -- --nocapture
+
       - name: Storage safety regression tests
-        run: cargo test --locked -p theseus_gui api::storage::tests -- --nocapture
+        run: cargo test --locked -p theseus_gui --timings api::storage::tests -- --nocapture
 
       - name: PNG export regression tests
         run: cargo test --locked -p theseus_gui skin_export_tests -- --nocapture
@@ -175,3 +185,13 @@ jobs:
             target/release/bundle/nsis/*.sig
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload Rust test compilation timings
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: blockera-rust-test-timings-${{ github.sha }}-${{ github.run_attempt }}
+          path: target/cargo-timings/*.html
+          if-no-files-found: ignore
+          retention-days: 7
