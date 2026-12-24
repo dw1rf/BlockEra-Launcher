@@ -376,7 +376,7 @@ async fn extract(archive: &Path, root: &Path, zip: bool) -> crate::Result<()> {
                 use std::os::unix::fs::PermissionsExt;
                 tokio::fs::set_permissions(
                     &target,
-                    std::fs::Permissions::from_mode(mode & 0o777),
+                    std::fs::Permissions::from_mode(u32::from(mode & 0o777)),
                 )
                 .await
                 .map_err(IOError::from)?;
