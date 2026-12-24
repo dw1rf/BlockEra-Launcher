@@ -767,19 +767,8 @@ impl Process {
             }
         });
 
-        // Publish play time update
-        // Allow failure, it will be stored locally and sent next time
-        // Sent in another thread as first call may take a couple seconds and hold up process ending
-        let profile = profile_path.clone();
-        tokio::spawn(async move {
-            if let Err(e) = profile::try_update_playtime(&profile).await {
-                tracing::warn!(
-                    "Failed to update playtime for profile {}: {}",
-                    profile,
-                    e
-                );
-            }
-        });
+        // Keep playtime on this device. Existing profile totals include both
+        // historical and newly recorded local playtime.
 
         let logs_folder = state.directories.profile_logs_dir(&profile_path);
         let log_path = logs_folder.join(LAUNCHER_LOG_PATH);

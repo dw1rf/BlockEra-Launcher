@@ -13,13 +13,11 @@ use crate::state::{
 };
 
 use crate::event::{ProfilePayloadType, emit::emit_profile};
-use crate::util::fetch;
 use crate::util::io::{self, IOError};
 pub use crate::{State, state::Profile};
 use async_zip::tokio::write::ZipFileWriter;
 use async_zip::{Compression, ZipEntryBuilder};
 use path_util::SafeRelativeUtf8UnixPathBuf;
-use serde_json::json;
 
 use std::collections::{HashMap, HashSet};
 
@@ -768,66 +766,6 @@ pub async fn kill(path: &str) -> crate::Result<()> {
     }
 
     Ok(())
-}
-
-/// Update playtime- sending a request to the server to update the playtime
-#[tracing::instrument]
-pub async fn try_update_playtime(path: &str) -> crate::Result<()> {
-    let state = State::get().await?;
-
-    let profile = get(path).await?.ok_or_else(|| {
-        crate::ErrorKind::OtherError(format!(
-            "Tried to update playtime for a nonexistent or unloaded profile at path {path}!"
-        ))
-    })?;
-    let updated_recent_playtime = profile.recent_time_played;
-
-    let res = if updated_recent_playtime > 0 {
-        // Create update struct to send to labrinth
-        let modrinth_pack_version_id =
-            profile.linked_data.as_ref().map(|l| l.version_id.clone());
-        let playtime_update_json = json!({
-            "seconds": updated_recent_playtime,
-            "loader": profile.loader.as_str(),
-            "game_version": profile.game_version,
-            "parent": modrinth_pack_version_id,
-        });
-        // Copy this struct for every Modrinth project in the profile
-        let mut hashmap: HashMap<String, serde_json::Value> = HashMap::new();
-
-        for (_, project) in profile
-            .get_projects(None, &state.pool, &state.api_semaphore)
-            .await?
-        {
-            if let Some(metadata) = project.metadata {
-                hashmap
-                    .insert(metadata.version_id, playtime_update_json.clone());
-            }
-        }
-
-        fetch::post_json(
-            "https://api.modrinth.com/analytics/playtime",
-            serde_json::to_value(hashmap)?,
-            &state.api_semaphore,
-            &state.pool,
-        )
-        .await
-    } else {
-        Ok(())
-    };
-
-    // If successful, update the profile metadata to match submitted
-    if res.is_ok() {
-        edit(&profile.path, |prof| {
-            prof.submitted_time_played += updated_recent_playtime;
-            prof.recent_time_played = 0;
-
-            async { Ok(()) }
-        })
-        .await?;
-    }
-
-    res
 }
 
 /// Creates a json configuration for a .mrpack zipped file
