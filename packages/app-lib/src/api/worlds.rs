@@ -410,14 +410,15 @@ async fn get_singleplayer_worlds_in_profile(
     instance_dir: &Path,
     worlds: &mut Vec<World>,
 ) -> Result<()> {
-    let saves_dir = instance_dir.join("saves");
+    let saves_dir = crate::util::paths::checked_child(instance_dir, "saves", true)?;
     if !saves_dir.exists() {
         return Ok(());
     }
     let mut saves_dir = io::read_dir(saves_dir).await?;
     while let Some(world_dir) = saves_dir.next_entry().await? {
-        let world_path = world_dir.path();
-        let level_dat_path = world_path.join("level.dat");
+        let Ok(world_name) = world_dir.file_name().into_string() else { continue; };
+        let Ok(world_path) = get_world_dir(instance_dir, &world_name) else { continue; };
+        let Ok(level_dat_path) = crate::util::paths::checked_child(&world_path, "level.dat", true) else { continue; };
         if !level_dat_path.exists() {
             continue;
         }
@@ -482,7 +483,8 @@ async fn read_singleplayer_world_maybe_locked(
         hardcore: bool,
     }
 
-    let level_data = io::read(world_path.join("level.dat")).await?;
+    let level_dat = crate::util::paths::checked_child(&world_path, "level.dat", false)?;
+    let level_data = io::read(level_dat).await?;
     let level_data: LevelDataRoot = quartz_nbt::serde::deserialize(
         &level_data,
         quartz_nbt::io::Flavor::GzCompressed,

@@ -44,3 +44,14 @@ test('game time remains local and the UI retains historical totals', () => {
 	assert.doesNotMatch(process + profile, /try_update_playtime|\/analytics\/playtime/)
 	assert.match(instance, /recent_time_played.*submitted_time_played/)
 })
+
+test('recent-world history still comes from local saves and stored server join data', () => {
+	const worlds = read('../../../packages/app-lib/src/api/worlds.rs')
+	const recent = read('../src/components/ui/world/RecentWorldsList.vue')
+	const process = read('../../../packages/app-lib/src/state/process.rs')
+	assert.match(worlds, /last_played: Utc\.timestamp_millis_opt\(level_data\.last_played\)\.single\(\)/)
+	assert.match(worlds, /last_played = join_log\.get\(&address\)\.copied\(\)/)
+	assert.match(recent, /dayjs\(world\.last_played \?\? 0\)/)
+	assert.match(recent, /instance\.last_played/)
+	assert.match(process, /update_playtime\(&mut last_updated_playtime, &profile_path, false\)/)
+})

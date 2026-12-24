@@ -615,11 +615,7 @@ impl Profile {
         let path = crate::util::paths::checked_child(
             &state.directories.profiles_dir(), profile_path, true,
         )?;
-        if path.exists() {
-            io::remove_dir_all(&path).await?;
-        }
-
-        sqlx::query!(
+        let removed = sqlx::query!(
             "
             DELETE FROM profiles
             WHERE path = $1
@@ -628,6 +624,10 @@ impl Profile {
         )
         .execute(pool)
         .await?;
+
+        if removed.rows_affected() != 0 && path.exists() {
+            io::remove_dir_all(&path).await?;
+        }
 
         Ok(())
     }
