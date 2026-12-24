@@ -210,7 +210,7 @@ onUnmounted(() => unlisten())
 			</div>
 		</div>
 	</template>
-	<div v-else>
+	<div v-else class="instance-library-cell">
 		<div
 			class="instance-library-card button-base bg-bg-raised p-4 rounded-xl flex gap-3 group"
 			:style="{ '--instance-card-background': `url(${instanceBackgroundFor(instance.path)})` }"
@@ -328,16 +328,23 @@ onUnmounted(() => unlisten())
 	font-size: 0.7rem;
 }
 .library-world {
+	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	max-width: 20rem;
 }
 
+.instance-library-cell {
+	display: flex;
+	min-width: 0;
+}
 .instance-library-card {
+	width: 100%;
+	box-sizing: border-box;
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	min-height: 5.4rem;
+	min-height: 10rem;
 	align-items: center;
 }
 

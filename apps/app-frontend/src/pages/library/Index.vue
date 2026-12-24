@@ -218,7 +218,7 @@ onUnmounted(() => {
 }
 
 :deep(.library-workspace .instances > div > div) {
-	min-height: 4.6rem;
+	min-height: 10rem;
 	border: 1px solid rgba(255, 255, 255, 0.07);
 	background: linear-gradient(135deg, rgba(27, 33, 47, 0.76), rgba(14, 19, 30, 0.76)) !important;
 	box-shadow: inset 0 1px rgba(255, 255, 255, 0.045);

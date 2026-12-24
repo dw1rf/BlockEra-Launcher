@@ -1465,33 +1465,20 @@ async fn auth_retry<F>(
 where
     F: Future<Output = Result<Response, reqwest::Error>>,
 {
-    const RETRY_COUNT: usize = 5; // Does command 9 times
-    const RETRY_WAIT: std::time::Duration =
-        std::time::Duration::from_millis(250);
-
-    let mut resp = reqwest_request().await;
-    for i in 0..RETRY_COUNT {
-        match &resp {
-            Ok(_) => {
-                break;
+    const MAX_ATTEMPTS: u32 = 3;
+    let mut attempt = 1;
+    loop {
+        let response = reqwest_request().await;
+        match &response {
+            Err(error) if attempt < MAX_ATTEMPTS && (error.is_connect() || error.is_timeout()) => {
+                let delay = std::time::Duration::from_millis(750 * (1_u64 << (attempt - 1)));
+                tracing::debug!(attempt, "Authentication transport error; retrying");
+                tokio::time::sleep(delay).await;
+                attempt += 1;
             }
-            Err(err) => {
-                if err.is_connect() || err.is_timeout() {
-                    if i < RETRY_COUNT - 1 {
-                        tracing::debug!(
-                            "Request failed with connect error, retrying...",
-                        );
-                        tokio::time::sleep(RETRY_WAIT).await;
-                        resp = reqwest_request().await;
-                    } else {
-                        break;
-                    }
-                }
-            }
+            _ => return response,
         }
     }
-
-    resp
 }
 
 pub struct DeviceTokenKey {
@@ -1577,6 +1564,7 @@ async fn send_signed_request<T: DeserializeOwned>(
     let res = auth_retry(|| {
         let mut request = REQWEST_CLIENT
             .post(url)
+            .timeout(std::time::Duration::from_secs(25))
             .header("Content-Type", "application/json; charset=utf-8")
             .header("Accept", "application/json")
             .header("Signature", &signature);

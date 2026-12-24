@@ -59,8 +59,27 @@ async function changeLanguage(event: Event) {
 <style scoped>
 select {
 	display: block;
-	width: 100%;
-	max-width: 28rem;
+	width: min(100%, 28rem);
+	min-height: 2.75rem;
 	margin-top: 0.5rem;
+	padding: 0.55rem 0.8rem;
+	font: inherit;
+	color: var(--blockera-text);
+	color-scheme: dark;
+	background: var(--blockera-surface-raised);
+	border: 1px solid var(--blockera-glass-border);
+	border-radius: var(--blockera-radius-md);
+}
+select option {
+	color: var(--blockera-text);
+	background: var(--blockera-surface-raised);
+}
+select:focus-visible {
+	outline: 2px solid var(--blockera-focus);
+	outline-offset: 2px;
+}
+select + p {
+	margin: 0.65rem 0 0;
+	line-height: 1.45;
 }
 </style>

@@ -41,7 +41,9 @@
 }
 
 :root {
-	font-family: var(--font-standard, sans-serif), sans-serif;
+	--font-standard: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+	font-family: var(--font-standard);
+	font-synthesis: none;
 	color-scheme: dark;
 	--view-width: calc(100% - 5rem);
 	--expanded-view-width: calc(100% - 13rem);

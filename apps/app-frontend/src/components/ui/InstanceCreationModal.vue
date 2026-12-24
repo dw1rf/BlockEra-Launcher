@@ -140,6 +140,17 @@
 						</div>
 						<div v-if="loader !== 'vanilla' && loader !== 'horizon'" class="loader-version-row">
 							<span>Версия загрузчика</span>
+							<p v-if="manifestFailures[activeManifestName]" class="warning" role="status">
+								Не удалось загрузить версии {{ formatLoader(loader) }}.
+								<button
+									type="button"
+									class="btn"
+									:disabled="retryingManifest"
+									@click="retryLoaderManifest"
+								>
+									{{ retryingManifest ? 'Загрузка…' : 'Повторить' }}
+								</button>
+							</p>
 							<div class="mini-tabs">
 								<button
 									:class="{ active: loader_version === 'stable' }"
@@ -544,6 +555,19 @@ const showCurseForgeProfileModal = () => {
 
 onUnmounted(onModalHidden)
 
+const manifestFailures = ref({})
+const retryingManifest = ref(false)
+async function loadLoaderManifest(name) {
+	try {
+		const manifest = await get_loader_versions(name)
+		delete manifestFailures.value[name]
+		return shallowRef(manifest)
+	} catch (error) {
+		manifestFailures.value[name] = true
+		console.warn(`Could not load ${name} version metadata`, error)
+		return shallowRef({ gameVersions: [] })
+	}
+}
 const [
 	fabric_versions,
 	forge_versions,
@@ -552,10 +576,10 @@ const [
 	all_game_versions,
 	loaders,
 ] = await Promise.all([
-	get_loader_versions('fabric').then(shallowRef).catch(handleError),
-	get_loader_versions('forge').then(shallowRef).catch(handleError),
-	get_loader_versions('quilt').then(shallowRef).catch(handleError),
-	get_loader_versions('neo').then(shallowRef).catch(handleError),
+	loadLoaderManifest('fabric'),
+	loadLoaderManifest('forge'),
+	loadLoaderManifest('quilt'),
+	loadLoaderManifest('neo'),
 	get_game_versions().then(shallowRef).catch(handleError),
 	get_loaders()
 		.then((value) =>
@@ -571,6 +595,23 @@ const [
 		}),
 ])
 loaders.value.unshift('vanilla')
+const manifestRefs = {
+	fabric: fabric_versions,
+	forge: forge_versions,
+	quilt: quilt_versions,
+	neo: neoforge_versions,
+}
+const activeManifestName = computed(() => (loader.value === 'neoforge' ? 'neo' : loader.value))
+async function retryLoaderManifest() {
+	const name = activeManifestName.value
+	if (!manifestRefs[name] || retryingManifest.value) return
+	retryingManifest.value = true
+	try {
+		manifestRefs[name].value = (await loadLoaderManifest(name)).value
+	} finally {
+		retryingManifest.value = false
+	}
+}
 
 const game_versions = computed(() => {
 	return (all_game_versions?.value?.versions ?? [])
@@ -601,7 +642,11 @@ const check_valid = computed(() => {
 	return (
 		profile_name.value.trim() &&
 		game_version.value &&
-		game_versions.value.includes(game_version.value)
+		game_versions.value.includes(game_version.value) &&
+		(loader.value === 'vanilla' ||
+			(selectable_versions.value.length > 0 &&
+				(loader_version.value !== 'other' ||
+					selectable_versions.value.includes(specified_loader_version.value))))
 	)
 })
 
@@ -649,17 +694,21 @@ const create_instance = async () => {
 const selectable_versions = computed(() => {
 	if (game_version.value) {
 		if (loader.value === 'fabric') {
-			return fabric_versions.value.gameVersions[0].loaders.map((item) => item.id)
+			return fabric_versions.value.gameVersions[0]?.loaders.map((item) => item.id) ?? []
 		} else if (loader.value === 'forge') {
-			return forge_versions.value.gameVersions
-				.find((item) => item.id === game_version.value)
-				.loaders.map((item) => item.id)
+			return (
+				forge_versions.value.gameVersions
+					.find((item) => item.id === game_version.value)
+					?.loaders.map((item) => item.id) ?? []
+			)
 		} else if (loader.value === 'quilt') {
-			return quilt_versions.value.gameVersions[0].loaders.map((item) => item.id)
+			return quilt_versions.value.gameVersions[0]?.loaders.map((item) => item.id) ?? []
 		} else if (loader.value === 'neoforge') {
-			return neoforge_versions.value.gameVersions
-				.find((item) => item.id === game_version.value)
-				.loaders.map((item) => item.id)
+			return (
+				neoforge_versions.value.gameVersions
+					.find((item) => item.id === game_version.value)
+					?.loaders.map((item) => item.id) ?? []
+			)
 		}
 	}
 	return []

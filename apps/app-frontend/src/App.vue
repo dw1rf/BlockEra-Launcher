@@ -1435,7 +1435,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 
 .cinematic-brand-copy strong {
 	font-size: 1.22rem;
-	font-weight: 850;
+	font-weight: 700;
 }
 
 .cinematic-brand-copy small {

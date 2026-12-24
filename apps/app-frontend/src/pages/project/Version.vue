@@ -5,7 +5,7 @@
 				:current-title="version.name"
 				:link-stack="[
 					{
-						href: `/project/${route.params.id}/versions`,
+						href: `/project/${route.params.id}/versions${typeof route.query.i === 'string' ? '?i=' + encodeURIComponent(route.query.i) : ''}`,
 						label: 'Versions',
 					},
 				]"

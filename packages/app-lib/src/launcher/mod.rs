@@ -29,6 +29,7 @@ use std::time::Duration;
 use tokio::process::Command;
 
 mod args;
+mod blockera_server;
 
 pub mod download;
 pub mod quick_play_version;
@@ -1026,6 +1027,17 @@ pub async fn launch_minecraft(
         .friends_socket
         .update_status(Some(profile.name.clone()))
         .await;
+
+    // Server lists are available in released Java Edition and its snapshots.
+    // A corrupt or read-only list must not block launch or be overwritten.
+    if !matches!(
+        &version.type_,
+        d::minecraft::VersionType::OldAlpha | d::minecraft::VersionType::OldBeta
+    ) {
+        if let Err(error) = blockera_server::ensure_default_server(&instance_path).await {
+            tracing::warn!(%error, "Could not add the default BlockEra server");
+        }
+    }
 
     // Create Minecraft child by inserting it into the state
     // This also spawns the process and prepares the subsequent processes

@@ -1,4 +1,10 @@
 {
+  "blockera.auth.xbox-device-unreachable": {
+    "message": "The Xbox device authentication service could not be reached. A Microsoft account uses Xbox services to authorize licensed Minecraft Java Edition; there is no need to own an Xbox console. Check your connection, Windows system proxy, firewall and automatic date/time, then retry. Existing offline profiles are separate and do not authenticate on online-mode servers."
+  },
+  "blockera.auth.xbox-status": {
+    "message": "Xbox service status"
+  },
   "app.auth-servers.unreachable.body": {
     "message": "Minecraft authentication servers may be down right now. Check your internet connection and try again later."
   },
