@@ -110,6 +110,28 @@ async fn replace_managed_modrinth(
     new_version_id: Option<&String>,
     ignore_lock: bool,
 ) -> crate::Result<()> {
+    crate::api::profile::install_recovery::run(
+        profile_path,
+        replace_managed_modrinth_inner(
+            profile_path,
+            profile,
+            project_id,
+            version_id,
+            new_version_id,
+            ignore_lock,
+        ),
+    )
+    .await
+}
+
+async fn replace_managed_modrinth_inner(
+    profile_path: &str,
+    profile: &crate::state::Profile,
+    project_id: &String,
+    version_id: &String,
+    new_version_id: Option<&String>,
+    ignore_lock: bool,
+) -> crate::Result<()> {
     crate::profile::edit(profile_path, |profile| {
         profile.install_stage = ProfileInstallStage::MinecraftInstalling;
         async { Ok(()) }

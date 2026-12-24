@@ -77,12 +77,12 @@ pub async fn init_loading_unsafe(
     title: &str,
 ) -> crate::Result<LoadingBarId> {
     let event_state = crate::EventState::get()?;
-    let key = LoadingBarId(Uuid::new_v4());
+    let key = LoadingBarId::new();
 
     event_state.loading_bars.insert(
-        key.0,
+        key.uuid(),
         LoadingBar {
-            loading_bar_uuid: key.0,
+            loading_bar_uuid: key.uuid(),
             message: title.to_string(),
             download_state: None,
             total,
@@ -139,7 +139,7 @@ pub async fn edit_loading(
 ) -> crate::Result<()> {
     let event_state = crate::EventState::get()?;
 
-    if let Some(mut bar) = event_state.loading_bars.get_mut(&id.0) {
+    if let Some(mut bar) = event_state.loading_bars.get_mut(&id.uuid()) {
         bar.bar_type = bar_type;
         bar.total = total;
         bar.message = title.to_string();
@@ -182,14 +182,29 @@ pub fn emit_loading_with_bytes(
     transferred_bytes: u64,
     message: Option<&str>,
 ) -> crate::Result<()> {
+    emit_loading_with_uuid(
+        key.uuid(),
+        increment_frac,
+        transferred_bytes,
+        message,
+    )
+}
+
+// Download workers can outlive a paused caller; a UUID does not own/drop a bar.
+pub(crate) fn emit_loading_with_uuid(
+    key: Uuid,
+    increment_frac: f64,
+    transferred_bytes: u64,
+    message: Option<&str>,
+) -> crate::Result<()> {
     let event_state = crate::EventState::get()?;
 
-    let Some(mut loading_bar) = event_state.loading_bars.get_mut(&key.0) else {
-        return Err(EventError::NoLoadingBar(key.0).into());
+    let Some(mut loading_bar) = event_state.loading_bars.get_mut(&key) else {
+        return Err(EventError::NoLoadingBar(key).into());
     };
 
     // Tick up loading bar
-    loading_bar.current += increment_frac;
+    loading_bar.current = (loading_bar.current + increment_frac).max(0.0);
     let message_changed =
         message.is_some_and(|value| value != loading_bar.message);
     if let Some(message) = message {
@@ -250,12 +265,9 @@ pub fn emit_loading_with_bytes(
             .emit(
                 "loading",
                 LoadingPayload {
-                    fraction: if display_frac >= 1.0 {
-                        None // by convention, when its done, we submit None
-                    // any further updates will be ignored (also sending None)
-                    } else {
-                        Some(display_frac)
-                    },
+                    // Completion is emitted only when the owning bar is dropped.
+                    // A retry or a final bookkeeping step must not look completed.
+                    fraction: Some(display_frac.clamp(0.0, 1.0)),
                     message: loading_bar.message.clone(),
                     event: loading_bar.bar_type.clone(),
                     loader_uuid: loading_bar.loading_bar_uuid,
@@ -277,6 +289,30 @@ pub fn emit_loading_with_bytes(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(not(feature = "tauri"))]
+    #[tokio::test]
+    async fn cloned_loading_bar_is_removed_only_after_last_owner() {
+        let state = crate::EventState::init().await.unwrap();
+        let bar =
+            init_loading(LoadingBarType::LegacyDataMigration, 100.0, "test")
+                .await
+                .unwrap();
+        let id = bar.uuid();
+        let clone = bar.clone();
+        drop(clone);
+        tokio::task::yield_now().await;
+        emit_loading(&bar, 20.0, None).unwrap();
+        assert_eq!(state.loading_bars.get(&id).unwrap().current, 20.0);
+        drop(bar);
+        tokio::time::timeout(Duration::from_secs(2), async {
+            while state.loading_bars.contains_key(&id) {
+                tokio::task::yield_now().await;
+            }
+        })
+        .await
+        .unwrap();
+    }
 
     #[test]
     fn download_speed_uses_all_bytes_in_the_window() {
@@ -516,7 +552,7 @@ where
 {
     let mut f = f;
     stream
-        .try_for_each_concurrent(limit, |item| {
+        .try_for_each_concurrent(limit.or(Some(32)), |item| {
             let f = f(item);
             async move {
                 f.await?;

@@ -245,6 +245,18 @@ pub async fn install_minecraft(
     existing_loading_bar: Option<LoadingBarId>,
     repairing: bool,
 ) -> crate::Result<()> {
+    crate::api::profile::install_recovery::run(
+        &profile.path,
+        install_minecraft_inner(profile, existing_loading_bar, repairing),
+    )
+    .await
+}
+
+async fn install_minecraft_inner(
+    profile: &Profile,
+    existing_loading_bar: Option<LoadingBarId>,
+    repairing: bool,
+) -> crate::Result<()> {
     if profile.loader == ModLoader::Horizon {
         return crate::horizon::install(
             profile,
@@ -1039,6 +1051,10 @@ pub async fn launch_minecraft(
         }
     }
 
+    // A restore must finish before the process can start, and an automatic
+    // backup must release its world lock before Minecraft can open that world.
+    let _world_operation = crate::api::worlds::launch_restore_guard().await;
+    crate::api::worlds::cancel_automatic_world_backup().await;
     // Create Minecraft child by inserting it into the state
     // This also spawns the process and prepares the subsequent processes
     state

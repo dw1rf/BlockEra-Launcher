@@ -37,7 +37,7 @@ either = { workspace = true }
 encoding_rs = { workspace = true }
 enumset = { workspace = true }
 flate2 = { workspace = true }
-fs4 = { workspace = true, features = ["tokio"] }
+fs4 = { workspace = true, features = ["tokio", "sync"] }
 futures = { workspace = true, features = ["alloc", "async-await"] }
 heck = { workspace = true }
 hickory-resolver = { workspace = true }
@@ -114,6 +114,9 @@ dunce = { workspace = true }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 cidre = { workspace = true, features = ["blocks", "nw"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [target.'cfg(windows)'.dependencies]
 windows = { workspace = true, features = ["Networking_Connectivity"] }

@@ -272,17 +272,19 @@ const repairing = ref(false)
 const optimalJavaLabel = ref('Определяем…')
 const backupSettings = ref({ enabled: false, intervalMinutes: 60, retentionPerWorld: 5 })
 const automaticBackups = ref(backupSettings.value.enabled)
-const creatingBackup = ref(false)
+const pendingBackupBatch = ref(false)
+const worldBackupActive = ref(false)
+const creatingBackup = computed(() => pendingBackupBatch.value || worldBackupActive.value)
 const backupActionStatus = ref('')
 const latestBackupAt = ref(null)
 
 const backupSummaryLabel = computed(() => {
 	if (latestBackupAt.value) return `Последний: ${dayjs(latestBackupAt.value).fromNow()}`
-	return automaticBackups.value ? 'Во время игры, до 5 копий' : 'Автобэкап выключен'
+	return automaticBackups.value ? 'После закрытия мира, до 5 копий' : 'Автобэкап выключен'
 })
 const nextBackupLabel = computed(() => {
 	if (!automaticBackups.value) return 'Выключены'
-	return 'Во время игры, не чаще раза в час'
+	return 'Закрытые миры, не чаще раза в час'
 })
 
 async function refreshBackupStatus() {
@@ -432,7 +434,7 @@ async function toggleAutomaticBackups() {
 
 async function createManualBackup() {
 	if (creatingBackup.value) return
-	creatingBackup.value = true
+	pendingBackupBatch.value = true
 	backupActionStatus.value = ''
 	try {
 		const result = await backupProfileWorlds(instance.value.path, 'manual')
@@ -445,7 +447,7 @@ async function createManualBackup() {
 		backupActionStatus.value = 'Не удалось создать бэкап'
 		handleError(error)
 	} finally {
-		creatingBackup.value = false
+		pendingBackupBatch.value = false
 	}
 }
 
@@ -572,10 +574,12 @@ onMounted(async () => {
 	})
 	unlistenBackups = await world_backup_listener((event) => {
 		if (event.profile !== instance.value?.path) return
-		creatingBackup.value = event.state === 'started'
+		worldBackupActive.value = event.state === 'started'
 		if (event.state === 'completed') {
 			backupActionStatus.value = `Готово · ${((event.size ?? 0) / 1024 / 1024).toFixed(1)} МБ`
 			void refreshBackupStatus()
+		} else if (event.state === 'deferred') {
+			backupActionStatus.value = `Мир «${event.world}» открыт: копия после закрытия`
 		} else if (event.state === 'cancelled') {
 			backupActionStatus.value = 'Отменено перед запуском игры'
 		} else if (event.state === 'failed') {

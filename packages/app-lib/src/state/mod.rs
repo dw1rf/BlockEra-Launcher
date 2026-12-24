@@ -152,12 +152,15 @@ impl State {
         let mut settings = Settings::get(&pool).await?;
         DirectoryInfo::normalize_legacy_launcher_directory(&mut settings);
 
-        let fetch_semaphore =
-            FetchSemaphore(Semaphore::new(settings.max_concurrent_downloads));
-        let io_semaphore =
-            IoSemaphore(Semaphore::new(settings.max_concurrent_writes));
-        let api_semaphore =
-            FetchSemaphore(Semaphore::new(settings.max_concurrent_downloads));
+        let fetch_semaphore = FetchSemaphore(Arc::new(Semaphore::new(
+            settings.max_concurrent_downloads.clamp(1, 10),
+        )));
+        let io_semaphore = IoSemaphore(Semaphore::new(
+            settings.max_concurrent_writes.clamp(1, 50),
+        ));
+        let api_semaphore = FetchSemaphore(Arc::new(Semaphore::new(
+            settings.max_concurrent_downloads.clamp(1, 10),
+        )));
 
         tracing::info!("Initializing directories");
         DirectoryInfo::move_launcher_directory(

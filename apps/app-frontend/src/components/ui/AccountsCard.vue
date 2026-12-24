@@ -127,38 +127,39 @@
 				</div>
 			</div>
 		</ModalWrapper>
-		<ModalWrapper ref="addElyByModal" class="modal" header="Вход через Ely.by">
-			<ModalWrapper
-				ref="requestElyByTwoFactorCodeModal"
-				class="modal"
-				header="Двухфакторная аутентификация Ely.by"
-			>
-				<div class="flex flex-col gap-4 px-6 py-5">
-					<label class="label" for="elyby-two-factor">Введите код подтверждения</label>
-					<input
-						id="elyby-two-factor"
-						v-model="elyByTwoFactorCode"
-						type="text"
-						placeholder="Код 2FA"
-						class="input"
-						:aria-invalid="!!elyByErrors.twoFactorCode"
-						aria-describedby="elyby-two-factor-error"
-					/>
-					<p v-if="elyByErrors.twoFactorCode" id="elyby-two-factor-error" class="field-error">
-						{{ elyByErrors.twoFactorCode }}
-					</p>
-					<div class="mt-6 ml-auto">
-						<Button
-							:disabled="elyByLoginDisabled"
-							color="primary"
-							class="continue-button"
-							@click="addElyByProfile()"
-						>
-							{{ $t('blockera.ui.2e02623966f9') }}
-						</Button>
-					</div>
+		<ModalWrapper
+			ref="requestElyByTwoFactorCodeModal"
+			class="modal"
+			header="Двухфакторная аутентификация Ely.by"
+		>
+			<div class="flex flex-col gap-4 px-6 py-5">
+				<label class="label" for="elyby-two-factor">Введите код подтверждения</label>
+				<input
+					id="elyby-two-factor"
+					v-model="elyByTwoFactorCode"
+					type="text"
+					placeholder="Код 2FA"
+					class="input"
+					:aria-invalid="!!elyByErrors.twoFactorCode"
+					aria-describedby="elyby-two-factor-error"
+				/>
+				<p v-if="elyByErrors.twoFactorCode" id="elyby-two-factor-error" class="field-error">
+					{{ elyByErrors.twoFactorCode }}
+				</p>
+				<p v-if="elyByErrors.form" class="field-error" role="alert">{{ elyByErrors.form }}</p>
+			<div class="mt-6 ml-auto">
+					<Button
+						:disabled="elyByLoginDisabled"
+						color="primary"
+						class="continue-button"
+						@click="addElyByProfile()"
+					>
+						{{ $t('blockera.ui.2e02623966f9') }}
+					</Button>
 				</div>
-			</ModalWrapper>
+			</div>
+		</ModalWrapper>
+		<ModalWrapper ref="addElyByModal" class="modal" header="Вход через Ely.by">
 			<div class="flex flex-col gap-4 px-6 py-5">
 				<label class="label" for="elyby-login">Имя игрока или email</label>
 				<input
@@ -369,6 +370,8 @@ function showOfflineLoginModal() {
 
 // This code is modified by AstralRinth
 function showElyByLoginModal() {
+	elyByTwoFactorCode.value = ''
+	requestElyByTwoFactorCodeModal.value?.hide()
 	switchModal(accountManagerModal, addElyByModal)
 }
 
@@ -448,7 +451,8 @@ async function addElyByProfile() {
 	else if (login.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login))
 		elyByErrors.value.login = 'Проверьте формат email.'
 	if (!password) elyByErrors.value.password = 'Введите пароль Ely.by.'
-	if (twoFactorCode && !/^\d{6}$/.test(twoFactorCode))
+	const requestingTwoFactor = requestElyByTwoFactorCodeModal.value?.isOpen
+	if ((requestingTwoFactor || twoFactorCode) && !/^\d{6}$/.test(twoFactorCode))
 		elyByErrors.value.twoFactorCode = 'Код должен состоять из 6 цифр.'
 	if (Object.values(elyByErrors.value).some(Boolean)) return
 
@@ -467,11 +471,18 @@ async function addElyByProfile() {
 				json_data.error === 'ForbiddenOperationException' &&
 				json_data.errorMessage?.includes('two factor')
 			) {
-				switchModal(addElyByModal, requestElyByTwoFactorCodeModal)
+				if (requestingTwoFactor) {
+					elyByErrors.value.twoFactorCode = 'Проверьте код подтверждения и повторите попытку.'
+				} else {
+					switchModal(addElyByModal, requestElyByTwoFactorCodeModal)
+				}
 				return
 			}
 
-			requestElyByTwoFactorCodeModal.value?.hide()
+			if (requestingTwoFactor) {
+				elyByErrors.value.twoFactorCode = json_data.errorMessage || 'Ely.by отклонил код подтверждения.'
+				return
+			}
 			elyByErrors.value.form =
 				json_data.errorMessage || 'Ely.by отклонил имя пользователя или пароль.'
 			return

@@ -29,7 +29,6 @@ use std::sync::{
     Arc, LazyLock,
     atomic::{AtomicBool, Ordering},
 };
-use tokio::io::AsyncWriteExt;
 use tokio::sync::{Mutex, OwnedSemaphorePermit, Semaphore};
 use tokio::task::JoinSet;
 use url::Url;
@@ -145,16 +144,43 @@ pub enum WorldBackupEventState {
     Started,
     Completed,
     Cancelled,
+    Deferred,
     Failed,
 }
 
 static BACKUP_SEMAPHORE: LazyLock<Arc<Semaphore>> =
     LazyLock::new(|| Arc::new(Semaphore::new(1)));
-static AUTOMATIC_BACKUP: LazyLock<Mutex<Option<AutomaticBackupControl>>> =
-    LazyLock::new(|| Mutex::new(None));
+static MANUAL_BATCH_ACTIVE: AtomicBool = AtomicBool::new(false);
+struct ManualBatchGuard;
+impl Drop for ManualBatchGuard {
+    fn drop(&mut self) {
+        MANUAL_BATCH_ACTIVE.store(false, Ordering::Release);
+    }
+}
+static AUTOMATIC_BACKUP: LazyLock<
+    parking_lot::Mutex<Option<AutomaticBackupControl>>,
+> = LazyLock::new(|| parking_lot::Mutex::new(None));
+
+// Serialize destructive replacement with the actual Minecraft process spawn.
+static LAUNCH_RESTORE: Mutex<()> = Mutex::const_new(());
+
+pub(crate) async fn launch_restore_guard()
+-> tokio::sync::MutexGuard<'static, ()> {
+    LAUNCH_RESTORE.lock().await
+}
+
+struct AutomaticBackupRegistration {
+    _completion: tokio::sync::watch::Sender<()>,
+}
+impl Drop for AutomaticBackupRegistration {
+    fn drop(&mut self) {
+        *AUTOMATIC_BACKUP.lock() = None;
+    }
+}
 
 struct AutomaticBackupControl {
     cancelled: Arc<AtomicBool>,
+    completion: tokio::sync::watch::Receiver<()>,
 }
 
 struct BackupOperationGuard {
@@ -410,15 +436,24 @@ async fn get_singleplayer_worlds_in_profile(
     instance_dir: &Path,
     worlds: &mut Vec<World>,
 ) -> Result<()> {
-    let saves_dir = crate::util::paths::checked_child(instance_dir, "saves", true)?;
+    let saves_dir =
+        crate::util::paths::checked_child(instance_dir, "saves", true)?;
     if !saves_dir.exists() {
         return Ok(());
     }
     let mut saves_dir = io::read_dir(saves_dir).await?;
     while let Some(world_dir) = saves_dir.next_entry().await? {
-        let Ok(world_name) = world_dir.file_name().into_string() else { continue; };
-        let Ok(world_path) = get_world_dir(instance_dir, &world_name) else { continue; };
-        let Ok(level_dat_path) = crate::util::paths::checked_child(&world_path, "level.dat", true) else { continue; };
+        let Ok(world_name) = world_dir.file_name().into_string() else {
+            continue;
+        };
+        let Ok(world_path) = get_world_dir(instance_dir, &world_name) else {
+            continue;
+        };
+        let Ok(level_dat_path) =
+            crate::util::paths::checked_child(&world_path, "level.dat", true)
+        else {
+            continue;
+        };
         if !level_dat_path.exists() {
             continue;
         }
@@ -483,7 +518,8 @@ async fn read_singleplayer_world_maybe_locked(
         hardcore: bool,
     }
 
-    let level_dat = crate::util::paths::checked_child(&world_path, "level.dat", false)?;
+    let level_dat =
+        crate::util::paths::checked_child(&world_path, "level.dat", false)?;
     let level_data = io::read(level_dat).await?;
     let level_data: LevelDataRoot = quartz_nbt::serde::deserialize(
         &level_data,
@@ -621,7 +657,8 @@ pub async fn rename_world(
     new_name: &str,
 ) -> Result<()> {
     let world = get_world_dir(instance, world)?;
-    let level_dat_path = crate::util::paths::checked_child(&world, "level.dat", true)?;
+    let level_dat_path =
+        crate::util::paths::checked_child(&world, "level.dat", true)?;
     if !level_dat_path.exists() {
         return Ok(());
     }
@@ -669,6 +706,24 @@ async fn acquire_backup_operation() -> Result<BackupOperationGuard> {
         .acquire_owned()
         .await
         .map_err(|_| ErrorKind::OtherError("Backup worker stopped".into()))?;
+    lock_backup_operation(permit).await
+}
+
+async fn try_acquire_backup_operation() -> Result<BackupOperationGuard> {
+    let permit =
+        Arc::clone(&BACKUP_SEMAPHORE)
+            .try_acquire_owned()
+            .map_err(|_| {
+                ErrorKind::InputError(
+                    "Another world backup is already running".into(),
+                )
+            })?;
+    lock_backup_operation(permit).await
+}
+
+async fn lock_backup_operation(
+    permit: OwnedSemaphorePermit,
+) -> Result<BackupOperationGuard> {
     let state = State::get().await?;
     let lock_path = state.directories.settings_dir.join("world-backup.lock");
     let lock_file = tokio::fs::File::options()
@@ -690,19 +745,14 @@ async fn acquire_backup_operation() -> Result<BackupOperationGuard> {
 }
 
 pub async fn cancel_automatic_world_backup() {
-    let cancelled = AUTOMATIC_BACKUP
-        .lock()
-        .await
-        .as_ref()
-        .map(|control| Arc::clone(&control.cancelled));
-    if let Some(cancelled) = cancelled {
+    let control = AUTOMATIC_BACKUP.lock().as_ref().map(|control| {
+        (Arc::clone(&control.cancelled), control.completion.clone())
+    });
+    if let Some((cancelled, mut completion)) = control {
         cancelled.store(true, Ordering::Release);
-        // Taking the permit guarantees the blocking writer observed the flag,
-        // removed its .part file and released the inter-process lock.
-        if let Ok(permit) = Arc::clone(&BACKUP_SEMAPHORE).acquire_owned().await
-        {
-            drop(permit);
-        }
+        // Wait just for this automatic operation; another manual backup
+        // queued on the global semaphore must not delay Minecraft launch.
+        let _ = completion.changed().await;
     }
 }
 
@@ -711,7 +761,8 @@ pub async fn backup_world(instance: &Path, world: &str) -> Result<u64> {
         .file_name()
         .and_then(|name| name.to_str())
         .unwrap_or_default();
-    let backup = backup_world_archive(
+    let _operation = acquire_backup_operation().await?;
+    let backup = backup_world_with_events(
         instance,
         profile,
         world,
@@ -807,6 +858,14 @@ fn write_backup_archive_sync(
             }
             let entry = entry?;
             let path = entry.path();
+            if crate::util::paths::is_link(&entry.metadata()?)
+                || entry.file_type()?.is_symlink()
+            {
+                return Err(ErrorKind::InputError(
+                    "World backup contains a symbolic link".into(),
+                )
+                .into());
+            }
             if entry.file_type()?.is_dir() {
                 pending.push(path);
                 continue;
@@ -920,6 +979,15 @@ async fn backup_world_archive_locked(
             verify_backup_archive(&verify_path, &verify_world)
         })
         .await??;
+        if cancelled
+            .as_ref()
+            .is_some_and(|flag| flag.load(Ordering::Acquire))
+        {
+            return Err(ErrorKind::InputError(
+                "Automatic world backup was cancelled".into(),
+            )
+            .into());
+        }
         tokio::fs::rename(&part_path, &output_path).await?;
         Ok::<DateTime<Utc>, crate::Error>(created_at)
     }
@@ -962,6 +1030,36 @@ pub async fn backup_world_archive(
     reason: WorldBackupReason,
 ) -> Result<WorldBackup> {
     let _operation = acquire_backup_operation().await?;
+    backup_world_with_events(instance, profile, world, reason).await
+}
+
+// The OS session lock is dependable for modern Java Edition releases.
+// Older versions used timestamp-only session.lock files, and unknown/custom
+// versions must not be assumed to implement the modern locking protocol.
+fn known_modern_session_lock(game_version: &str) -> bool {
+    let mut components = game_version.split('.');
+    matches!(components.next(), Some("1"))
+        && components
+            .next()
+            .and_then(|minor| minor.parse::<u32>().ok())
+            .is_some_and(|minor| minor >= 20)
+        && components.all(|component| component.parse::<u32>().is_ok())
+}
+
+async fn profile_supports_live_world_lock(profile: &str) -> Result<bool> {
+    Ok(crate::api::profile::get(profile)
+        .await?
+        .is_some_and(|profile| {
+            known_modern_session_lock(&profile.game_version)
+        }))
+}
+
+async fn backup_world_with_events(
+    instance: &Path,
+    profile: &str,
+    world: &str,
+    reason: WorldBackupReason,
+) -> Result<WorldBackup> {
     emit_backup_event(
         profile,
         world,
@@ -970,9 +1068,18 @@ pub async fn backup_world_archive(
         None,
     )
     .await;
-    let result =
+    let result = async {
+        if !profile_supports_live_world_lock(profile).await?
+            && !crate::process::get_by_profile_path(profile).await?.is_empty()
+        {
+            return Err(ErrorKind::InputError("Закройте Minecraft перед резервным копированием миров этой версии.".into()).into());
+        }
+        let world_dir = get_world_dir(instance, world)?;
+        let _session_lock = get_world_session_lock(&world_dir).await?;
         backup_world_archive_locked(instance, profile, world, reason, None)
-            .await;
+            .await
+    }
+    .await;
     match &result {
         Ok(backup) => {
             emit_backup_event(
@@ -1056,6 +1163,16 @@ pub async fn set_world_backup_settings(
     Ok(())
 }
 
+fn read_backup_manifest(path: &Path) -> Option<WorldBackupManifest> {
+    let file = std::fs::File::open(path).ok()?;
+    let mut archive = zip::ZipArchive::new(file).ok()?;
+    let manifest = archive.by_name(BACKUP_MANIFEST_PATH).ok()?;
+    if manifest.size() > 64 * 1024 {
+        return None;
+    }
+    serde_json::from_reader(manifest.take(64 * 1024)).ok()
+}
+
 fn indexed_backup_from_file(
     path: PathBuf,
     profile: &str,
@@ -1067,9 +1184,26 @@ fn indexed_backup_from_file(
         .expect("valid backup filename regex")
     });
     let id = path.file_name()?.to_string_lossy().into_owned();
+    let metadata = std::fs::symlink_metadata(&path).ok()?;
+    if !metadata.is_file() || crate::util::paths::is_link(&metadata) {
+        return None;
+    }
+    // Read only ZIP metadata and a bounded manifest, not the archived world.
+    if let Some(manifest) = read_backup_manifest(&path) {
+        validate_world_identifier(&manifest.world).ok()?;
+        return Some(WorldBackup {
+            id,
+            profile: profile.to_string(),
+            world: manifest.world,
+            created_at: manifest.created_at,
+            size: metadata.len(),
+            reason: manifest.reason,
+            path,
+        });
+    }
     let captures = BACKUP_NAME.captures(&id)?;
     let world = captures.name("world")?.as_str().to_string();
-    let metadata = std::fs::metadata(&path).ok()?;
+    validate_world_identifier(&world).ok()?;
     // Live snapshots use milliseconds; older archives contain whole seconds.
     let date_format = if captures.name("millis").is_some() {
         "%Y-%m-%d_%H-%M-%S-%3f"
@@ -1156,7 +1290,13 @@ async fn reconcile_backup_index(instance: &Path, profile: &str) -> Result<()> {
         .map(|backup| backup.id.clone())
         .collect::<HashSet<_>>();
     for backup in &scanned {
-        upsert_backup_index(backup, 0).await?;
+        let path = backup.path.clone();
+        let format = tokio::task::spawn_blocking(move || {
+            read_backup_manifest(&path)
+                .map_or(0, |manifest| manifest.format_version)
+        })
+        .await?;
+        upsert_backup_index(backup, format).await?;
     }
     let state = State::get().await?;
     let rows =
@@ -1245,6 +1385,17 @@ pub async fn backup_profile_worlds(
     profile: &str,
     reason: WorldBackupReason,
 ) -> Result<BackupBatchResult> {
+    if MANUAL_BATCH_ACTIVE
+        .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+        .is_err()
+    {
+        return Err(ErrorKind::InputError(
+            "A world backup batch is already running".into(),
+        )
+        .into());
+    }
+    let _batch = ManualBatchGuard;
+    let _operation = acquire_backup_operation().await?;
     let instance = get_full_path(profile).await?;
     let settings = get_world_backup_settings().await?;
     let worlds = get_profile_worlds(profile).await?;
@@ -1254,7 +1405,8 @@ pub async fn backup_profile_worlds(
         let WorldDetails::Singleplayer { path, .. } = world.details else {
             continue;
         };
-        match backup_world_archive(&instance, profile, &path, reason).await {
+        match backup_world_with_events(&instance, profile, &path, reason).await
+        {
             Ok(backup) => {
                 result.count += 1;
                 result.total_bytes =
@@ -1287,6 +1439,7 @@ pub async fn backup_profile_worlds(
 
 pub async fn delete_world_backup(profile: &str, backup_id: &str) -> Result<()> {
     validate_world_identifier(backup_id)?;
+    let _operation = acquire_backup_operation().await?;
     let instance = get_full_path(profile).await?;
     let backup = list_world_backups(&instance, profile, None)
         .await?
@@ -1304,6 +1457,7 @@ fn restore_backup_sync(
     backup_path: &Path,
     saves_dir: &Path,
     world: &str,
+    original_lock: Option<WorldSessionLock>,
 ) -> Result<()> {
     let file = std::fs::File::open(backup_path)?;
     let mut archive = zip::ZipArchive::new(file).map_err(|error| {
@@ -1316,9 +1470,10 @@ fn restore_backup_sync(
         .into());
     }
 
-    let restore_root =
-        saves_dir.join(format!(".blockera-restore-{}", uuid::Uuid::new_v4()));
-    let restore_world = restore_root.join(world);
+    let restore_root = tempfile::Builder::new()
+        .prefix(".blockera-restore-")
+        .tempdir_in(saves_dir)?;
+    let restore_world = restore_root.path().join(world);
     std::fs::create_dir_all(&restore_world)?;
     let mut unpacked = 0_u64;
 
@@ -1374,21 +1529,44 @@ fn restore_backup_sync(
         Ok(())
     })();
     if let Err(error) = extraction {
-        let _ = std::fs::remove_dir_all(&restore_root);
         return Err(error);
     }
 
     let current_world = saves_dir.join(world);
     let previous_world =
         saves_dir.join(format!(".blockera-previous-{}", uuid::Uuid::new_v4()));
+    // The newly extracted world must be locked before it becomes visible.
+    let Some(_new_lock) = lock_world_file_sync(&restore_world)? else {
+        return Err(ErrorKind::InputError(
+            "Unable to lock restored world".into(),
+        )
+        .into());
+    };
+    // A deleted world is installed only if it is still missing at replacement
+    // time. Reserve its directory with an exclusive mkdir; never overwrite
+    // a world another process has created in the meantime.
+    let old_lock = if let Some(lock) = original_lock {
+        lock
+    } else {
+        std::fs::create_dir(&current_world)?;
+        lock_world_file_sync(&current_world)?.ok_or_else(|| {
+            ErrorKind::InputError(
+                "A new world is being opened during restore".into(),
+            )
+        })?
+    };
     std::fs::rename(&current_world, &previous_world)?;
     if let Err(error) = std::fs::rename(&restore_world, &current_world) {
-        let _ = std::fs::rename(&previous_world, &current_world);
-        let _ = std::fs::remove_dir_all(&restore_root);
+        if let Err(rollback) = std::fs::rename(&previous_world, &current_world)
+        {
+            tracing::error!(%rollback, previous = %previous_world.display(), "Restore rollback failed; original world preserved at this path");
+        }
         return Err(error.into());
     }
-    let _ = std::fs::remove_dir_all(&previous_world);
-    let _ = std::fs::remove_dir_all(&restore_root);
+    drop(old_lock);
+    if let Err(error) = std::fs::remove_dir_all(&previous_world) {
+        tracing::warn!(%error, previous = %previous_world.display(), "Restored; previous directory retained");
+    }
     Ok(())
 }
 
@@ -1397,6 +1575,8 @@ pub async fn restore_world_backup(
     backup_id: &str,
 ) -> Result<()> {
     validate_world_identifier(backup_id)?;
+    let _launch_guard = launch_restore_guard().await;
+    let _operation = acquire_backup_operation().await?;
     if !crate::process::get_by_profile_path(profile)
         .await?
         .is_empty()
@@ -1414,7 +1594,17 @@ pub async fn restore_world_backup(
         .ok_or_else(|| {
             ErrorKind::InputError("Backup was not found".to_string())
         })?;
-    let _operation = acquire_backup_operation().await?;
+    let world_dir = crate::util::paths::checked_child(
+        &instance,
+        &format!("saves/{}", backup.world),
+        true,
+    )?;
+    let world_exists = world_dir.try_exists()?;
+    let session_lock = if world_exists {
+        Some(get_world_session_lock(&world_dir).await?)
+    } else {
+        None
+    };
     emit_backup_event(
         profile,
         &backup.world,
@@ -1423,49 +1613,60 @@ pub async fn restore_world_backup(
         None,
     )
     .await;
-    let safety = match backup_world_archive_locked(
-        &instance,
-        profile,
-        &backup.world,
-        WorldBackupReason::PreRestore,
-        None,
-    )
-    .await
-    {
-        Ok(safety) => safety,
-        Err(error) => {
-            emit_backup_event(
-                profile,
-                &backup.world,
-                WorldBackupEventState::Failed,
-                None,
-                Some(error.to_string()),
-            )
-            .await;
-            return Err(error);
+    let safety = if world_exists {
+        match backup_world_archive_locked(
+            &instance,
+            profile,
+            &backup.world,
+            WorldBackupReason::PreRestore,
+            None,
+        )
+        .await
+        {
+            Ok(safety) => Some(safety),
+            Err(error) => {
+                emit_backup_event(
+                    profile,
+                    &backup.world,
+                    WorldBackupEventState::Failed,
+                    None,
+                    Some(error.to_string()),
+                )
+                .await;
+                return Err(error);
+            }
         }
+    } else {
+        None
     };
-    emit_backup_event(
-        profile,
-        &backup.world,
-        WorldBackupEventState::Completed,
-        Some(safety.size),
-        None,
-    )
-    .await;
     let saves_dir = instance.join("saves");
     let world = backup.world.clone();
     let backup_path = backup.path.clone();
+    tokio::fs::create_dir_all(&saves_dir).await?;
     let result = tokio::task::spawn_blocking(move || {
-        restore_backup_sync(&backup_path, &saves_dir, &world)
+        // Keep the original world's lock alive during replacement on this worker.
+        restore_backup_sync(&backup_path, &saves_dir, &world, session_lock)
     })
     .await?;
-    if result.is_err() {
-        tracing::warn!(
-            safety_backup = %safety.path.display(),
-            "World restore failed; safety backup was preserved"
-        );
+    if let Err(error) = &result {
+        tracing::warn!(safety_backup = ?safety.as_ref().map(|backup| &backup.path), "World restore failed; safety backup was preserved");
+        emit_backup_event(
+            profile,
+            &backup.world,
+            WorldBackupEventState::Failed,
+            None,
+            Some(error.to_string()),
+        )
+        .await;
     } else {
+        emit_backup_event(
+            profile,
+            &backup.world,
+            WorldBackupEventState::Completed,
+            safety.as_ref().map(|backup| backup.size),
+            None,
+        )
+        .await;
         let settings = get_world_backup_settings().await?;
         prune_world_backups(
             &instance,
@@ -1497,9 +1698,12 @@ pub async fn backup_worlds_while_session_is_running(
         if state.process_manager.get(process_id).is_none() {
             break;
         }
-        if let Err(error) =
-            backup_due_worlds_for_session(profile, session_started_at, false)
-                .await
+        if let Err(error) = backup_due_worlds_for_session(
+            profile,
+            session_started_at,
+            Some(process_id),
+        )
+        .await
         {
             tracing::warn!(
                 profile,
@@ -1514,14 +1718,15 @@ pub async fn backup_due_worlds_after_session(
     profile: &str,
     session_started_at: DateTime<Utc>,
 ) -> Result<BackupBatchResult> {
-    backup_due_worlds_for_session(profile, session_started_at, true).await
+    backup_due_worlds_for_session(profile, session_started_at, None).await
 }
 
 async fn backup_due_worlds_for_session(
     profile: &str,
     session_started_at: DateTime<Utc>,
-    require_stopped: bool,
+    running_process: Option<uuid::Uuid>,
 ) -> Result<BackupBatchResult> {
+    let require_stopped = running_process.is_none();
     let settings = get_world_backup_settings().await?;
     if !settings.enabled {
         return Ok(BackupBatchResult::default());
@@ -1535,19 +1740,42 @@ async fn backup_due_worlds_for_session(
     }
 
     let instance = get_full_path(profile).await?;
-    let operation = match acquire_backup_operation().await {
+    let launch_guard = launch_restore_guard().await;
+    if let Some(process_id) = running_process
+        && State::get()
+            .await?
+            .process_manager
+            .get(process_id)
+            .is_none()
+    {
+        return Ok(BackupBatchResult::default());
+    }
+    if require_stopped
+        && !crate::process::get_by_profile_path(profile)
+            .await?
+            .is_empty()
+    {
+        return Ok(BackupBatchResult::default());
+    }
+    let operation = match try_acquire_backup_operation().await {
         Ok(operation) => operation,
         Err(error) => {
             tracing::info!(profile, %error, "Skipping automatic backup because another operation is active");
             return Ok(BackupBatchResult::default());
         }
     };
+    let cancelled = Arc::new(AtomicBool::new(false));
+    let (completion, completion_rx) = tokio::sync::watch::channel(());
+    *AUTOMATIC_BACKUP.lock() = Some(AutomaticBackupControl {
+        cancelled: Arc::clone(&cancelled),
+        completion: completion_rx,
+    });
+    let _registration = AutomaticBackupRegistration {
+        _completion: completion,
+    };
+    drop(launch_guard);
     let existing = list_world_backups(&instance, profile, None).await?;
     let worlds = get_profile_worlds(profile).await?;
-    let cancelled = Arc::new(AtomicBool::new(false));
-    *AUTOMATIC_BACKUP.lock().await = Some(AutomaticBackupControl {
-        cancelled: Arc::clone(&cancelled),
-    });
     let cutoff =
         Utc::now() - TimeDelta::minutes(settings.interval_minutes as i64);
     let mut candidates = Vec::new();
@@ -1578,15 +1806,45 @@ async fn backup_due_worlds_for_session(
     }
 
     if candidates.is_empty() {
-        *AUTOMATIC_BACKUP.lock().await = None;
+        drop(_registration);
         drop(operation);
         return Ok(BackupBatchResult::default());
     }
+    let live_lock_supported =
+        require_stopped || profile_supports_live_world_lock(profile).await?;
     let mut batch = BackupBatchResult::default();
     for (world_name, path) in candidates {
         if cancelled.load(Ordering::Acquire) {
             break;
         }
+        if !live_lock_supported {
+            emit_backup_event(
+                profile,
+                &path,
+                WorldBackupEventState::Deferred,
+                None,
+                None,
+            )
+            .await;
+            continue;
+        }
+        // Minecraft owns session.lock while a world is open. Never publish
+        // a piecemeal snapshot of mutable save data; retry after world/session exit.
+        let world_dir = get_world_dir(&instance, &path)?;
+        let Some(_session_lock) =
+            try_get_world_session_lock(&world_dir).await?
+        else {
+            tracing::debug!(profile, world = %path, "Deferring backup of active world until it closes");
+            emit_backup_event(
+                profile,
+                &path,
+                WorldBackupEventState::Deferred,
+                None,
+                None,
+            )
+            .await;
+            continue;
+        };
         emit_backup_event(
             profile,
             &path,
@@ -1659,7 +1917,7 @@ async fn backup_due_worlds_for_session(
             }
         }
     }
-    *AUTOMATIC_BACKUP.lock().await = None;
+    drop(_registration);
     drop(operation);
     Ok(batch)
 }
@@ -1770,27 +2028,92 @@ pub async fn delete_world(instance: &Path, world: &str) -> Result<()> {
 
 fn get_world_dir(instance: &Path, world: &str) -> Result<PathBuf> {
     validate_world_identifier(world)?;
-    Ok(crate::util::paths::checked_child(instance, &format!("saves/{world}"), false)?)
+    Ok(crate::util::paths::checked_child(
+        instance,
+        &format!("saves/{world}"),
+        false,
+    )?)
 }
 
-async fn get_world_session_lock(world: &Path) -> Result<tokio::fs::File> {
-    let lock_path = crate::util::paths::checked_child(world, "session.lock", true)?;
-    let mut file = tokio::fs::File::options()
+// Java's FileChannel uses POSIX record locks on Unix, not flock(2).
+// The in-process registry also prevents a second descriptor on macOS from
+// silently releasing an existing process-owned record lock when it closes.
+static WORLD_LOCKS: LazyLock<parking_lot::Mutex<HashSet<PathBuf>>> =
+    LazyLock::new(|| parking_lot::Mutex::new(HashSet::new()));
+
+struct WorldSessionLock {
+    file: Option<std::fs::File>,
+    path: PathBuf,
+}
+
+impl Drop for WorldSessionLock {
+    fn drop(&mut self) {
+        drop(self.file.take());
+        WORLD_LOCKS.lock().remove(&self.path);
+    }
+}
+
+fn lock_world_file_sync(world: &Path) -> Result<Option<WorldSessionLock>> {
+    let path = crate::util::paths::checked_child(world, "session.lock", true)?;
+    let mut registry = WORLD_LOCKS.lock();
+    if registry.contains(&path) {
+        return Ok(None);
+    }
+    let file = std::fs::OpenOptions::new()
         .create(true)
         .write(true)
         .truncate(false)
-        .open(&lock_path)
-        .await?;
-    file.write_all("☃".as_bytes()).await?;
-    file.sync_all().await?;
-    let locked = file.try_lock_exclusive()?;
-    locked.then_some(file).ok_or_else(|| {
+        .open(&path)?;
+    #[cfg(unix)]
+    let locked = {
+        use std::os::fd::AsRawFd;
+        // SAFETY: zero is a valid initialization of flock; all relevant
+        // fields are assigned before fcntl receives a pointer to it.
+        let mut flock: libc::flock = unsafe { std::mem::zeroed() };
+        flock.l_type = libc::F_WRLCK as _;
+        flock.l_whence = libc::SEEK_SET as _;
+        flock.l_start = 0;
+        flock.l_len = 0; // whole file, including any subsequently written bytes
+        // SAFETY: file descriptor and pointer are valid for this call.
+        let status =
+            unsafe { libc::fcntl(file.as_raw_fd(), libc::F_SETLK, &flock) };
+        if status == -1 {
+            let error = std::io::Error::last_os_error();
+            if matches!(
+                error.raw_os_error(),
+                Some(libc::EACCES) | Some(libc::EAGAIN)
+            ) {
+                false
+            } else {
+                return Err(error.into());
+            }
+        } else {
+            true
+        }
+    };
+    #[cfg(not(unix))]
+    let locked = {
+        use fs4::fs_std::FileExt;
+        file.try_lock_exclusive()?
+    };
+    if !locked {
+        return Ok(None);
+    }
+    registry.insert(path.clone());
+    Ok(Some(WorldSessionLock {
+        file: Some(file),
+        path,
+    }))
+}
+
+async fn get_world_session_lock(world: &Path) -> Result<WorldSessionLock> {
+    try_get_world_session_lock(world).await?.ok_or_else(|| {
         io::IOError::IOPathError {
             source: std::io::Error::new(
                 std::io::ErrorKind::ResourceBusy,
-                "already locked by Minecraft",
+                "already locked by Minecraft or another backup",
             ),
-            path: lock_path.to_string_lossy().into_owned(),
+            path: world.join("session.lock").to_string_lossy().into_owned(),
         }
         .into()
     })
@@ -1798,16 +2121,9 @@ async fn get_world_session_lock(world: &Path) -> Result<tokio::fs::File> {
 
 async fn try_get_world_session_lock(
     world: &Path,
-) -> Result<Option<tokio::fs::File>> {
-    let file = tokio::fs::File::options()
-        .create(true)
-        .write(true)
-        .truncate(false)
-        .open(crate::util::paths::checked_child(world, "session.lock", true)?)
-        .await?;
-    file.sync_all().await?;
-    let locked = file.try_lock_exclusive()?;
-    Ok(locked.then_some(file))
+) -> Result<Option<WorldSessionLock>> {
+    let world = world.to_path_buf();
+    tokio::task::spawn_blocking(move || lock_world_file_sync(&world)).await?
 }
 
 pub async fn add_server_to_profile(
@@ -2059,6 +2375,107 @@ mod backup_tests {
     }
 
     #[test]
+    fn backup_manifest_wins_over_sanitized_or_renamed_filename() {
+        let temp = tempfile::tempdir().unwrap();
+        let world_dir = temp.path().join("My.World");
+        std::fs::create_dir(&world_dir).unwrap();
+        std::fs::write(world_dir.join("level.dat"), b"level").unwrap();
+        let archive = temp.path().join("renamed archive.zip");
+        let timestamp = write_backup_archive_sync(
+            &world_dir,
+            &archive,
+            "profile",
+            "My.World",
+            WorldBackupReason::Scheduled,
+            None,
+        )
+        .unwrap();
+        let backup = indexed_backup_from_file(archive, "profile").unwrap();
+        assert_eq!(backup.world, "My.World");
+        assert_eq!(backup.reason, WorldBackupReason::Scheduled);
+        assert_eq!(backup.created_at, timestamp);
+    }
+
+    #[test]
+    fn restore_recovers_deleted_world() {
+        let temp = tempfile::tempdir().unwrap();
+        let original = temp.path().join("Deleted.World");
+        std::fs::create_dir(&original).unwrap();
+        std::fs::write(original.join("level.dat"), b"world").unwrap();
+        let archive = temp.path().join("backup.zip");
+        write_backup_archive_sync(
+            &original,
+            &archive,
+            "profile",
+            "Deleted.World",
+            WorldBackupReason::Manual,
+            None,
+        )
+        .unwrap();
+        let saves = temp.path().join("saves");
+        std::fs::create_dir(&saves).unwrap();
+        restore_backup_sync(&archive, &saves, "Deleted.World", None).unwrap();
+        assert_eq!(
+            std::fs::read(saves.join("Deleted.World/level.dat")).unwrap(),
+            b"world"
+        );
+    }
+
+    #[test]
+    fn legacy_and_unknown_clients_are_not_assumed_safe_for_live_backups() {
+        for version in [
+            "1.7.10",
+            "1.12.2",
+            "1.19.4",
+            "23w05a",
+            "1.21.11-pre1",
+            "unknown",
+        ] {
+            assert!(!super::known_modern_session_lock(version));
+        }
+        for version in ["1.20", "1.20.1", "1.21.5", "1.21.11"] {
+            assert!(super::known_modern_session_lock(version));
+        }
+    }
+
+    #[test]
+    fn world_session_lock_prevents_two_launcher_operations() {
+        let temp = tempfile::tempdir().unwrap();
+        let lock = super::lock_world_file_sync(temp.path()).unwrap().unwrap();
+        assert!(super::lock_world_file_sync(temp.path()).unwrap().is_none());
+        drop(lock);
+        assert!(super::lock_world_file_sync(temp.path()).unwrap().is_some());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn posix_world_session_lock_is_visible_to_external_process() {
+        use std::process::Command;
+        let temp = tempfile::tempdir().unwrap();
+        let lock = super::lock_world_file_sync(temp.path()).unwrap().unwrap();
+        // Python lockf uses the same POSIX byte-range locking as Java FileChannel.
+        let result = Command::new("python3")
+            .args([
+                "-c",
+                r#"
+import fcntl, sys
+with open(sys.argv[1], 'r+b') as f:
+    try:
+        fcntl.lockf(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(0)
+    sys.exit(1)
+"#,
+            ])
+            .arg(temp.path().join("session.lock"))
+            .status();
+        if let Ok(status) = result {
+            assert!(status.success());
+        }
+        drop(lock);
+    }
+
+    #[test]
     fn backup_index_recognizes_writer_timestamps_and_unicode_worlds() {
         let temp = tempfile::tempdir().expect("temp dir");
         for (filename, world, millis) in [
@@ -2187,7 +2604,15 @@ mod backup_tests {
         writer.write_all(b"unsafe").expect("zip content");
         writer.finish().expect("finish zip");
 
-        assert!(restore_backup_sync(&backup_path, &saves, "World").is_err());
+        assert!(
+            restore_backup_sync(
+                &backup_path,
+                &saves,
+                "World",
+                super::lock_world_file_sync(&world).unwrap()
+            )
+            .is_err()
+        );
         assert!(!temp.path().join("escaped.txt").exists());
         let mut current = String::new();
         std::fs::File::open(world.join("level.dat"))
@@ -2224,8 +2649,13 @@ mod backup_tests {
         writer.write_all(b"region").expect("region content");
         writer.finish().expect("finish zip");
 
-        restore_backup_sync(&backup_path, &saves, "World")
-            .expect("restore succeeds");
+        restore_backup_sync(
+            &backup_path,
+            &saves,
+            "World",
+            super::lock_world_file_sync(&world).unwrap(),
+        )
+        .expect("restore succeeds");
         assert_eq!(
             std::fs::read(world.join("level.dat")).expect("restored level"),
             b"restored"

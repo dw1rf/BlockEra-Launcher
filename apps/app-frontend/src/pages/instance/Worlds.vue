@@ -293,7 +293,9 @@ const searchFilter = ref('')
 
 const refreshingAll = ref(false)
 const worldsLoaded = ref(false)
-const backingUp = ref(false)
+const batchBackupPending = ref(false)
+const worldBackupActive = ref(false)
+const backingUp = computed(() => batchBackupPending.value || worldBackupActive.value)
 const backupLabel = ref('Создать бэкап')
 const backupStatus = ref('')
 const worldBackups = ref<WorldBackup[]>([])
@@ -316,7 +318,7 @@ async function backupAllWorlds() {
 		return
 	}
 
-	backingUp.value = true
+	batchBackupPending.value = true
 	try {
 		const result = await backupProfileWorlds(instance.value.path, 'manual')
 		backupLabel.value = result.failures.length
@@ -329,7 +331,7 @@ async function backupAllWorlds() {
 	} catch (error) {
 		handleError(error instanceof Error ? error : new Error(String(error)))
 	} finally {
-		backingUp.value = false
+		batchBackupPending.value = false
 	}
 }
 
@@ -659,10 +661,12 @@ onMounted(async () => {
 	unlistenBackups = await world_backup_listener(
 		(event: { profile: string; state: string; world: string; error?: string }) => {
 			if (event.profile !== instance.value.path) return
-			backingUp.value = event.state === 'started'
+			worldBackupActive.value = event.state === 'started'
 			if (event.state === 'completed') {
 				backupStatus.value = `Резервная копия «${event.world}» создана.`
 				void refreshBackupList()
+			} else if (event.state === 'deferred') {
+				backupStatus.value = `Мир «${event.world}» открыт: автобэкап отложен до закрытия.`
 			} else if (event.state === 'cancelled') {
 				backupStatus.value = 'Автобэкап отменён перед запуском игры.'
 			} else if (event.state === 'failed') {

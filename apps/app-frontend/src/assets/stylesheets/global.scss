@@ -188,7 +188,8 @@
 
 .disable-advanced-rendering
 	:is(.glass-group, .blockera-glass-panel, .blockera-nav-tabs, .update-center-popover),
-.disable-advanced-rendering .modal-overlay {
+.disable-advanced-rendering .modal-overlay,
+.settings-cinematic.disable-advanced-rendering .modal-body {
 	backdrop-filter: none !important;
 }
 

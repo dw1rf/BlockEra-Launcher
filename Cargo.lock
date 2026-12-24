@@ -9378,6 +9378,7 @@ dependencies = [
  "hickory-resolver",
  "indicatif",
  "itertools 0.14.0",
+ "libc",
  "notify",
  "notify-debouncer-mini",
  "p256",

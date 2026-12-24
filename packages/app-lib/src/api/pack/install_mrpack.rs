@@ -6,9 +6,10 @@ use crate::pack::install_from::{
     EnvType, PackFile, PackFileHash, set_profile_information,
 };
 use crate::state::{
-    CacheBehaviour, CachedEntry, ProfileInstallStage, SideType, cache_file_hash,
+    CacheBehaviour, CachedEntry, LinkedData, ProfileInstallStage, SideType,
+    cache_file_hash,
 };
-use crate::util::fetch::{fetch_mirrors, write};
+use crate::util::fetch::{fetch_mirrors, sha1_async, write};
 use crate::util::io;
 use crate::{State, profile};
 use async_zip::base::read::seek::ZipFileReader;
@@ -22,11 +23,20 @@ use super::install_from::{
 use crate::data::ProjectType;
 use std::io::{Cursor, ErrorKind};
 
-/// Install a pack
-/// Wrapper around install_pack_files that generates a pack creation description, and
-/// attempts to install the pack files. If it fails, it will remove the profile (fail safely)
-/// Install a modpack from a mrpack file (a modrinth .zip format)
+/// Install a modpack from a .mrpack, preserving the profile and completed files on failure.
 pub async fn install_zipped_mrpack(
+    location: CreatePackLocation,
+    profile_path: String,
+) -> crate::Result<String> {
+    let path = profile_path.clone();
+    crate::api::profile::install_recovery::run(
+        &path,
+        install_zipped_mrpack_inner(location, profile_path),
+    )
+    .await
+}
+
+async fn install_zipped_mrpack_inner(
     location: CreatePackLocation,
     profile_path: String,
 ) -> crate::Result<String> {
@@ -38,6 +48,22 @@ pub async fn install_zipped_mrpack(
             title,
             icon_url,
         } => {
+            // Retain the requested pack identity even if the first network
+            // request fails, so a new profile can retry the same pack later.
+            crate::profile::edit(&profile_path, |profile| {
+                if profile.install_stage == ProfileInstallStage::NotInstalled {
+                    profile.install_stage = ProfileInstallStage::PackInstalling;
+                    if profile.linked_data.is_none() {
+                        profile.linked_data = Some(LinkedData {
+                            project_id: project_id.clone(),
+                            version_id: version_id.clone(),
+                            locked: true,
+                        });
+                    }
+                }
+                async { Ok(()) }
+            })
+            .await?;
             generate_pack_from_version_id(
                 project_id,
                 version_id,
@@ -53,22 +79,25 @@ pub async fn install_zipped_mrpack(
         }
     };
 
-    // Install pack files, and if it fails, fail safely by removing the profile
-    let result = install_zipped_mrpack_files(create_pack, false).await;
-
-    match result {
-        Ok(profile) => Ok(profile),
-        Err(err) => {
-            let _ = crate::api::profile::remove(&profile_path).await;
-
-            Err(err)
-        }
-    }
+    // Existing profiles can contain worlds and files; keep them on failure so
+    // the user can retry instead of losing the entire profile.
+    install_zipped_mrpack_files(create_pack, false).await
 }
 
-/// Install all pack files from a description
-/// Does not remove the profile if it fails
+/// Install all pack files from a description without removing the profile on failure.
 pub async fn install_zipped_mrpack_files(
+    create_pack: CreatePack,
+    ignore_lock: bool,
+) -> crate::Result<String> {
+    let path = create_pack.description.profile_path.clone();
+    crate::api::profile::install_recovery::run(
+        &path,
+        install_zipped_mrpack_files_inner(create_pack, ignore_lock),
+    )
+    .await
+}
+
+async fn install_zipped_mrpack_files_inner(
     create_pack: CreatePack,
     ignore_lock: bool,
 ) -> crate::Result<String> {
@@ -162,31 +191,33 @@ pub async fn install_zipped_mrpack_files(
                     return Ok(());
                 }
 
-                let file = fetch_mirrors(
-                    &project
-                        .downloads
-                        .iter()
-                        .map(|x| &**x)
-                        .collect::<Vec<&str>>(),
-                    project.hashes.get(&PackFileHash::Sha1).map(|x| &**x),
-                    &state.fetch_semaphore,
-                    &state.pool,
-                )
-                .await?;
-
                 let path = profile::get_mod_full_path(&profile_path, project.path.as_str()).await?;
-
+                let expected_hash = project.hashes.get(&PackFileHash::Sha1).map(|x| &**x);
+                // The previous attempt may already have completed this file.
+                // Only trust an existing file after its manifest checksum matches.
+                let existing_file = verified_existing_pack_file(&path, expected_hash).await?;
+                let needs_write = existing_file.is_none();
+                let file = if let Some(existing) = existing_file {
+                    existing
+                } else {
+                    fetch_mirrors(
+                        &project.downloads.iter().map(|x| &**x).collect::<Vec<&str>>(),
+                        expected_hash,
+                        &state.fetch_semaphore,
+                        &state.pool,
+                    ).await?
+                };
                 cache_file_hash(
                     file.clone(),
                     &profile_path,
                     project.path.as_str(),
-                    project.hashes.get(&PackFileHash::Sha1).map(|x| &**x),
+                    expected_hash,
                     ProjectType::get_from_parent_folder(&path),
                     &state.pool,
-                )
-                .await?;
-
-                write(&path, &file, &state.io_semaphore).await?;
+                ).await?;
+                if needs_write {
+                    write(&path, &file, &state.io_semaphore).await?;
+                }
 
                 Ok(())
             }
@@ -280,6 +311,65 @@ pub async fn install_zipped_mrpack_files(
 
     Ok::<String, crate::Error>(profile_path.clone())
     }).await
+}
+
+async fn verified_existing_pack_file(
+    path: &std::path::Path,
+    expected_hash: Option<&str>,
+) -> crate::Result<Option<bytes::Bytes>> {
+    let Some(expected_hash) = expected_hash else {
+        return Ok(None);
+    };
+    let Ok(existing) = tokio::fs::read(path).await else {
+        return Ok(None);
+    };
+    let existing = bytes::Bytes::from(existing);
+    if sha1_async(existing.clone()).await? == expected_hash {
+        Ok(Some(existing))
+    } else {
+        Ok(None)
+    }
+}
+
+#[cfg(test)]
+mod resume_tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn resume_reuses_only_manifest_verified_files() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("mod.jar");
+        let hash = sha1_async(bytes::Bytes::from_static(b"completed"))
+            .await
+            .unwrap();
+        assert!(
+            verified_existing_pack_file(&path, Some(&hash))
+                .await
+                .unwrap()
+                .is_none()
+        );
+        tokio::fs::write(&path, b"partial").await.unwrap();
+        assert!(
+            verified_existing_pack_file(&path, Some(&hash))
+                .await
+                .unwrap()
+                .is_none()
+        );
+        tokio::fs::write(&path, b"completed").await.unwrap();
+        assert!(
+            verified_existing_pack_file(&path, None)
+                .await
+                .unwrap()
+                .is_none()
+        );
+        assert_eq!(
+            &verified_existing_pack_file(&path, Some(&hash))
+                .await
+                .unwrap()
+                .unwrap()[..],
+            b"completed"
+        );
+    }
 }
 
 #[tracing::instrument(skip(mrpack_file))]

@@ -2,7 +2,9 @@
 use super::io::{self, IOError};
 use crate::ErrorKind;
 use crate::event::LoadingBarId;
-use crate::event::emit::{emit_loading, emit_loading_with_bytes};
+#[cfg(target_os = "windows")]
+use crate::event::emit::emit_loading;
+use crate::event::emit::emit_loading_with_uuid;
 use bytes::Bytes;
 use chrono::{DateTime, TimeDelta, Utc};
 use parking_lot::Mutex;
@@ -12,7 +14,7 @@ use serde::de::DeserializeOwned;
 use std::collections::VecDeque;
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 use std::time::{self};
 use tokio::sync::Semaphore;
 use tokio::{fs::File, io::AsyncWriteExt};
@@ -20,7 +22,7 @@ use tokio::{fs::File, io::AsyncWriteExt};
 #[derive(Debug)]
 pub struct IoSemaphore(pub Semaphore);
 #[derive(Debug)]
-pub struct FetchSemaphore(pub Semaphore);
+pub struct FetchSemaphore(pub Arc<Semaphore>);
 
 struct FetchFence {
     inner: Mutex<FenceInner>,
@@ -145,79 +147,90 @@ fn reqwest_client_builder() -> reqwest::ClientBuilder {
         .default_headers(headers);
 
     #[cfg(target_os = "windows")]
-    if let Some(proxy_url) = windows_system_proxy_url() {
-        match reqwest::Proxy::all(&proxy_url) {
-            Ok(proxy) => {
-                let no_proxy =
-                    reqwest::NoProxy::from_string("localhost,127.0.0.1,::1");
-                builder = builder.proxy(proxy.no_proxy(no_proxy));
-                tracing::info!("Using the Windows system proxy");
-            }
-            Err(error) => {
-                tracing::warn!(
-                    %error,
-                    "Ignoring an invalid Windows system proxy"
-                );
-            }
-        }
+    if let Some(proxy) = super::windows_proxy::SystemProxy::load() {
+        builder = builder
+            .proxy(reqwest::Proxy::custom(move |url| proxy.for_url(url)));
+        tracing::info!("Using the Windows system proxy configuration");
     }
 
     builder
 }
 
+#[cfg(test)]
 fn parse_windows_proxy_server(value: &str) -> Option<String> {
+    parse_windows_proxy_for_scheme(value, "https")
+}
+
+#[cfg(any(target_os = "windows", test))]
+pub(super) fn parse_windows_proxy_for_scheme(
+    value: &str,
+    scheme: &str,
+) -> Option<String> {
     let value = value.trim();
     if value.is_empty() {
         return None;
     }
-
     let selected = if value.contains('=') {
-        let entries = value.split(';').filter_map(|entry| {
-            let (protocol, address) = entry.split_once('=')?;
-            Some((protocol.trim().to_ascii_lowercase(), address.trim()))
-        });
-        let entries = entries.collect::<Vec<_>>();
+        let entries = value
+            .split(';')
+            .filter_map(|entry| {
+                let (protocol, address) = entry.split_once('=')?;
+                Some((protocol.trim(), address.trim()))
+            })
+            .collect::<Vec<_>>();
         entries
             .iter()
-            .find(|(protocol, _)| protocol == "https")
-            .or_else(|| entries.iter().find(|(protocol, _)| protocol == "http"))
-            .map(|(_, address)| *address)?
+            .find(|(protocol, _)| protocol.eq_ignore_ascii_case(scheme))
+            .or_else(|| {
+                if scheme == "https" {
+                    entries.iter().find(|(protocol, _)| {
+                        protocol.eq_ignore_ascii_case("http")
+                    })
+                } else {
+                    None
+                }
+            })?
+            .1
     } else {
         value
     };
-
-    let normalized = if selected.contains("://") {
-        selected.to_string()
-    } else {
-        format!("http://{selected}")
-    };
-    let parsed = reqwest::Url::parse(&normalized).ok()?;
-    if !matches!(parsed.scheme(), "http" | "https") || parsed.host().is_none() {
-        return None;
+    // WinHTTP may return a list of proxies; use its first usable HTTP proxy.
+    for address in selected.split([';', ' ']).filter(|part| !part.is_empty()) {
+        if address.eq_ignore_ascii_case("DIRECT")
+            || address.eq_ignore_ascii_case("PROXY")
+        {
+            continue;
+        }
+        let normalized = if address.contains("://") {
+            address.to_string()
+        } else {
+            format!("http://{address}")
+        };
+        if let Ok(parsed) = reqwest::Url::parse(&normalized)
+            && matches!(parsed.scheme(), "http" | "https")
+            && parsed.host().is_some()
+            && parsed.username().is_empty()
+            && parsed.password().is_none()
+        {
+            return Some(normalized);
+        }
     }
-
-    Some(normalized)
+    None
 }
 
-#[cfg(target_os = "windows")]
-fn windows_system_proxy_url() -> Option<String> {
-    use winreg::RegKey;
-    use winreg::enums::HKEY_CURRENT_USER;
-
-    let internet_settings = RegKey::predef(HKEY_CURRENT_USER)
-        .open_subkey(
-            "Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
-        )
-        .ok()?;
-    let enabled = internet_settings.get_value::<u32, _>("ProxyEnable").ok()?;
-    if enabled == 0 {
-        return None;
-    }
-
-    let server = internet_settings
-        .get_value::<String, _>("ProxyServer")
-        .ok()?;
-    parse_windows_proxy_server(&server)
+#[cfg(any(target_os = "windows", test))]
+pub(super) fn windows_proxy_bypasses(host: &str, rules: &str) -> bool {
+    let host = host.to_ascii_lowercase();
+    rules.split([';', ' ']).any(|rule| {
+        let rule = rule.trim().to_ascii_lowercase();
+        if rule == "<local>" {
+            return !host.contains('.') && !host.contains(':');
+        }
+        if let Some(suffix) = rule.strip_prefix("*.") {
+            return host.ends_with(&format!(".{suffix}"));
+        }
+        rule == "*" || host == rule
+    })
 }
 
 pub static REQWEST_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
@@ -293,6 +306,18 @@ fn java_curl_command(
         // Only unavailable/missing CRL distribution points are tolerated.
         command.arg("--ssl-revoke-best-effort");
     }
+    if let Some(system_proxy) = super::windows_proxy::SystemProxy::load()
+        && let Ok(parsed) = reqwest::Url::parse(url)
+    {
+        match system_proxy.for_url(&parsed) {
+            Some(proxy) => {
+                command.arg("--proxy").arg(proxy);
+            }
+            None => {
+                command.args(["--noproxy", "*"]);
+            }
+        }
+    }
     command.arg("--output").arg(path).arg(url);
     command
 }
@@ -350,7 +375,10 @@ fn java_curl_error(code: Option<i32>, stderr: &[u8]) -> String {
 }
 
 #[cfg(target_os = "windows")]
-async fn fetch_java_with_curl(url: &str) -> crate::Result<Bytes> {
+async fn fetch_java_with_curl(
+    url: &str,
+    semaphore: &FetchSemaphore,
+) -> crate::Result<Bytes> {
     let temp_path = tempfile::Builder::new()
         .prefix("blockera-java-")
         .suffix(".zip")
@@ -362,6 +390,7 @@ async fn fetch_java_with_curl(url: &str) -> crate::Result<Bytes> {
     let controls = crate::download_control::active_controls();
     let download_url = url.to_owned();
     let download_path = temp_path.to_path_buf();
+    let semaphore = Arc::clone(&semaphore.0);
     let worker = tokio::spawn(async move {
         use crate::download_control::DownloadState;
         let mut interrupted = false;
@@ -378,6 +407,18 @@ async fn fetch_java_with_curl(url: &str) -> crate::Result<Bytes> {
                 .any(|control| *control.borrow() == DownloadState::Paused)
             {
                 tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+                continue;
+            }
+            // Do not reserve a slot while this Java download is paused.
+            let permit = semaphore
+                .clone()
+                .acquire_owned()
+                .await
+                .map_err(std::io::Error::other)?;
+            if controls
+                .iter()
+                .any(|control| *control.borrow() != DownloadState::Running)
+            {
                 continue;
             }
             let mut command = java_curl_command(
@@ -398,6 +439,7 @@ async fn fetch_java_with_curl(url: &str) -> crate::Result<Bytes> {
             };
             // kill_on_drop terminates curl before resuming it with the existing partial file.
             drop(output);
+            drop(permit);
             if let Some(output) = finished {
                 if !output.status.success()
                     && !best_effort_revocation
@@ -454,9 +496,18 @@ pub async fn fetch(
     _exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
 ) -> crate::Result<Bytes> {
     // Raw file downloads (including manifests, icons, mirrors and Java) are anonymous.
-    fetch_advanced_once(Method::GET, url, sha1, None, None, None, semaphore, None)
-        .await
-        .map_err(|error| map_modrinth_error(url, error))
+    fetch_advanced_once(
+        Method::GET,
+        url,
+        sha1,
+        None,
+        None,
+        None,
+        semaphore,
+        None,
+    )
+    .await
+    .map_err(|error| map_modrinth_error(url, error))
 }
 
 #[tracing::instrument(skip(json_body, semaphore))]
@@ -504,7 +555,10 @@ fn trusted_api_url(url: &str, bases: &[&str]) -> bool {
 }
 
 fn is_api_url(url: &str) -> bool {
-    trusted_api_url(url, &[env!("MODRINTH_API_URL"), env!("MODRINTH_API_URL_V3")])
+    trusted_api_url(
+        url,
+        &[env!("MODRINTH_API_URL"), env!("MODRINTH_API_URL_V3")],
+    )
 }
 
 fn is_modrinth_url(url: &str) -> bool {
@@ -514,7 +568,10 @@ fn is_modrinth_url(url: &str) -> bool {
                 && url.port_or_known_default() == Some(443)
                 && url.username().is_empty()
                 && url.password().is_none()
-                && matches!(url.host_str(), Some("api.modrinth.com" | "cdn.modrinth.com"))
+                && matches!(
+                    url.host_str(),
+                    Some("api.modrinth.com" | "cdn.modrinth.com")
+                )
         })
 }
 
@@ -585,16 +642,18 @@ pub async fn fetch_advanced(
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
 ) -> crate::Result<Bytes> {
-    let explicit_auth = header.as_ref().is_some_and(|(name, _)| {
-        name.eq_ignore_ascii_case("authorization")
-    });
+    let explicit_auth = header
+        .as_ref()
+        .is_some_and(|(name, _)| name.eq_ignore_ascii_case("authorization"));
     let trusted_api = is_api_url(url);
     if explicit_auth && (!trusted_api || loading_bar.is_some()) {
         return Err(ErrorKind::InputError(
             "Refused authentication for a non-API request".into(),
-        ).into());
+        )
+        .into());
     }
-    let credentials = if !explicit_auth && trusted_api && loading_bar.is_none() {
+    let credentials = if !explicit_auth && trusted_api && loading_bar.is_none()
+    {
         crate::state::ModrinthCredentials::get_active(exec).await?
     } else {
         None
@@ -624,14 +683,12 @@ async fn fetch_advanced_once(
     semaphore: &FetchSemaphore,
     credentials: Option<crate::state::ModrinthCredentials>,
 ) -> crate::Result<Bytes> {
-    let _permit = semaphore.0.acquire().await?;
-
     #[cfg(target_os = "windows")]
     if method == Method::GET
         && (url.starts_with("https://cdn.azul.com/")
             || url.starts_with("https://api.adoptium.net/v3/binary/"))
     {
-        let bytes = fetch_java_with_curl(url).await?;
+        let bytes = fetch_java_with_curl(url, semaphore).await?;
 
         if let Some(sha1) = sha1 {
             let hash = sha1_async(bytes.clone()).await?;
@@ -647,162 +704,223 @@ async fn fetch_advanced_once(
         return Ok(bytes);
     }
 
-    let is_api_url = is_api_url(url);
-
-    for attempt in 1..=(FETCH_ATTEMPTS + 1) {
-        if is_api_url && GLOBAL_FETCH_FENCE.is_blocked() {
-            return Err(ErrorKind::ApiIsDownError.into());
-        }
-
+    let mut controls = crate::download_control::active_controls();
+    let controlled_download = method == Method::GET && !controls.is_empty();
+    // The parent operation deliberately stops being polled when paused. A separate
+    // worker must notice the pause, drop its HTTP response and release its permit.
+    let url = url.to_owned();
+    let sha1 = sha1.map(str::to_owned);
+    let header =
+        header.map(|(name, value)| (name.to_owned(), value.to_owned()));
+    let bar = loading_bar.map(|(bar, total)| (bar.uuid(), total));
+    let semaphore = Arc::clone(&semaphore.0);
+    let worker = async move {
+        let is_api = is_api_url(&url);
         let authenticated = credentials.is_some()
-            || header.as_ref().is_some_and(|(name, _)| name.eq_ignore_ascii_case("authorization"));
+            || header.as_ref().is_some_and(|(name, _)| {
+                name.eq_ignore_ascii_case("authorization")
+            });
         let client = if authenticated {
             &*AUTHENTICATED_CLIENT
-        } else if loading_bar.is_some() {
+        } else if bar.is_some()
+            || method == Method::GET && sha1.is_some() && !is_api
+        {
+            // Checksum-verified file fetches (assets, mods, libraries) also
+            // need the non-pooled HTTP/1 client; avoid stale pooled CDN streams.
             &*DOWNLOAD_CLIENT
         } else {
             &*REQWEST_CLIENT
         };
-        let mut req = client.request(method.clone(), url);
-
-        if let Some(body) = json_body.clone() {
-            req = req.json(&body);
-        }
-
-        if let Some(header) = header {
-            req = req.header(header.0, header.1);
-        }
-
-        if let Some(ref creds) = credentials {
-            req = req.header("Authorization", &creds.session);
-        }
-
-        let result = req.send().await;
-        match result {
-            Ok(resp) => {
-                if resp.status().is_server_error() {
-                    if is_api_url {
-                        GLOBAL_FETCH_FENCE.record_fail();
-                    }
-
-                    if attempt <= FETCH_ATTEMPTS {
-                        let error = resp
-                            .error_for_status_ref()
-                            .expect_err("server error status")
-                            .to_string();
-                        wait_before_fetch_retry(attempt, url, error).await;
-                        continue;
-                    }
+        let mut attempt = 1;
+        loop {
+            let operation = || async {
+                // Release the slot on success, failure, pause or cancellation.
+                // Retrying requests rejoin the queue rather than blocking it.
+                let _permit = semaphore.acquire().await?;
+                if is_api && GLOBAL_FETCH_FENCE.is_blocked() {
+                    return Err(ErrorKind::ApiIsDownError.into());
                 }
-
-                if resp.status().is_client_error()
-                    || resp.status().is_server_error()
-                {
-                    let backup_error = resp.error_for_status_ref().unwrap_err();
-                    if resp.status().is_server_error() {
-                        return Err(backup_error.into());
-                    }
-                    if let Ok(error) = resp.json().await {
-                        return Err(ErrorKind::LabrinthError(error).into());
-                    }
-                    return Err(backup_error.into());
+                let mut req = client.request(method.clone(), &url);
+                if let Some(ref body) = json_body {
+                    req = req.json(body);
                 }
-
-                let bytes = if let Some((bar, total)) = &loading_bar {
-                    let length = resp.content_length();
-                    use futures::StreamExt;
-                    let mut stream = resp.bytes_stream();
-                    let mut bytes = Vec::new();
-                    let mut stream_error = None;
-                    while let Some(item) = stream.next().await {
-                        let chunk = match item {
-                            Ok(chunk) => chunk,
-                            Err(error) => {
-                                stream_error = Some(error);
-                                break;
-                            }
-                        };
-                        bytes.extend_from_slice(&chunk);
-                        let progress = length.map_or(0.0, |total_size| {
-                            (chunk.len() as f64 / total_size as f64) * total
-                        });
-                        emit_loading_with_bytes(
-                            bar,
-                            progress,
-                            chunk.len() as u64,
-                            None,
-                        )?;
-                    }
-
-                    if let Some(error) = stream_error {
-                        Err(error)
-                    } else {
-                        if length.is_none() {
-                            emit_loading(bar, *total, None)?;
-                        }
-                        Ok(bytes::Bytes::from(bytes))
-                    }
-                } else {
-                    resp.bytes().await
-                };
-
-                match bytes {
-                    Ok(bytes) => {
-                        if let Some(sha1) = sha1 {
-                            let hash = sha1_async(bytes.clone()).await?;
-                            if &*hash != sha1 {
-                                if attempt <= FETCH_ATTEMPTS {
-                                    wait_before_fetch_retry(
-                                        attempt,
-                                        url,
-                                        format!(
-                                            "SHA-1 mismatch: expected {sha1}, got {hash}"
-                                        ),
-                                    )
-                                    .await;
-                                    continue;
-                                } else {
-                                    return Err(ErrorKind::HashError(
-                                        sha1.to_string(),
-                                        hash,
-                                    )
-                                    .into());
-                                }
-                            }
-                        }
-
-                        tracing::trace!("Done downloading URL {url}");
-
-                        if is_api_url {
-                            GLOBAL_FETCH_FENCE.record_ok();
-                        }
-
-                        return Ok(bytes);
-                    }
-                    Err(error) if attempt <= FETCH_ATTEMPTS => {
-                        wait_before_fetch_retry(
-                            attempt,
-                            url,
-                            format!("{error:?}"),
-                        )
-                        .await;
-                        continue;
-                    }
-                    Err(error) => return Err(error.into()),
+                if let Some((ref name, ref value)) = header {
+                    req = req.header(name.as_str(), value.as_str());
                 }
+                if let Some(ref creds) = credentials {
+                    req = req.header("Authorization", &creds.session);
+                }
+                Ok(fetch_request_attempt(req, sha1.as_deref(), bar, is_api)
+                    .await)
+            };
+            let result = if controlled_download {
+                crate::download_control::run_interruptible(
+                    &mut controls,
+                    operation,
+                )
+                .await?
+            } else {
+                operation().await?
+            };
+            let error = match result {
+                AttemptResult::Success(bytes) => {
+                    tracing::trace!("Done downloading URL {url}");
+                    if is_api {
+                        GLOBAL_FETCH_FENCE.record_ok();
+                    }
+                    return Ok(bytes);
+                }
+                AttemptResult::Fatal(error) => return Err(error),
+                AttemptResult::Retry(error) => error,
+            };
+            if attempt > FETCH_ATTEMPTS {
+                return Err(error);
             }
-            Err(error) if attempt <= FETCH_ATTEMPTS => {
-                wait_before_fetch_retry(attempt, url, format!("{error:?}"))
-                    .await;
-                continue;
+            wait_before_fetch_retry(attempt, &url, format!("{error:?}")).await;
+            attempt += 1;
+        }
+    };
+    if controlled_download {
+        let worker = tokio::spawn(worker);
+        struct AbortWorker(tokio::task::AbortHandle);
+        impl Drop for AbortWorker {
+            fn drop(&mut self) {
+                self.0.abort();
             }
-            Err(err) => {
-                return Err(err.into());
-            }
+        }
+        let _abort = AbortWorker(worker.abort_handle());
+        worker.await?
+    } else {
+        worker.await
+    }
+}
+
+enum AttemptResult {
+    Success(Bytes),
+    Retry(crate::Error),
+    Fatal(crate::Error),
+}
+
+// Keep live progress, but retract only this attempt's contribution on any error
+// or cancellation. Actual transferred bytes remain a network-traffic counter.
+struct AttemptProgress {
+    bar: Option<(uuid::Uuid, f64)>,
+    credited: f64,
+    committed: bool,
+}
+
+impl AttemptProgress {
+    fn new(bar: Option<(uuid::Uuid, f64)>) -> Self {
+        Self {
+            bar,
+            credited: 0.0,
+            committed: false,
         }
     }
 
-    unreachable!()
+    fn chunk(
+        &mut self,
+        bytes: usize,
+        length: Option<u64>,
+    ) -> crate::Result<()> {
+        if let Some((bar, total)) = self.bar {
+            let fraction = length
+                .filter(|length| *length > 0)
+                .map_or(0.0, |length| (bytes as f64 / length as f64) * total)
+                .min((total - self.credited).max(0.0));
+            // Record the increment even if the frontend event emission fails.
+            self.credited += fraction;
+            emit_loading_with_uuid(bar, fraction, bytes as u64, None)?;
+        }
+        Ok(())
+    }
+
+    fn finish(mut self) -> crate::Result<()> {
+        if let Some((bar, total)) = self.bar {
+            let remaining = (total - self.credited).max(0.0);
+            self.credited += remaining;
+            emit_loading_with_uuid(bar, remaining, 0, None)?;
+        }
+        self.committed = true;
+        Ok(())
+    }
+}
+
+impl Drop for AttemptProgress {
+    fn drop(&mut self) {
+        if !self.committed && self.credited > 0.0 {
+            if let Some((bar, _)) = self.bar {
+                let _ = emit_loading_with_uuid(bar, -self.credited, 0, None);
+            }
+        }
+    }
+}
+
+async fn fetch_request_attempt(
+    request: reqwest::RequestBuilder,
+    sha1: Option<&str>,
+    bar: Option<(uuid::Uuid, f64)>,
+    is_api: bool,
+) -> AttemptResult {
+    let resp = match request.send().await {
+        Ok(resp) => resp,
+        Err(error) => return AttemptResult::Retry(error.into()),
+    };
+    if resp.status().is_server_error() {
+        if is_api {
+            GLOBAL_FETCH_FENCE.record_fail();
+        }
+        return AttemptResult::Retry(
+            resp.error_for_status_ref().unwrap_err().into(),
+        );
+    }
+    if resp.status().is_client_error() {
+        let backup_error = resp.error_for_status_ref().unwrap_err();
+        if let Ok(error) = resp.json().await {
+            return AttemptResult::Fatal(
+                ErrorKind::LabrinthError(error).into(),
+            );
+        }
+        return AttemptResult::Fatal(backup_error.into());
+    }
+    let mut progress = AttemptProgress::new(bar);
+    let bytes = if bar.is_some() {
+        use futures::StreamExt;
+        let length = resp.content_length();
+        let mut stream = resp.bytes_stream();
+        let mut bytes = Vec::new();
+        while let Some(item) = stream.next().await {
+            let chunk = match item {
+                Ok(chunk) => chunk,
+                Err(error) => return AttemptResult::Retry(error.into()),
+            };
+            bytes.extend_from_slice(&chunk);
+            if let Err(error) = progress.chunk(chunk.len(), length) {
+                return AttemptResult::Fatal(error);
+            }
+        }
+        Bytes::from(bytes)
+    } else {
+        match resp.bytes().await {
+            Ok(bytes) => bytes,
+            Err(error) => return AttemptResult::Retry(error.into()),
+        }
+    };
+    if let Some(sha1) = sha1 {
+        let hash = match sha1_async(bytes.clone()).await {
+            Ok(hash) => hash,
+            Err(error) => return AttemptResult::Fatal(error),
+        };
+        if hash != sha1 {
+            return AttemptResult::Retry(
+                ErrorKind::HashError(sha1.to_string(), hash).into(),
+            );
+        }
+    }
+    if let Err(error) = progress.finish() {
+        return AttemptResult::Fatal(error);
+    }
+    AttemptResult::Success(bytes)
 }
 
 /// Downloads a file from specified mirrors
@@ -927,6 +1045,126 @@ mod tests {
     use chrono::{TimeDelta, Utc};
     use tokio::io::AsyncReadExt as _;
 
+    #[tokio::test]
+    async fn pause_releases_stalled_http_slot_and_resume_retries_file() {
+        use crate::download_control::{self, DownloadState};
+        use tokio::sync::oneshot;
+        let listener =
+            tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}/file", listener.local_addr().unwrap());
+        let (started_tx, started_rx) = oneshot::channel();
+        let server = tokio::spawn(async move {
+            let (mut stalled, _) = listener.accept().await.unwrap();
+            let mut request = [0; 1024];
+            stalled.read(&mut request).await.unwrap();
+            stalled
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\na")
+                .await
+                .unwrap();
+            started_tx.send(()).unwrap();
+            let (mut resumed, _) = listener.accept().await.unwrap();
+            resumed.read(&mut request).await.unwrap();
+            resumed.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\ndone").await.unwrap();
+            resumed.shutdown().await.unwrap();
+            drop(stalled);
+        });
+        let id = uuid::Uuid::new_v4();
+        let semaphore = Arc::new(Semaphore::new(1));
+        let worker_semaphore = Arc::clone(&semaphore);
+        let worker = tokio::spawn(download_control::run(id, async move {
+            fetch_advanced_once(
+                Method::GET,
+                &url,
+                None,
+                None,
+                None,
+                None,
+                &FetchSemaphore(worker_semaphore),
+                None,
+            )
+            .await
+        }));
+        tokio::time::timeout(time::Duration::from_secs(5), started_rx)
+            .await
+            .unwrap()
+            .unwrap();
+        download_control::set(id, DownloadState::Paused).unwrap();
+        let slot = tokio::time::timeout(
+            time::Duration::from_secs(3),
+            semaphore.acquire(),
+        )
+        .await
+        .expect("paused request releases its permit")
+        .unwrap();
+        drop(slot);
+        download_control::set(id, DownloadState::Running).unwrap();
+        let bytes = tokio::time::timeout(time::Duration::from_secs(5), worker)
+            .await
+            .unwrap()
+            .unwrap()
+            .unwrap();
+        assert_eq!(&bytes[..], b"done");
+        server.await.unwrap();
+        assert_eq!(semaphore.available_permits(), 1);
+    }
+
+    #[cfg(not(feature = "tauri"))]
+    #[tokio::test]
+    async fn stalled_body_timeout_and_successful_retry_keep_progress_accurate()
+    {
+        use crate::event::{LoadingBarType, emit::init_loading};
+        let event_state = crate::EventState::init().await.unwrap();
+        let bar =
+            init_loading(LoadingBarType::LegacyDataMigration, 100.0, "test")
+                .await
+                .unwrap();
+        let listener =
+            tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}/file", listener.local_addr().unwrap());
+        let server = tokio::spawn(async move {
+            let (mut stalled, _) = listener.accept().await.unwrap();
+            let mut request = [0; 1024];
+            stalled.read(&mut request).await.unwrap();
+            stalled
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\na")
+                .await
+                .unwrap();
+            let (mut resumed, _) = listener.accept().await.unwrap();
+            resumed.read(&mut request).await.unwrap();
+            resumed.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\ndone").await.unwrap();
+            resumed.shutdown().await.unwrap();
+            drop(stalled);
+        });
+        let client = reqwest::Client::builder()
+            .no_proxy()
+            .http1_only()
+            .pool_max_idle_per_host(0)
+            .read_timeout(time::Duration::from_millis(250))
+            .timeout(time::Duration::from_secs(3))
+            .build()
+            .unwrap();
+        let bar_info = Some((bar.uuid(), 100.0));
+        assert!(matches!(
+            fetch_request_attempt(client.get(&url), None, bar_info, false)
+                .await,
+            AttemptResult::Retry(_)
+        ));
+        let after_failure =
+            event_state.loading_bars.get(&bar.uuid()).unwrap().clone();
+        assert_eq!(after_failure.current, 0.0);
+        assert_eq!(after_failure.downloaded_bytes, 1);
+        assert!(matches!(
+            fetch_request_attempt(client.get(&url), None, bar_info, false)
+                .await,
+            AttemptResult::Success(_)
+        ));
+        assert_eq!(
+            event_state.loading_bars.get(&bar.uuid()).unwrap().current,
+            100.0
+        );
+        server.await.unwrap();
+    }
+
     #[test]
     fn java_download_offline_revocation_is_one_readable_error() {
         let mut stderr =
@@ -1017,6 +1255,28 @@ mod tests {
             ),
             Some("http://127.0.0.1:10809".to_string())
         );
+    }
+
+    #[test]
+    fn windows_proxy_respects_protocol_and_bypass() {
+        let config = "http=127.0.0.1:8080;https=127.0.0.1:10809";
+        assert_eq!(
+            parse_windows_proxy_for_scheme(config, "http").as_deref(),
+            Some("http://127.0.0.1:8080")
+        );
+        assert_eq!(
+            parse_windows_proxy_for_scheme(config, "https").as_deref(),
+            Some("http://127.0.0.1:10809")
+        );
+        assert!(windows_proxy_bypasses("intranet", "<local>;*.example.org"));
+        assert!(windows_proxy_bypasses(
+            "download.example.org",
+            "*.example.org"
+        ));
+        assert!(!windows_proxy_bypasses(
+            "download.example.org.evil",
+            "*.example.org"
+        ));
     }
 
     #[test]
@@ -1223,7 +1483,10 @@ mod credential_destination_tests {
 
     #[test]
     fn only_exact_https_api_origins_and_paths_accept_credentials() {
-        let bases = ["https://api.example.invalid/v2/", "https://api.example.invalid/v3/"];
+        let bases = [
+            "https://api.example.invalid/v2/",
+            "https://api.example.invalid/v3/",
+        ];
         for url in [
             "https://api.example.invalid/v2/project/test",
             "https://api.example.invalid/v3/friends",

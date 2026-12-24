@@ -197,6 +197,7 @@ const messages = defineMessages({
 	<ModalWrapper
 		ref="modal"
 		class="settings-cinematic"
+		:class="{ 'disable-advanced-rendering': !themeStore.advancedRendering }"
 		max-width="72rem"
 		width="min(72rem, calc(100vw - 3rem))"
 	>

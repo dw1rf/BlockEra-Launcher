@@ -101,17 +101,34 @@ pub struct LoadingBar {
     pub cli_progress_bar: indicatif::ProgressBar,
 }
 
-#[derive(Serialize, Debug, Clone)]
-pub struct LoadingBarId(Uuid);
+#[derive(Debug, Clone)]
+pub struct LoadingBarId(Arc<LoadingBarOwner>);
+
+#[derive(Debug)]
+struct LoadingBarOwner(Uuid);
 
 impl LoadingBarId {
+    fn new() -> Self {
+        Self(Arc::new(LoadingBarOwner(Uuid::new_v4())))
+    }
+
     pub fn uuid(&self) -> Uuid {
-        self.0
+        self.0.0
     }
 }
 
-// When Loading bar id is dropped, we should remove it from the hashmap
-impl Drop for LoadingBarId {
+impl Serialize for LoadingBarId {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        self.uuid().serialize(serializer)
+    }
+}
+
+// Several concurrent pack downloads can share one bar. Only the last owner
+// may remove its state; dropping a clone must not kill the other download.
+impl Drop for LoadingBarOwner {
     fn drop(&mut self) {
         let loader_uuid = self.0;
         tokio::spawn(async move {

@@ -686,15 +686,14 @@ impl Profile {
                 }
             }
 
-            if profile.install_stage == ProfileInstallStage::MinecraftInstalling
-            {
-                profile.install_stage = ProfileInstallStage::PackInstalled;
-                profile.upsert(&state.pool).await?;
-            } else if profile.install_stage
-                == ProfileInstallStage::PackInstalling
-            {
-                profile.install_stage = ProfileInstallStage::NotInstalled;
-                profile.upsert(&state.pool).await?;
+            if matches!(
+                profile.install_stage,
+                ProfileInstallStage::MinecraftInstalling
+                    | ProfileInstallStage::PackInstalling
+            ) {
+                if let Some(stage) = crate::api::profile::install_recovery::recover_stale_install(&state.pool, &profile.path).await? {
+                    profile.install_stage = stage;
+                }
             }
 
             if profile.launcher_feature_version

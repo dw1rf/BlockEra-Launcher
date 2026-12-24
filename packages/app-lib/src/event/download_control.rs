@@ -21,13 +21,18 @@ pub(crate) fn active_controls() -> Vec<watch::Receiver<DownloadState>> {
     ACTIVE.try_with(Clone::clone).unwrap_or_default()
 }
 
-static CONTROLS: LazyLock<DashMap<Uuid, watch::Sender<DownloadState>>> =
+struct ControlEntry {
+    sender: watch::Sender<DownloadState>,
+    registrations: usize,
+}
+
+static CONTROLS: LazyLock<DashMap<Uuid, ControlEntry>> =
     LazyLock::new(DashMap::new);
 
 pub fn states() -> std::collections::HashMap<Uuid, DownloadState> {
     CONTROLS
         .iter()
-        .map(|entry| (*entry.key(), *entry.value().borrow()))
+        .map(|entry| (*entry.key(), *entry.value().sender.borrow()))
         .collect()
 }
 
@@ -37,7 +42,7 @@ pub fn set(id: Uuid, state: DownloadState) -> crate::Result<()> {
             "Загрузка уже завершена или не поддерживает управление.".into(),
         )
     })?;
-    control.send_if_modified(|current| {
+    control.sender.send_if_modified(|current| {
         if *current == DownloadState::Cancelled {
             return false;
         }
@@ -49,12 +54,19 @@ pub fn set(id: Uuid, state: DownloadState) -> crate::Result<()> {
 
 struct Registration {
     id: Uuid,
-    owner: bool,
 }
 impl Drop for Registration {
     fn drop(&mut self) {
-        if self.owner {
-            CONTROLS.remove(&self.id);
+        // Parallel operations may share a bar ID; retain the sender until the
+        // last subscriber exits. Entry locking makes the decrement/removal atomic.
+        if let dashmap::mapref::entry::Entry::Occupied(mut entry) =
+            CONTROLS.entry(self.id)
+        {
+            if entry.get().registrations == 1 {
+                entry.remove();
+            } else {
+                entry.get_mut().registrations -= 1;
+            }
         }
     }
 }
@@ -63,17 +75,22 @@ pub async fn run<T>(
     id: Uuid,
     operation: impl Future<Output = crate::Result<T>>,
 ) -> crate::Result<T> {
-    let (mut receiver, owner) = match CONTROLS.entry(id) {
-        dashmap::mapref::entry::Entry::Occupied(entry) => {
-            (entry.get().subscribe(), false)
+    let mut receiver = match CONTROLS.entry(id) {
+        dashmap::mapref::entry::Entry::Occupied(mut entry) => {
+            let control = entry.get_mut();
+            control.registrations += 1;
+            control.sender.subscribe()
         }
         dashmap::mapref::entry::Entry::Vacant(entry) => {
             let (sender, receiver) = watch::channel(DownloadState::Running);
-            entry.insert(sender);
-            (receiver, true)
+            entry.insert(ControlEntry {
+                sender,
+                registrations: 1,
+            });
+            receiver
         }
     };
-    let _registration = Registration { id, owner };
+    let _registration = Registration { id };
     let mut parents = active_controls();
     parents.push(receiver.clone());
     let operation = ACTIVE.scope(parents, operation);
@@ -82,12 +99,75 @@ pub async fn run<T>(
         let state = *receiver.borrow_and_update();
         match state {
             DownloadState::Cancelled => return Err(crate::ErrorKind::InputError("Загрузка отменена. Уже установленные файлы сохранены; сборку можно восстановить.".into()).into()),
-            DownloadState::Paused => { let _ = receiver.changed().await; }
+            DownloadState::Paused => {
+                if receiver.changed().await.is_err() {
+                    return Err(crate::ErrorKind::InputError("Загрузка отменена".into()).into());
+                }
+            }
             DownloadState::Running => tokio::select! {
                 biased;
-                _ = receiver.changed() => {},
+                changed = receiver.changed() => {
+                    if changed.is_err() {
+                        return Err(crate::ErrorKind::InputError("Загрузка отменена".into()).into());
+                    }
+                },
                 result = &mut operation => return result,
             },
+        }
+    }
+}
+
+// An independently polled network attempt may hold a shared semaphore permit.
+// Dropping the attempt on pause releases its request/permit, then resumes from
+// the same file when every enclosing operation is running again.
+pub(crate) async fn run_interruptible<T, F, Fut>(
+    controls: &mut [watch::Receiver<DownloadState>],
+    mut operation: F,
+) -> crate::Result<T>
+where
+    F: FnMut() -> Fut,
+    Fut: Future<Output = crate::Result<T>>,
+{
+    async fn changed(controls: &mut [watch::Receiver<DownloadState>]) {
+        if controls.is_empty() {
+            std::future::pending::<()>().await;
+        } else {
+            let waiters: Vec<_> = controls
+                .iter_mut()
+                .map(|control| Box::pin(control.changed()))
+                .collect();
+            let _ = futures::future::select_all(waiters).await;
+        }
+    }
+
+    loop {
+        let mut paused = false;
+        for control in controls.iter_mut() {
+            if control.has_changed().is_err() {
+                return Err(crate::ErrorKind::InputError(
+                    "Загрузка отменена".into(),
+                )
+                .into());
+            }
+            match *control.borrow_and_update() {
+                DownloadState::Cancelled => {
+                    return Err(crate::ErrorKind::InputError(
+                        "Загрузка отменена".into(),
+                    )
+                    .into());
+                }
+                DownloadState::Paused => paused = true,
+                DownloadState::Running => {}
+            }
+        }
+        if paused {
+            changed(controls).await;
+            continue;
+        }
+        tokio::select! {
+            biased;
+            _ = changed(controls) => {},
+            result = operation() => return result,
         }
     }
 }
@@ -134,6 +214,43 @@ mod tests {
         assert!(task.await.unwrap().is_err());
         assert!(!states().contains_key(&id));
     }
+    #[tokio::test]
+    async fn shared_control_survives_first_operation_completion() {
+        use tokio::sync::oneshot;
+        let id = Uuid::new_v4();
+        let (first_ready_tx, first_ready_rx) = oneshot::channel();
+        let (finish_first_tx, finish_first_rx) = oneshot::channel();
+        let first = tokio::spawn(run(id, async {
+            first_ready_tx.send(()).unwrap();
+            finish_first_rx.await.unwrap();
+            Ok(())
+        }));
+        first_ready_rx.await.unwrap();
+        let (second_ready_tx, second_ready_rx) = oneshot::channel();
+        let (finish_second_tx, finish_second_rx) = oneshot::channel();
+        let second = tokio::spawn(run(id, async {
+            second_ready_tx.send(()).unwrap();
+            finish_second_rx.await.unwrap();
+            Ok(42)
+        }));
+        second_ready_rx.await.unwrap();
+        finish_first_tx.send(()).unwrap();
+        first.await.unwrap().unwrap();
+        assert_eq!(states().get(&id), Some(&DownloadState::Running));
+        set(id, DownloadState::Paused).unwrap();
+        finish_second_tx.send(()).unwrap();
+        set(id, DownloadState::Running).unwrap();
+        assert_eq!(
+            tokio::time::timeout(std::time::Duration::from_secs(2), second)
+                .await
+                .unwrap()
+                .unwrap()
+                .unwrap(),
+            42
+        );
+        assert!(!states().contains_key(&id));
+    }
+
     #[tokio::test]
     async fn failed_and_completed_operations_release_controls() {
         let id = Uuid::new_v4();
