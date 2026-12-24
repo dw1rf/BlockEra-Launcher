@@ -607,6 +607,18 @@ impl Profile {
         profile_path: &str,
         pool: &SqlitePool,
     ) -> crate::Result<()> {
+        crate::util::paths::validate_component(profile_path)?;
+        if Self::get(profile_path, pool).await?.is_none() {
+            return Err(crate::ErrorKind::UnmanagedProfileError(profile_path.to_string()).into());
+        }
+        let state = crate::State::get().await?;
+        let path = crate::util::paths::checked_child(
+            &state.directories.profiles_dir(), profile_path, true,
+        )?;
+        if path.exists() {
+            io::remove_dir_all(&path).await?;
+        }
+
         sqlx::query!(
             "
             DELETE FROM profiles
@@ -616,11 +628,6 @@ impl Profile {
         )
         .execute(pool)
         .await?;
-
-        if let Ok(path) = crate::api::profile::get_full_path(profile_path).await
-        {
-            io::remove_dir_all(&path).await?;
-        }
 
         Ok(())
     }
@@ -1190,8 +1197,10 @@ impl Profile {
             ).into());
         }
         let path = crate::api::profile::get_full_path(profile_path).await?;
+        crate::util::paths::validate_component(file_name)?;
         let project_path =
             format!("{}/{}", project_type.get_folder(), file_name);
+        let destination = crate::util::paths::checked_child(&path, &project_path, true)?;
 
         cache_file_hash(
             bytes.clone(),
@@ -1203,7 +1212,7 @@ impl Profile {
         )
         .await?;
 
-        util::fetch::write(&path.join(&project_path), &bytes, io_semaphore)
+        util::fetch::write(&destination, &bytes, io_semaphore)
             .await?;
 
         Ok(project_path)
@@ -1223,8 +1232,9 @@ impl Profile {
             format!("{project_path}.disabled")
         };
 
-        io::rename_or_move(&path.join(project_path), &path.join(&new_path))
-            .await?;
+        let from = crate::util::paths::checked_child(&path, project_path, false)?;
+        let to = crate::util::paths::checked_child(&path, &new_path, true)?;
+        io::rename_or_move(&from, &to).await?;
 
         Ok(new_path)
     }
@@ -1236,7 +1246,8 @@ impl Profile {
     ) -> crate::Result<()> {
         if let Ok(path) = crate::api::profile::get_full_path(profile_path).await
         {
-            io::remove_file(path.join(project_path)).await?;
+            let target = crate::util::paths::checked_child(&path, project_path, false)?;
+            io::remove_file(target).await?;
         }
 
         Ok(())

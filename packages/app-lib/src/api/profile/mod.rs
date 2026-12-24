@@ -95,7 +95,14 @@ pub async fn get_full_path(path: &str) -> crate::Result<PathBuf> {
     let state = State::get().await?;
     let profiles_dir = state.directories.profiles_dir();
 
-    let full_path = io::canonicalize(profiles_dir.join(path))?;
+    crate::util::paths::validate_component(path)?;
+    if Profile::get(path, &state.pool).await?.is_none() {
+        return Err(crate::ErrorKind::UnmanagedProfileError(path.to_string()).into());
+    }
+    let full_path = crate::util::paths::checked_child(&profiles_dir, path, false)?;
+    if !full_path.is_dir() {
+        return Err(crate::ErrorKind::UnmanagedProfileError(path.to_string()).into());
+    }
     Ok(full_path)
 }
 
@@ -107,7 +114,7 @@ pub async fn get_mod_full_path(
 ) -> crate::Result<PathBuf> {
     let path = get_full_path(profile_path).await?;
 
-    Ok(path.join(project_path))
+    Ok(crate::util::paths::checked_child(&path, project_path, true)?)
 }
 
 /// Edit a profile using a given asynchronous closure
