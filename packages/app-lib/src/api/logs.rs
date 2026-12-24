@@ -99,6 +99,27 @@ impl Logs {
     }
 }
 
+async fn checked_log_folder(profile_path: &str, log_type: LogType) -> crate::Result<std::path::PathBuf> {
+    let profile = crate::api::profile::get_full_path(profile_path).await?;
+    let folder = match log_type {
+        LogType::InfoLog => "logs",
+        LogType::CrashReport => "crash-reports",
+    };
+    Ok(crate::util::paths::checked_child(&profile, folder, true)?)
+}
+
+async fn checked_log_file(
+    profile_path: &str, log_type: LogType, filename: &str, allow_missing: bool,
+) -> crate::Result<std::path::PathBuf> {
+    crate::util::paths::validate_component(filename)?;
+    let profile = crate::api::profile::get_full_path(profile_path).await?;
+    let folder = match log_type {
+        LogType::InfoLog => "logs",
+        LogType::CrashReport => "crash-reports",
+    };
+    Ok(crate::util::paths::checked_child(&profile, &format!("{folder}/{filename}"), allow_missing)?)
+}
+
 #[tracing::instrument]
 pub async fn get_logs_from_type(
     profile_path: &str,
@@ -106,14 +127,7 @@ pub async fn get_logs_from_type(
     clear_contents: Option<bool>,
     logs: &mut Vec<crate::Result<Logs>>,
 ) -> crate::Result<()> {
-    let state = State::get().await?;
-
-    let logs_folder = match log_type {
-        LogType::InfoLog => state.directories.profile_logs_dir(profile_path),
-        LogType::CrashReport => {
-            state.directories.crash_reports_dir(profile_path)
-        }
-    };
+    let logs_folder = checked_log_folder(profile_path, log_type).await?;
 
     if logs_folder.exists() {
         for entry in std::fs::read_dir(&logs_folder)
@@ -121,6 +135,9 @@ pub async fn get_logs_from_type(
         {
             let entry: std::fs::DirEntry =
                 entry.map_err(|e| IOError::with_path(e, &logs_folder))?;
+            if crate::util::paths::is_link(&std::fs::symlink_metadata(entry.path())?) {
+                continue;
+            }
             let age = entry
                 .metadata()?
                 .created()
@@ -179,15 +196,7 @@ pub async fn get_logs_by_filename(
     log_type: LogType,
     filename: String,
 ) -> crate::Result<Logs> {
-    let state = State::get().await?;
-
-    let path = match log_type {
-        LogType::InfoLog => state.directories.profile_logs_dir(profile_path),
-        LogType::CrashReport => {
-            state.directories.crash_reports_dir(profile_path)
-        }
-    }
-    .join(&filename);
+    let path = checked_log_file(profile_path, log_type, &filename, false).await?;
 
     let metadata = std::fs::metadata(&path)?;
     let age = metadata.created().unwrap_or(SystemTime::UNIX_EPOCH);
@@ -203,14 +212,7 @@ pub async fn get_output_by_filename(
 ) -> crate::Result<CensoredString> {
     let state = State::get().await?;
 
-    let logs_folder = match log_type {
-        LogType::InfoLog => state.directories.profile_logs_dir(profile_subpath),
-        LogType::CrashReport => {
-            state.directories.crash_reports_dir(profile_subpath)
-        }
-    };
-
-    let path = logs_folder.join(file_name);
+    let path = checked_log_file(profile_subpath, log_type, file_name, false).await?;
 
     let credentials = Credentials::get_all(&state.pool)
         .await?
@@ -264,16 +266,15 @@ pub async fn get_output_by_filename(
 
 #[tracing::instrument]
 pub async fn delete_logs(profile_path_id: &str) -> crate::Result<()> {
-    let state = State::get().await?;
-
-    let logs_folder = state.directories.profile_logs_dir(profile_path_id);
+    let logs_folder = checked_log_folder(profile_path_id, LogType::InfoLog).await?;
     for entry in std::fs::read_dir(&logs_folder)
         .map_err(|e| IOError::with_path(e, &logs_folder))?
     {
         let entry = entry.map_err(|e| IOError::with_path(e, &logs_folder))?;
-        let path = entry.path();
-        if path.is_dir() {
-            io::remove_dir_all(&path).await?;
+        if entry.file_type()?.is_dir() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            let target = checked_log_file(profile_path_id, LogType::InfoLog, &name, false).await?;
+            io::remove_dir_all(&target).await?;
         }
     }
     Ok(())
@@ -285,16 +286,7 @@ pub async fn delete_logs_by_filename(
     log_type: LogType,
     filename: &str,
 ) -> crate::Result<()> {
-    let state = State::get().await?;
-
-    let logs_folder = match log_type {
-        LogType::InfoLog => state.directories.profile_logs_dir(profile_path_id),
-        LogType::CrashReport => {
-            state.directories.crash_reports_dir(profile_path_id)
-        }
-    };
-
-    let path = logs_folder.join(filename);
+    let path = checked_log_file(profile_path_id, log_type, filename, false).await?;
     io::remove_file(&path).await?;
     Ok(())
 }
@@ -314,8 +306,7 @@ pub async fn get_generic_live_log_cursor(
     mut cursor: u64, // 0 to start at beginning of file
 ) -> crate::Result<LatestLogCursor> {
     let state = State::get().await?;
-    let logs_folder = state.directories.profile_logs_dir(profile_path_id);
-    let path = logs_folder.join(log_file_name);
+    let path = checked_log_file(profile_path_id, LogType::InfoLog, log_file_name, true).await?;
     if !path.exists() {
         // Allow silent failure if latest.log doesn't exist (as the instance may have been launched, but not yet created the file)
         return Ok(LatestLogCursor {

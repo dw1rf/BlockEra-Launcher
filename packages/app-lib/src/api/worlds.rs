@@ -24,7 +24,7 @@ use sqlx::Row;
 use std::cmp::Reverse;
 use std::collections::HashSet;
 use std::io::{Cursor, Read, Write};
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::sync::{
     Arc, LazyLock,
     atomic::{AtomicBool, Ordering},
@@ -434,9 +434,9 @@ pub async fn get_singleplayer_world(
     world: &str,
 ) -> Result<World> {
     let state = State::get().await?;
-    let profile_path = state.directories.profiles_dir().join(instance);
+    let profile_path = get_full_path(instance).await?;
     let mut world =
-        read_singleplayer_world(get_world_dir(&profile_path, world)).await?;
+        read_singleplayer_world(get_world_dir(&profile_path, world)?).await?;
 
     if let Some(data) = AttachedWorldData::get_for_world(
         instance,
@@ -618,8 +618,8 @@ pub async fn rename_world(
     world: &str,
     new_name: &str,
 ) -> Result<()> {
-    let world = get_world_dir(instance, world);
-    let level_dat_path = world.join("level.dat");
+    let world = get_world_dir(instance, world)?;
+    let level_dat_path = crate::util::paths::checked_child(&world, "level.dat", true)?;
     if !level_dat_path.exists() {
         return Ok(());
     }
@@ -649,8 +649,8 @@ pub async fn rename_world(
 }
 
 pub async fn reset_world_icon(instance: &Path, world: &str) -> Result<()> {
-    let world = get_world_dir(instance, world);
-    let icon = world.join("icon.png");
+    let world = get_world_dir(instance, world)?;
+    let icon = crate::util::paths::checked_child(&world, "icon.png", true)?;
     if let Some(_lock) = try_get_world_session_lock(&world).await? {
         let _ = io::remove_file(icon).await;
     }
@@ -658,16 +658,7 @@ pub async fn reset_world_icon(instance: &Path, world: &str) -> Result<()> {
 }
 
 fn validate_world_identifier(world: &str) -> Result<()> {
-    let mut components = Path::new(world).components();
-    if world.is_empty()
-        || !matches!(components.next(), Some(Component::Normal(_)))
-        || components.next().is_some()
-    {
-        return Err(ErrorKind::InputError(
-            "World path must be a single directory name".to_string(),
-        )
-        .into());
-    }
+    crate::util::paths::validate_component(world)?;
     Ok(())
 }
 
@@ -883,7 +874,7 @@ async fn backup_world_archive_locked(
     cancelled: Option<Arc<AtomicBool>>,
 ) -> Result<WorldBackup> {
     validate_world_identifier(world)?;
-    let world_dir = get_world_dir(instance, world);
+    let world_dir = get_world_dir(instance, world)?;
     let backups_dir = instance.join("backups");
 
     io::create_dir_all(&backups_dir).await?;
@@ -1752,7 +1743,7 @@ fn find_available_name(dir: &Path, file_name: &str, extension: &str) -> String {
 }
 
 pub async fn delete_world(instance: &Path, world: &str) -> Result<()> {
-    let world = get_world_dir(instance, world);
+    let world = get_world_dir(instance, world)?;
     let lock = get_world_session_lock(&world).await?;
     let lock_path = world.join("session.lock");
 
@@ -1775,12 +1766,13 @@ pub async fn delete_world(instance: &Path, world: &str) -> Result<()> {
     Ok(())
 }
 
-fn get_world_dir(instance: &Path, world: &str) -> PathBuf {
-    instance.join("saves").join(world)
+fn get_world_dir(instance: &Path, world: &str) -> Result<PathBuf> {
+    validate_world_identifier(world)?;
+    Ok(crate::util::paths::checked_child(instance, &format!("saves/{world}"), false)?)
 }
 
 async fn get_world_session_lock(world: &Path) -> Result<tokio::fs::File> {
-    let lock_path = world.join("session.lock");
+    let lock_path = crate::util::paths::checked_child(world, "session.lock", true)?;
     let mut file = tokio::fs::File::options()
         .create(true)
         .write(true)
@@ -1809,7 +1801,7 @@ async fn try_get_world_session_lock(
         .create(true)
         .write(true)
         .truncate(false)
-        .open(world.join("session.lock"))
+        .open(crate::util::paths::checked_child(world, "session.lock", true)?)
         .await?;
     file.sync_all().await?;
     let locked = file.try_lock_exclusive()?;
