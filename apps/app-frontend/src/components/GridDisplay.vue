@@ -653,6 +653,8 @@ const filteredResults = computed(() => {
 	grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
 	width: 100%;
 	gap: 0.75rem;
+	grid-auto-rows: 1fr;
+	align-items: stretch;
 	margin-right: auto;
 	scroll-behavior: smooth;
 	overflow-y: auto;

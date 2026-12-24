@@ -38,10 +38,13 @@ const metadata = ref({})
 defineExpose({
 	async show(errorVal, context, canClose = true, source = null) {
 		closable.value = canClose
+		metadata.value = {}
+		errorCollapsed.value = false
 
 		if (errorVal.message && errorVal.message.includes('Minecraft authentication error:')) {
 			title.value = launcherText('Unable to sign in to Minecraft')
 			errorType.value = 'minecraft_auth'
+			metadata.value.xboxDevice = errorVal.message.includes('GetDeviceToken')
 
 			if (
 				errorVal.message.includes('existing connection was forcibly closed') ||
@@ -94,12 +97,13 @@ async function loginMinecraft() {
 			await set_default_user(loggedIn.profile.id).catch(handleError)
 		}
 
+		if (!loggedIn) return
 		await trackEvent('AccountLogIn', { source: 'ErrorModal' })
-		loadingMinecraft.value = false
-		errorModal.value.hide()
+		errorModal.value?.hide()
 	} catch (err) {
-		loadingMinecraft.value = false
 		handleSevereError(err)
+	} finally {
+		loadingMinecraft.value = false
 	}
 }
 
@@ -176,6 +180,15 @@ async function onApplyMigrationFix(eol) {
 				<template v-if="errorType === 'minecraft_auth'">
 					<template v-if="metadata.network">
 						<h3>{{ $t('blockera.ui.2c560c673ce0') }}</h3>
+						<p v-if="metadata.xboxDevice">
+							{{ $t('blockera.auth.xbox-device-unreachable') }}
+							<a
+								href="https://support.xbox.com/xbox-live-status"
+								target="_blank"
+								rel="noopener noreferrer"
+								>{{ $t('blockera.auth.xbox-status') }}</a
+							>
+						</p>
 						<p>
 							{{ $t('blockera.ui.0951c9cfadf4') }}
 							<a
@@ -203,11 +216,7 @@ async function onApplyMigrationFix(eol) {
 						<p>
 							{{ $t('blockera.ui.b7b62f61a300') }}
 						</p>
-						<div class="cta-button">
-							<button class="btn btn-primary" :disabled="loadingMinecraft" @click="loginMinecraft">
-								<LogInIcon /> {{ $t('blockera.ui.1c3eb22a2c17') }}
-							</button>
-						</div>
+
 						<h3>{{ $t('blockera.ui.6f614eb6b772') }}</h3>
 						<p>
 							{{ $t('blockera.ui.0f0e301d0134') }}

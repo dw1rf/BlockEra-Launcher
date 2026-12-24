@@ -5,7 +5,7 @@
 			:game-versions="gameVersions"
 			:versions="versions"
 			:project="project"
-			:version-link="(version) => `/project/${project.id}/version/${version.id}`"
+			:version-link="(version) => projectVersionLink(project.id, version.id)"
 		>
 			<template #actions="{ version }">
 				<ButtonStyled circular type="transparent">
@@ -75,9 +75,17 @@ import {
 	ProjectPageVersions,
 } from '@modrinth/ui'
 import { ref } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { SwapIcon } from '@/assets/icons/index.js'
 import { get_game_versions, get_loaders } from '@/helpers/tags.js'
+
+const route = useRoute()
+function projectVersionLink(project, version) {
+	const query = new URLSearchParams()
+	if (typeof route.query.i === 'string') query.set('i', route.query.i)
+	return `/project/${project}/version/${version}${query.size ? '?' + query.toString() : ''}`
+}
 
 defineProps({
 	project: {

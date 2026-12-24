@@ -1,27 +1,5 @@
 <template>
 	<div>
-		<Teleport to="#sidebar-teleport-target">
-			<ProjectSidebarCompatibility
-				:project="data"
-				:tags="{ loaders: allLoaders, gameVersions: allGameVersions }"
-				class="project-sidebar-section"
-			/>
-			<ProjectSidebarLinks link-target="_blank" :project="data" class="project-sidebar-section" />
-			<ProjectSidebarCreators
-				:organization="null"
-				:members="members"
-				:org-link="(slug) => `https://modrinth.com/organization/${slug}`"
-				:user-link="(username) => `https://modrinth.com/user/${username}`"
-				link-target="_blank"
-				class="project-sidebar-section"
-			/>
-			<ProjectSidebarDetails
-				:project="data"
-				:has-versions="versions.length > 0"
-				:link-target="`_blank`"
-				class="project-sidebar-section"
-			/>
-		</Teleport>
 		<div class="flex flex-col gap-4 p-6">
 			<InstanceIndicator v-if="instance" :instance="instance" />
 			<template v-if="data">
@@ -92,7 +70,7 @@
 					:links="[
 						{
 							label: 'Description',
-							href: `/project/${$route.params.id}`,
+							href: { path: `/project/${$route.params.id}`, query: instanceFilters },
 						},
 						{
 							label: 'Versions',
@@ -104,21 +82,55 @@
 						},
 						{
 							label: 'Gallery',
-							href: `/project/${$route.params.id}/gallery`,
-							shown: data.gallery.length > 0,
+							href: { path: `/project/${$route.params.id}/gallery`, query: instanceFilters },
+							shown: (data.gallery?.length ?? 0) > 0,
 						},
 					]"
 				/>
-				<RouterView
-					:project="data"
-					:versions="versions"
-					:members="members"
-					:instance="instance"
-					:install="install"
-					:installed="installed"
-					:installing="installing"
-					:installed-version="installedVersion"
-				/>
+				<div class="project-details-layout">
+					<RouterView v-slot="{ Component }">
+						<Suspense v-if="Component" :key="route.path" :timeout="0">
+							<component
+								:is="Component"
+								:project="data"
+								:versions="versions"
+								:members="members"
+								:instance="instance"
+								:install="install"
+								:installed="installed"
+								:installing="installing"
+								:installed-version="installedVersion"
+							/>
+							<template #fallback><p role="status">Загружаем раздел…</p></template>
+						</Suspense>
+					</RouterView>
+					<aside class="project-details-sidebar">
+						<ProjectSidebarCompatibility
+							:project="data"
+							:tags="{ loaders: allLoaders, gameVersions: allGameVersions }"
+							class="project-sidebar-section"
+						/>
+						<ProjectSidebarLinks
+							link-target="_blank"
+							:project="data"
+							class="project-sidebar-section"
+						/>
+						<ProjectSidebarCreators
+							:organization="null"
+							:members="members"
+							:org-link="(slug) => `https://modrinth.com/organization/${slug}`"
+							:user-link="(username) => `https://modrinth.com/user/${username}`"
+							link-target="_blank"
+							class="project-sidebar-section"
+						/>
+						<ProjectSidebarDetails
+							:project="data"
+							:has-versions="versions.length > 0"
+							:link-target="`_blank`"
+							class="project-sidebar-section"
+						/>
+					</aside>
+				</div>
 			</template>
 			<template v-else> {{ $t('blockera.ui.5726f65625c8') }} </template>
 		</div>
@@ -159,7 +171,7 @@ import { openUrl } from '@tauri-apps/plugin-opener'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { computed, ref, shallowRef, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
@@ -175,6 +187,7 @@ dayjs.extend(relativeTime)
 
 const { handleError } = injectNotificationManager()
 const route = useRoute()
+const router = useRouter()
 const breadcrumbs = useBreadcrumbs()
 const themeStore = useTheming()
 
@@ -191,7 +204,7 @@ const installedVersion = ref(null)
 
 const instanceFilters = computed(() => {
 	if (!instance.value) {
-		return {}
+		return { i: route.query.i }
 	}
 
 	const loaders = []
@@ -204,12 +217,16 @@ const instanceFilters = computed(() => {
 		}
 	}
 
-	return { l: loaders, g: instance.value.game_version }
+	return { i: route.query.i, l: loaders, g: instance.value.game_version }
 })
 
 const [allLoaders, allGameVersions] = await Promise.all([
-	get_loaders().catch(handleError).then(ref),
-	get_game_versions().catch(handleError).then(ref),
+	get_loaders()
+		.catch(handleError)
+		.then((value) => ref(value ?? [])),
+	get_game_versions()
+		.catch(handleError)
+		.then((value) => ref(value ?? [])),
 ])
 
 async function fetchProjectData() {
@@ -230,7 +247,13 @@ async function fetchProjectData() {
 			route.query.i ? getInstanceProjects(route.query.i).catch(handleError) : Promise.resolve(),
 		])
 
-	versions.value = versions.value.sort((a, b) => dayjs(b.date_published) - dayjs(a.date_published))
+	members.value ??= []
+	categories.value ??= []
+	installed.value = false
+	installedVersion.value = null
+	versions.value = (versions.value ?? []).sort(
+		(a, b) => dayjs(b.date_published) - dayjs(a.date_published),
+	)
 
 	if (instanceProjects.value) {
 		const installedFile = Object.values(instanceProjects.value).find(
@@ -271,9 +294,13 @@ async function install(version) {
 			}
 		},
 		(profile) => {
-			router.push(`/instance/${profile}`)
+			router.push(`/instance/${encodeURIComponent(profile)}`)
 		},
-	).catch(handleError)
+	)
+		.catch(handleError)
+		.finally(() => {
+			installing.value = false
+		})
 }
 
 const options = ref(null)
@@ -469,5 +496,25 @@ const handleOptionsClick = (args) => {
 
 .project-sidebar-section {
 	@apply p-4 flex flex-col gap-2 border-0 border-b-[1px] border-[--brand-gradient-border] border-solid;
+}
+</style>
+
+<style scoped>
+.project-details-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+	align-items: start;
+	gap: 1.25rem;
+}
+.project-details-sidebar {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+@media (max-width: 900px) {
+	.project-details-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 </style>

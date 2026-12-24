@@ -35,6 +35,7 @@ import {
 	instanceBackgroundFor,
 } from '@/helpers/instance-backgrounds'
 import { get_by_profile_path } from '@/helpers/process'
+import { executeInstalledInstanceAction } from '@/helpers/instance-launch'
 import { finish_install, kill, list, run } from '@/helpers/profile.js'
 import { get_available_skins, get_normalized_skin_texture, type Skin } from '@/helpers/skins'
 import { progress_bars_list } from '@/helpers/state.js'
@@ -158,9 +159,9 @@ async function refreshPlaying() {
 		playing.value = false
 		return
 	}
-	const processes =
-		(await get_by_profile_path(selectedInstance.value.path).catch(handleError)) ?? []
-	playing.value = processes.length > 0
+	const path = selectedInstance.value.path
+	const processes = (await get_by_profile_path(path).catch(handleError)) ?? []
+	if (selectedInstance.value?.path === path) playing.value = processes.length > 0
 }
 
 function isGameLoadingBar(value: unknown): value is LoadingBar {
@@ -240,12 +241,29 @@ async function handleFolderMenu({ item, option }: { item: GameInstance; option: 
 }
 
 async function runPrimaryAction() {
-	const instance = selectedInstance.value
-	if (!instance || actionPending.value || installingPaths.value.has(instance.path)) return
+	if (selectedInstance.value) await executePrimaryAction(selectedInstance.value)
+}
 
-	if (!installed.value) {
+async function launchCard(instance: GameInstance) {
+	selectInstance(instance)
+	await executePrimaryAction(instance, true)
+}
+
+async function executePrimaryAction(instance: GameInstance, launchOnly = false) {
+	if (actionPending.value || installingPaths.value.has(instance.path)) return
+	if (instance.install_stage.includes('installing')) return
+
+	if (instance.install_stage !== 'installed') {
 		installingPaths.value = new Set(installingPaths.value).add(instance.path)
 		void finish_install(instance)
+			.then(async () => {
+				if (launchOnly)
+					await executeInstalledInstanceAction(instance.path, true, {
+						processes: get_by_profile_path,
+						run,
+						kill,
+					})
+			})
 			.catch((error) => handleSevereError(error, { profilePath: instance.path }))
 			.finally(async () => {
 				const nextInstallingPaths = new Set(installingPaths.value)
@@ -259,24 +277,21 @@ async function runPrimaryAction() {
 
 	actionPending.value = true
 	try {
-		if (playing.value) {
-			await kill(instance.path).catch(handleError)
+		const result = await executeInstalledInstanceAction(instance.path, launchOnly, {
+			processes: get_by_profile_path,
+			run,
+			kill,
+		})
+		if (result === 'already-running') return
+		if (result === 'stopped' && selectedInstance.value?.path === instance.path)
 			playing.value = false
-			trackEvent('InstanceStop', {
-				loader: instance.loader,
-				game_version: instance.game_version,
-				source: 'CinematicHome',
-			})
-		} else {
-			await run(instance.path).catch((error) =>
-				handleSevereError(error, { profilePath: instance.path }),
-			)
-			trackEvent('InstancePlay', {
-				loader: instance.loader,
-				game_version: instance.game_version,
-				source: 'CinematicHome',
-			})
-		}
+		trackEvent(result === 'stopped' ? 'InstanceStop' : 'InstancePlay', {
+			loader: instance.loader,
+			game_version: instance.game_version,
+			source: launchOnly ? 'CinematicHomeCard' : 'CinematicHome',
+		})
+	} catch (error) {
+		handleSevereError(error, { profilePath: instance.path })
 	} finally {
 		actionPending.value = false
 		await Promise.allSettled([fetchInstances(), refreshPlaying(), refreshDownloads()])
@@ -463,6 +478,8 @@ onUnmounted(() => {
 					class="instance-card"
 					:class="{ selected: instance.path === selectedInstance?.path }"
 					@click="selectInstance(instance)"
+					@dblclick.prevent="launchCard(instance)"
+					@keydown.enter.prevent="launchCard(instance)"
 					@contextmenu.prevent.stop="openInstanceFolderMenu($event, instance)"
 				>
 					<span
@@ -596,8 +613,8 @@ onUnmounted(() => {
 .empty-home h1 {
 	margin: 0;
 	font-size: clamp(2.6rem, 4.3vw, 4.1rem);
-	font-weight: 850;
-	letter-spacing: -0.045em;
+	font-weight: 700;
+	letter-spacing: -0.025em;
 	line-height: 0.98;
 	text-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
 }
@@ -748,8 +765,10 @@ onUnmounted(() => {
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
 	gap: 0.8rem;
+	width: 100%;
+	box-sizing: border-box;
 	min-height: 4.8rem;
-	padding: 0.8rem 0.9rem;
+	padding: 0.8rem 1rem;
 	border: 1px solid rgba(216, 180, 254, 0.26);
 	border-radius: 0.8rem;
 	background: linear-gradient(135deg, rgba(91, 33, 182, 0.78), rgba(28, 17, 52, 0.88));
@@ -784,16 +803,16 @@ onUnmounted(() => {
 
 .home-support-card small {
 	color: rgba(233, 213, 255, 0.68);
-	font-size: 0.58rem;
-	font-weight: 800;
+	font-size: 0.68rem;
+	font-weight: 600;
 	letter-spacing: 0.08em;
 }
 
 .home-support-card strong {
-	overflow: hidden;
-	font-size: 0.78rem;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
 }
 
 .home-support-card b {
