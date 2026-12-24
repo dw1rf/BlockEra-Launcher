@@ -112,6 +112,16 @@ jobs:
       - name: World backup regression tests
         run: cargo test --locked -p theseus --lib api::worlds::tests -- --nocapture
 
+      - name: Download queue and recovery regression tests
+        run: |
+          cargo test --locked -p theseus --lib event::download_control::tests -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p theseus --lib api::profile::install_recovery::tests -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p theseus --lib api::pack::install_mrpack:: -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p theseus --lib util::fetch::tests -- --nocapture
+
       - name: Default BlockEra server list regression tests
         run: cargo test --locked -p theseus --lib launcher::blockera_server::tests -- --nocapture
 
@@ -158,18 +168,17 @@ jobs:
           tagName: v__VERSION__
           releaseName: BlockEra Launcher v__VERSION__
           releaseBody: |
-            BlockEra Launcher: исправления запуска сборок, интерфейса и навигации.
+            BlockEra Launcher 0.10.2744 — стабильность загрузок, резервных копий и авторизации.
 
-            - Двойной щелчок по сборке на главной странице запускает выбранный профиль.
-            - Исправлены зависание страниц модов и модпаков и загрузка их вкладок.
-            - Обновлены шрифты, сетка библиотеки и выбор языка.
-            - Добавлены точная диагностика сетевых ошибок Xbox и повтор подключения.
-            - Отказ источника Quilt не мешает работе с доступными загрузчиками.
-            - BlockEra Network добавляется в список серверов Java Edition один раз, без дубликатов и перезаписи чужих записей.
-            - Официальные ссылки BlockEra: сайт, Discord, Telegram, YouTube и TikTok.
+            - Исправлены зависания скачиваний и очереди; повторная попытка больше не требует перезапуска лаунчера.
+            - Улучшены восстановление прерванных установок и проверка уже загруженных файлов.
+            - Защищены резервные копии миров, восстановление удалённых миров и поиск старых копий.
+            - Исправлены отмена автоматического бэкапа и повторный запуск резервного копирования.
+            - Исправлено окно двухфакторной авторизации Ely.by.
+            - Улучшена поддержка настроек системного прокси Windows, включая PAC/WPAD.
+            - Размытие интерфейса полностью отключается при выключенных эффектах.
 
             Публикация выполняется только после CI-проверок и сборки установщика.
-
             Скачайте NSIS setup.exe из списка файлов ниже. Лаунчер проверяет подпись обновления перед установкой.
           releaseDraft: false
           prerelease: false
