@@ -174,9 +174,7 @@ pub async fn install_zipped_mrpack_files(
                 )
                 .await?;
 
-                let path = profile::get_full_path(&profile_path)
-                    .await?
-                    .join(project.path.as_str());
+                let path = profile::get_mod_full_path(&profile_path, project.path.as_str()).await?;
 
                 cache_file_hash(
                     file.clone(),
@@ -246,9 +244,7 @@ pub async fn install_zipped_mrpack_files(
         .await?;
 
         write(
-            &profile::get_full_path(&profile_path)
-                .await?
-                .join(relative_override_file_path.as_str()),
+            &profile::get_mod_full_path(&profile_path, relative_override_file_path.as_str()).await?,
             &file_bytes,
             &state.io_semaphore,
         )
@@ -372,7 +368,8 @@ pub async fn remove_all_related_files(
         if let Some(metadata) = &project.metadata
             && to_remove.contains(&metadata.project_id)
         {
-            match io::remove_file(profile_full_path.join(file_path)).await {
+            let path = crate::util::paths::checked_child(&profile_full_path, &file_path, true)?;
+            match io::remove_file(path).await {
                 Ok(_) => (),
                 Err(err) if err.kind() == ErrorKind::NotFound => (),
                 Err(err) => return Err(err.into()),
@@ -383,7 +380,8 @@ pub async fn remove_all_related_files(
     // Iterate over all Modrinth project file paths in the json, and remove them
     // (There should be few, but this removes any files the .mrpack intended as Modrinth projects but were unrecognized)
     for file in pack.files {
-        match io::remove_file(profile_full_path.join(file.path.as_str())).await
+        let path = crate::util::paths::checked_child(&profile_full_path, file.path.as_str(), true)?;
+        match io::remove_file(path).await
         {
             Ok(_) => (),
             Err(err) if err.kind() == ErrorKind::NotFound => (),
@@ -416,9 +414,7 @@ pub async fn remove_all_related_files(
 
         // Remove this file if a corresponding one exists in the filesystem
         match io::remove_file(
-            profile::get_full_path(&profile_path)
-                .await?
-                .join(relative_override_file_path.as_str()),
+            profile::get_mod_full_path(&profile_path, relative_override_file_path.as_str()).await?,
         )
         .await
         {

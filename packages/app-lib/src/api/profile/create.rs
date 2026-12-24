@@ -30,6 +30,7 @@ pub async fn profile_create(
     let state = State::get().await?;
 
     let mut path = profile::sanitize_profile_name(&name);
+    crate::util::paths::validate_component(&path)?;
     let mut full_path = state.directories.profiles_dir().join(&path);
     if full_path.exists() {
         let mut new_path;
@@ -54,7 +55,9 @@ pub async fn profile_create(
         path = new_path;
         full_path = new_full_path;
     }
-    io::create_dir_all(&full_path).await?;
+    io::create_dir_all(state.directories.profiles_dir()).await?;
+    // Refuse to follow a dangling link or a directory introduced during selection.
+    io::create_dir(&full_path).await?;
 
     info!(
         "Creating profile at path {}",

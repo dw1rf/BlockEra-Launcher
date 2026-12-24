@@ -451,10 +451,12 @@ pub async fn fetch(
     url: &str,
     sha1: Option<&str>,
     semaphore: &FetchSemaphore,
-    exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
+    _exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
 ) -> crate::Result<Bytes> {
-    fetch_advanced(Method::GET, url, sha1, None, None, None, semaphore, exec)
+    // Raw file downloads (including manifests, icons, mirrors and Java) are anonymous.
+    fetch_advanced_once(Method::GET, url, sha1, None, None, None, semaphore, None)
         .await
+        .map_err(|error| map_modrinth_error(url, error))
 }
 
 #[tracing::instrument(skip(json_body, semaphore))]
@@ -477,12 +479,63 @@ where
     Ok(value)
 }
 
-fn is_modrinth_url(url: &str) -> bool {
-    url.starts_with(env!("MODRINTH_API_URL"))
-        || url.starts_with(env!("MODRINTH_API_URL_V3"))
-        || url.starts_with("https://api.modrinth.com/")
-        || url.starts_with("https://cdn.modrinth.com/")
+// Saved sessions may be used only for configured, exact HTTPS API origins and paths.
+fn trusted_api_url(url: &str, bases: &[&str]) -> bool {
+    let Ok(url) = reqwest::Url::parse(url) else {
+        return false;
+    };
+    if url.scheme() != "https"
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port_or_known_default() != Some(443)
+    {
+        return false;
+    }
+
+    bases
+        .iter()
+        .filter_map(|base| reqwest::Url::parse(base).ok())
+        .any(|base| {
+            base.scheme() == "https"
+                && base.origin() == url.origin()
+                && base.path().ends_with('/')
+                && url.path().starts_with(base.path())
+        })
 }
+
+fn is_api_url(url: &str) -> bool {
+    trusted_api_url(url, &[env!("MODRINTH_API_URL"), env!("MODRINTH_API_URL_V3")])
+}
+
+fn is_modrinth_url(url: &str) -> bool {
+    is_api_url(url)
+        || reqwest::Url::parse(url).is_ok_and(|url| {
+            url.scheme() == "https"
+                && url.port_or_known_default() == Some(443)
+                && url.username().is_empty()
+                && url.password().is_none()
+                && matches!(url.host_str(), Some("api.modrinth.com" | "cdn.modrinth.com"))
+        })
+}
+
+// Authenticated API requests may redirect only within that same trusted origin.
+static AUTHENTICATED_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
+    reqwest_client_builder()
+        .redirect(reqwest::redirect::Policy::custom(|attempt| {
+            if attempt.previous().len() >= 10
+                || !is_api_url(attempt.url().as_str())
+                || attempt.previous().last().is_none_or(|previous| {
+                    previous.origin() != attempt.url().origin()
+                })
+            {
+                attempt.error("Refused authenticated request redirect")
+            } else {
+                attempt.follow()
+            }
+        }))
+        .build()
+        .expect("Authenticated Client Building Failed")
+});
 
 fn map_modrinth_error(url: &str, error: crate::Error) -> crate::Error {
     if !is_modrinth_url(url) {
@@ -520,7 +573,7 @@ fn map_modrinth_error(url: &str, error: crate::Error) -> crate::Error {
 }
 
 /// Downloads a file with retry and checksum functionality
-#[tracing::instrument(skip(json_body, semaphore))]
+#[tracing::instrument(skip(json_body, semaphore, header))]
 #[allow(clippy::too_many_arguments)]
 pub async fn fetch_advanced(
     method: Method,
@@ -532,13 +585,16 @@ pub async fn fetch_advanced(
     semaphore: &FetchSemaphore,
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
 ) -> crate::Result<Bytes> {
-    let is_api_url = url.starts_with(env!("MODRINTH_API_URL"))
-        || url.starts_with(env!("MODRINTH_API_URL_V3"));
-    let credentials = if header
-        .as_ref()
-        .is_none_or(|(name, _)| !name.eq_ignore_ascii_case("authorization"))
-        && (url.starts_with("https://cdn.modrinth.com") || is_api_url)
-    {
+    let explicit_auth = header.as_ref().is_some_and(|(name, _)| {
+        name.eq_ignore_ascii_case("authorization")
+    });
+    let trusted_api = is_api_url(url);
+    if explicit_auth && (!trusted_api || loading_bar.is_some()) {
+        return Err(ErrorKind::InputError(
+            "Refused authentication for a non-API request".into(),
+        ).into());
+    }
+    let credentials = if !explicit_auth && trusted_api && loading_bar.is_none() {
         crate::state::ModrinthCredentials::get_active(exec).await?
     } else {
         None
@@ -591,15 +647,18 @@ async fn fetch_advanced_once(
         return Ok(bytes);
     }
 
-    let is_api_url = url.starts_with(env!("MODRINTH_API_URL"))
-        || url.starts_with(env!("MODRINTH_API_URL_V3"));
+    let is_api_url = is_api_url(url);
 
     for attempt in 1..=(FETCH_ATTEMPTS + 1) {
         if is_api_url && GLOBAL_FETCH_FENCE.is_blocked() {
             return Err(ErrorKind::ApiIsDownError.into());
         }
 
-        let client = if loading_bar.is_some() {
+        let authenticated = credentials.is_some()
+            || header.as_ref().is_some_and(|(name, _)| name.eq_ignore_ascii_case("authorization"));
+        let client = if authenticated {
+            &*AUTHENTICATED_CLIENT
+        } else if loading_bar.is_some() {
             &*DOWNLOAD_CLIENT
         } else {
             &*REQWEST_CLIENT
@@ -769,33 +828,6 @@ pub async fn fetch_mirrors(
     }
 
     unreachable!()
-}
-
-/// Posts a JSON to a URL
-#[tracing::instrument(skip(json_body, semaphore))]
-pub async fn post_json<T>(
-    url: &str,
-    json_body: serde_json::Value,
-    semaphore: &FetchSemaphore,
-    exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite>,
-) -> crate::Result<T>
-where
-    T: DeserializeOwned,
-{
-    let _permit = semaphore.0.acquire().await?;
-
-    let mut req = REQWEST_CLIENT.post(url).json(&json_body);
-
-    if let Some(creds) =
-        crate::state::ModrinthCredentials::get_active(exec).await?
-    {
-        req = req.header("Authorization", &creds.session);
-    }
-
-    let result = req.send().await?.error_for_status()?;
-
-    let value = result.json().await?;
-    Ok(value)
 }
 
 pub async fn read_json<T>(
@@ -1181,6 +1213,35 @@ mod tests {
                 block_until < Utc::now() + TimeDelta::seconds(60 * 15),
                 "Should be less than 15 minutes (attempt {i})"
             ); // less than 15 minutes
+        }
+    }
+}
+
+#[cfg(test)]
+mod credential_destination_tests {
+    use super::trusted_api_url;
+
+    #[test]
+    fn only_exact_https_api_origins_and_paths_accept_credentials() {
+        let bases = ["https://api.example.invalid/v2/", "https://api.example.invalid/v3/"];
+        for url in [
+            "https://api.example.invalid/v2/project/test",
+            "https://api.example.invalid/v3/friends",
+            "https://api.example.invalid:443/v2/user",
+        ] {
+            assert!(trusted_api_url(url, &bases));
+        }
+        for url in [
+            "https://files.example.invalid/v2/user",
+            "https://api.example.invalid.other.invalid/v2/user",
+            "https://api.example.invalid@other.invalid/v2/user",
+            "https://name:password@api.example.invalid/v2/user",
+            "http://api.example.invalid/v2/user",
+            "https://api.example.invalid:8443/v2/user",
+            "https://api.example.invalid/v20/user",
+            "https://api.example.invalid/v2/../other",
+        ] {
+            assert!(!trusted_api_url(url, &bases));
         }
     }
 }

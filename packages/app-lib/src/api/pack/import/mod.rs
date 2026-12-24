@@ -277,7 +277,10 @@ pub async fn copy_dotminecraft(
                     &src_child.display()
                 ))
             })?;
-        let dst_child = profile_path.join(dst_child);
+        let relative = dst_child.to_str().ok_or_else(|| {
+            crate::ErrorKind::InputError("Import path is not valid UTF-8".into())
+        })?.replace(std::path::MAIN_SEPARATOR, "/");
+        let dst_child = crate::util::paths::checked_child(&profile_path, &relative, true)?;
 
         // sleep for cpu for 1 millisecond
         tokio::time::sleep(std::time::Duration::from_millis(1)).await;
@@ -298,7 +301,11 @@ pub async fn get_all_subfiles(
     src: &Path,
     include_empty_dirs: bool,
 ) -> crate::Result<Vec<PathBuf>> {
-    if !src.is_dir() {
+    let metadata = std::fs::symlink_metadata(src)?;
+    if crate::util::paths::is_link(&metadata) {
+        return Err(crate::ErrorKind::InputError("Symbolic links are not supported in imported profiles".into()).into());
+    }
+    if !metadata.is_dir() {
         return Ok(vec![src.to_path_buf()]);
     }
 
