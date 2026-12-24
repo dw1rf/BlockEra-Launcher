@@ -5,12 +5,12 @@ import { getVersion } from '@tauri-apps/api/app'
 
 defineProps<{ onOpenOnboarding?: () => void }>()
 const version = await getVersion()
-// Verified community links from the official BlockEra website.
+// Official links confirmed by the BlockEra project owner and website.
 const communityLinks = [
 	{ name: 'Сайт', url: 'https://blockera.space/' },
 	{ name: 'Discord', url: 'https://discord.gg/c5xAPdHhZW' },
-	{ name: 'YouTube', url: null },
-	{ name: 'TikTok', url: null },
+	{ name: 'YouTube', url: 'https://www.youtube.com/@blockera.official' },
+	{ name: 'TikTok', url: 'https://www.tiktok.com/@blockera.official' },
 	{ name: 'Telegram · Новости', url: 'https://t.me/Block_Era' },
 ]
 </script>
@@ -32,16 +32,16 @@ const communityLinks = [
 		<section class="about-community" aria-labelledby="about-community-title">
 			<h3 id="about-community-title">Сообщество BlockEra</h3>
 			<div class="about-links">
-				<template v-for="link in communityLinks" :key="link.name">
-					<a v-if="link.url" :href="link.url" target="_blank" rel="noopener noreferrer">
-						<span>{{ link.name }}</span
-						><ExternalIcon aria-hidden="true" />
-					</a>
-					<div v-else class="unpublished-link">
-						<span>{{ link.name }}</span
-						><small>Ссылка пока не опубликована</small>
-					</div>
-				</template>
+				<a
+					v-for="link in communityLinks"
+					:key="link.name"
+					:href="link.url"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span>{{ link.name }}</span
+					><ExternalIcon aria-hidden="true" />
+				</a>
 			</div>
 		</section>
 	</div>
@@ -105,14 +105,5 @@ const communityLinks = [
 .about-links svg {
 	width: 1rem;
 	height: 1rem;
-}
-.unpublished-link {
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.25rem;
-	color: var(--blockera-text-secondary);
-}
-.unpublished-link small {
-	font-size: 0.75rem;
 }
 </style>

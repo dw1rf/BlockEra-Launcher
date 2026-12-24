@@ -54,3 +54,20 @@ test('project route owns its sidebar and child suspense rather than an absent sh
 	assert.match(home, /@click="selectInstance\(instance\)"/)
 	assert.match(home, /@dblclick.prevent="launchCard\(instance\)"/)
 })
+
+test('official About links point only to confirmed HTTPS destinations and open externally', () => {
+	const about = readFileSync(
+		new URL('../src/components/ui/settings/AboutBlockEraSettings.vue', import.meta.url),
+		'utf8',
+	)
+	for (const url of [
+		'https://blockera.space/',
+		'https://discord.gg/c5xAPdHhZW',
+		'https://t.me/Block_Era',
+		'https://www.youtube.com/@blockera.official',
+		'https://www.tiktok.com/@blockera.official',
+	])
+		assert.ok(about.includes(url))
+	assert.match(about, /target="_blank"\s+rel="noopener noreferrer"/)
+	assert.doesNotMatch(about, /url: null/)
+})
