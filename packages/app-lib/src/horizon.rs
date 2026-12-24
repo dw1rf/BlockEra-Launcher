@@ -871,7 +871,7 @@ mod tests {
                     async_zip::ZipEntryBuilder::new(
                         name.into(),
                         async_zip::Compression::Stored,
-                    ),
+                    ).unix_permissions(0o644),
                     b"fixture",
                 )
                 .await
