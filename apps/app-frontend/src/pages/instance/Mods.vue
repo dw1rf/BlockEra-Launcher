@@ -76,7 +76,9 @@
 					<button
 						v-for="filter in filterOptions"
 						:key="`content-filter-${filter.id}`"
-						:class="`px-2 py-1 rounded-full font-semibold leading-none border-none cursor-pointer active:scale-[0.97] duration-100 transition-all ${selectedFilters.includes(filter.id) ? 'bg-brand-highlight text-brand' : 'bg-bg-raised text-secondary'}`"
+						class="content-filter"
+						:class="{ selected: selectedFilters.includes(filter.id) }"
+						:aria-pressed="selectedFilters.includes(filter.id)"
 						@click="toggleArray(selectedFilters, filter.id)"
 					>
 						{{ filter.formattedName }}
@@ -983,9 +985,8 @@ onUnmounted(() => {
 .update-report {
 	margin-bottom: 1rem;
 	padding: 0.9rem;
-	border: 1px solid var(--blockera-border);
-	border-radius: var(--blockera-radius-lg);
-	background: var(--blockera-surface);
+	border-left: 3px solid var(--blockera-accent);
+	background: rgba(20, 24, 36, 0.55);
 }
 .update-report > div {
 	display: flex;
@@ -1024,7 +1025,7 @@ onUnmounted(() => {
 	:deep(.content-list-panel),
 	:deep(.card) {
 		background: transparent;
-		border-color: rgba(255, 255, 255, 0.07);
+		border-color: transparent;
 		box-shadow: none;
 	}
 	:deep(.bg-bg-raised.rounded-xl) {
@@ -1035,20 +1036,43 @@ onUnmounted(() => {
 	}
 	:deep(.bg-bg-raised.rounded-xl > div) {
 		margin-bottom: 0 !important;
-		background: var(--blockera-glass-row);
-		border: 1px solid rgba(231, 220, 255, 0.085);
-		border-radius: 13px;
-		box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+		background: rgba(255, 255, 255, 0.025);
+		border-bottom: 1px solid rgba(231, 220, 255, 0.085);
+		box-shadow: none;
 	}
 	:deep(.content-list-item) {
-		margin-bottom: 7px;
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid rgba(255, 255, 255, 0.065);
-		border-radius: 13px;
+		margin-bottom: 0;
+		background: rgba(255, 255, 255, 0.025);
+		border: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.085);
 	}
 	:deep(button) {
 		border-radius: 10px;
 	}
+}
+
+.content-filter {
+	min-height: 2rem;
+	padding: 0.3rem 0.55rem;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: var(--color-secondary);
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 650;
+	cursor: pointer;
+}
+.content-filter:hover,
+.content-filter.selected {
+	color: #d8b4fe;
+}
+.content-filter.selected {
+	border-bottom-color: #a855f7;
+}
+.content-filter:focus-visible {
+	outline: 2px solid #d8b4fe;
+	outline-offset: 2px;
 }
 
 .blockera-empty-state {
@@ -1066,9 +1090,8 @@ onUnmounted(() => {
 		display: grid;
 		place-items: center;
 		color: #c587ff;
-		background: linear-gradient(145deg, rgba(150, 70, 235, 0.22), rgba(79, 30, 132, 0.12));
-		border: 1px solid rgba(184, 105, 255, 0.3);
-		border-radius: 19px;
+		background: rgba(150, 70, 235, 0.16);
+		border-radius: 10px;
 	}
 	.empty-state-icon svg {
 		width: 28px;

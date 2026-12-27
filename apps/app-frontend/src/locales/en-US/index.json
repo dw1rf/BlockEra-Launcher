@@ -1406,6 +1406,27 @@
   "blockera.skin-studio.apply": {
     "message": "Save and equip"
   },
+  "blockera.skin-studio.save": {
+    "message": "Save…"
+  },
+  "blockera.skin-studio.save-options-title": {
+    "message": "How would you like to save?"
+  },
+  "blockera.skin-studio.save-copy-hint": {
+    "message": "The original skin stays unchanged. Your edits are saved as a new copy."
+  },
+  "blockera.skin-studio.save-to-wardrobe": {
+    "message": "Save to wardrobe"
+  },
+  "blockera.skin-studio.save-to-wardrobe-hint": {
+    "message": "Add a copy without changing the equipped skin"
+  },
+  "blockera.skin-studio.save-and-apply-hint": {
+    "message": "Add a copy and equip it for this account"
+  },
+  "blockera.skin-studio.cancel": {
+    "message": "Cancel"
+  },
   "blockera.skin-studio.saving": {
     "message": "Saving…"
   },
@@ -1526,6 +1547,21 @@
   "blockera.skin-studio.saved": {
     "message": "Skin saved and equipped."
   },
+  "blockera.skin-studio.saved-local": {
+    "message": "Copy saved to your wardrobe. Equipped skin is unchanged."
+  },
+  "blockera.skin-studio.zoom": {
+    "message": "Texture zoom"
+  },
+  "blockera.skin-studio.zoom-in": {
+    "message": "Zoom in on texture"
+  },
+  "blockera.skin-studio.zoom-out": {
+    "message": "Zoom out on texture"
+  },
+  "blockera.skin-studio.focus-part": {
+    "message": "Paint on"
+  },
   "blockera.skin-studio.body-parts": {
     "message": "Body parts"
   },
@@ -1548,7 +1584,7 @@
     "message": "Left leg"
   },
   "blockera.skin-studio.parts-hint": {
-    "message": "Click a part on the diagram to hide or show it."
+    "message": "Select a part to paint on. The circles show visibility of its base and outer layers."
   },
   "blockera.skin-studio.lock-part": {
     "message": "Paint only on"

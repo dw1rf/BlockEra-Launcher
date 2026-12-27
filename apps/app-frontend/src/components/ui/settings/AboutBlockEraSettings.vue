@@ -55,9 +55,8 @@ const communityLinks = [
 	gap: 1rem;
 	margin-top: 1.25rem;
 	padding: 1rem;
-	border: 1px solid var(--blockera-border);
-	border-radius: var(--blockera-radius-md);
-	background: var(--blockera-surface);
+	border-top: 1px solid var(--blockera-border);
+	background: transparent;
 }
 
 .about-onboarding-action > div {

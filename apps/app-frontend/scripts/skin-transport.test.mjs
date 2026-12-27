@@ -63,6 +63,21 @@ test('skin apply uses JSON byte arrays and retains expected account identity', a
 	assert.deepEqual(api.calls[1].args.texture, [137, 80, 78, 71])
 })
 
+test('wardrobe save sends the skin without an equip command', async () => {
+	const api = helpers()
+	await api.add_custom_skin(new Uint8Array([137, 80, 0, 255]), 'CLASSIC', 'account-id')
+	assert.deepEqual(api.calls, [
+		{
+			command: 'plugin:minecraft-skins|add_custom_skin',
+			args: {
+				textureBlob: [137, 80, 0, 255],
+				variant: 'CLASSIC',
+				expectedAccount: 'account-id',
+			},
+		},
+	])
+})
+
 test('PNG export invokes native saving only after a path is selected', async () => {
 	const cancelled = helpers(null)
 	assert.equal(await cancelled.export_skin_png(new Uint8Array([1])), false)

@@ -11,6 +11,7 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             get_available_capes,
             get_available_skins,
             add_and_equip_custom_skin,
+            add_custom_skin,
             set_default_cape,
             equip_skin,
             remove_custom_skin,
@@ -52,6 +53,20 @@ pub async fn add_and_equip_custom_skin(
         texture_blob,
         variant,
         cape_override,
+        expected_account,
+    )
+    .await?)
+}
+
+#[tauri::command]
+pub async fn add_custom_skin(
+    texture_blob: Bytes,
+    variant: MinecraftSkinVariant,
+    expected_account: Option<uuid::Uuid>,
+) -> Result<()> {
+    Ok(minecraft_skins::add_custom_skin(
+        texture_blob,
+        variant,
         expected_account,
     )
     .await?)

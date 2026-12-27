@@ -169,9 +169,8 @@ watch(
 <style scoped>
 .theme-active-badge {
 	padding: 0.45rem 0.75rem;
-	border: 1px solid rgba(192, 132, 252, 0.38);
-	border-radius: 999px;
-	background: rgba(126, 34, 206, 0.2);
+	border-left: 2px solid #c084fc;
+	background: transparent;
 	color: #d8b4fe;
 	font-weight: 700;
 }

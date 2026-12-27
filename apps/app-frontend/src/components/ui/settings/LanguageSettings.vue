@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { injectNotificationManager, LOCALES } from '@modrinth/ui'
+import { Combobox, injectNotificationManager, LOCALES } from '@modrinth/ui'
 import { ref } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings'
@@ -9,8 +9,7 @@ import i18n from '@/i18n.config'
 const { settings, saveKey } = await useAppSettings()
 const { handleError } = injectNotificationManager()
 const changing = ref(false)
-async function changeLanguage(event: Event) {
-	const locale = (event.target as HTMLSelectElement).value
+async function changeLanguage(locale: string) {
 	if (!LOCALES.some((item) => item.code === locale)) return
 	const previous = settings.value.locale
 	changing.value = true
@@ -34,16 +33,16 @@ async function changeLanguage(event: Event) {
 		</header>
 		<section class="settings-section">
 			<label for="launcher-language">{{ launcherText('Language') }}</label>
-			<select
+			<Combobox
 				id="launcher-language"
-				:value="settings.locale"
+				:model-value="settings.locale"
+				:options="LOCALES.map((locale) => ({ value: locale.code, label: locale.name }))"
+				:display-value="LOCALES.find((locale) => locale.code === settings.locale)?.name"
+				name="Language"
+				class="language-select"
 				:disabled="changing"
-				@change="changeLanguage"
-			>
-				<option v-for="locale in LOCALES" :key="locale.code" :value="locale.code">
-					{{ locale.name }}
-				</option>
-			</select>
+				@update:model-value="changeLanguage"
+			/>
 			<p role="status">
 				{{
 					launcherText(
@@ -57,28 +56,12 @@ async function changeLanguage(event: Event) {
 	</div>
 </template>
 <style scoped>
-select {
+.language-select {
 	display: block;
 	width: min(100%, 28rem);
-	min-height: 2.75rem;
 	margin-top: 0.5rem;
-	padding: 0.55rem 0.8rem;
-	font: inherit;
-	color: var(--blockera-text);
-	color-scheme: dark;
-	background: var(--blockera-surface-raised);
-	border: 1px solid var(--blockera-glass-border);
-	border-radius: var(--blockera-radius-md);
 }
-select option {
-	color: var(--blockera-text);
-	background: var(--blockera-surface-raised);
-}
-select:focus-visible {
-	outline: 2px solid var(--blockera-focus);
-	outline-offset: 2px;
-}
-select + p {
+.language-select + p {
 	margin: 0.65rem 0 0;
 	line-height: 1.45;
 }

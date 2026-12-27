@@ -80,7 +80,7 @@ const titleMessage = defineMessage({
 })
 </script>
 <template>
-	<ModalWrapper ref="modal">
+	<ModalWrapper ref="modal" class="instance-settings-cinematic">
 		<template #title>
 			<span class="flex items-center gap-2 text-lg font-semibold text-primary">
 				{{ instance.name }} <ChevronRightIcon />
@@ -103,3 +103,20 @@ const titleMessage = defineMessage({
 		/>
 	</ModalWrapper>
 </template>
+
+<style scoped>
+:deep(.instance-settings-cinematic .modal-body) {
+	border: 1px solid rgba(255, 255, 255, 0.11);
+	background: #101521 !important;
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48) !important;
+}
+
+:deep(.instance-settings-cinematic .modal-body > div:first-child) {
+	border-color: rgba(255, 255, 255, 0.08) !important;
+	background: rgba(5, 8, 15, 0.42);
+}
+
+:deep(.instance-settings-cinematic .tabbed-modal-content) {
+	padding: 0.8rem 1.25rem 1.5rem;
+}
+</style>

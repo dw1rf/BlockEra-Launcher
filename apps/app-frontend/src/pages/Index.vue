@@ -12,6 +12,7 @@ import {
 	PackageIcon,
 	PaletteIcon,
 	PlayIcon,
+	PlusIcon,
 	SettingsIcon,
 	SpinnerIcon,
 	StopCircleIcon,
@@ -34,8 +35,8 @@ import {
 	homeBackgroundFor,
 	instanceBackgroundFor,
 } from '@/helpers/instance-backgrounds'
-import { get_by_profile_path } from '@/helpers/process'
 import { executeInstalledInstanceAction } from '@/helpers/instance-launch'
+import { get_by_profile_path } from '@/helpers/process'
 import { finish_install, kill, list, run } from '@/helpers/profile.js'
 import { get_available_skins, get_normalized_skin_texture, type Skin } from '@/helpers/skins'
 import { progress_bars_list } from '@/helpers/state.js'
@@ -65,6 +66,7 @@ const router = useRouter()
 const breadcrumbs = useBreadcrumbs()
 const selectedInstanceStore = useSelectedInstance()
 const accountRevision = inject<Ref<number>>('accountRevision', ref(0))
+const openInstanceCreationModal = inject<() => void>('openInstanceCreationModal')
 
 breadcrumbs.setRootContext({ name: 'Home', link: route.path })
 
@@ -86,7 +88,6 @@ const selectedInstance = computed(() => {
 	)
 })
 
-const visibleInstances = computed(() => instances.value.slice(0, 8))
 const installed = computed(() => selectedInstance.value?.install_stage === 'installed')
 const installing = computed(() =>
 	selectedInstance.value
@@ -456,24 +457,20 @@ onUnmounted(() => {
 			<p>
 				Выберите версию Minecraft, загрузчик и любимые моды — остальное сделает BlockEra Launcher.
 			</p>
-			<button class="play-button" @click="router.push('/library')">
-				<span>Открыть библиотеку</span>
+			<button class="play-button" @click="openInstanceCreationModal?.()">
+				<span>Создать сборку</span>
 				<ChevronRightIcon />
 			</button>
 		</section>
 
-		<section
-			v-if="visibleInstances.length"
-			class="instance-dock"
-			aria-labelledby="instance-dock-title"
-		>
+		<section class="instance-dock" aria-labelledby="instance-dock-title">
 			<div class="dock-heading">
 				<h2 id="instance-dock-title">МОИ СБОРКИ</h2>
 				<button @click="router.push('/library')">Все сборки <ChevronRightIcon /></button>
 			</div>
 			<div class="instance-carousel">
 				<button
-					v-for="instance in visibleInstances"
+					v-for="instance in instances"
 					:key="instance.path"
 					class="instance-card"
 					:class="{ selected: instance.path === selectedInstance?.path }"
@@ -492,6 +489,14 @@ onUnmounted(() => {
 						<small>{{ instance.game_version }} · {{ instance.loader }}</small>
 					</span>
 					<CheckCircleIcon v-if="instance.path === selectedInstance?.path" class="selected-check" />
+				</button>
+				<button
+					class="instance-create-card"
+					aria-label="Создать сборку"
+					@click="openInstanceCreationModal?.()"
+				>
+					<PlusIcon aria-hidden="true" />
+					<span>Создать</span>
 				</button>
 			</div>
 		</section>
@@ -634,9 +639,9 @@ onUnmounted(() => {
 	flex: 0 0 2.8rem;
 	margin-left: 1.1rem;
 	padding: 0;
-	border: 1px solid rgba(196, 181, 253, 0.34);
+	border: 1px solid transparent;
 	border-radius: 0.55rem;
-	background: rgba(19, 14, 36, 0.72);
+	background: transparent;
 	color: #d8b4fe;
 	box-shadow: none;
 	cursor: pointer;
@@ -648,7 +653,7 @@ onUnmounted(() => {
 
 .icon-action:hover {
 	transform: translateY(-2px);
-	background: rgba(91, 33, 182, 0.5);
+	background: rgba(255, 255, 255, 0.08);
 }
 
 .icon-action svg {
@@ -668,22 +673,18 @@ onUnmounted(() => {
 .instance-meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.6rem;
+	column-gap: 1.15rem;
+	row-gap: 0.45rem;
 	margin-top: 0.9rem;
 }
 
 .instance-meta span {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.48rem;
-	min-height: 2.15rem;
-	padding: 0 0.8rem;
-	border: 1px solid rgba(255, 255, 255, 0.09);
-	border-radius: 0.52rem;
-	background: rgba(10, 15, 25, 0.72);
-	color: rgba(226, 232, 240, 0.86);
+	gap: 0.4rem;
+	color: rgba(226, 232, 240, 0.9);
 	font-size: 0.78rem;
-	backdrop-filter: blur(12px);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
 }
 
 .instance-meta span.installed {
@@ -705,11 +706,11 @@ onUnmounted(() => {
 	height: 4rem;
 	margin-top: 1rem;
 	padding: 0 2rem;
-	border: 1px solid rgba(216, 180, 254, 0.48);
+	border: 1px solid transparent;
 	border-radius: 0.55rem;
-	background: linear-gradient(135deg, #8b3dff 0%, #5b21b6 100%);
+	background: #7535d5;
 	color: white;
-	box-shadow: 0 16px 38px rgba(76, 29, 149, 0.3);
+	box-shadow: 0 8px 20px rgba(24, 10, 48, 0.22);
 	font: inherit;
 	font-size: 1.28rem;
 	font-weight: 750;
@@ -723,7 +724,7 @@ onUnmounted(() => {
 .play-button:hover:not(:disabled) {
 	transform: translateY(-2px);
 	filter: brightness(1.08);
-	box-shadow: 0 20px 44px rgba(126, 34, 206, 0.38);
+	box-shadow: 0 10px 24px rgba(24, 10, 48, 0.3);
 }
 
 .play-button:active:not(:disabled) {
@@ -736,8 +737,7 @@ onUnmounted(() => {
 }
 
 .play-button.danger {
-	background: linear-gradient(135deg, #dc2626, #991b1b);
-	border-color: rgba(254, 202, 202, 0.45);
+	background: #b91c1c;
 }
 
 .play-button svg {
@@ -769,23 +769,22 @@ onUnmounted(() => {
 	box-sizing: border-box;
 	min-height: 4.8rem;
 	padding: 0.8rem 1rem;
-	border: 1px solid rgba(216, 180, 254, 0.26);
+	border: 1px solid transparent;
 	border-radius: 0.8rem;
-	background: linear-gradient(135deg, rgba(91, 33, 182, 0.78), rgba(28, 17, 52, 0.88));
-	box-shadow: 0 14px 34px rgba(30, 12, 60, 0.24);
+	background: rgba(69, 32, 117, 0.82);
+	box-shadow: none;
 	color: white;
 	text-decoration: none;
 	backdrop-filter: blur(16px);
 	transition:
 		transform 180ms var(--smooth),
 		filter 180ms ease,
-		border-color 180ms ease;
+		background-color 180ms ease;
 }
 
 .home-support-card:hover {
 	transform: translateY(-2px);
 	filter: brightness(1.08);
-	border-color: rgba(216, 180, 254, 0.48);
 }
 
 .home-support-card > svg {
@@ -829,12 +828,12 @@ onUnmounted(() => {
 	min-height: 20rem;
 	overflow: hidden;
 	padding: 1.05rem 1.15rem;
-	border: 1px solid rgba(255, 255, 255, 0.12);
+	border: 1px solid transparent;
 	border-radius: 0.85rem;
 	background:
 		radial-gradient(circle at 50% 38%, rgba(147, 51, 234, 0.2), transparent 54%),
 		linear-gradient(180deg, rgba(8, 11, 22, 0.52), rgba(6, 10, 18, 0.88));
-	box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+	box-shadow: none;
 	backdrop-filter: blur(18px);
 }
 
@@ -877,10 +876,10 @@ onUnmounted(() => {
 	width: 2.65rem;
 	height: 2.65rem;
 	padding: 0;
-	border: 1px solid rgba(216, 180, 254, 0.35);
+	border: 1px solid transparent;
 	border-radius: 0.65rem;
-	background: rgba(76, 29, 149, 0.45);
-	box-shadow: 0 9px 24px rgba(30, 12, 60, 0.3);
+	background: rgba(255, 255, 255, 0.06);
+	box-shadow: none;
 	color: #e9d5ff;
 	cursor: pointer;
 	transition:
@@ -890,7 +889,7 @@ onUnmounted(() => {
 
 .character-hud-top button:hover {
 	transform: translateY(-2px);
-	background: rgba(126, 34, 206, 0.68);
+	background: rgba(255, 255, 255, 0.12);
 }
 
 .character-hud-top svg {
@@ -915,10 +914,8 @@ onUnmounted(() => {
 	gap: 0.65rem;
 	min-height: 2.8rem;
 	padding: 0.65rem 0.75rem;
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	border-radius: 0.65rem;
-	background: rgba(5, 8, 15, 0.72);
-	backdrop-filter: blur(12px);
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	background: rgba(5, 8, 15, 0.28);
 }
 
 .hud-status > div:not(.activity-body) {
@@ -1011,13 +1008,8 @@ onUnmounted(() => {
 	min-width: 0;
 	margin-inline: auto;
 	padding: 1rem 1.2rem 1.15rem;
-	border: 1px solid rgba(255, 255, 255, 0.13);
-	border-radius: 0.8rem;
-	background: var(--blockera-glass-panel);
-	box-shadow:
-		inset 0 1px var(--blockera-glass-highlight),
-		0 20px 50px rgba(0, 0, 0, 0.28);
-	backdrop-filter: blur(var(--blockera-glass-blur-strong)) saturate(125%);
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+	background: rgba(5, 10, 18, 0.62);
 }
 
 .dock-heading {
@@ -1079,7 +1071,7 @@ onUnmounted(() => {
 	height: 7.8rem;
 	overflow: hidden;
 	padding: 0.9rem;
-	border: 1px solid rgba(255, 255, 255, 0.14);
+	border: 1px solid transparent;
 	border-radius: 0.68rem;
 	background: #111827;
 	box-shadow: none;
@@ -1094,14 +1086,52 @@ onUnmounted(() => {
 
 .instance-card:hover {
 	transform: translateY(-2px);
-	border-color: rgba(216, 180, 254, 0.42);
+	border-color: rgba(216, 180, 254, 0.28);
+}
+.instance-create-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	min-width: 0;
+	height: 7.8rem;
+	border: 1px solid rgba(164, 174, 193, 0.28);
+	border-radius: 0.68rem;
+	background: rgba(17, 24, 39, 0.45);
+	color: rgba(203, 213, 225, 0.78);
+	font: inherit;
+	font-size: 0.76rem;
+	cursor: pointer;
+	transition:
+		border-color 180ms ease,
+		background-color 180ms ease,
+		color 180ms ease;
+}
+.instance-create-card svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.instance-create-card:hover,
+.instance-create-card:focus-visible {
+	border-color: rgba(216, 180, 254, 0.55);
+	background: rgba(55, 33, 82, 0.42);
+	color: #f3e8ff;
 }
 
 .instance-card.selected {
-	border-color: #a855f7;
-	box-shadow:
-		0 0 0 1px rgba(168, 85, 247, 0.45),
-		0 10px 28px rgba(88, 28, 135, 0.25);
+	border-color: transparent;
+}
+
+.instance-card.selected::after {
+	position: absolute;
+	z-index: 2;
+	right: 0.7rem;
+	bottom: 0;
+	left: 0.7rem;
+	height: 3px;
+	background: #a855f7;
+	content: '';
 }
 
 .card-image,

@@ -121,9 +121,15 @@
 							</Button>
 						</div>
 						<div v-else class="version-row">
-							<label class="field-control version-select">
-								<span>Версия Minecraft</span>
+							<div
+								class="field-control version-select"
+								@click.capture="onGameVersionOptionClick"
+								@keypress.enter.capture="onGameVersionOptionKeypress"
+							>
+								<label for="creation-game-version">Версия Minecraft</label>
 								<multiselect
+									id="creation-game-version"
+									ref="gameVersionSelect"
 									v-model="game_version"
 									:options="game_versions"
 									:multiple="false"
@@ -131,7 +137,7 @@
 									:placeholder="$t('blockera.ui.1dacc0980553')"
 									:show-labels="false"
 								/>
-							</label>
+							</div>
 							<Checkbox
 								v-model="showSnapshots"
 								class="snapshot-toggle"
@@ -192,7 +198,7 @@
 						</div>
 						<Button @click="hide()"><XIcon /> {{ $t('blockera.ui.77dfd2135f4d') }}</Button>
 						<Button color="primary" :disabled="!check_valid || creating" @click="create_instance()"
-							><PlusIcon v-if="!creating" /> {{ creating ? 'Создаём…' : 'Создать сборку' }}</Button
+							><PlusIcon v-if="!creating" /> {{ creating ? 'Создаём…' : 'Создать' }}</Button
 						>
 					</footer>
 				</div>
@@ -408,6 +414,19 @@ const profile_name = ref('')
 const game_version = ref('')
 const loader = ref('vanilla')
 const horizonSelect = ref(null)
+const gameVersionSelect = ref(null)
+
+function onGameVersionOptionClick(event) {
+	const option = event.target?.closest?.('.multiselect__option')
+	if (!option || option.classList.contains('multiselect__option--disabled')) return
+	void nextTick(() => gameVersionSelect.value?.deactivate())
+}
+
+function onGameVersionOptionKeypress() {
+	if (gameVersionSelect.value?.isOpen) {
+		void nextTick(() => gameVersionSelect.value?.deactivate())
+	}
+}
 
 function onHorizonOptionClick(event) {
 	const option = event.target?.closest?.('.multiselect__option')
@@ -538,6 +557,7 @@ const onModalHidden = () => {
 	modalGeneration++
 	isShowing.value = false
 	horizonSelect.value?.deactivate()
+	gameVersionSelect.value?.deactivate()
 	if (unlistener.value) {
 		unlistener.value()
 		unlistener.value = null
@@ -560,7 +580,7 @@ const retryingManifest = ref(false)
 async function loadLoaderManifest(name) {
 	try {
 		const manifest = await get_loader_versions(name)
-		delete manifestFailures.value[name]
+		manifestFailures.value[name] = false
 		return shallowRef(manifest)
 	} catch (error) {
 		manifestFailures.value[name] = true

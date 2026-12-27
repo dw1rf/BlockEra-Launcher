@@ -1,7 +1,6 @@
 [package]
 name = "theseus_gui"
-# The actual version is set by the theseus-build workflow on tagging
-version = "1.0.0-local"
+version = "1.0.0"
 edition.workspace = true
 description = "BlockEra Launcher is a desktop application for managing Minecraft instances and mods"
 repository = "https://github.com/dw1rf/BlockEra-Launcher"

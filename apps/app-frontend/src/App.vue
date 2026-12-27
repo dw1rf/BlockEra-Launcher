@@ -55,8 +55,8 @@ import ModrinthLoadingIndicator from '@/components/LoadingIndicatorBar.vue'
 import AccountsCard from '@/components/ui/AccountsCard.vue'
 import BlockEraUpdateCenter from '@/components/ui/BlockEraUpdateCenter.vue'
 import Breadcrumbs from '@/components/ui/Breadcrumbs.vue'
-import ErrorModal from '@/components/ui/ErrorModal.vue'
 import CrashDiagnostics from '@/components/ui/CrashDiagnostics.vue'
+import ErrorModal from '@/components/ui/ErrorModal.vue'
 import FriendsList from '@/components/ui/friends/FriendsList.vue'
 import IncompatibilityWarningModal from '@/components/ui/install_flow/IncompatibilityWarningModal.vue'
 import InstallConfirmModal from '@/components/ui/install_flow/InstallConfirmModal.vue'
@@ -363,7 +363,6 @@ async function setupApp() {
 		settings.pending_update_toast_for_version = null
 		await setSettings(settings)
 	}
-
 }
 
 const stateFailed = ref(false)
@@ -551,6 +550,7 @@ function openOnboardingAccounts() {
 function openOnboardingCreation() {
 	installationModal.value?.show()
 }
+provide('openInstanceCreationModal', openOnboardingCreation)
 
 function openOnboardingJava() {
 	settingsModal.value?.show()
@@ -1214,7 +1214,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 	background:
 		radial-gradient(circle at 72% 140%, rgba(104, 67, 255, 0.16), transparent 34rem),
 		linear-gradient(110deg, #151927, #0d101b);
-	border: 1px solid rgba(217, 205, 255, 0.12);
+	border: 1px solid transparent;
 	border-bottom: 1px solid var(--blockera-glass-border);
 	box-shadow: none;
 	user-select: none;
@@ -1359,14 +1359,13 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 	transform: translateY(-1px);
 	color: var(--color-contrast);
 	background: rgba(255, 255, 255, 0.05);
-	border-color: var(--blockera-glass-border);
 }
 
 .cinematic-nav-link.router-link-active {
 	color: #e9d5ff;
-	background: var(--blockera-glass-accent);
-	border-color: var(--blockera-glass-border-active);
-	box-shadow: 0 0 24px rgba(126, 34, 206, 0.13);
+	background: transparent;
+	border-color: transparent;
+	box-shadow: inset 0 -2px 0 #a855f7;
 }
 
 .route-loading-state {

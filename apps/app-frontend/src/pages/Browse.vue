@@ -764,6 +764,7 @@ void refreshSearch()
 				</div>
 				<SearchFilterControl
 					v-model:selected-filters="currentFilters"
+					class="browse-active-filters"
 					:filters="localizedFilters.filter((f) => f.display !== 'none')"
 					:provided-filters="instanceFilters"
 					:overridden-provided-filter-types="overriddenProvidedFilterTypes"
@@ -852,12 +853,10 @@ void refreshSearch()
 	gap: 1rem 2rem;
 	align-items: end;
 	padding: 1.35rem 1.5rem;
-	border: 1px solid rgba(168, 85, 247, 0.24);
-	border-radius: 1.15rem;
+	border-radius: 0.75rem;
 	background:
-		linear-gradient(115deg, rgba(22, 13, 38, 0.88), rgba(10, 14, 24, 0.92)),
-		radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.3), transparent 24rem);
-	box-shadow: 0 20px 54px rgba(0, 0, 0, 0.26);
+		linear-gradient(115deg, rgba(22, 13, 38, 0.66), rgba(10, 14, 24, 0.78)),
+		radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.18), transparent 24rem);
 }
 
 .browse-heading {
@@ -893,7 +892,7 @@ void refreshSearch()
 .browse-search input {
 	border: 1px solid rgba(255, 255, 255, 0.1) !important;
 	background: rgba(3, 6, 12, 0.74) !important;
-	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+	box-shadow: none;
 }
 
 .browse-layout {
@@ -905,11 +904,8 @@ void refreshSearch()
 
 .browse-filters,
 .browse-results {
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 1.05rem;
-	background: var(--blockera-glass-panel);
-	box-shadow: inset 0 1px var(--blockera-glass-highlight);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(12, 17, 27, 0.5);
 }
 
 .browse-filters {
@@ -946,6 +942,51 @@ void refreshSearch()
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem;
+}
+.browse-toolbar :deep(.animated-dropdown) {
+	width: auto;
+	min-width: 9rem;
+	height: 2.25rem;
+}
+.browse-toolbar :deep(.animated-dropdown .selected) {
+	padding: 0.35rem 0.65rem;
+	color: #d7dce5;
+	background: #151a25;
+	border: 1px solid #343b49;
+	border-radius: 0.4rem;
+	box-shadow: none;
+}
+.browse-toolbar :deep(.animated-dropdown .options) {
+	background: #151a25;
+	border: 1px solid #343b49;
+	border-radius: 0.4rem;
+	box-shadow: 0 0.75rem 1.5rem #0008;
+}
+.browse-toolbar :deep(.animated-dropdown .option) {
+	color: #d7dce5;
+	background: transparent;
+}
+.browse-toolbar :deep(.animated-dropdown .option:hover),
+.browse-toolbar :deep(.animated-dropdown .selected-option) {
+	color: #f5f0ff;
+	background: #34204f;
+}
+.browse-results :deep(.experimental-styles-within > button),
+.browse-results :deep(.experimental-styles-within > div) {
+	color: #b7c0cf;
+	background: #161b26;
+	border: 1px solid #303747;
+	border-radius: 0.35rem;
+	font-size: 0.75rem;
+	font-weight: 500;
+}
+.browse-results :deep(.browse-active-filters) {
+	column-gap: 0.6rem;
+	row-gap: 0.45rem;
+	margin: 0.65rem 0 0.8rem;
+}
+.browse-results :deep(.browse-active-filters > *) {
+	flex: 0 0 auto;
 }
 .browse-search-results {
 	margin-top: 0.75rem;
@@ -988,9 +1029,8 @@ void refreshSearch()
 	min-height: 7.2rem;
 	padding: 1rem;
 	box-sizing: border-box;
-	border: 1px solid rgba(255, 255, 255, 0.055);
-	border-radius: 0.9rem;
-	background: rgba(18, 24, 36, 0.72);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(18, 24, 36, 0.42);
 	overflow: hidden;
 }
 .browse-loading-icon,
@@ -1059,8 +1099,10 @@ void refreshSearch()
 }
 :deep(.instance-results > div) {
 	min-height: 8rem;
-	border: 1px solid rgba(255, 255, 255, 0.07);
-	background: rgba(18, 24, 36, 0.92) !important;
+	border: 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+	border-radius: 0;
+	background: rgba(18, 24, 36, 0.48) !important;
 	box-shadow: none;
 }
 

@@ -539,13 +539,15 @@ const messages = defineMessages({
 				{{ instance.linked_data }}
 			</div>
 		</div>
-		<div class="flex gap-4 items-center justify-between p-4 bg-bg rounded-2xl">
+		<div
+			class="installation-current flex flex-wrap gap-4 items-center justify-between p-4 bg-bg rounded-2xl"
+		>
 			<div v-if="fetching" class="flex items-center gap-2 h-10">
 				<SpinnerIcon class="animate-spin" />
 				{{ formatMessage(messages.fetchingModpackDetails) }}
 			</div>
 			<template v-else>
-				<div class="flex gap-2 items-center">
+				<div class="installation-current-copy flex gap-2 items-center min-w-0">
 					<Avatar v-if="modpackProject" :src="modpackProject?.icon_url" size="40px" />
 					<div
 						v-else
@@ -554,8 +556,8 @@ const messages = defineMessages({
 						<div v-if="!!currentLoaderIcon" class="contents" v-html="currentLoaderIcon" />
 						<WrenchIcon v-else />
 					</div>
-					<div class="flex flex-col gap-2 justify-center">
-						<span class="font-semibold leading-none">
+					<div class="flex flex-col gap-2 justify-center min-w-0">
+						<span class="font-semibold leading-tight break-words">
 							{{
 								modpackProject
 									? modpackProject.title
@@ -578,7 +580,7 @@ const messages = defineMessages({
 						</span>
 					</div>
 				</div>
-				<div class="flex gap-1">
+				<div class="installation-current-actions flex flex-wrap gap-1">
 					<ButtonStyled color="orange" type="transparent" hover-color-fill="background">
 						<button
 							v-tooltip="
@@ -829,4 +831,11 @@ const messages = defineMessages({
 @import '../../../../../../packages/assets/styles/neon-button.scss';
 @import '../../../../../../packages/assets/styles/neon-text.scss';
 @import '../../../../../../packages/assets/styles/neon-icon.scss';
+.installation-current-copy {
+	flex: 1 1 15rem;
+}
+.installation-current-actions {
+	flex: 0 0 auto;
+	max-width: 100%;
+}
 </style>

@@ -277,14 +277,13 @@ onBeforeUnmount(() => {
 	display: grid;
 	place-items: center;
 	color: #d8b3ff;
-	background: rgba(255, 255, 255, 0.035);
-	border: 1px solid rgba(173, 92, 255, 0.18);
-	border-radius: 13px;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 9px;
 	cursor: pointer;
 }
 .update-center-trigger:hover {
-	background: rgba(145, 63, 224, 0.14);
-	border-color: rgba(183, 103, 255, 0.4);
+	background: rgba(255, 255, 255, 0.06);
 }
 .update-center-trigger svg {
 	width: 19px;
@@ -317,13 +316,10 @@ onBeforeUnmount(() => {
 	overflow: hidden;
 	padding: 15px;
 	color: #f7f4fb;
-	background: var(--blockera-glass-surface-overlay, rgba(11, 14, 23, 0.9));
-	border: 1px solid var(--blockera-glass-border-active, rgba(177, 94, 255, 0.28));
-	border-radius: 18px;
-	box-shadow:
-		inset 0 1px var(--blockera-glass-highlight, rgba(255, 255, 255, 0.09)),
-		0 25px 70px rgba(0, 0, 0, 0.55);
-	backdrop-filter: blur(var(--blockera-glass-blur-strong, 22px)) saturate(135%);
+	background: #101520;
+	border: 1px solid #383e4c;
+	border-radius: 10px;
+	box-shadow: 0 16px 38px #0009;
 	outline: none;
 }
 .update-center-popover > header {
@@ -358,8 +354,8 @@ onBeforeUnmount(() => {
 	height: 32px;
 	display: grid;
 	place-items: center;
-	background: rgba(255, 255, 255, 0.045);
-	border-radius: 9px;
+	background: transparent;
+	border-radius: 5px;
 }
 .update-center-popover > header svg {
 	width: 16px;
@@ -367,24 +363,24 @@ onBeforeUnmount(() => {
 .update-tabs {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 5px;
+	gap: 0;
 	margin-top: 12px;
-	padding: 4px;
-	background: rgba(255, 255, 255, 0.035);
-	border-radius: 11px;
+	padding: 0;
+	background: transparent;
+	border-bottom: 1px solid #343b49;
 }
 .update-tabs button {
 	padding: 8px;
 	color: #9399a7;
 	background: transparent;
-	border-radius: 8px;
+	border-radius: 0;
 	font-size: 11px;
 	font-weight: 750;
 }
 .update-tabs button.active {
 	color: #f2e8ff;
-	background: rgba(145, 59, 230, 0.2);
-	box-shadow: inset 0 0 0 1px rgba(190, 111, 255, 0.2);
+	background: transparent;
+	box-shadow: inset 0 -2px #b96dff;
 }
 .update-tab-panel {
 	margin-top: 11px;
@@ -395,18 +391,19 @@ onBeforeUnmount(() => {
 	scrollbar-gutter: stable;
 }
 .launcher-update {
-	padding: 12px;
+	padding: 12px 0;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	background: rgba(255, 255, 255, 0.035);
-	border: 1px solid rgba(255, 255, 255, 0.07);
-	border-radius: 12px;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid #343b49;
+	border-radius: 0;
 }
 .launcher-update.available {
-	background: linear-gradient(135deg, rgba(141, 57, 231, 0.24), rgba(89, 31, 158, 0.1));
-	border-color: rgba(190, 111, 255, 0.32);
+	background: transparent;
+	border-color: #514163;
 }
 .launcher-update-copy {
 	min-width: 0;
@@ -439,8 +436,8 @@ onBeforeUnmount(() => {
 	align-items: center;
 	gap: 6px;
 	color: white !important;
-	background: linear-gradient(135deg, #973ef0, #6822c9);
-	border-radius: 9px;
+	background: #702bb7;
+	border-radius: 6px;
 	font-size: 10px !important;
 	font-weight: 800 !important;
 }
@@ -464,13 +461,13 @@ onBeforeUnmount(() => {
 	margin-top: 11px;
 }
 .update-tab-panel > footer button {
-	padding: 9px 11px;
+	padding: 9px 0;
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	color: #aeb3bf;
-	background: rgba(255, 255, 255, 0.045);
-	border-radius: 9px;
+	background: transparent;
+	border-radius: 0;
 	font-size: 11px;
 }
 .update-tab-panel > footer svg {

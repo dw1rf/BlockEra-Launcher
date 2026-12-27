@@ -1,12 +1,12 @@
 //! Theseus skin management interface
 
 use std::sync::{
-    Arc,
     atomic::{AtomicBool, Ordering},
+    Arc,
 };
 
 pub use bytes::Bytes;
-use futures::{StreamExt, TryStreamExt, stream};
+use futures::{stream, StreamExt, TryStreamExt};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use url::Url;
@@ -14,13 +14,13 @@ use uuid::Uuid;
 
 pub use crate::state::MinecraftSkinVariant;
 use crate::{
-    ErrorKind, State,
     state::{
-        AccountType, MinecraftCharacterExpressionState, MinecraftProfile,
         minecraft_skins::{
-            CustomMinecraftSkin, DefaultMinecraftCape, mojang_api,
+            mojang_api, CustomMinecraftSkin, DefaultMinecraftCape,
         },
+        AccountType, MinecraftCharacterExpressionState, MinecraftProfile,
     },
+    ErrorKind, State,
 };
 
 use super::data::Credentials;
@@ -350,7 +350,9 @@ pub async fn add_and_equip_custom_skin(
     let selected_credentials = Credentials::get_default_credential(&state.pool)
         .await?
         .ok_or(ErrorKind::NoCredentialsError)?;
-    if expected_account.is_some_and(|id| id != selected_credentials.offline_profile.id) {
+    if expected_account
+        .is_some_and(|id| id != selected_credentials.offline_profile.id)
+    {
         return Err(ErrorKind::InputError(
             "Аккаунт сменился. Откройте редактор для нужного аккаунта.".into(),
         )
@@ -409,6 +411,55 @@ pub async fn add_and_equip_custom_skin(
     )
     .await?;
 
+    Ok(())
+}
+
+/// Adds a skin to the selected account's local wardrobe without changing the
+/// currently equipped skin. The saved texture can be equipped later.
+#[tracing::instrument(skip(texture_blob))]
+pub async fn add_custom_skin(
+    texture_blob: Bytes,
+    variant: MinecraftSkinVariant,
+    expected_account: Option<uuid::Uuid>,
+) -> crate::Result<()> {
+    let (skin_width, skin_height) = png_util::dimensions(&texture_blob)?;
+    if skin_width != 64 || ![32, 64].contains(&skin_height) {
+        return Err(ErrorKind::InvalidSkinTexture)?;
+    }
+
+    let state = State::get().await?;
+    let credentials = Credentials::get_default_credential(&state.pool)
+        .await?
+        .ok_or(ErrorKind::NoCredentialsError)?;
+    if expected_account.is_some_and(|id| id != credentials.offline_profile.id) {
+        return Err(ErrorKind::InputError(
+            "Аккаунт сменился. Откройте редактор для нужного аккаунта.".into(),
+        )
+        .into());
+    }
+
+    let user_id =
+        if credentials.account_type == AccountType::Pirate.as_lowercase_str() {
+            credentials.offline_profile.id
+        } else {
+            credentials
+                .online_profile()
+                .await
+                .ok_or_else(|| ErrorKind::OnlineMinecraftProfileUnavailable {
+                    user_name: credentials.offline_profile.name.clone(),
+                })?
+                .id
+        };
+    let texture_key = format!("{:x}", Sha256::digest(&texture_blob));
+    CustomMinecraftSkin::add(
+        user_id,
+        &texture_key,
+        &texture_blob,
+        variant,
+        None,
+        &state.pool,
+    )
+    .await?;
     Ok(())
 }
 
