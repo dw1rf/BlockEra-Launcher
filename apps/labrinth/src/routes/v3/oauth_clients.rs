@@ -176,12 +176,15 @@ pub async fn oauth_client_create(
         CreateError::ValidationError(validation_errors_to_string(e, None))
     })?;
 
-    let mut transaction = pool.begin().await?;
-
-    let client_id = generate_oauth_client_id(&mut transaction).await?;
-
     let client_secret = generate_oauth_client_secret();
-    let client_secret_hash = DBOAuthClient::hash_secret(&client_secret);
+    let secret = client_secret.clone();
+    let client_secret_hash = web::block(move || DBOAuthClient::hash_secret(&secret))
+        .await
+        .map_err(|error| crate::auth::AuthenticationError::Internal(error.into()))?
+        .map_err(|error| crate::auth::AuthenticationError::Internal(error.into()))?;
+
+    let mut transaction = pool.begin().await?;
+    let client_id = generate_oauth_client_id(&mut transaction).await?;
 
     let redirect_uris = create_redirect_uris(
         &new_oauth_app.redirect_uris,

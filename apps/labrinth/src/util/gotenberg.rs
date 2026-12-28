@@ -57,8 +57,8 @@ impl FromStr for GeneratedPdfType {
 #[derive(Clone)]
 pub struct GotenbergClient {
     client: reqwest::Client,
-    gotenberg_url: String,
-    site_url: String,
+    gotenberg_url: url::Url,
+    site_url: url::Url,
     callback_base: String,
     redis: RedisPool,
 }
@@ -68,6 +68,7 @@ impl GotenbergClient {
     pub fn from_env(redis: RedisPool) -> eyre::Result<Self> {
         let client = reqwest::Client::builder()
             .user_agent("Modrinth")
+            .redirect(reqwest::redirect::Policy::none())
             .build()
             .wrap_err("failed to build reqwest client")?;
 
@@ -77,8 +78,8 @@ impl GotenbergClient {
 
         Ok(Self {
             client,
-            gotenberg_url: gotenberg_url.trim_end_matches('/').to_owned(),
-            site_url: site_url.trim_end_matches('/').to_owned(),
+            gotenberg_url: super::validate::service_base_url(&gotenberg_url)?,
+            site_url: super::validate::service_base_url(&site_url)?,
             callback_base: callback_base.trim_end_matches('/').to_owned(),
             redis,
         })
@@ -94,10 +95,9 @@ impl GotenbergClient {
         &self,
         statement: &PaymentStatement,
     ) -> Result<(), ApiError> {
-        let template_url = format!(
-            "{}/_internal/templates/doc/payment-statement",
-            self.site_url
-        );
+        let template_url = self.site_url
+            .join("_internal/templates/doc/payment-statement")
+            .wrap_internal_err("Invalid payment statement template URL")?;
 
         let template_html = {
             let resp = self
@@ -131,10 +131,9 @@ impl GotenbergClient {
 
         self
             .client
-            .post(format!(
-                "{}/forms/chromium/convert/html",
-                self.gotenberg_url
-            ))
+            .post(self.gotenberg_url
+                .join("forms/chromium/convert/html")
+                .wrap_internal_err("Invalid Gotenberg URL")?)
             .header("Gotenberg-Webhook-Url", success_webhook)
             .header("Gotenberg-Webhook-Error-Url", error_webhook)
             .header(

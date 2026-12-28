@@ -54,24 +54,16 @@
 </template>
 
 <script setup lang="ts">
+import { apiEnvironment } from '~/helpers/api-environment'
+
 const loading = useLoading()
 
 const config = useRuntimeConfig()
 const flags = useFeatureFlags()
 
-const api = computed(() => {
-	if (flags.value.demoMode) return 'prod'
-
-	const apiUrl = config.public.apiBaseUrl
-	if (apiUrl.startsWith('https://api.modrinth.com')) {
-		return 'prod'
-	} else if (apiUrl.startsWith('https://staging-api.modrinth.com')) {
-		return 'staging'
-	} else if (apiUrl.startsWith('localhost') || apiUrl.startsWith('127.0.0.1')) {
-		return 'localhost'
-	}
-	return 'foreign'
-})
+const api = computed(() =>
+	flags.value.demoMode ? 'prod' : apiEnvironment(config.public.apiBaseUrl),
+)
 </script>
 
 <style lang="scss" scoped>

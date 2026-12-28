@@ -229,7 +229,7 @@ pub async fn request_token(
     let req_client_id = req_params.client_id;
     let client = DBOAuthClient::get(req_client_id.into(), &**pool).await?;
     if let Some(client) = client {
-        authenticate_client_token_request(&req, &client)?;
+        authenticate_client_token_request(&req, &client).await?;
 
         // Ensure auth code is single use
         // per IETF RFC6749 Section 10.5 (https://datatracker.ietf.org/doc/html/rfc6749#section-10.5)
@@ -394,13 +394,16 @@ pub async fn accept_or_reject_client_scopes(
     }
 }
 
-fn authenticate_client_token_request(
+async fn authenticate_client_token_request(
     req: &HttpRequest,
     client: &DBOAuthClient,
 ) -> Result<(), OAuthError> {
-    let client_secret = extract_authorization_header(req)?;
-    let hashed_client_secret = DBOAuthClient::hash_secret(client_secret);
-    if client.secret_hash != hashed_client_secret {
+    let secret = extract_authorization_header(req)?.to_owned();
+    let stored = client.secret_hash.clone();
+    let verified = web::block(move || DBOAuthClient::verify_secret(&stored, &secret))
+        .await
+        .map_err(|_| OAuthError::error(OAuthErrorType::ClientAuthenticationFailed))?;
+    if !verified {
         Err(OAuthError::error(
             OAuthErrorType::ClientAuthenticationFailed,
         ))

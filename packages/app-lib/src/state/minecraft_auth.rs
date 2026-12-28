@@ -96,8 +96,7 @@ pub async fn login_begin(
         DeviceTokenPair::refresh_and_get_device_token(Utc::now(), exec).await?;
 
     let verifier = generate_oauth_challenge();
-    let result = sha2::Sha256::digest(&verifier);
-    let challenge = BASE64_URL_SAFE_NO_PAD.encode(result);
+    let challenge = pkce_s256_challenge(&verifier);
 
     match sisu_authenticate(
         &pair.token.token,
@@ -1615,6 +1614,12 @@ fn get_date_header(headers: &HeaderMap) -> DateTime<Utc> {
         .map_or(Utc::now(), |x| x.with_timezone(&Utc))
 }
 
+// RFC 7636 §4.2 requires the unpadded base64url SHA-256 digest of the
+// random verifier for S256. This challenge is sent to the OAuth provider.
+fn pkce_s256_challenge(verifier: &str) -> String {
+    BASE64_URL_SAFE_NO_PAD.encode(sha2::Sha256::digest(verifier.as_bytes()))
+}
+
 #[tracing::instrument]
 fn generate_oauth_challenge() -> String {
     let mut rng = rand::thread_rng();
@@ -1626,6 +1631,15 @@ fn generate_oauth_challenge() -> String {
 #[cfg(test)]
 mod account_provider_tests {
     use super::*;
+
+    #[test]
+    fn pkce_matches_rfc_7636_appendix_b() {
+        let verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
+        assert_eq!(
+            pkce_s256_challenge(verifier),
+            "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        );
+    }
 
     #[tokio::test]
     async fn local_and_elyby_accounts_preserve_identity_without_mojang_cache() {

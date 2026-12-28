@@ -578,6 +578,7 @@ fn is_modrinth_url(url: &str) -> bool {
 // Authenticated API requests may redirect only within that same trusted origin.
 static AUTHENTICATED_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
     reqwest_client_builder()
+        .https_only(true)
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
             if attempt.previous().len() >= 10
                 || !is_api_url(attempt.url().as_str())
@@ -721,6 +722,12 @@ async fn fetch_advanced_once(
                 name.eq_ignore_ascii_case("authorization")
             });
         let client = if authenticated {
+            if !is_api {
+                return Err(ErrorKind::InputError(
+                    "Refused authentication for a non-API request".into(),
+                )
+                .into());
+            }
             &*AUTHENTICATED_CLIENT
         } else if bar.is_some()
             || method == Method::GET && sha1.is_some() && !is_api

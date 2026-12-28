@@ -32,7 +32,7 @@ pub struct CreateServerRequest {
 #[derive(Clone)]
 pub struct ArchonClient {
     client: reqwest::Client,
-    base_url: String,
+    base_url: url::Url,
     pyro_api_key: String,
 }
 
@@ -40,10 +40,16 @@ impl ArchonClient {
     /// Builds an Archon client from environment variables. Returns `None` if the
     /// required environment variables are not set.
     pub fn from_env() -> Result<Self, ApiError> {
-        let client = reqwest::Client::new();
-
-        let base_url =
-            dotenvy::var("ARCHON_URL")?.trim_end_matches('/').to_owned();
+        let client = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .build()?;
+        let configured_url = dotenvy::var("ARCHON_URL")?;
+        let base_url = if configured_url == "none" {
+            // Local development runs without a configured Archon service.
+            url::Url::parse("https://archon.invalid/").expect("static URL")
+        } else {
+            super::validate::service_base_url(&configured_url).map_err(ApiError::Internal)?
+        };
 
         Ok(Self {
             client,
@@ -63,7 +69,7 @@ impl ArchonClient {
 
         let response = self
             .client
-            .post(format!("{}/modrinth/v0/servers/create", self.base_url))
+            .post(self.base_url.join("modrinth/v0/servers/create").expect("static path"))
             .header(X_MASTER_KEY, &self.pyro_api_key)
             .json(request)
             .send()
@@ -73,10 +79,25 @@ impl ArchonClient {
         Ok(response.json::<CreateServerResponse>().await?.uuid)
     }
 
+    fn node_url(&self, route: &str, value: &str) -> Result<url::Url, ApiError> {
+        if value.is_empty()
+            || matches!(value, "." | "..")
+            || !value.bytes().all(|c| c.is_ascii_alphanumeric() || matches!(c, b'.' | b'-' | b'_'))
+        {
+            return Err(ApiError::InvalidInput("Invalid node or region".into()));
+        }
+        let mut url = self.base_url.clone();
+        url.path_segments_mut()
+            .map_err(|_| ApiError::InvalidInput("Invalid Archon URL".into()))?
+            .pop_if_empty()
+            .extend(["_internal", "nodes", route, value]);
+        Ok(url)
+    }
+
     pub async fn get_servers_by_hostname(
         &self,
         hostname: &str,
-    ) -> Result<Vec<Uuid>, reqwest::Error> {
+    ) -> Result<Vec<Uuid>, ApiError> {
         #[derive(Deserialize)]
         struct NodeByHostnameResponse {
             servers: Vec<NodeServerEntry>,
@@ -90,10 +111,7 @@ impl ArchonClient {
 
         let res = self
             .client
-            .get(format!(
-                "{}/_internal/nodes/by-hostname/{}",
-                self.base_url, hostname
-            ))
+            .get(self.node_url("by-hostname", hostname)?)
             .header(X_MASTER_KEY, &self.pyro_api_key)
             .send()
             .await?
@@ -106,7 +124,7 @@ impl ArchonClient {
     pub async fn get_active_servers_by_region(
         &self,
         region: &str,
-    ) -> Result<Vec<Uuid>, reqwest::Error> {
+    ) -> Result<Vec<Uuid>, ApiError> {
         #[derive(Deserialize)]
         struct RegionResponse {
             active_servers: Vec<Uuid>,
@@ -114,10 +132,7 @@ impl ArchonClient {
 
         let res = self
             .client
-            .get(format!(
-                "{}/_internal/nodes/regions/{}",
-                self.base_url, region
-            ))
+            .get(self.node_url("regions", region)?)
             .header(X_MASTER_KEY, &self.pyro_api_key)
             .send()
             .await?

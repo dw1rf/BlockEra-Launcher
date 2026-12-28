@@ -292,23 +292,28 @@ async function saveChanges() {
 	}
 }
 
+function donationPlatform(value) {
+	let url
+	try {
+		url = new URL(value)
+	} catch {
+		return null
+	}
+	if (url.protocol !== 'https:' || url.username || url.password || url.port) return null
+	const host = url.hostname.replace(/^www\./, '')
+	if (host === 'patreon.com') return 'patreon'
+	if (host === 'ko-fi.com') return 'ko-fi'
+	if (host === 'paypal.com' || host === 'paypal.me') return 'paypal'
+	if (host === 'buymeacoffee.com' || host === 'buymeacoff.ee') return 'bmac'
+	if (host === 'github.com' && url.pathname.startsWith('/sponsors/')) return 'github'
+	return null
+}
+
 function updateDonationLinks() {
 	const links = donationLinks.value
 	links.forEach((link) => {
-		if (link.url) {
-			const url = link.url.toLowerCase()
-			if (url.includes('patreon.com')) {
-				link.id = 'patreon'
-			} else if (url.includes('ko-fi.com')) {
-				link.id = 'ko-fi'
-			} else if (url.includes('paypal.com') || url.includes('paypal.me')) {
-				link.id = 'paypal'
-			} else if (url.includes('buymeacoffee.com') || url.includes('buymeacoff.ee')) {
-				link.id = 'bmac'
-			} else if (url.includes('github.com/sponsors')) {
-				link.id = 'github'
-			}
-		}
+		const platform = donationPlatform(link.url)
+		if (platform) link.id = platform
 	})
 	if (!links.find((link) => !(link.url && link.id))) {
 		links.push({
