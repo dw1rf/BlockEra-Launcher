@@ -270,8 +270,7 @@ onMounted(() => void scan())
 	padding: 1rem;
 	display: grid;
 	gap: 0.35rem;
-	background: var(--color-bg);
-	border-radius: 0.75rem;
+	border-left: 1px solid var(--color-divider);
 }
 .storage-totals strong {
 	font-size: 1.25rem;
@@ -334,8 +333,7 @@ td {
 	gap: 0.7rem;
 	padding: 0.7rem;
 	align-items: center;
-	border: 1px solid var(--color-divider);
-	border-radius: 0.5rem;
+	border-bottom: 1px solid var(--color-divider);
 }
 .storage-files label > span {
 	display: grid;

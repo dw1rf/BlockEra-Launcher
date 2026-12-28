@@ -533,7 +533,8 @@ const handleOptionsClick = async (args) => {
 			break
 		case 'edit':
 			await router.push({
-				path: `/instance/${encodeURIComponent(route.params.id)}/options`,
+				path: `/instance/${encodeURIComponent(route.params.id)}`,
+				query: { action: 'settings' },
 			})
 			break
 		case 'open_folder':
@@ -592,13 +593,13 @@ const settingsModal = ref()
 const exportModal = ref()
 
 watch(
-	() => route.query.action,
-	async (action) => {
-		if (!action) return
-		await new Promise((resolve) => setTimeout(resolve, 0))
-		if (action === 'settings') settingsModal.value?.show()
-		if (action === 'export') exportModal.value?.show()
-		await router.replace({ path: route.path, query: {} })
+	[() => route.query.action, settingsModal, exportModal],
+	async ([action, settings, exportDialog]) => {
+		const dialog = action === 'settings' ? settings : action === 'export' ? exportDialog : null
+		if (!dialog) return
+		dialog.show()
+		const { action: _action, ...query } = route.query
+		await router.replace({ path: route.path, query })
 	},
 	{ immediate: true, flush: 'post' },
 )
@@ -897,13 +898,9 @@ Button {
 	align-items: center;
 	justify-content: space-between;
 	gap: 20px;
-	background:
-		linear-gradient(125deg, rgba(32, 29, 48, 0.38), rgba(12, 17, 29, 0.2)),
-		var(--blockera-glass-panel);
-	border: 1px solid rgba(171, 91, 255, 0.26);
-	border-radius: 20px;
-	box-shadow: 0 24px 55px rgba(0, 0, 0, 0.26);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
+	background: rgba(21, 27, 39, 0.7);
+	border-radius: 12px;
+	box-shadow: none;
 	overflow: hidden;
 
 	&::after {
@@ -952,18 +949,14 @@ Button {
 }
 .instance-meta {
 	flex-wrap: wrap;
-	gap: 8px;
+	column-gap: 18px;
+	row-gap: 8px;
 }
 .instance-meta span {
-	min-height: 27px;
-	padding: 0 10px;
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
 	color: #c4c7d0;
-	background: rgba(255, 255, 255, 0.045);
-	border: 1px solid rgba(255, 255, 255, 0.075);
-	border-radius: 9px;
 	font-size: 12px;
 }
 .instance-meta svg {
@@ -985,7 +978,7 @@ Button {
 	justify-content: center;
 	gap: 9px;
 	color: white;
-	border: 1px solid rgba(255, 255, 255, 0.1);
+	border: 1px solid transparent;
 	border-radius: 12px;
 	cursor: pointer;
 	transition:
@@ -996,16 +989,16 @@ Button {
 .instance-play {
 	min-width: 154px;
 	padding: 0 21px;
-	background: linear-gradient(135deg, #8d35ef, #6520c8);
+	background: #7535d5;
 	font-size: 15px;
 	font-weight: 800;
-	box-shadow: 0 13px 28px rgba(108, 34, 209, 0.26);
+	box-shadow: none;
 }
 .instance-play.stop {
-	background: linear-gradient(135deg, #d83c67, #9d2448);
+	background: #b91c4c;
 }
 .instance-play.repair {
-	background: linear-gradient(135deg, #a347ec, #6b27c4);
+	background: #7535d5;
 }
 .instance-icon-action {
 	width: 46px !important;
@@ -1016,7 +1009,6 @@ Button {
 .instance-icon-action:hover {
 	transform: translateY(-1px);
 	filter: brightness(1.12);
-	border-color: rgba(196, 119, 255, 0.5);
 }
 .instance-play:disabled {
 	opacity: 0.58;
@@ -1032,12 +1024,9 @@ Button {
 	margin: 13px 0;
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	background: var(--blockera-glass-panel);
-	border: 1px solid rgba(255, 255, 255, 0.07);
-	border-radius: 16px;
+	background: rgba(16, 22, 33, 0.42);
+	border-block: 1px solid rgba(255, 255, 255, 0.1);
 	overflow: hidden;
-	box-shadow: inset 0 1px var(--blockera-glass-highlight);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
 }
 .instance-health-strip > div {
 	min-width: 0;
@@ -1097,11 +1086,8 @@ Button {
 }
 .instance-content-card,
 .instance-quick-panel {
-	background: var(--blockera-glass-panel);
-	border: 1px solid rgba(255, 255, 255, 0.075);
-	border-radius: 18px;
-	box-shadow: inset 0 1px var(--blockera-glass-highlight);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
+	background: rgba(14, 20, 30, 0.58);
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .instance-content-card {
 	min-width: 0;
@@ -1121,10 +1107,10 @@ Button {
 	position: relative;
 	width: auto;
 	min-width: 0;
-	margin-block: 8px;
-	padding: 9px 14px;
+	margin-block: 0;
+	padding: 16px 14px 14px;
 	border: 1px solid transparent;
-	border-radius: var(--blockera-radius-pill);
+	border-radius: 0;
 	background: transparent;
 	color: #8f96a5;
 	text-decoration: none;
@@ -1137,14 +1123,13 @@ Button {
 .instance-tabs button:hover,
 .instance-tabs button:focus-visible {
 	background: rgba(255, 255, 255, 0.055);
-	border-color: var(--blockera-glass-border);
 	color: #f7eeff;
 }
 .instance-tabs a.router-link-exact-active {
 	color: #f7eeff;
-	background: var(--blockera-glass-accent);
-	border-color: var(--blockera-glass-border-active);
-	box-shadow: 0 0 20px rgba(126, 34, 206, 0.12);
+	background: transparent;
+	border-color: transparent;
+	box-shadow: inset 0 -2px 0 #a94fff;
 }
 .instance-tabs a.router-link-exact-active::after {
 	display: none;
@@ -1176,8 +1161,8 @@ Button {
 	gap: 10px;
 	color: #eef0f5;
 	text-align: left;
-	background: var(--blockera-glass-row);
-	border: 1px solid rgba(231, 220, 255, 0.06);
+	background: transparent;
+	border: 1px solid transparent;
 	border-radius: 11px;
 	cursor: pointer;
 	transition:
@@ -1186,7 +1171,6 @@ Button {
 }
 .instance-quick-panel button:hover {
 	background: rgba(149, 72, 231, 0.12);
-	border-color: rgba(175, 96, 255, 0.25);
 }
 .instance-quick-panel button > svg {
 	width: 18px;
@@ -1212,7 +1196,7 @@ Button {
 	margin-top: 5px;
 	color: #e8d2ff;
 	background: rgba(139, 59, 218, 0.1);
-	border-color: rgba(176, 89, 255, 0.18);
+	border-color: transparent;
 }
 .instance-quick-panel .backup-toggle {
 	margin-top: 5px;

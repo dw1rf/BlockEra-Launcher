@@ -3,13 +3,14 @@ import { ClassicPlayerModel, SlimPlayerModel } from '@modrinth/assets'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 
 import { type Pixel, SKIN_SIZE, type SkinLayer, type SkinPart } from '@/helpers/skin-paint'
 import type { SkinModel } from '@/helpers/skins'
 
 const props = defineProps<{
 	texture: HTMLCanvasElement
+	active: boolean
 	revision: number
 	variant: SkinModel
 	layer: SkinLayer
@@ -70,6 +71,11 @@ function resizeStage() {
 	if (!stage.value || !renderer) return
 	const { clientWidth: width, clientHeight: height } = stage.value
 	if (!width || !height) return
+	if (
+		renderer.domElement.width === Math.round(width * renderer.getPixelRatio()) &&
+		renderer.domElement.height === Math.round(height * renderer.getPixelRatio())
+	)
+		return
 	renderer.setSize(width, height, false)
 	camera.aspect = width / height
 	camera.updateProjectionMatrix()
@@ -215,6 +221,16 @@ watch(
 	() => props.variant,
 	() => {
 		if (renderer) void loadSkinModel()
+	},
+)
+watch(
+	() => props.active,
+	async (active) => {
+		if (!active) return
+		await nextTick()
+		resizeStage()
+		controls?.update()
+		draw()
 	},
 )
 watch(() => [props.showOuter, props.hiddenParts, props.lockedPart, props.layer], syncLayers)

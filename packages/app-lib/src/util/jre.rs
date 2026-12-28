@@ -181,7 +181,24 @@ pub async fn get_all_jre() -> Result<Vec<JavaVersion>, JREError> {
     Ok(j)
 }
 
-// Gets all JREs from the PATH env variable
+#[cfg(target_os = "macos")]
+pub(crate) fn macos_java_path(root: &Path) -> Option<PathBuf> {
+    let executable = "Contents/Home/bin/java";
+    let direct = root.join(executable);
+    if direct.is_file() {
+        return Some(direct);
+    }
+
+    // Older Azul archives wrap the runtime in a versioned .jre bundle.
+    std::fs::read_dir(root)
+        .ok()?
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| path.extension().is_some_and(|ext| ext == "jre"))
+        .map(|bundle| bundle.join(executable))
+        .find(|path| path.is_file())
+}
+
 #[tracing::instrument]
 async fn get_all_autoinstalled_jre_path() -> Result<HashSet<PathBuf>, JREError>
 {
@@ -202,6 +219,10 @@ async fn get_all_autoinstalled_jre_path() -> Result<HashSet<PathBuf>, JREError>
                     let entry = entry.path().join(contents);
                     jre_paths.insert(entry);
                 } else {
+                    #[cfg(target_os = "macos")]
+                    if let Some(java) = macos_java_path(&entry.path()) {
+                        jre_paths.insert(java);
+                    }
                     #[cfg(not(target_os = "macos"))]
                     {
                         let file_path = file_path.join(JAVA_BIN);

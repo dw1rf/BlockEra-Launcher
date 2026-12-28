@@ -21,7 +21,10 @@
 			<div class="m-0 line-clamp-2">
 				{{ project.description }}
 			</div>
-			<div v-if="categories.length > 0" class="mt-auto flex items-center gap-1 no-wrap">
+			<div
+				v-if="categories.length > 0"
+				class="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1.5"
+			>
 				<TagsIcon class="h-4 w-4 shrink-0" />
 				<div
 					v-if="project.project_type === 'mod' || project.project_type === 'modpack'"

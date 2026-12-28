@@ -118,13 +118,24 @@ pub async fn create_desktop_shortcut(
             _ => character,
         })
         .collect();
-    let shortcut_path = desktop.join(format!("{}.url", safe_name.trim()));
-    let executable = std::env::current_exe()?;
-    let contents = format!(
-        "[InternetShortcut]\r\nURL=modrinth://profile/{}\r\nIconFile={}\r\nIconIndex=0\r\n",
-        urlencoding::encode(profile_path),
-        executable.display()
+    let url = format!("modrinth://profile/{}", urlencoding::encode(profile_path));
+    #[cfg(target_os = "macos")]
+    let (extension, contents) = (
+        "webloc",
+        format!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
+             <plist version=\"1.0\"><dict><key>URL</key><string>{url}</string></dict></plist>\n"
+        ),
     );
+    #[cfg(not(target_os = "macos"))]
+    let (extension, contents) = (
+        "url",
+        format!(
+            "[InternetShortcut]\r\nURL={url}\r\nIconFile={}\r\nIconIndex=0\r\n",
+            std::env::current_exe()?.display()
+        ),
+    );
+    let shortcut_path = desktop.join(format!("{}.{extension}", safe_name.trim()));
 
     tokio::fs::write(&shortcut_path, contents).await?;
     Ok(shortcut_path)

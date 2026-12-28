@@ -1406,6 +1406,27 @@
   "blockera.skin-studio.apply": {
     "message": "Сохранить и применить"
   },
+  "blockera.skin-studio.save": {
+    "message": "Сохранить…"
+  },
+  "blockera.skin-studio.save-options-title": {
+    "message": "Как сохранить скин?"
+  },
+  "blockera.skin-studio.save-copy-hint": {
+    "message": "Исходный скин останется без изменений. Результат сохранится как новая копия."
+  },
+  "blockera.skin-studio.save-to-wardrobe": {
+    "message": "Сохранить в гардероб"
+  },
+  "blockera.skin-studio.save-to-wardrobe-hint": {
+    "message": "Добавить копию без смены активного скина"
+  },
+  "blockera.skin-studio.save-and-apply-hint": {
+    "message": "Добавить копию и сразу выбрать её для аккаунта"
+  },
+  "blockera.skin-studio.cancel": {
+    "message": "Отмена"
+  },
   "blockera.skin-studio.saving": {
     "message": "Сохраняем…"
   },
@@ -1526,6 +1547,21 @@
   "blockera.skin-studio.saved": {
     "message": "Скин сохранён и применён."
   },
+  "blockera.skin-studio.saved-local": {
+    "message": "Копия сохранена в гардеробе. Активный скин не изменён."
+  },
+  "blockera.skin-studio.zoom": {
+    "message": "Масштаб развёртки"
+  },
+  "blockera.skin-studio.zoom-in": {
+    "message": "Увеличить развёртку"
+  },
+  "blockera.skin-studio.zoom-out": {
+    "message": "Уменьшить развёртку"
+  },
+  "blockera.skin-studio.focus-part": {
+    "message": "Рисовать на"
+  },
   "blockera.skin-studio.body-parts": {
     "message": "Части тела"
   },
@@ -1548,7 +1584,7 @@
     "message": "Левая нога"
   },
   "blockera.skin-studio.parts-hint": {
-    "message": "Нажмите на часть на схеме, чтобы скрыть её или вернуть."
+    "message": "Выберите часть для рисования. Круги справа показывают видимость основы и внешнего слоя."
   },
   "blockera.skin-studio.lock-part": {
     "message": "Рисовать только на"

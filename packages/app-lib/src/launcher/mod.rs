@@ -218,24 +218,24 @@ pub async fn get_loader_version_from_profile(
     let versions =
         crate::api::metadata::get_loader_versions(loader.as_meta_str()).await?;
 
-    let loaders = versions.game_versions.into_iter().find(|x| {
+    let game = versions.game_versions.iter().find(|x| {
         x.id.replace(daedalus::modded::DUMMY_REPLACE_STRING, game_version)
             == game_version
     });
 
-    if let Some(loaders) = loaders {
-        let loader_version = loaders.loaders.iter().find(|x| filter(x)).or(
-            if version == "stable" {
-                loaders.loaders.first()
-            } else {
-                None
-            },
-        );
-
-        Ok(loader_version.cloned())
-    } else {
-        Ok(None)
-    }
+    let Some(game) = game else {
+        return Ok(None);
+    };
+    let loaders = game
+        .version_group
+        .as_ref()
+        .and_then(|id| versions.version_groups.iter().find(|group| &group.id == id))
+        .map_or(&game.loaders, |group| &group.loaders);
+    let loader_version = loaders
+        .iter()
+        .find(|x| filter(x))
+        .or_else(|| if version == "stable" { loaders.first() } else { None });
+    Ok(loader_version.cloned())
 }
 
 #[tracing::instrument(skip(profile))]

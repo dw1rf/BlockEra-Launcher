@@ -23,6 +23,7 @@ test('creation modal opens, selects Horizon releases and cleans up on header dis
 	})
 	let stopped = 0
 	let closedSelect = 0
+	let closedGameVersionSelect = 0
 	let state
 	const errors = []
 	const dialog = {
@@ -162,6 +163,20 @@ test('creation modal opens, selects Horizon releases and cleans up on header dis
 		await vue.nextTick()
 		assert.equal(state.game_version.value, '26.3')
 		assert.equal(closedSelect, 4)
+		state.gameVersionSelect.value = {
+			isOpen: true,
+			deactivate() {
+				closedGameVersionSelect++
+				this.isOpen = false
+			},
+		}
+		state.onGameVersionOptionClick(optionClick)
+		await vue.nextTick()
+		assert.equal(closedGameVersionSelect, 1, 'choosing a Minecraft version closes its list')
+		state.gameVersionSelect.value.isOpen = true
+		state.onGameVersionOptionKeypress()
+		await vue.nextTick()
+		assert.equal(closedGameVersionSelect, 2, 'Enter also closes the version list')
 		state.onModalHidden()
 		assert.equal(state.isShowing.value, false)
 		assert.equal(stopped, 1)
@@ -260,6 +275,16 @@ test('Horizon options avoid label activation and modal close controls stay outsi
 	)
 	assert.ok(picker.ancestors.some((node) => hasHandler(node, 'click', 'capture')))
 	assert.ok(picker.ancestors.some((node) => hasHandler(node, 'keypress', 'capture')))
+	const gamePicker = elements(creation).find(
+		({ node }) => node.tag === 'multiselect' && hasAttribute(node, 'id', 'creation-game-version'),
+	)
+	assert.ok(gamePicker)
+	assert.equal(
+		gamePicker.ancestors.some((node) => node.tag === 'label'),
+		false,
+	)
+	assert.ok(gamePicker.ancestors.some((node) => hasHandler(node, 'click', 'capture')))
+	assert.ok(gamePicker.ancestors.some((node) => hasHandler(node, 'keypress', 'capture')))
 	const dialog = elements(creation).find(({ node }) => node.tag === 'ModalWrapper').node
 	assert.ok(
 		dialog.props.some(

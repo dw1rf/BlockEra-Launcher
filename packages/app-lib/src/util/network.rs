@@ -35,36 +35,24 @@ pub async fn is_network_metered() -> Result<bool> {
 #[cfg(target_os = "macos")]
 pub async fn is_network_metered() -> Result<bool> {
     use crate::ErrorKind;
-    use cidre::dispatch::Queue;
-    use cidre::nw::PathMonitor;
-    use std::time::Duration;
-    use tokio::sync::mpsc;
-    use tokio_util::future::FutureExt;
+    unsafe extern "C" {
+        fn blockera_network_metered() -> i32;
+    }
 
-    let (sender, mut receiver) = mpsc::channel(1);
-
-    let queue = Queue::new();
-    let mut monitor = PathMonitor::new();
-    monitor.set_queue(&queue);
-    monitor.set_update_handler(move |path| {
-        let _ = sender.try_send(path.is_constrained() || path.is_expensive());
-    });
-
-    monitor.start();
-    let result = receiver
-        .recv()
-        .timeout(Duration::from_millis(100))
-        .await
-        .ok()
-        .flatten();
-    monitor.cancel();
-
-    result.ok_or_else(|| {
-        ErrorKind::OtherError(
+    // The native monitor waits for its first update on a dispatch queue.
+    let result = tokio::task::spawn_blocking(|| unsafe {
+        blockera_network_metered()
+    })
+    .await
+    .map_err(|error| ErrorKind::OtherError(error.to_string()))?;
+    match result {
+        0 => Ok(false),
+        1 => Ok(true),
+        _ => Err(ErrorKind::OtherError(
             "NWPathMonitor didn't provide an NWPath in time".to_string(),
         )
-        .into()
-    })
+        .into()),
+    }
 }
 
 #[cfg(target_os = "linux")]

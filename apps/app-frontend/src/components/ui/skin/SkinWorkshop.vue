@@ -8,7 +8,7 @@ import {
 	UndoIcon,
 	UploadIcon,
 } from '@modrinth/assets'
-import { computed, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave } from 'vue-router'
 
@@ -28,12 +28,13 @@ import {
 } from '@/helpers/skin-paint'
 import {
 	add_and_equip_custom_skin,
-	export_skin_png,
-	skin_error_message,
+	add_custom_skin,
 	determineModelType,
+	export_skin_png,
 	get_normalized_skin_texture,
 	normalize_skin_texture,
 	type Skin,
+	skin_error_message,
 	type SkinModel,
 } from '@/helpers/skins'
 
@@ -53,6 +54,8 @@ const ctx = texture.getContext('2d', { willReadFrequently: true })!
 const atlas = useTemplateRef('atlas')
 const workshop = useTemplateRef('workshop')
 const upload = useTemplateRef('upload')
+const saveTrigger = useTemplateRef('saveTrigger')
+const saveChoiceFirst = useTemplateRef('saveChoiceFirst')
 const revision = ref(0)
 const variant = ref<SkinModel>('CLASSIC')
 const layer = ref<SkinLayer>('base')
@@ -60,6 +63,7 @@ const outerVisible = ref(true)
 const hiddenParts = ref<Record<SkinLayer, SkinPart[]>>({ base: [], outer: [] })
 const lockedPart = ref<SkinPart | ''>('')
 const grid = ref(true)
+const atlasZoom = ref(10)
 const view = ref<'split' | 'model' | 'texture'>('split')
 const tool = ref<'brush' | 'fill' | 'erase' | 'sample' | 'rotate'>('brush')
 const color = ref('#a855f7')
@@ -68,6 +72,8 @@ const error = ref('')
 const loading = ref(true)
 const saving = ref(false)
 const saved = ref(false)
+const savedLocally = ref(false)
+const saveDialogOpen = ref(false)
 const templateIndex = ref('')
 const position = ref<Pixel>({ x: 8, y: 8 })
 const palette = [
@@ -114,6 +120,12 @@ function showAllParts() {
 	hiddenParts.value = { base: [], outer: [] }
 	outerVisible.value = true
 }
+function focusPart(part: SkinPart) {
+	lockedPart.value = lockedPart.value === part ? '' : part
+}
+function changeAtlasZoom(amount: number) {
+	atlasZoom.value = Math.max(4, Math.min(20, atlasZoom.value + amount))
+}
 const busy = computed(() => loading.value || saving.value)
 const canApply = computed(() => !!props.accountId && props.accountId === props.activeAccountId)
 
@@ -148,6 +160,7 @@ function refreshAtlas() {
 }
 function updated() {
 	saved.value = false
+	savedLocally.value = false
 	revision.value++
 	refreshAtlas()
 }
@@ -370,14 +383,18 @@ async function exportSkin() {
 		saving.value = false
 	}
 }
-async function saveSkin() {
+async function saveSkin(apply: boolean) {
 	if (busy.value || !canApply.value) return
+	saveDialogOpen.value = false
 	saving.value = true
 	error.value = ''
 	try {
-		await add_and_equip_custom_skin(await pngBytes(), variant.value, undefined, props.accountId)
+		const bytes = await pngBytes()
+		if (apply) await add_and_equip_custom_skin(bytes, variant.value, undefined, props.accountId)
+		else await add_custom_skin(bytes, variant.value, props.accountId)
 		baseline.value = snapshot()
 		saved.value = true
+		savedLocally.value = !apply
 		emit('saved')
 	} catch (err) {
 		error.value = skin_error_message(err, tr('save-error'))
@@ -389,9 +406,37 @@ function mayLeave() {
 	return !saving.value && (!dirty.value || window.confirm(tr('discard')))
 }
 function close() {
+	if (saveDialogOpen.value) {
+		saveDialogOpen.value = false
+		return
+	}
 	if (mayLeave()) emit('close')
 }
 function shortcuts(event: KeyboardEvent) {
+	if (event.key === 'Escape' && saveDialogOpen.value) {
+		saveDialogOpen.value = false
+		return
+	}
+	if (
+		!event.ctrlKey &&
+		!event.metaKey &&
+		!event.altKey &&
+		!event.isComposing &&
+		!event
+			.composedPath()
+			.some(
+				(target) =>
+					target instanceof HTMLElement &&
+					!!target.closest('input, textarea, select, [role="textbox"]'),
+			)
+	) {
+		const tools = { b: 'brush', f: 'fill', e: 'erase', i: 'sample', r: 'rotate' } as const
+		const selected = tools[event.key.toLowerCase() as keyof typeof tools]
+		if (selected && !busy.value) {
+			tool.value = selected
+			return
+		}
+	}
 	if (
 		event.defaultPrevented ||
 		event.isComposing ||
@@ -422,6 +467,11 @@ function focusWorkshop(event: PointerEvent) {
 	workshop.value?.focus({ preventScroll: true })
 }
 watch([mask, view], refreshAtlas, { flush: 'post' })
+watch(saveDialogOpen, async (open) => {
+	await nextTick()
+	if (open) saveChoiceFirst.value?.focus()
+	else saveTrigger.value?.focus()
+})
 watch(layer, (value) => {
 	if (value === 'outer') outerVisible.value = true
 })
@@ -452,7 +502,7 @@ onMounted(async () => {
 		@keydown="shortcuts"
 		@pointerdown.capture="focusWorkshop"
 	>
-		<header class="workshop-header">
+		<header class="workshop-header" :inert="saveDialogOpen">
 			<div class="workshop-title">
 				<button type="button" :disabled="saving" @click="close">← {{ tr('wardrobe') }}</button>
 				<div>
@@ -468,14 +518,23 @@ onMounted(async () => {
 				<button type="button" :disabled="busy" @click="exportSkin">
 					<DownloadIcon /> {{ tr('export') }}
 				</button>
-				<button v-if="canApply" type="button" class="primary" :disabled="busy" @click="saveSkin">
-					<SaveIcon /> {{ tr(saving ? 'saving' : 'apply') }}
+				<button
+					v-if="canApply"
+					ref="saveTrigger"
+					type="button"
+					class="primary"
+					:disabled="busy"
+					@click="saveDialogOpen = true"
+				>
+					<SaveIcon /> {{ tr(saving ? 'saving' : 'save') }}
 				</button>
 			</div>
 		</header>
 		<p v-if="error" class="studio-error" role="alert">{{ error }}</p>
-		<p v-else-if="saved" class="studio-success" role="status">{{ tr('saved') }}</p>
-		<div class="workshop-layout">
+		<p v-else-if="saved" class="studio-success" role="status">
+			{{ tr(savedLocally ? 'saved-local' : 'saved') }}
+		</p>
+		<div class="workshop-layout" :inert="saveDialogOpen">
 			<aside class="tool-panel">
 				<h2>{{ tr('tools') }}</h2>
 				<div class="tools">
@@ -484,6 +543,7 @@ onMounted(async () => {
 						:key="item"
 						type="button"
 						:aria-pressed="tool === item"
+						:title="`${tr(item)} · ${{ brush: 'B', fill: 'F', erase: 'E', sample: 'I', rotate: 'R' }[item]}`"
 						:disabled="busy"
 						@click="tool = item"
 					>
@@ -494,6 +554,7 @@ onMounted(async () => {
 							{ fill: '◩', erase: '▱', sample: '◉' }[item]
 						}}</span
 						>{{ tr(item) }}
+						<kbd>{{ { brush: 'B', fill: 'F', erase: 'E', sample: 'I', rotate: 'R' }[item] }}</kbd>
 					</button>
 				</div>
 				<label class="field"
@@ -551,12 +612,34 @@ onMounted(async () => {
 							{{ tr(mode) }}
 						</button>
 					</div>
-					<span>64 × 64 · PNG</span>
+					<div class="canvas-toolbar-end">
+						<div v-if="view !== 'model'" class="zoom-controls" :aria-label="tr('zoom')">
+							<button
+								type="button"
+								:aria-label="tr('zoom-out')"
+								:disabled="atlasZoom <= 4"
+								@click="changeAtlasZoom(-2)"
+							>
+								−
+							</button>
+							<span>{{ atlasZoom }}×</span>
+							<button
+								type="button"
+								:aria-label="tr('zoom-in')"
+								:disabled="atlasZoom >= 20"
+								@click="changeAtlasZoom(2)"
+							>
+								+
+							</button>
+						</div>
+						<span>64 × 64 · PNG</span>
+					</div>
 				</div>
 				<div class="canvas-panes" :class="{ split: view === 'split' }">
 					<div v-show="view !== 'texture'" class="model-pane">
 						<SkinPaintPreview
 							:texture="texture"
+							:active="view !== 'texture'"
 							:revision="revision"
 							:variant="variant"
 							:layer="layer"
@@ -572,7 +655,11 @@ onMounted(async () => {
 						<span class="pane-hint">{{ tr('rotate-hint') }}</span>
 					</div>
 					<div v-show="view !== 'model'" class="atlas-pane">
-						<div class="atlas-wrap" :class="{ grid }">
+						<div
+							class="atlas-wrap"
+							:class="{ grid }"
+							:style="{ width: `${SKIN_SIZE * atlasZoom}px` }"
+						>
 							<canvas
 								ref="atlas"
 								width="64"
@@ -624,38 +711,46 @@ onMounted(async () => {
 				<label class="toggle"><input v-model="grid" type="checkbox" /> {{ tr('grid') }}</label>
 				<section class="parts-panel">
 					<h2>{{ tr('body-parts') }}</h2>
-					<div class="body-diagrams">
-						<div
-							v-for="which in ['base', 'outer'] as const"
-							:key="which"
-							class="body-diagram-group"
-						>
-							<div class="body-diagram" :aria-label="tr(which)" role="group">
-								<button
-									v-for="part in SKIN_PARTS"
-									:key="part"
-									type="button"
-									:class="part"
-									:title="tr(part)"
-									:aria-label="`${tr(which)}: ${tr(part)}`"
-									:aria-pressed="
-										!hiddenParts[which].includes(part) && (which === 'base' || outerVisible)
-									"
-									:disabled="busy"
-									@click="togglePart(which, part)"
-								/>
-							</div>
-							<span>{{ tr(which) }}</span>
+					<div class="part-list" role="group" :aria-label="tr('body-parts')">
+						<div class="part-list-heading">
+							<span>{{ tr('focus-part') }}</span
+							><span>{{ tr('base') }}</span
+							><span>{{ tr('outer') }}</span>
+						</div>
+						<div v-for="part in SKIN_PARTS" :key="part" class="part-row">
+							<button
+								type="button"
+								class="part-name"
+								:aria-pressed="lockedPart === part"
+								:disabled="busy"
+								@click="focusPart(part)"
+							>
+								{{ tr(part) }}
+							</button>
+							<button
+								v-for="which in ['base', 'outer'] as const"
+								:key="which"
+								type="button"
+								class="part-visibility"
+								:aria-label="`${tr(which)} · ${tr(part)}`"
+								:aria-pressed="
+									!hiddenParts[which].includes(part) && (which === 'base' || outerVisible)
+								"
+								:disabled="busy"
+								@click="togglePart(which, part)"
+							>
+								{{
+									!hiddenParts[which].includes(part) && (which === 'base' || outerVisible)
+										? '●'
+										: '○'
+								}}
+							</button>
 						</div>
 					</div>
 					<p class="account-hint">{{ tr('parts-hint') }}</p>
-					<label class="field"
-						>{{ tr('lock-part') }}
-						<select v-model="lockedPart" :disabled="busy">
-							<option value="">{{ tr('all-parts') }}</option>
-							<option v-for="part in SKIN_PARTS" :key="part" :value="part">{{ tr(part) }}</option>
-						</select>
-					</label>
+					<button v-if="lockedPart" type="button" @click="lockedPart = ''">
+						{{ tr('all-parts') }}
+					</button>
 					<button type="button" :disabled="busy" @click="showAllParts">
 						{{ tr('show-all-parts') }}
 					</button>
@@ -701,6 +796,32 @@ onMounted(async () => {
 				</p>
 			</aside>
 		</div>
+		<div v-if="saveDialogOpen" class="save-backdrop" @click.self="saveDialogOpen = false">
+			<section
+				class="save-dialog"
+				role="dialog"
+				aria-modal="true"
+				:aria-label="tr('save-options-title')"
+			>
+				<h2>{{ tr('save-options-title') }}</h2>
+				<p>{{ tr('save-copy-hint') }}</p>
+				<button ref="saveChoiceFirst" type="button" @click="saveSkin(false)">
+					<SaveIcon /><span
+						><strong>{{ tr('save-to-wardrobe') }}</strong
+						><small>{{ tr('save-to-wardrobe-hint') }}</small></span
+					>
+				</button>
+				<button type="button" class="primary" @click="saveSkin(true)">
+					<SaveIcon /><span
+						><strong>{{ tr('apply') }}</strong
+						><small>{{ tr('save-and-apply-hint') }}</small></span
+					>
+				</button>
+				<button type="button" class="save-cancel" @click="saveDialogOpen = false">
+					{{ tr('cancel') }}
+				</button>
+			</section>
+		</div>
 	</main>
 </template>
 
@@ -710,13 +831,12 @@ onMounted(async () => {
 	display: grid;
 	gap: 1rem;
 	color: #f5effe;
+	position: relative;
 }
 .workshop-header,
 .tool-panel,
 .settings-panel,
 .workshop-canvas {
-	border: 1px solid #d8b4fe26;
-	border-radius: 0.95rem;
 	background: #101521;
 }
 .workshop-header {
@@ -726,7 +846,8 @@ onMounted(async () => {
 	gap: 1rem;
 	flex-wrap: wrap;
 	padding: 1rem 1.15rem;
-	background: linear-gradient(110deg, #24143d, #101521 68%);
+	border-bottom: 1px solid #d8b4fe26;
+	background: #101521;
 }
 .workshop-title,
 .workshop-actions,
@@ -789,8 +910,8 @@ button:disabled {
 }
 button[aria-pressed='true'],
 button.primary {
-	background: #532784;
-	border-color: #ae75e6;
+	background: #7535d5;
+	border-color: transparent;
 	color: #fff;
 }
 button:focus-visible,
@@ -817,6 +938,7 @@ button svg {
 	display: grid;
 	gap: 0.7rem;
 	min-width: 0;
+	border-top: 1px solid #d8b4fe26;
 }
 .tools {
 	display: grid;
@@ -826,6 +948,17 @@ button svg {
 	justify-content: flex-start;
 	min-height: 2.65rem;
 	font-size: 0.88rem;
+	background: transparent;
+	border-color: transparent;
+}
+.tools button[aria-pressed='true'] {
+	background: #7535d53d;
+	box-shadow: inset 3px 0 #b775f0;
+}
+.tools kbd {
+	margin-left: auto;
+	color: #aa9bbd;
+	font: 0.7rem monospace;
 }
 .tool-symbol {
 	width: 1rem;
@@ -873,6 +1006,7 @@ select {
 .workshop-canvas {
 	min-width: 0;
 	overflow: hidden;
+	border-top: 1px solid #d8b4fe26;
 }
 .canvas-toolbar,
 .canvas-footer {
@@ -891,9 +1025,25 @@ select {
 .canvas-toolbar button {
 	font-size: 0.78rem;
 }
+.canvas-toolbar-end,
+.zoom-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+.zoom-controls button {
+	min-width: 1.8rem;
+	min-height: 1.8rem;
+	padding: 0;
+}
+.zoom-controls span {
+	min-width: 2.4rem;
+	text-align: center;
+}
 .canvas-panes {
 	display: grid;
-	min-height: clamp(22rem, 47vh, 37rem);
+	height: clamp(22rem, 47vh, 37rem);
+	min-height: 0;
 }
 .canvas-panes.split {
 	grid-template-columns: 1fr 1fr;
@@ -901,6 +1051,8 @@ select {
 .model-pane {
 	position: relative;
 	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
 	background: radial-gradient(ellipse at 50% 44%, #302048, #0b101b 68%);
 }
 .pane-hint {
@@ -914,15 +1066,17 @@ select {
 	pointer-events: none;
 }
 .atlas-pane {
-	display: grid;
-	place-items: center;
+	display: flex;
+	align-items: safe center;
+	justify-content: safe center;
 	padding: 0.75rem;
 	min-width: 0;
 	background: #080c15;
+	overflow: auto;
 }
 .atlas-wrap {
-	width: min(100%, 26rem);
 	aspect-ratio: 1;
+	flex: 0 0 auto;
 	position: relative;
 	background: repeating-conic-gradient(#272034 0 25%, #161220 0 50%) 50% / 12.5% 12.5%;
 	box-shadow: 0 0 0 1px #c99cf94d;
@@ -981,51 +1135,51 @@ select {
 	display: grid;
 	gap: 0.65rem;
 }
-.body-diagrams {
+.part-list {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0.5rem;
+	gap: 0.15rem;
 }
-.body-diagram-group {
+.part-list-heading,
+.part-row {
 	display: grid;
-	justify-items: center;
-	gap: 0.45rem;
+	grid-template-columns: minmax(0, 1fr) 3.2rem 3.2rem;
+	align-items: center;
+	gap: 0.2rem;
+}
+.part-list-heading {
 	font-size: 0.72rem;
-	color: #d8cae5;
+	color: #a49ab3;
 }
-.body-diagram {
-	display: grid;
-	grid-template-columns: 1rem 1rem 1rem 1rem;
-	grid-template-rows: 1.8rem 2.55rem 2.55rem;
-	gap: 3px;
-	grid-template-areas: '. head head .' 'right-arm torso torso left-arm' '. right-leg left-leg .';
+.part-list-heading span:not(:first-child) {
+	text-align: center;
 }
-.body-diagram button {
-	min-height: 0;
-	padding: 0;
-	border-radius: 0.25rem;
+.part-row {
+	border-bottom: 1px solid #d8b4fe16;
 }
-.body-diagram button[aria-pressed='false'] {
-	border-style: dashed;
-	background: #131725;
+.part-row button {
+	min-height: 2rem;
+	border-color: transparent;
+	background: transparent;
 }
-.body-diagram .head {
-	grid-area: head;
+.part-name {
+	justify-content: flex-start;
+	font-size: 0.76rem;
 }
-.body-diagram .torso {
-	grid-area: torso;
+.part-name[aria-pressed='true'] {
+	color: #f5effe;
+	box-shadow: inset 2px 0 #b775f0;
 }
-.body-diagram .right-arm {
-	grid-area: right-arm;
+.part-visibility {
+	font-size: 1rem;
 }
-.body-diagram .left-arm {
-	grid-area: left-arm;
+.part-visibility[aria-pressed='true'] {
+	color: #b775f0;
 }
-.body-diagram .right-leg {
-	grid-area: right-leg;
+.part-visibility[aria-pressed='false'] {
+	color: #626473;
 }
-.body-diagram .left-leg {
-	grid-area: left-leg;
+.part-row button:hover:not(:disabled) {
+	background: #ffffff10;
 }
 .template-tiles {
 	display: grid;
@@ -1067,6 +1221,44 @@ select {
 	background: #3c1c33;
 	border-radius: 0.6rem;
 	padding: 0.65rem;
+}
+.save-backdrop {
+	position: fixed;
+	z-index: 100;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: #050711b8;
+}
+.save-dialog {
+	display: grid;
+	gap: 0.65rem;
+	width: min(26rem, calc(100vw - 2rem));
+	padding: 1.3rem;
+	border: 1px solid #d8b4fe36;
+	border-radius: 0.8rem;
+	background: #141a29;
+	box-shadow: 0 24px 60px #0009;
+}
+.save-dialog p,
+.save-dialog small {
+	color: #aa9bbd;
+	font-size: 0.76rem;
+}
+.save-dialog button:not(.save-cancel) {
+	justify-content: flex-start;
+	gap: 0.7rem;
+	padding: 0.75rem;
+	text-align: left;
+}
+.save-dialog button span {
+	display: grid;
+	gap: 0.2rem;
+}
+.save-dialog .save-cancel {
+	justify-self: end;
+	border-color: transparent;
+	background: transparent;
 }
 @media (max-width: 950px) {
 	.workshop-layout {

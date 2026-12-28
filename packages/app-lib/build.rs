@@ -4,6 +4,16 @@ use std::process::{Command, exit};
 use std::{env, fs};
 
 fn main() {
+    #[cfg(target_os = "macos")]
+    {
+        println!("cargo::rerun-if-changed=src/util/network.m");
+        println!("cargo::rustc-link-lib=framework=Network");
+        cc::Build::new()
+            .file("src/util/network.m")
+            .flag("-fobjc-arc")
+            .compile("blockera_network");
+    }
+
     println!("cargo::rerun-if-changed=migrations");
     println!("cargo::rerun-if-changed=.env");
     println!("cargo::rerun-if-changed=java/gradle");

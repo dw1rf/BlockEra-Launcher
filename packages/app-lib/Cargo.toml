@@ -1,7 +1,6 @@
 [package]
 name = "theseus"
-# The actual version is set by the theseus-build workflow on tagging
-version = "1.0.0-local"
+version = "1.0.1"
 edition.workspace = true
 
 [dependencies]
@@ -112,8 +111,8 @@ zip = { workspace = true }
 dotenvy = { workspace = true }
 dunce = { workspace = true }
 
-[target.'cfg(target_os = "macos")'.dependencies]
-cidre = { workspace = true, features = ["blocks", "nw"] }
+[target.'cfg(target_os = "macos")'.build-dependencies]
+cc = "1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

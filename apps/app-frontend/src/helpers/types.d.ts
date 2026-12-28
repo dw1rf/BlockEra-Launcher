@@ -88,9 +88,11 @@ type Hooks = {
 
 type Manifest = {
 	gameVersions: ManifestGameVersion[]
+	versionGroups?: { id: string; loaders: ManifestLoaderVersion[] }[]
 }
 
 type ManifestGameVersion = {
+	versionGroup?: string
 	id: string
 	stable: boolean
 	loaders: ManifestLoaderVersion[]

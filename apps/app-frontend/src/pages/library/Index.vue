@@ -66,7 +66,7 @@ onUnmounted(() => {
 			</div>
 			<Button color="primary" :disabled="offline" @click="$refs.installationModal.show()">
 				<PlusIcon />
-				{{ $t('blockera.ui.95f5e3fa9d62') }}
+				Создать
 			</Button>
 		</section>
 
@@ -90,7 +90,7 @@ onUnmounted(() => {
 				<h3>Сборок пока нет</h3>
 				<p>Создайте первую сборку или установите готовую из каталога.</p>
 				<Button color="primary" :disabled="offline" @click="$refs.installationModal.show()">
-					<PlusIcon /> {{ $t('blockera.ui.448e244903a8') }}
+					<PlusIcon /> Создать
 				</Button>
 			</div>
 		</section>
@@ -117,8 +117,7 @@ onUnmounted(() => {
 	min-height: 11rem;
 	padding: 1.65rem 1.8rem;
 	overflow: hidden;
-	border: 1px solid rgba(168, 85, 247, 0.28);
-	border-radius: 1.15rem;
+	border-radius: 0.8rem;
 	background:
 		linear-gradient(
 			90deg,
@@ -127,7 +126,7 @@ onUnmounted(() => {
 			rgba(8, 10, 17, 0.36) 100%
 		),
 		var(--library-hero) center 57% / cover;
-	box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+	box-shadow: none;
 }
 
 .eyebrow {
@@ -163,11 +162,8 @@ onUnmounted(() => {
 	align-items: center;
 	min-width: 4.7rem;
 	padding: 0.75rem 0.9rem;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 0.85rem;
-	background: var(--blockera-glass-surface);
-	box-shadow: inset 0 1px var(--blockera-glass-highlight);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
+	border-left: 1px solid rgba(255, 255, 255, 0.2);
+	background: transparent;
 }
 
 .library-stats strong {
@@ -185,23 +181,32 @@ onUnmounted(() => {
 	gap: 1rem;
 	margin-top: 1rem;
 	padding: 1.1rem;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 1.15rem;
-	background: var(--blockera-glass-panel);
-	box-shadow:
-		inset 0 1px var(--blockera-glass-highlight),
-		0 20px 48px rgba(0, 0, 0, 0.18);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
+	border-top: 1px solid rgba(255, 255, 255, 0.13);
+	background: rgba(12, 17, 27, 0.42);
 }
 
 .library-tabs {
 	align-self: flex-start;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	backdrop-filter: none;
+}
+
+:deep(.library-tabs .blockera-nav-tab) {
+	border-radius: 0;
+}
+
+:deep(.library-tabs .blockera-nav-tab.active) {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: inset 0 -2px 0 #a855f7;
 }
 
 :deep(.library-workspace > .flex.gap-2) {
 	padding: 0.25rem;
-	border-radius: 0.9rem;
-	background: rgba(4, 7, 13, 0.48);
+	background: transparent;
 }
 
 :deep(.library-workspace .iconified-input input),
@@ -219,9 +224,9 @@ onUnmounted(() => {
 
 :deep(.library-workspace .instances > div > div) {
 	min-height: 10rem;
-	border: 1px solid rgba(255, 255, 255, 0.07);
-	background: linear-gradient(135deg, rgba(27, 33, 47, 0.76), rgba(14, 19, 30, 0.76)) !important;
-	box-shadow: inset 0 1px rgba(255, 255, 255, 0.045);
+	border: 1px solid transparent;
+	background: rgba(22, 29, 43, 0.76) !important;
+	box-shadow: none;
 }
 
 :deep(.library-workspace .instances > div > div:hover) {

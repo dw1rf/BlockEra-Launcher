@@ -564,12 +564,11 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	gap: 2rem;
 	min-height: 8rem;
 	padding: 1.5rem 1.7rem;
-	border: 1px solid rgba(168, 85, 247, 0.27);
-	border-radius: 1.15rem;
+	border-radius: 0.8rem;
 	background:
 		linear-gradient(110deg, rgba(19, 11, 35, 0.96), rgba(9, 13, 23, 0.91)),
 		radial-gradient(circle at 80% 30%, rgba(147, 51, 234, 0.2), transparent 24rem);
-	box-shadow: 0 22px 58px rgba(0, 0, 0, 0.24);
+	box-shadow: none;
 }
 
 .studio-eyebrow,
@@ -601,10 +600,10 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	gap: 0.55rem;
 	min-height: 3rem;
 	padding: 0 1.2rem;
-	border: 1px solid rgba(216, 180, 254, 0.4);
+	border: 1px solid transparent;
 	border-radius: 0.72rem;
-	background: linear-gradient(135deg, #8b3dff, #5b21b6);
-	box-shadow: 0 14px 30px rgba(91, 33, 182, 0.25);
+	background: #7535d5;
+	box-shadow: none;
 	color: white;
 	font: inherit;
 	font-weight: 700;
@@ -620,7 +619,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	gap: 0.55rem;
 }
 .import-action {
-	background: #1e1930;
+	background: rgba(255, 255, 255, 0.07);
 	box-shadow: none;
 }
 
@@ -638,8 +637,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	gap: 0.8rem;
 	margin-top: 1rem;
 	padding: 0.9rem 1rem;
-	border: 1px solid rgba(192, 132, 252, 0.24);
-	border-radius: 0.85rem;
+	border-left: 3px solid #a855f7;
 	background: rgba(91, 33, 182, 0.14);
 	color: #e9d5ff;
 }
@@ -667,9 +665,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 
 .preview-panel,
 .skins-container {
-	border: 1px solid rgba(255, 255, 255, 0.09);
-	border-radius: 1.05rem;
-	box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	box-shadow: none;
 }
 
 .preview-panel {
@@ -705,10 +702,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
-	padding: 0.42rem 0.65rem;
-	border: 1px solid rgba(192, 132, 252, 0.24);
-	border-radius: 99px;
-	background: rgba(91, 33, 182, 0.24);
+	padding: 0.42rem 0;
 	color: #d8b4fe;
 	font-size: 0.68rem;
 	font-weight: 700;
@@ -724,8 +718,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 }
 
 .preview-container :deep(button) {
-	border-color: rgba(216, 180, 254, 0.25);
-	background: rgba(49, 24, 82, 0.78);
+	border-color: transparent;
+	background: rgba(49, 24, 82, 0.5);
 	color: #e9d5ff;
 }
 
@@ -740,9 +734,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	flex-direction: column;
 	gap: 0.2rem;
 	padding: 0.65rem 0.75rem;
-	border: 1px solid rgba(255, 255, 255, 0.07);
-	border-radius: 0.65rem;
-	background: rgba(4, 8, 15, 0.48);
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	background: transparent;
 }
 
 .preview-footer span {
@@ -755,8 +748,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 
 .skins-container {
 	padding: 1.2rem;
-	background: var(--blockera-glass-panel);
-	backdrop-filter: blur(var(--blockera-glass-blur)) saturate(125%);
+	background: rgba(12, 17, 27, 0.42);
 }
 
 .library-heading > span {
@@ -807,13 +799,12 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	align-items: center;
 	justify-content: center;
 	padding: 2rem;
-	border: 1px solid rgba(168, 85, 247, 0.24);
-	border-radius: 1.05rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
 	background: rgba(12, 17, 27, 0.88);
 }
 
 .signin-panel > div {
-	border: 1px solid rgba(192, 132, 252, 0.2);
+	border: 1px solid transparent;
 	background: rgba(13, 18, 29, 0.95);
 }
 

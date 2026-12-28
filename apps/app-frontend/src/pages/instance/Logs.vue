@@ -592,7 +592,7 @@ onUnmounted(() => {
 		padding: 0 13px;
 		color: #f3f0f7;
 		background: rgba(8, 12, 20, 0.74);
-		border: 1px solid rgba(255, 255, 255, 0.085);
+		border: 1px solid transparent;
 		border-radius: 11px;
 		outline: none;
 	}
@@ -620,8 +620,7 @@ onUnmounted(() => {
 	font-family: var(--mono-font);
 	background: rgba(5, 8, 15, 0.8);
 	color: var(--color-contrast);
-	border: 1px solid rgba(155, 85, 224, 0.18);
-	border-radius: 13px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
 	padding-top: 1.5rem;
 	overflow-x: auto; /* Enables horizontal scrolling */
 	overflow-y: hidden; /* Disables vertical scrolling on this wrapper */

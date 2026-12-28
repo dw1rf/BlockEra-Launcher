@@ -167,10 +167,8 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 	align-items: center;
 	gap: 0.75rem;
 	padding: 1rem;
-	border: 1px solid var(--blockera-border, rgba(255, 255, 255, 0.08));
-	border-radius: var(--blockera-radius-lg, 0.9rem);
-	background: var(--blockera-glass-row, rgba(255, 255, 255, 0.035));
-	box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+	border-bottom: 1px solid var(--blockera-border, rgba(255, 255, 255, 0.08));
+	background: rgba(20, 24, 36, 0.45);
 }
 .overview-grid svg {
 	width: 1.25rem;
@@ -193,9 +191,7 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 1.15rem;
-	border-radius: var(--blockera-radius-lg, 0.9rem);
-	border: 1px solid rgba(231, 220, 255, 0.085);
-	background: var(--blockera-glass-raised, rgba(27, 33, 47, 0.68));
+	background: rgba(28, 31, 46, 0.48);
 }
 .overview-status span {
 	color: var(--blockera-accent, #c084fc);
@@ -220,9 +216,9 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 	gap: 0.4rem;
 	padding: 0.55rem 0.8rem;
 	color: var(--color-base);
-	border: 1px solid var(--blockera-border, rgba(255, 255, 255, 0.1));
+	border: 1px solid transparent;
 	border-radius: 0.65rem;
-	background: var(--color-button-bg);
+	background: rgba(255, 255, 255, 0.06);
 	cursor: pointer;
 }
 .overview-actions .primary {
@@ -232,10 +228,10 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 }
 .overview-diagnostics {
 	justify-content: flex-start;
-	border: 1px solid var(--blockera-warning, #e9b949);
+	border-left: 3px solid var(--blockera-warning, #e9b949);
 }
 .overview-diagnostics.healthy {
-	border-color: var(--blockera-success, #62d49b);
+	border-left-color: var(--blockera-success, #62d49b);
 }
 .overview-diagnostics > svg {
 	width: 1.5rem;

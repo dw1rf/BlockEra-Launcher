@@ -15,3 +15,9 @@ export async function get_game_versions() {
 export async function get_loader_versions(loader) {
 	return await invoke('plugin:metadata|metadata_get_loader_versions', { loader })
 }
+
+export function getQuiltLoaders(manifest, gameVersion) {
+	const game = manifest.gameVersions.find((item) => item.id === gameVersion)
+	if (!game?.versionGroup) return manifest.gameVersions[0]?.loaders ?? []
+	return manifest.versionGroups?.find((group) => group.id === game.versionGroup)?.loaders ?? []
+}

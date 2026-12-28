@@ -1120,14 +1120,19 @@ impl CachedEntry {
                 let fetch_urls = keys
                     .iter()
                     .map(|x| {
-                        (
-                            x.key().to_string(),
-                            format!(
-                                "{}{}/v0/manifest.json",
-                                env!("MODRINTH_LAUNCHER_META_URL"),
-                                x.key()
-                            ),
-                        )
+                        use daedalus::modded::*;
+                        let loader = x.key().to_string();
+                        let version = match loader.as_str() {
+                            "quilt" => CURRENT_QUILT_FORMAT_VERSION,
+                            "neo" => CURRENT_NEOFORGE_FORMAT_VERSION,
+                            "forge" => CURRENT_FORGE_FORMAT_VERSION,
+                            _ => CURRENT_FABRIC_FORMAT_VERSION,
+                        };
+                        let url = format!(
+                            "{}{loader}/v{version}/manifest.json",
+                            env!("MODRINTH_LAUNCHER_META_URL")
+                        );
+                        (loader, url)
                     })
                     .collect::<Vec<_>>();
 

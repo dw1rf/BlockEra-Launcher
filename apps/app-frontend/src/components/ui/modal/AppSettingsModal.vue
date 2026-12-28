@@ -398,12 +398,10 @@ code {
 }
 
 :deep(.settings-cinematic .modal-body) {
-	border: 1px solid rgba(168, 85, 247, 0.24);
+	border: 1px solid rgba(255, 255, 255, 0.11);
 	background:
-		radial-gradient(circle at 14% 0%, rgba(126, 34, 206, 0.16), transparent 23rem),
-		var(--blockera-glass-surface-overlay) !important;
-	box-shadow: 0 32px 100px rgba(0, 0, 0, 0.55) !important;
-	backdrop-filter: blur(var(--blockera-glass-blur-strong)) saturate(125%);
+		radial-gradient(circle at 14% 0%, rgba(126, 34, 206, 0.08), transparent 23rem), #101521 !important;
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48) !important;
 }
 
 :deep(.settings-cinematic .modal-body > div:first-child) {
@@ -464,8 +462,9 @@ code {
 		> div:first-child
 		button.bg-button-bgSelected
 ) {
-	border-color: rgba(168, 85, 247, 0.34);
-	background: rgba(126, 34, 206, 0.18) !important;
+	border-color: transparent;
+	background: rgba(126, 34, 206, 0.1) !important;
+	box-shadow: inset 3px 0 0 #a855f7;
 	color: #e9d5ff !important;
 }
 
@@ -514,11 +513,9 @@ code {
 }
 
 :deep(.settings-section) {
-	padding: 1rem;
-	border: 1px solid rgba(255, 255, 255, 0.075);
-	border-radius: 0.9rem;
-	background: linear-gradient(135deg, rgba(27, 33, 47, 0.72), rgba(14, 19, 30, 0.72));
-	box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+	padding: 1rem 0.5rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	background: transparent;
 }
 
 :deep(.settings-section-heading) {
@@ -548,9 +545,8 @@ code {
 :deep(.settings-section-heading > strong) {
 	min-width: 4rem;
 	padding: 0.45rem 0.7rem;
-	border-radius: 0.6rem;
 	color: #d8b4fe;
-	background: rgba(126, 34, 206, 0.16);
+	background: transparent;
 	text-align: center;
 }
 

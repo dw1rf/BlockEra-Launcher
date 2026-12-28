@@ -703,8 +703,7 @@ const messages = defineMessages({
 .backup-list-skeleton span {
 	display: block;
 	height: 82px;
-	border: 1px solid rgba(255, 255, 255, 0.06);
-	border-radius: 12px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 	background: rgba(255, 255, 255, 0.045);
 }
 
@@ -719,8 +718,7 @@ const messages = defineMessages({
 	gap: 1rem;
 	margin-bottom: 1rem;
 	padding: 0.85rem;
-	border: 1px solid var(--blockera-danger);
-	border-radius: var(--blockera-radius-lg);
+	border-left: 3px solid var(--blockera-danger);
 	background: color-mix(in srgb, var(--blockera-danger) 9%, transparent);
 }
 .world-launch-error > div {
@@ -743,8 +741,7 @@ const messages = defineMessages({
 	:deep(.world-item),
 	:deep(.card) {
 		background: rgba(255, 255, 255, 0.03);
-		border-color: rgba(255, 255, 255, 0.07);
-		border-radius: 13px;
+		border-color: transparent;
 		box-shadow: none;
 	}
 	:deep(button) {
@@ -755,8 +752,7 @@ const messages = defineMessages({
 .backup-library {
 	margin-top: 1.25rem;
 	padding: 1rem;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 14px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
 	background: rgba(255, 255, 255, 0.025);
 }
 .backup-library-heading,
@@ -786,9 +782,8 @@ const messages = defineMessages({
 }
 .backup-row {
 	padding: 0.75rem;
-	border: 1px solid rgba(255, 255, 255, 0.07);
-	border-radius: 10px;
-	background: rgba(7, 10, 17, 0.45);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background: transparent;
 }
 .backup-row > div:first-child {
 	display: grid;
@@ -805,7 +800,7 @@ const messages = defineMessages({
 }
 .backup-actions button {
 	padding: 0.45rem 0.7rem;
-	border: 1px solid rgba(255, 255, 255, 0.1);
+	border: 1px solid transparent;
 	background: rgba(255, 255, 255, 0.05);
 	color: inherit;
 }
@@ -832,8 +827,7 @@ const messages = defineMessages({
 		place-items: center;
 		color: #c587ff;
 		background: rgba(150, 70, 235, 0.14);
-		border: 1px solid rgba(184, 105, 255, 0.3);
-		border-radius: 19px;
+		border-radius: 10px;
 	}
 	.worlds-empty-icon svg {
 		width: 28px;

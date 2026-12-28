@@ -741,19 +741,18 @@ input[aria-invalid='true'] {
 	align-items: center;
 	gap: 10px;
 	color: #f8f6ff;
-	background: rgba(15, 18, 28, 0.82);
-	border: 1px solid rgba(180, 120, 255, 0.18);
-	border-radius: 15px;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 9px;
 	cursor: pointer;
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+	box-shadow: none;
 	transition:
 		border-color 180ms ease,
 		background 180ms ease,
 		transform 180ms ease;
 
 	&:hover {
-		background: rgba(28, 23, 43, 0.96);
-		border-color: rgba(174, 87, 255, 0.52);
+		background: rgba(255, 255, 255, 0.05);
 	}
 
 	&:active {

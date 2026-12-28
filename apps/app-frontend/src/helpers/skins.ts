@@ -133,6 +133,18 @@ export async function add_and_equip_custom_skin(
 	})
 }
 
+export async function add_custom_skin(
+	textureBlob: Uint8Array,
+	variant: SkinModel,
+	expectedAccount?: string,
+): Promise<void> {
+	await invoke('plugin:minecraft-skins|add_custom_skin', {
+		textureBlob: Array.from(textureBlob),
+		variant,
+		expectedAccount,
+	})
+}
+
 export async function set_default_cape(cape?: Cape): Promise<void> {
 	await invoke('plugin:minecraft-skins|set_default_cape', {
 		cape,

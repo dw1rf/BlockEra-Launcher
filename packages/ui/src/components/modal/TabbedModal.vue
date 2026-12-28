@@ -186,9 +186,9 @@ defineExpose({ selectedTab, setTab })
 
 .tabbed-modal-tab.active {
 	color: #ecd8ff;
-	border-color: var(--blockera-glass-border-active, rgba(192, 132, 252, 0.44));
-	background: var(--blockera-glass-accent, rgba(126, 44, 220, 0.28));
-	box-shadow: inset 0 1px rgba(255, 255, 255, 0.09);
+	border-color: transparent;
+	background: rgba(126, 44, 220, 0.1);
+	box-shadow: inset 3px 0 #a855f7;
 }
 
 .tabbed-modal-content {
