@@ -54,20 +54,18 @@ def main():
         signature = one(directory, f"*{extension}.sig")
         if signature.name != bundle.name + ".sig":
             raise ValueError(f"Signature name mismatch for {bundle}")
+        # GitHub replaces spaces with dots in uploaded asset names.
+        # Use the final names for both SHA256SUMS and the updater URLs.
+        name = bundle.name.replace(" ", ".")
         if platform.startswith("darwin-"):
-            dmg = one(directory, "*.dmg")
             prefix = f"BlockEra.Launcher_{version}_{platform}"
             name = prefix + extension
-            files[prefix + ".dmg"] = dmg
-            files[name] = bundle
-            files[name + ".sig"] = signature
-        else:
-            name = bundle.name
-            files[name] = bundle
-            files[signature.name] = signature
-            if platform == "linux-x86_64":
-                deb = one(directory, "*.deb")
-                files[deb.name] = deb
+            files[prefix + ".dmg"] = one(directory, "*.dmg")
+        elif platform == "linux-x86_64":
+            deb = one(directory, "*.deb")
+            files[deb.name.replace(" ", ".")] = deb
+        files[name] = bundle
+        files[name + ".sig"] = signature
         entry = {"url": f"{base}/{name}", "signature": signature.read_text().strip()}
         if not entry["signature"]:
             raise ValueError(f"Missing signature for {bundle}")
