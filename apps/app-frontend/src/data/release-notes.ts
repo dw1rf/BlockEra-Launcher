@@ -8,6 +8,17 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
 	{
+		version: '1.0.1',
+		date: '29 декабря 2026',
+		highlights: ['Сборки для Windows, macOS и Linux доступны в GitHub Releases.'],
+		fixes: [
+			'Сохранение в гардероб сохраняет текущий скин офлайн-аккаунта, включая стандартный.',
+			'После применения скина онлайн гардероб показывает одну активную копию.',
+			'Исправлены загрузка Java на macOS и подбор версий Quilt.',
+		],
+		improvements: ['Добавлены контрольные суммы SHA-256 для проверки файлов релиза.'],
+	},
+	{
 		version: '1.0.0',
 		date: '26 декабря 2026',
 		highlights: [

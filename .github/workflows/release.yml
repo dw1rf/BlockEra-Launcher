@@ -200,13 +200,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          # Cross-compile on Intel hosts when Apple Silicon runners are scarce.
+          - runner: macos-15-intel
+            target: aarch64-apple-darwin
+            arch: arm64
             platform: darwin-aarch64
             bundles: app,dmg
           - runner: macos-15-intel
+            target: x86_64-apple-darwin
+            arch: x86_64
             platform: darwin-x86_64
             bundles: app,dmg
           - runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
             platform: linux-x86_64
             bundles: deb,appimage
     steps:
@@ -218,6 +224,8 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev \
             librsvg2-dev patchelf libfuse2 libssl-dev libxdo-dev
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: '. -> target'
@@ -244,28 +252,29 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
           BUNDLES: ${{ matrix.bundles }}
-        run: pnpm --filter @modrinth/app tauri build --bundles "$BUNDLES" --features updater
+          TARGET: ${{ matrix.target }}
+        run: pnpm --filter @modrinth/app tauri build --target "$TARGET" --bundles "$BUNDLES" --features updater
       - name: Check macOS app and disk image
         if: runner.os == 'macOS'
         run: |
-          app="target/release/bundle/macos/BlockEra Launcher.app"
-          file "$app/Contents/MacOS/BlockEra Launcher" | grep -F "$(uname -m)"
-          hdiutil verify target/release/bundle/dmg/*.dmg
+          app="target/${{ matrix.target }}/release/bundle/macos/BlockEra Launcher.app"
+          file "$app/Contents/MacOS/BlockEra Launcher" | grep -F "${{ matrix.arch }}"
+          hdiutil verify target/${{ matrix.target }}/release/bundle/dmg/*.dmg
       - name: Check Linux packages
         if: runner.os == 'Linux'
         run: |
-          dpkg-deb --info target/release/bundle/deb/*.deb
-          test -x "$(find target/release/bundle/appimage -name '*.AppImage' -print -quit)"
+          dpkg-deb --info target/${{ matrix.target }}/release/bundle/deb/*.deb
+          test -x "$(find target/${{ matrix.target }}/release/bundle/appimage -name '*.AppImage' -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
           name: blockera-${{ matrix.platform }}-${{ github.sha }}
           path: |
-            target/release/bundle/dmg/*.dmg
-            target/release/bundle/macos/*.app.tar.gz
-            target/release/bundle/macos/*.app.tar.gz.sig
-            target/release/bundle/appimage/*.AppImage
-            target/release/bundle/appimage/*.AppImage.sig
-            target/release/bundle/deb/*.deb
+            target/${{ matrix.target }}/release/bundle/dmg/*.dmg
+            target/${{ matrix.target }}/release/bundle/macos/*.app.tar.gz
+            target/${{ matrix.target }}/release/bundle/macos/*.app.tar.gz.sig
+            target/${{ matrix.target }}/release/bundle/appimage/*.AppImage
+            target/${{ matrix.target }}/release/bundle/appimage/*.AppImage.sig
+            target/${{ matrix.target }}/release/bundle/deb/*.deb
           if-no-files-found: error
           retention-days: 14
 
@@ -289,12 +298,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.frontend-validation.outputs.version }}
           RELEASE_NOTES: |
-            BlockEra Launcher 1.0.0 — обновлённый интерфейс и редактор скинов.
+            BlockEra Launcher 1.0.1 — исправления гардероба и сборки для трёх платформ.
 
-            - Переработаны главная страница, библиотека, каталог и настройки сборок.
-            - Редактор скинов поддерживает работу с моделью и развёрткой, выбор действия при сохранении и сохранение копии.
-            - Исправлены выбор версии Minecraft, переход в настройки сборки и отображение элементов управления.
-            - Создание сборки доступно на главной странице; фильтры и теги каталога получили читаемые интервалы.
+            - Сохранение копии в гардероб сохраняет выбранный скин офлайн-аккаунта, включая стандартный.
+            - После применения сохранённого скина онлайн гардероб показывает одну активную копию.
+            - Исправлены подбор версий Quilt, установка Java и оформление окна на macOS.
+
             Windows x64 — setup.exe. macOS — DMG для Apple Silicon или Intel. Linux x64 — AppImage или DEB.
             Контрольные суммы SHA-256 всех файлов приведены в SHA256SUMS.
         run: python3 scripts/publish-release.py

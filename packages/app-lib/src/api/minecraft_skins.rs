@@ -382,22 +382,12 @@ pub async fn add_and_equip_custom_skin(
         return Ok(());
     }
 
-    // We have to equip the skin first, as it's the Mojang API backend who knows
-    // how to compute the texture key we require, which we can then read from the
-    // updated player profile
-    mojang_api::MinecraftSkinOperation::equip(
+    let profile = mojang_api::MinecraftSkinOperation::equip(
         &selected_credentials,
         stream::iter([Ok::<_, String>(Bytes::clone(&texture_blob))]),
         variant,
     )
     .await?;
-
-    let profile =
-        selected_credentials.online_profile().await.ok_or_else(|| {
-            ErrorKind::OnlineMinecraftProfileUnavailable {
-                user_name: selected_credentials.offline_profile.name.clone(),
-            }
-        })?;
 
     sync_cape(&state, &selected_credentials, &profile, cape_override).await?;
 
@@ -438,21 +428,24 @@ pub async fn add_custom_skin(
         .into());
     }
 
-    let user_id =
-        if credentials.account_type == AccountType::Pirate.as_lowercase_str() {
-            credentials.offline_profile.id
-        } else {
-            credentials
-                .online_profile()
-                .await
-                .ok_or_else(|| ErrorKind::OnlineMinecraftProfileUnavailable {
-                    user_name: credentials.offline_profile.name.clone(),
-                })?
-                .id
-        };
     let texture_key = format!("{:x}", Sha256::digest(&texture_blob));
+    if credentials.account_type == AccountType::Pirate.as_lowercase_str() {
+        return CustomMinecraftSkin::save_offline_copy(
+            credentials.offline_profile.id,
+            &texture_key,
+            &texture_blob,
+            variant,
+            &state.pool,
+        )
+        .await;
+    }
+    let profile = credentials.online_profile().await.ok_or_else(|| {
+        ErrorKind::OnlineMinecraftProfileUnavailable {
+            user_name: credentials.offline_profile.name.clone(),
+        }
+    })?;
     CustomMinecraftSkin::add(
-        user_id,
+        profile.id,
         &texture_key,
         &texture_blob,
         variant,
@@ -574,19 +567,26 @@ pub async fn equip_skin(skin: Skin) -> crate::Result<()> {
         return Ok(());
     }
 
-    let profile =
-        selected_credentials.online_profile().await.ok_or_else(|| {
-            ErrorKind::OnlineMinecraftProfileUnavailable {
-                user_name: selected_credentials.offline_profile.name.clone(),
-            }
-        })?;
-
-    mojang_api::MinecraftSkinOperation::equip(
+    let profile = mojang_api::MinecraftSkinOperation::equip(
         &selected_credentials,
         png_util::url_to_data_stream(&skin.texture).await?,
         skin.variant,
     )
     .await?;
+
+    if matches!(skin.source, SkinSource::Custom) {
+        CustomMinecraftSkin {
+            texture_key: skin.texture_key.to_string(),
+            variant: skin.variant,
+            cape_id: skin.cape_id,
+        }
+        .reconcile_texture_key(
+            profile.id,
+            &profile.current_skin()?.texture_key(),
+            &state.pool,
+        )
+        .await?;
+    }
 
     sync_cape(&state, &selected_credentials, &profile, skin.cape_id).await?;
 

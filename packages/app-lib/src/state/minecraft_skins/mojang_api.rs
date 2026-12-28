@@ -64,7 +64,7 @@ impl MinecraftSkinOperation {
         credentials: &Credentials,
         texture: TextureStream,
         variant: MinecraftSkinVariant,
-    ) -> crate::Result<()>
+    ) -> crate::Result<Arc<MinecraftProfile>>
     where
         TextureStream: TryStream + Send + 'static,
         TextureStream::Error: Into<Box<dyn Error + Send + Sync>>,
@@ -103,9 +103,14 @@ impl MinecraftSkinOperation {
                 .await
                 .and_then(|response| response.error_for_status())?,
         )
-        .await;
-
-        Ok(())
+        .await
+        .filter(|profile| profile.id == credentials.offline_profile.id)
+        .ok_or_else(|| {
+            ErrorKind::OnlineMinecraftProfileUnavailable {
+                user_name: credentials.offline_profile.name.clone(),
+            }
+            .into()
+        })
     }
 
     pub async fn unequip_any(credentials: &Credentials) -> crate::Result<()> {
@@ -124,19 +129,23 @@ impl MinecraftSkinOperation {
     }
 }
 
-async fn update_profile_cache_from_response(response: reqwest::Response) {
+async fn update_profile_cache_from_response(
+    response: reqwest::Response,
+) -> Option<Arc<MinecraftProfile>> {
     let Some(mut profile) = response.json::<MinecraftProfile>().await.ok()
     else {
         tracing::warn!(
             "Failed to parse player profile from skin or cape operation response, not updating profile cache"
         );
-        return;
+        return None;
     };
 
     profile.fetch_time = Some(Instant::now());
 
+    let profile = Arc::new(profile);
     PROFILE_CACHE
         .lock()
         .await
-        .insert(profile.id, ProfileCacheEntry::Hit(Arc::new(profile)));
+        .insert(profile.id, ProfileCacheEntry::Hit(Arc::clone(&profile)));
+    Some(profile)
 }
