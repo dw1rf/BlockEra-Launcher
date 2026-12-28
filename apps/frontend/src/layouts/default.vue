@@ -48,7 +48,7 @@
 			"
 		/>
 		<PreviewBanner v-if="config.public.buildEnv === 'production' && config.public.preview" />
-		<StagingBanner v-if="config.public.apiBaseUrl.startsWith('https://staging-api.modrinth.com')" />
+		<StagingBanner v-if="apiEnvironment(config.public.apiBaseUrl) === 'staging'" />
 		<GeneratedStateErrorsBanner
 			:errors="generatedStateErrors"
 			:api-url="config.public.apiBaseUrl"
@@ -737,6 +737,7 @@ import ProjectCreateModal from '~/components/ui/create/ProjectCreateModal.vue'
 import ModrinthFooter from '~/components/ui/ModrinthFooter.vue'
 import TeleportOverflowMenu from '~/components/ui/servers/TeleportOverflowMenu.vue'
 import { errors as generatedStateErrors } from '~/generated/state.json'
+import { apiEnvironment } from '~/helpers/api-environment'
 import { getProjectTypeMessage } from '~/utils/i18n-project-type.ts'
 
 const country = useUserCountry()

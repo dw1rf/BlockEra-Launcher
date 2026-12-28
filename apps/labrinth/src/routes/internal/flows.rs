@@ -76,6 +76,34 @@ pub struct TempUser {
     pub country: Option<String>,
 }
 
+// Avatar URLs come from external identity providers. Only request their
+// known HTTPS image origins and never follow a redirect to a new destination.
+fn avatar_url(provider: AuthProvider, value: &str) -> Option<url::Url> {
+    let url = url::Url::parse(value).ok()?;
+    if url.scheme() != "https"
+        || url.port_or_known_default() != Some(443)
+        || !url.username().is_empty()
+        || url.password().is_some()
+    {
+        return None;
+    }
+    let host = url.host_str()?;
+    let allowed = match provider {
+        AuthProvider::GitHub => host == "avatars.githubusercontent.com",
+        AuthProvider::Discord => host == "cdn.discordapp.com",
+        AuthProvider::GitLab => matches!(host, "gitlab.com" | "secure.gravatar.com" | "www.gravatar.com"),
+        AuthProvider::Google => host.ends_with(".googleusercontent.com"),
+        AuthProvider::Steam => matches!(
+            host,
+            "avatars.steamstatic.com" | "avatars.akamai.steamstatic.com"
+                | "avatars.cloudflare.steamstatic.com" | "cdn.akamai.steamstatic.com"
+        ),
+        AuthProvider::PayPal => matches!(host, "www.paypalobjects.com" | "paypalobjects.com"),
+        _ => false,
+    };
+    allowed.then_some(url)
+}
+
 impl TempUser {
     async fn create_account(
         self,
@@ -124,10 +152,16 @@ impl TempUser {
             }
         }
 
-        let (avatar_url, raw_avatar_url) = if let Some(avatar_url) =
-            self.avatar_url
-        {
-            let res = reqwest::get(&avatar_url).await?;
+        let avatar = self.avatar_url.as_deref().and_then(|value| avatar_url(provider, value));
+        let (avatar_url, raw_avatar_url) = if let Some(avatar_url) = avatar {
+            let res = reqwest::Client::builder()
+                .https_only(true)
+                .redirect(reqwest::redirect::Policy::none())
+                .timeout(std::time::Duration::from_secs(10))
+                .build()?
+                .get(avatar_url.clone())
+                .send()
+                .await?;
             let headers = res.headers().clone();
 
             let img_data = if let Some(content_type) = headers
@@ -136,10 +170,10 @@ impl TempUser {
             {
                 get_image_ext(content_type)
             } else {
-                avatar_url.rsplit('.').next()
+                avatar_url.path().rsplit('.').next()
             };
 
-            if let Some(ext) = img_data {
+            if let Some(ext) = img_data.filter(|_| res.status().is_success()) {
                 let bytes = res.bytes().await?;
 
                 let upload_result = upload_image_optimized(
@@ -355,12 +389,17 @@ impl AuthProvider {
                 let client_id = dotenvy::var("GITHUB_CLIENT_ID")?;
                 let client_secret = dotenvy::var("GITHUB_CLIENT_SECRET")?;
 
-                let url = format!(
-                    "https://github.com/login/oauth/access_token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}"
-                );
-
-                let token: AccessToken = reqwest::Client::new()
-                    .post(&url)
+                let token: AccessToken = reqwest::Client::builder()
+                    .https_only(true)
+                    .redirect(reqwest::redirect::Policy::none())
+                    .build()?
+                    .post("https://github.com/login/oauth/access_token")
+                    .form(&[
+                        ("client_id", &client_id),
+                        ("client_secret", &client_secret),
+                        ("code", code),
+                        ("redirect_uri", &redirect_uri),
+                    ])
                     .header(reqwest::header::ACCEPT, "application/json")
                     .send()
                     .await?
@@ -750,17 +789,20 @@ impl AuthProvider {
                     avatar: Option<String>,
                 }
 
-                let response: String = reqwest::get(
-                    &format!(
-                        "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key={api_key}&steamids={token}"
-                    )
-                )
-                    .await?
-                    .text()
-                    .await?;
-
-                let mut response: SteamResponse =
-                    serde_json::from_str(&response)?;
+                let mut response: SteamResponse = reqwest::Client::builder()
+                    .https_only(true)
+                    .redirect(reqwest::redirect::Policy::none())
+                    .build()?
+                    .get("https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/")
+                    .query(&[("key", api_key.as_str()), ("steamids", token)])
+                    .send()
+                    .await
+                    .map_err(reqwest::Error::without_url)?
+                    .error_for_status()
+                    .map_err(reqwest::Error::without_url)?
+                    .json()
+                    .await
+                    .map_err(reqwest::Error::without_url)?;
 
                 if let Some(player) = response.response.players.pop() {
                     let username = player

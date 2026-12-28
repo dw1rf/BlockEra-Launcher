@@ -7,8 +7,8 @@ export function versionType(number: string | null | undefined): 'alpha' | 'beta'
 		return 'alpha'
 	} else if (
 		number.includes('beta') ||
-		number.match(/[^A-z](rc)[^A-z]/) || // includes `rc`
-		number.match(/[^A-z](pre)[^A-z]/) // includes `pre`
+		number.match(/[^A-Za-z](rc)[^A-Za-z]/) || // includes `rc`
+		number.match(/[^A-Za-z](pre)[^A-Za-z]/) // includes `pre`
 	) {
 		return 'beta'
 	} else {

@@ -1,7 +1,10 @@
+use argon2::password_hash::{SaltString, rand_core::OsRng};
+use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
 use chrono::{DateTime, Utc};
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
 use sha2::Digest;
+use subtle::ConstantTimeEq;
 
 use super::{DBOAuthClientId, DBOAuthRedirectUriId, DBUserId, DatabaseError};
 use crate::models::pats::Scopes;
@@ -230,8 +233,28 @@ impl DBOAuthClient {
         Ok(())
     }
 
-    pub fn hash_secret(secret: &str) -> String {
-        format!("{:x}", sha2::Sha512::digest(secret.as_bytes()))
+    pub fn hash_secret(
+        secret: &str,
+    ) -> Result<String, argon2::password_hash::Error> {
+        let salt = SaltString::generate(&mut OsRng);
+        Ok(Argon2::default()
+            .hash_password(secret.as_bytes(), &salt)?
+            .to_string())
+    }
+
+    pub fn verify_secret(stored: &str, secret: &str) -> bool {
+        if let Ok(hash) = PasswordHash::new(stored) {
+            return Argon2::default()
+                .verify_password(secret.as_bytes(), &hash)
+                .is_ok();
+        }
+        // Existing clients have random server-generated secrets stored as
+        // SHA-512 hex digests. Keep those credentials usable after upgrade.
+        if stored.len() != 128 {
+            return false;
+        }
+        let legacy = format!("{:x}", sha2::Sha512::digest(secret.as_bytes()));
+        bool::from(legacy.as_bytes().ct_eq(stored.as_bytes()))
     }
 }
 
@@ -265,5 +288,23 @@ impl From<OAuthClientQueryResult> for DBOAuthClient {
             url: r.url,
             description: r.description,
         }
+    }
+}
+
+#[cfg(test)]
+mod oauth_secret_tests {
+    use super::*;
+
+    #[test]
+    fn verifies_salted_and_legacy_secrets() {
+        let secret = "test-client-secret";
+        let hash = DBOAuthClient::hash_secret(secret).unwrap();
+        assert_ne!(hash, DBOAuthClient::hash_secret(secret).unwrap());
+        assert!(DBOAuthClient::verify_secret(&hash, secret));
+        assert!(!DBOAuthClient::verify_secret(&hash, "wrong"));
+        let legacy = format!("{:x}", sha2::Sha512::digest(secret.as_bytes()));
+        assert!(DBOAuthClient::verify_secret(&legacy, secret));
+        assert!(!DBOAuthClient::verify_secret(&legacy, "wrong"));
+        assert!(!DBOAuthClient::verify_secret("invalid", secret));
     }
 }

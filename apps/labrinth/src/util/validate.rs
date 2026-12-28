@@ -90,6 +90,26 @@ pub fn validate_deps(
     Ok(())
 }
 
+/// Parse an operator-configured service base once. Local development uses
+/// loopback and the Docker Compose Gotenberg service over plain HTTP.
+pub fn service_base_url(value: &str) -> eyre::Result<url::Url> {
+    let mut url = url::Url::parse(value)?;
+    let local = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "labrinth-gotenberg"));
+    if !(url.scheme() == "https" || (local && url.scheme() == "http"))
+        || url.host_str().is_none()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.query().is_some()
+        || url.fragment().is_some()
+    {
+        return Err(eyre::eyre!("Invalid service base URL"));
+    }
+    if !url.path().ends_with('/') {
+        url.path_segments_mut().map_err(|_| eyre::eyre!("Invalid service URL"))?.push("");
+    }
+    Ok(url)
+}
+
 pub fn validate_url(value: &str) -> Result<(), validator::ValidationError> {
     let url = url::Url::parse(value)
         .ok()
@@ -147,6 +167,17 @@ pub fn validate_name(value: &str) -> Result<(), validator::ValidationError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn service_urls_preserve_base_paths_and_local_development() {
+        let base = service_base_url("https://example.org/api").unwrap();
+        assert_eq!(base.join("template").unwrap().as_str(), "https://example.org/api/template");
+        assert!(service_base_url("http://localhost:3000").is_ok());
+        assert!(service_base_url("http://labrinth-gotenberg:13000").is_ok());
+        assert!(service_base_url("http://example.org/").is_err());
+        assert!(service_base_url("https://example.org/?query").is_err());
+        assert!(service_base_url("file:///tmp").is_err());
+    }
 
     #[test]
     fn validate_name_with_valid_input() {
