@@ -1,0 +1,152 @@
+name: Rebuild macOS for v1.0.1
+
+on:
+  push:
+    branches: [maintenance/macos-v1.0.1]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-v1.0.1
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            arch: arm64
+            platform: darwin-aarch64
+          - target: x86_64-apple-darwin
+            arch: x86_64
+            platform: darwin-x86_64
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 5df9bd0ea0f53320b6c9567ecabb4efab04b1fd0
+          persist-credentials: false
+      - run: rustup target add "${{ matrix.target }}"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: '. -> target'
+          key: ${{ matrix.platform }}
+      - uses: pnpm/action-setup@v4.4.0
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            packages/app-lib/java/*.gradle.kts
+            packages/app-lib/java/gradle/wrapper/gradle-wrapper.properties
+      - run: cp packages/app-lib/.env.prod packages/app-lib/.env
+      - run: pnpm install --frozen-lockfile
+      - name: Sign the complete app and its updater archive
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          pnpm --filter @modrinth/app tauri build --target "$TARGET" --bundles app,dmg \
+            --features updater --config '{"bundle":{"macOS":{"signingIdentity":"-"}}}'
+      - name: Verify the app, archive and mounted image
+        env:
+          TARGET: ${{ matrix.target }}
+          ARCH: ${{ matrix.arch }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          bundle="target/$TARGET/release/bundle"
+          prefix="BlockEra.Launcher_1.0.1_$PLATFORM"
+          mkdir -p assets "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/mounted"
+          cp "$bundle"/dmg/*.dmg "assets/$prefix.dmg"
+          cp "$bundle"/macos/*.app.tar.gz "assets/$prefix.app.tar.gz"
+          cp "$bundle"/macos/*.app.tar.gz.sig "assets/$prefix.app.tar.gz.sig"
+          test -s "assets/$prefix.app.tar.gz.sig"
+          hdiutil verify "assets/$prefix.dmg"
+          tar -xzf "assets/$prefix.app.tar.gz" -C "$RUNNER_TEMP/extracted"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/mounted" "assets/$prefix.dmg"
+          trap 'hdiutil detach "$RUNNER_TEMP/mounted"' EXIT
+          for directory in "$bundle/macos" "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/mounted"; do
+            app="$directory/BlockEra Launcher.app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            test -f "$app/Contents/_CodeSignature/CodeResources"
+            test "$(lipo -archs "$app/Contents/MacOS/BlockEra Launcher")" = "$ARCH"
+            test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = 1.0.1
+            cmp "$app/Contents/MacOS/BlockEra Launcher" "$bundle/macos/BlockEra Launcher.app/Contents/MacOS/BlockEra Launcher"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: assets/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Replace only the macOS files and update the release manifest
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.1 --pattern latest.json --pattern SHA256SUMS
+          gh api "repos/$GH_REPO/releases/tags/v1.0.1" > release.json
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          release = json.loads(Path("release.json").read_text())
+          assert release["tag_name"] == "v1.0.1" and not release["draft"] and not release["immutable"]
+          assets = {asset["name"]: asset for asset in release["assets"]}
+          metadata = Path("latest.json")
+          checksums = Path("SHA256SUMS")
+          for path in (metadata, checksums):
+              assert assets[path.name]["digest"] == "sha256:" + digest(path)
+          sums = {name: sha for sha, name in (line.split("  ", 1) for line in checksums.read_text().splitlines())}
+          assert set(sums) == set(assets) - {"SHA256SUMS"}
+          for name, sha in sums.items():
+              assert assets[name]["digest"] == "sha256:" + sha
+          data = json.loads(metadata.read_text())
+          assert data["version"] == "1.0.1"
+          replaced = set()
+          for platform in ("darwin-aarch64", "darwin-x86_64"):
+              prefix = "BlockEra.Launcher_1.0.1_" + platform
+              entry = data["platforms"][platform]
+              assert entry["url"] == assets[prefix + ".app.tar.gz"]["browser_download_url"]
+              for suffix in (".dmg", ".app.tar.gz", ".app.tar.gz.sig"):
+                  name = prefix + suffix
+                  path = Path("assets", name)
+                  assert name in sums and path.stat().st_size > 0
+                  sums[name] = digest(path)
+                  replaced.add(name)
+              entry["signature"] = Path("assets", prefix + ".app.tar.gz.sig").read_text().strip()
+          assert {path.name for path in Path("assets").iterdir()} == replaced
+          metadata.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+          sums["latest.json"] = digest(metadata)
+          checksums.write_text("".join(f"{sha}  {name}\n" for name, sha in sorted(sums.items())))
+          PY
+          gh release upload v1.0.1 assets/*.dmg assets/*.app.tar.gz assets/*.app.tar.gz.sig --clobber
+          gh release upload v1.0.1 latest.json SHA256SUMS --clobber
