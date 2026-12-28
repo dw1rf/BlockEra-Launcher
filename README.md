@@ -1,18 +1,20 @@
 <div align="center">
-  <img src="packages/assets/icons/blockera-logo.svg" width="112" alt="BlockEra Launcher">
+  <a href="https://blockera.space/"><img src="packages/assets/icons/blockera-logo.svg" width="116" alt="BlockEra"></a>
 
-# BlockEra Launcher
+  <h1>BlockEra Launcher</h1>
+  <p><strong>Твой Minecraft. Твои правила. Твоя эра.</strong></p>
+  <p>Один лаунчер для любимых сборок, новых модов и собственного стиля игры.</p>
 
-**Современный Minecraft-лаунчер для сборок, модов и персонализации игры.**
+  [![Релиз](https://img.shields.io/github/v/release/dw1rf/BlockEra-Launcher?style=for-the-badge&color=9C42EF&label=Release)](https://github.com/dw1rf/BlockEra-Launcher/releases/latest)
+  [![Загрузки](https://img.shields.io/github/downloads/dw1rf/BlockEra-Launcher/total?style=for-the-badge&color=7654C4&label=Downloads)](https://github.com/dw1rf/BlockEra-Launcher/releases)
+  [![Лицензия](https://img.shields.io/badge/License-GPL--3.0-28213A?style=for-the-badge)](COPYING.md)
 
-[![Latest release](https://img.shields.io/github/v/release/dw1rf/BlockEra-Launcher?style=for-the-badge&color=9c42ef)](https://github.com/dw1rf/BlockEra-Launcher/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/dw1rf/BlockEra-Launcher/total?style=for-the-badge&color=6f2bd9)](https://github.com/dw1rf/BlockEra-Launcher/releases)
-[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-171b2a?style=for-the-badge&logo=windows)](https://github.com/dw1rf/BlockEra-Launcher/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL--3.0-171b2a?style=for-the-badge)](COPYING.md)
+  [![Скачать](https://img.shields.io/badge/Скачать-BlockEra-913CFF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dw1rf/BlockEra-Launcher/releases/latest)
+  [![Сайт](https://img.shields.io/badge/Официальный_сайт-blockera.space-28213A?style=for-the-badge)](https://blockera.space/)
 
-### [⬇ Скачать BlockEra Launcher для Windows, macOS и Linux](https://github.com/dw1rf/BlockEra-Launcher/releases)
+  **Windows · macOS · Linux**
 
-[Все релизы](https://github.com/dw1rf/BlockEra-Launcher/releases) · [Сообщить об ошибке](https://github.com/dw1rf/BlockEra-Launcher/issues/new) · [Предложить функцию](https://github.com/dw1rf/BlockEra-Launcher/discussions)
+  [Возможности](#возможности) · [Интерфейс](#интерфейс) · [Установка](#установка) · [Разработка](#разработка)
 
 </div>
 
@@ -20,66 +22,157 @@
 
 ## Возможности
 
-- **Сборки в одном месте** — Fabric, Forge, NeoForge, Quilt и Vanilla.
-- **Каталог контента** — установка модов, текстур, шейдеров и датапаков прямо в выбранную сборку.
-- **Быстрые действия** — настройки, ремонт, экспорт и открытие нужных папок по правому клику.
-- **Аккаунты** — Microsoft, Ely.by и локальные offline-профили.
-- **Offline-скины** — отдельные скины Classic/Slim для каждого локального аккаунта.
-- **Управление Java** — автоматический подбор и загрузка подходящей версии среды.
-- **Приватность** — аналитика и персонализированная реклама выключены по умолчанию.
-- **Подписанные обновления** — проверка и установка новых версий через GitHub Releases.
-
-## Интерфейс
-
-### Каталог модов выбранной сборки
-
-![Каталог модов BlockEra Launcher](docs/screenshots/mods.png)
+BlockEra создан для тех, кому хочется больше свободы в Minecraft Java Edition: отдельные сборки, удобная установка контента и контроль над своими игровыми мирами.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/settings.png" alt="Настройки BlockEra Launcher"></td>
-    <td width="50%"><img src="docs/screenshots/instance-actions.png" alt="Быстрые действия сборки"></td>
+    <td width="50%" valign="top">
+      <h3>✦ Собери свою игру</h3>
+      Vanilla, Fabric, Forge, NeoForge и Quilt. Отдельные профили, теги и избранное для каждой сборки.
+    </td>
+    <td width="50%" valign="top">
+      <h3>✦ Контент без лишних окон</h3>
+      Каталог Modrinth: моды, модпаки, ресурспаки, шейдеры и датапаки. Добавляй их прямо в нужную сборку.
+    </td>
   </tr>
   <tr>
-    <td align="center"><b>Настройки лаунчера</b></td>
-    <td align="center"><b>Действия со сборкой</b></td>
+    <td valign="top">
+      <h3>✦ Миры под защитой</h3>
+      Локальные резервные копии миров, восстановление и управление сохранениями.
+    </td>
+    <td valign="top">
+      <h3>✦ Твой персонаж</h3>
+      Microsoft, Ely.by и локальные аккаунты. Гардероб скинов, модели Classic и Slim, отдельный скин для каждого offline-профиля.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>✦ Удобный запуск</h3>
+      Двойной клик по сборке, быстрые действия, автоматический подбор Java, настройки памяти и управление файлами.
+    </td>
+    <td valign="top">
+      <h3>✦ Контроль и диагностика</h3>
+      Время игры, журналы запуска и анализ вылетов помогают понять, что пошло не так.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>✦ Свобода выбора</h3>
+      Играй на любых совместимых серверах или в одиночной игре. Лаунчер не привязан к одному серверу.
+    </td>
+    <td valign="top">
+      <h3>✦ Приватность и обновления</h3>
+      Аналитика и персонализированная реклама отключены по умолчанию. Обновления проверяются криптографической подписью Tauri.
+    </td>
   </tr>
 </table>
 
+## Интерфейс
+
+<div align="center">
+  <img src="docs/screenshots/mods.png" alt="Каталог модов выбранной сборки BlockEra Launcher" width="100%">
+  <p><sub>Каталог контента выбранной сборки</sub></p>
+</div>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/settings.png" alt="Настройки лаунчера"></td>
+    <td width="50%"><img src="docs/screenshots/instance-actions.png" alt="Быстрые действия сборки"></td>
+  </tr>
+  <tr>
+    <td align="center">Настройки</td>
+    <td align="center">Управление сборкой</td>
+  </tr>
+</table>
+
+<sub>Скриншоты демонстрируют основные разделы; внешний вид может отличаться в свежей версии.</sub>
+
 ## Установка
 
-1. Скачайте **BlockEra.Launcher.Setup.exe** со страницы [последнего релиза](https://github.com/dw1rf/BlockEra-Launcher/releases/latest).
-2. Запустите установщик и завершите установку для текущего пользователя.
-3. Откройте BlockEra Launcher и добавьте аккаунт.
+Выбери пакет на странице [последнего релиза](https://github.com/dw1rf/BlockEra-Launcher/releases/latest).
 
-> Windows SmartScreen может показать предупреждение, пока установщик не подписан коммерческим EV/OV-сертификатом. Файлы автообновлений при этом защищены отдельной криптографической подписью Tauri.
+| Платформа | Файл | Как установить |
+| :--- | :--- | :--- |
+| **Windows 10 / 11 (x64)** | `*-setup.exe` | Запусти установщик |
+| **macOS 11+ · Apple Silicon** | `*_darwin-aarch64.dmg` | Открой DMG и перенеси приложение в «Программы» |
+| **macOS 11+ · Intel** | `*_darwin-x86_64.dmg` | Открой DMG и перенеси приложение в «Программы» |
+| **Linux (x64)** | `*.AppImage` / `*.deb` | Сделай AppImage исполняемым или установи DEB |
 
-## Автообновления без backend
+> [!NOTE]
+> Windows SmartScreen и macOS Gatekeeper могут предупредить о непроверенном разработчике: подпись автообновления Tauri не заменяет Authenticode или Apple Developer ID и нотариализацию. Загружай файлы только из официального репозитория и проверяй SHA-256 по `SHA256SUMS`. Если Mac сообщает о повреждении приложения, не отключай защиту системы: сначала проверь файл и подпись. [Справка Apple](https://support.apple.com/ru-ru/102445).
 
-Отдельный сервер не нужен. GitHub Releases хранит установщики, подписи Tauri, файл `latest.json` и контрольные суммы `SHA256SUMS`. Лаунчер автоматически проверяет последний релиз, но устанавливает его только после действия пользователя.
+**Первый запуск:** добавь аккаунт → создай или импортируй сборку → выбери версию Minecraft → нажми «Играть».
 
-Релизы собираются workflow-файлом [`.github/workflows/release.yml`](.github/workflows/release.yml). Подробная инструкция находится в [`docs/RELEASING.md`](docs/RELEASING.md).
+### Проверка файла и обновления
+
+Релизы содержат установщики, подписи Tauri, `latest.json` и контрольные суммы `SHA256SUMS`. Лаунчер проверяет и устанавливает обновления после действия пользователя. Отдельный сервер обновлений не нужен.
+
+<details>
+  <summary>Как проверить SHA-256?</summary>
+
+  Скачай нужный установщик и файл `SHA256SUMS` из одного релиза.
+
+  **Windows:** `Get-FileHash "имя_файла" -Algorithm SHA256`
+
+  **macOS:** `shasum -a 256 "имя_файла"`
+
+  **Linux:** `sha256sum "имя_файла"`
+
+  Результат должен совпасть со строкой соответствующего файла в `SHA256SUMS`.
+
+</details>
 
 ## Разработка
 
-Требуются Node.js из `.nvmrc`, pnpm 9, Rust stable, Java 17 и зависимости Tauri для вашей ОС.
+[![Rust](https://img.shields.io/badge/Rust-28213A?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Tauri](https://img.shields.io/badge/Tauri_2-28213A?style=flat-square&logo=tauri)](https://tauri.app/)
+[![Vue](https://img.shields.io/badge/Vue_3-28213A?style=flat-square&logo=vuedotjs)](https://vuejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-28213A?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 
-```bash
-pnpm install
-pnpm --filter=@modrinth/app-frontend run tsc:check
-pnpm --filter=@modrinth/app run tauri dev
-```
+<details>
+  <summary>Сборка из исходного кода</summary>
 
-Production installer для Windows:
+  Требуются Node.js 22.16.0 (см. [`.nvmrc`](.nvmrc)), pnpm 9, Rust stable, Java 17 и [системные зависимости Tauri](https://v2.tauri.app/start/prerequisites/).
 
-```powershell
-$env:TAURI_SIGNING_PRIVATE_KEY="path-to-private-key"
-$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD="your-password"
-pnpm --filter=@modrinth/app run tauri build --bundles nsis --features updater
-```
+  ```bash
+  git clone https://github.com/dw1rf/BlockEra-Launcher.git
+  cd BlockEra-Launcher
+  pnpm install --frozen-lockfile
+  pnpm --filter=@modrinth/app-frontend run tsc:check
+  pnpm --filter=@modrinth/app run tauri dev
+  ```
+
+  Релизная сборка Windows с настроенными переменными окружения ключа Tauri:
+
+  ```bash
+  pnpm --filter=@modrinth/app run tauri build --bundles nsis --features updater
+  ```
+
+  Приватные ключи не хранятся в Git. Все подробности — в [руководстве по релизам](docs/RELEASING.md).
+
+</details>
+
+Сборки и проверки выполняются в [GitHub Actions](https://github.com/dw1rf/BlockEra-Launcher/actions). Конфигурация выпуска: [release.yml](.github/workflows/release.yml).
+
+## Сообщество и обратная связь
+
+- [Сообщить об ошибке](https://github.com/dw1rf/BlockEra-Launcher/issues/new) — укажи ОС, версию лаунчера и шаги воспроизведения.
+- [Предложить идею](https://github.com/dw1rf/BlockEra-Launcher/discussions) — расскажи, чего не хватает в BlockEra.
+- [История версий](https://github.com/dw1rf/BlockEra-Launcher/releases) — новые функции, исправления и файлы релизов.
 
 ## Происхождение и лицензия
 
-BlockEra Launcher основан на открытом коде Modrinth App / Theseus и распространяется с соблюдением лицензий исходных компонентов. Проект не связан с Mojang Studios, Microsoft или Modrinth. Minecraft является товарным знаком Microsoft.
+BlockEra Launcher — независимый open-source форк AstralRinth, основанного на Modrinth App / Theseus. Код приложения распространяется на условиях GPL-3.0; отдельные компоненты имеют собственные лицензии. Условия и сведения о сторонних материалах: [COPYING.md](COPYING.md).
 
-Сведения о лицензиях и ограничениях на использование стороннего брендинга находятся в [`COPYING.md`](COPYING.md).
+Проект не аффилирован с Mojang Studios, Microsoft или Modrinth. Minecraft является товарным знаком Microsoft.
+
+---
+
+<div align="center">
+  <strong>BLOCKERA</strong><br>
+  <sub>Твоя игра начинается здесь.</sub><br><br>
+  <a href="https://blockera.space/">Сайт</a> ·
+  <a href="https://www.youtube.com/@blockera.official">YouTube</a> ·
+  <a href="https://www.tiktok.com/@blockera.official">TikTok</a> ·
+  <a href="https://github.com/dw1rf">dw1rf</a>
+</div>
