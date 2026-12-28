@@ -187,8 +187,15 @@ impl CustomMinecraftSkin {
         .bind(user.to_string())
         .execute(&mut *transaction)
         .await?;
-        Self::add(user, texture_key, texture, variant, None, &mut *transaction)
-            .await?;
+        Self::insert(
+            user,
+            texture_key,
+            texture,
+            variant,
+            None,
+            &mut transaction,
+        )
+        .await?;
         transaction.commit().await?;
         Ok(())
     }
@@ -217,16 +224,16 @@ impl CustomMinecraftSkin {
         .fetch_optional(&mut *transaction)
         .await?;
         if let Some(texture) = texture {
-            Self::add(
+            Self::insert(
                 user,
                 server_key,
                 &texture,
                 self.variant,
                 self.cape_id,
-                &mut *transaction,
+                &mut transaction,
             )
             .await?;
-            self.remove(user, &mut *transaction).await?;
+            self.delete(user, &mut transaction).await?;
         }
         transaction.commit().await?;
         Ok(())
@@ -238,12 +245,32 @@ impl CustomMinecraftSkin {
         texture: &[u8],
         variant: MinecraftSkinVariant,
         cape_id: Option<Uuid>,
-        db: impl sqlx::Acquire<'_, Database = sqlx::Sqlite>,
+        db: &sqlx::SqlitePool,
+    ) -> crate::Result<()> {
+        let mut transaction = db.begin().await?;
+        Self::insert(
+            minecraft_user_id,
+            texture_key,
+            texture,
+            variant,
+            cape_id,
+            &mut transaction,
+        )
+        .await?;
+        transaction.commit().await?;
+        Ok(())
+    }
+
+    async fn insert(
+        minecraft_user_id: Uuid,
+        texture_key: &str,
+        texture: &[u8],
+        variant: MinecraftSkinVariant,
+        cape_id: Option<Uuid>,
+        db: &mut sqlx::SqliteConnection,
     ) -> crate::Result<()> {
         let minecraft_user_id = minecraft_user_id.as_hyphenated();
         let cape_id = cape_id.map(|id| id.hyphenated());
-
-        let mut transaction = db.begin().await?;
 
         // REPLACE deletes the old blob and cascades to other wardrobe entries.
         sqlx::query(
@@ -252,7 +279,7 @@ impl CustomMinecraftSkin {
         )
         .bind(texture_key)
         .bind(texture)
-        .execute(&mut *transaction)
+        .execute(&mut *db)
         .await?;
 
         // SQLite considers NULL cape IDs distinct in a composite primary key.
@@ -267,10 +294,8 @@ impl CustomMinecraftSkin {
         .bind(texture_key)
         .bind(variant)
         .bind(cape_id)
-        .execute(&mut *transaction)
+        .execute(&mut *db)
         .await?;
-
-        transaction.commit().await?;
 
         Ok(())
     }
@@ -324,7 +349,16 @@ impl CustomMinecraftSkin {
     pub async fn remove(
         &self,
         minecraft_user_id: Uuid,
-        db: impl sqlx::Acquire<'_, Database = sqlx::Sqlite>,
+        db: &sqlx::SqlitePool,
+    ) -> crate::Result<()> {
+        self.delete(minecraft_user_id, &mut *db.acquire().await?)
+            .await
+    }
+
+    async fn delete(
+        &self,
+        minecraft_user_id: Uuid,
+        db: &mut sqlx::SqliteConnection,
     ) -> crate::Result<()> {
         let minecraft_user_id = minecraft_user_id.as_hyphenated();
         let cape_id = self.cape_id.map(|id| id.hyphenated());
@@ -334,7 +368,7 @@ impl CustomMinecraftSkin {
             WHERE minecraft_user_uuid = ? AND texture_key = ? AND variant = ? AND cape_id IS ?",
             minecraft_user_id, self.texture_key, self.variant, cape_id
         )
-        .execute(&mut *db.acquire().await?)
+        .execute(db)
         .await?;
 
         Ok(())
