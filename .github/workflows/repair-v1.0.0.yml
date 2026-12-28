@@ -1,0 +1,46 @@
+name: Correct v1.0.0 release metadata
+
+on:
+  push:
+    branches: [maintenance/v1.0.0-metadata]
+
+permissions:
+  contents: write
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Match Linux filenames to the existing release assets
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0 --pattern latest.json --pattern SHA256SUMS
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" > release.json
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          release = json.loads(Path("release.json").read_text())
+          assert release["tag_name"] == "v1.0.0"
+          assets = {asset["name"]: asset for asset in release["assets"]}
+          metadata = Path("latest.json")
+          checksums = Path("SHA256SUMS")
+          for path in (metadata, checksums):
+              assert assets[path.name]["digest"] == "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+          data = json.loads(metadata.read_text())
+          linux = data["platforms"]["linux-x86_64"]
+          name = "BlockEra.Launcher_1.0.0_amd64.AppImage"
+          assert linux["url"].replace(" ", ".") == assets[name]["browser_download_url"]
+          linux["url"] = assets[name]["browser_download_url"]
+          metadata.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+          sums = {filename.replace(" ", "."): digest for digest, filename in
+                  (line.split("  ", 1) for line in checksums.read_text().splitlines())}
+          assert set(sums) == set(assets) - {"SHA256SUMS"}
+          for filename, digest in sums.items():
+              assert assets[filename]["digest"] == "sha256:" + digest
+          sums["latest.json"] = hashlib.sha256(metadata.read_bytes()).hexdigest()
+          checksums.write_text("".join(f"{digest}  {filename}\n" for filename, digest in sorted(sums.items())))
+          PY
+          gh release upload v1.0.0 latest.json SHA256SUMS --clobber
