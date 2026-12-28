@@ -111,8 +111,8 @@ zip = { workspace = true }
 dotenvy = { workspace = true }
 dunce = { workspace = true }
 
-[target.'cfg(target_os = "macos")'.dependencies]
-cidre = { workspace = true, features = ["blocks", "nw"] }
+[target.'cfg(target_os = "macos")'.build-dependencies]
+cc = "1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

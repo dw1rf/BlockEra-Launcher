@@ -403,7 +403,12 @@ import {
 	import_instance,
 } from '@/helpers/import.js'
 import { instanceBackgroundFor } from '@/helpers/instance-backgrounds'
-import { get_game_versions, get_horizon_versions, get_loader_versions } from '@/helpers/metadata'
+import {
+	get_game_versions,
+	get_horizon_versions,
+	get_loader_versions,
+	getQuiltLoaders,
+} from '@/helpers/metadata'
 import { create_profile_and_install_from_file } from '@/helpers/pack.js'
 import { create, install } from '@/helpers/profile'
 import { get_loaders } from '@/helpers/tags'
@@ -722,7 +727,7 @@ const selectable_versions = computed(() => {
 					?.loaders.map((item) => item.id) ?? []
 			)
 		} else if (loader.value === 'quilt') {
-			return quilt_versions.value.gameVersions[0]?.loaders.map((item) => item.id) ?? []
+			return getQuiltLoaders(quilt_versions.value, game_version.value).map((item) => item.id)
 		} else if (loader.value === 'neoforge') {
 			return (
 				neoforge_versions.value.gameVersions

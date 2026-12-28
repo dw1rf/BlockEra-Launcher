@@ -264,7 +264,7 @@ async function setupApp() {
 	const version = await getVersion()
 	showOnboarding.value = !onboarded
 
-	nativeDecorations.value = native_decorations
+	nativeDecorations.value = os.value === 'MacOS' || native_decorations
 	if (os.value !== 'MacOS') await getCurrentWindow().setDecorations(native_decorations)
 
 	themeStore.setThemeState(theme)
@@ -1707,6 +1707,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 </style>
 <style>
 .mac {
+	.cinematic-topbar,
 	.app-grid-statusbar {
 		padding-left: 5rem;
 	}

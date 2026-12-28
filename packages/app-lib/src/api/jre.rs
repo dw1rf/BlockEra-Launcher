@@ -164,22 +164,15 @@ pub async fn auto_install_java(java_version: u32) -> crate::Result<PathBuf> {
         ))
     })?;
     emit_loading(&loading_bar, 10.0, Some("Done extracting java"))?;
-    let mut base_path = installed_path;
-
     #[cfg(target_os = "macos")]
-    {
-        base_path = base_path
-            .join(format!("zulu-{java_version}.jre"))
-            .join("Contents")
-            .join("Home")
-            .join("bin")
-            .join("java")
-    }
+    let base_path = jre::macos_java_path(&installed_path).ok_or_else(|| {
+        crate::ErrorKind::LauncherError(format!(
+            "Не найден исполняемый файл Java {java_version} в архиве для macOS"
+        ))
+    })?;
 
     #[cfg(not(target_os = "macos"))]
-    {
-        base_path = base_path.join("bin").join(jre::JAVA_BIN)
-    }
+    let base_path = installed_path.join("bin").join(jre::JAVA_BIN);
 
     Ok(base_path)
     }).await

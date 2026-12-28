@@ -34,7 +34,7 @@ import ConfirmModalWrapper from '@/components/ui/modal/ConfirmModalWrapper.vue'
 import ModpackVersionModal from '@/components/ui/ModpackVersionModal.vue'
 import { trackEvent } from '@/helpers/analytics'
 import { get_project, get_version_many } from '@/helpers/cache'
-import { get_loader_versions } from '@/helpers/metadata'
+import { get_loader_versions, getQuiltLoaders } from '@/helpers/metadata'
 import { edit, install, update_repair_modrinth } from '@/helpers/profile'
 import { get_game_versions, get_loaders } from '@/helpers/tags'
 
@@ -183,7 +183,7 @@ const selectableLoaderVersions: ComputedRef<ManifestLoaderVersion[] | undefined>
 			return forge_versions?.value?.gameVersions?.find((item) => item.id === gameVersion.value)
 				?.loaders
 		} else if (loader.value === 'quilt') {
-			return quilt_versions?.value.gameVersions[0]?.loaders
+			return getQuiltLoaders(quilt_versions.value, gameVersion.value)
 		} else if (loader.value === 'neoforge') {
 			return neoforge_versions?.value?.gameVersions?.find((item) => item.id === gameVersion.value)
 				?.loaders

@@ -10,7 +10,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-171b2a?style=for-the-badge&logo=windows)](https://github.com/dw1rf/BlockEra-Launcher/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0-171b2a?style=for-the-badge)](COPYING.md)
 
-### [⬇ Скачать BlockEra Launcher Setup.exe](https://github.com/dw1rf/BlockEra-Launcher/releases)
+### [⬇ Скачать BlockEra Launcher для Windows, macOS и Linux](https://github.com/dw1rf/BlockEra-Launcher/releases)
 
 [Все релизы](https://github.com/dw1rf/BlockEra-Launcher/releases) · [Сообщить об ошибке](https://github.com/dw1rf/BlockEra-Launcher/issues/new) · [Предложить функцию](https://github.com/dw1rf/BlockEra-Launcher/discussions)
 
@@ -56,7 +56,7 @@
 
 ## Автообновления без backend
 
-Отдельный сервер не нужен. GitHub Releases хранит `setup.exe`, файл `latest.json` и подпись обновления. Лаунчер автоматически проверяет последний релиз, но устанавливает его только после действия пользователя.
+Отдельный сервер не нужен. GitHub Releases хранит установщики, подписи Tauri, файл `latest.json` и контрольные суммы `SHA256SUMS`. Лаунчер автоматически проверяет последний релиз, но устанавливает его только после действия пользователя.
 
 Релизы собираются workflow-файлом [`.github/workflows/release.yml`](.github/workflows/release.yml). Подробная инструкция находится в [`docs/RELEASING.md`](docs/RELEASING.md).
 
