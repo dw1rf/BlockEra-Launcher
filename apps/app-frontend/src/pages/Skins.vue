@@ -819,6 +819,85 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	}
 }
 
+@media (max-width: 1280px), (max-height: 820px) {
+	.skin-studio {
+		padding: 0.8rem 1rem 1rem;
+	}
+	.studio-hero {
+		min-height: 5rem;
+		gap: 1rem;
+		padding: 0.8rem 1rem;
+	}
+	.studio-hero h1 {
+		font-size: 2rem;
+	}
+	.studio-hero > div > p:last-child {
+		margin-top: 0.35rem;
+		font-size: 0.8rem;
+	}
+	.skin-layout {
+		grid-template-columns: minmax(16rem, 0.86fr) minmax(0, 1.7fr);
+		gap: 0.65rem;
+		margin-top: 0.65rem;
+	}
+	.preview-panel {
+		height: calc(100vh - 12rem);
+		min-height: 22rem;
+		padding: 0.8rem;
+	}
+	.preview-container {
+		min-height: 12rem;
+	}
+	.skins-container {
+		padding: 0.8rem;
+	}
+	.skin-card-grid {
+		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+		gap: 0.5rem;
+	}
+}
+
+@media (max-width: 1050px) {
+	.skin-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.preview-panel {
+		position: relative;
+		top: 0;
+		height: 23rem;
+		min-height: 0;
+	}
+}
+
+@media (min-width: 900px) and (max-width: 1280px), (min-width: 900px) and (max-height: 820px) {
+	.skin-studio {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+		overflow: hidden;
+	}
+	.studio-hero {
+		flex: 0 0 auto;
+	}
+	.skin-layout {
+		flex: 1 1 auto;
+		min-height: 0;
+		grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.5fr);
+		overflow: hidden;
+	}
+	.preview-panel {
+		position: relative;
+		top: 0;
+		height: auto;
+		min-height: 0;
+	}
+	.skins-container {
+		min-height: 0;
+		overflow-y: auto;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.studio-hero,
 	.preview-panel,

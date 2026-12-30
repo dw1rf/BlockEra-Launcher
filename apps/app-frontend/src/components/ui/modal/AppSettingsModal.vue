@@ -429,7 +429,7 @@ code {
 	width: 100%;
 	min-width: 0;
 	max-width: 100%;
-	height: min(36rem, calc(100vh - 12rem));
+	height: min(36rem, calc(100vh - 9rem));
 	overflow-x: hidden;
 	padding: 0.2rem 0.5rem 1.5rem 1.25rem;
 	box-sizing: border-box;

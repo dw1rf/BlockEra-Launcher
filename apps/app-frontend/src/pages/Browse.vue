@@ -1124,6 +1124,44 @@ void refreshSearch()
 	}
 }
 
+@media (max-width: 1280px), (max-height: 820px) {
+	.browse-page {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+		overflow: hidden;
+		padding: 0.8rem 1rem 1rem;
+	}
+	.browse-hero {
+		flex: 0 0 auto;
+		gap: 0.6rem 1rem;
+		padding: 0.8rem 1rem;
+	}
+	.browse-heading h1 {
+		font-size: 2rem;
+	}
+	.browse-heading span {
+		margin-top: 0.35rem;
+		font-size: 0.84rem;
+	}
+	.browse-layout {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow: hidden;
+		gap: 0.65rem;
+		margin-top: 0.65rem;
+	}
+	.browse-filters,
+	.browse-results {
+		min-height: 0;
+		overflow-y: auto;
+	}
+	:deep(.instance-results > div) {
+		min-height: 6rem;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.browse-hero,
 	.browse-layout {
