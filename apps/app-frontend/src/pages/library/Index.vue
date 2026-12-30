@@ -266,6 +266,48 @@ onUnmounted(() => {
 	}
 }
 
+@media (max-width: 1280px), (max-height: 820px) {
+	.library-page {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+		overflow: hidden;
+		padding: 0.8rem 1rem 1rem;
+	}
+	.library-hero {
+		flex: 0 0 auto;
+		min-height: 6rem;
+		gap: 1rem;
+		padding: 0.8rem 1rem;
+	}
+	.library-hero h1 {
+		font-size: 2rem;
+	}
+	.library-subtitle {
+		margin-top: 0.35rem;
+		font-size: 0.84rem;
+	}
+	.library-workspace {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		gap: 0.55rem;
+		margin-top: 0.6rem;
+		padding: 0.65rem;
+	}
+	:deep(.library-workspace .instances > div > div) {
+		min-height: 7rem;
+	}
+	.no-instance {
+		min-height: 12rem;
+	}
+	.no-instance .icon svg {
+		width: 5rem;
+		height: 5rem;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.library-hero,
 	.library-workspace {

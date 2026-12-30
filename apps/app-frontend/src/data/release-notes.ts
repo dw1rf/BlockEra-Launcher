@@ -8,6 +8,18 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
 	{
+		version: '1.0.2',
+		date: '30 декабря 2026',
+		highlights: ['Компактный интерфейс для небольших окон Windows, macOS и Linux.'],
+		fixes: [
+			'Верхние разделы показывают подписи; настройки остаются компактной кнопкой.',
+			'Главная страница, карточка персонажа и баннер поддержки занимают меньше места.',
+		],
+		improvements: [
+			'Масштаб интерфейса 80–120% сохраняется и меняется сочетаниями Cmd/Ctrl + плюс, минус и 0.',
+		],
+	},
+	{
 		version: '1.0.1',
 		date: '29 декабря 2026',
 		highlights: ['Сборки для Windows, macOS и Linux доступны в GitHub Releases.'],

@@ -82,6 +82,7 @@ import { run } from '@/helpers/profile.js'
 import { getRouteShellKey } from '@/helpers/route-shell-key'
 import { get as getSettings, set as setSettings } from '@/helpers/settings.ts'
 import { get_opening_command, initialize_state } from '@/helpers/state'
+import { getUiZoom, handleUiZoomShortcut, setUiZoom } from '@/helpers/ui-zoom'
 import { getRemote, updateState } from '@/helpers/update.js'
 import { getOS, isDev } from '@/helpers/utils.js'
 import i18n from '@/i18n.config'
@@ -179,6 +180,10 @@ const authUnreachable = computed(() => {
 
 // This code is modified by AstralRinth
 onMounted(async () => {
+	window.addEventListener('keydown', handleUiZoomShortcut)
+	await setUiZoom(getUiZoom()).catch((error) =>
+		console.warn('Не удалось восстановить масштаб интерфейса.', error),
+	)
 	await useCheckDisableMouseover()
 	void getRemote(false)
 	updateCheckInterval = window.setInterval(() => void getRemote(false), 30 * 60 * 1000)
@@ -188,6 +193,7 @@ onMounted(async () => {
 })
 
 onUnmounted(async () => {
+	window.removeEventListener('keydown', handleUiZoomShortcut)
 	if (updateCheckInterval) window.clearInterval(updateCheckInterval)
 	document.querySelector('body').removeEventListener('click', handleClick)
 	window.removeEventListener('auxclick', handleAuxClick, { capture: true })
@@ -911,7 +917,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 					<span>{{ $t('blockera.ui.3e03229d39e4') }}</span>
 				</router-link>
 				<button
-					class="cinematic-nav-link"
+					class="cinematic-nav-link cinematic-nav-settings"
 					:aria-label="$t('blockera.ui.c7f73bb54d92')"
 					@click="$refs.settingsModal.toggle($event)"
 				>
@@ -1339,15 +1345,13 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 		box-shadow var(--blockera-motion-fast) var(--blockera-ease);
 }
 
-@container cinematic-nav (max-width: 48rem) {
-	.cinematic-nav-link span {
-		display: none;
-	}
+.cinematic-nav-settings {
+	min-width: 2.75rem;
+	padding-inline: 0.65rem;
+}
 
-	.cinematic-nav-link {
-		min-width: 2.75rem;
-		padding-inline: 0.65rem;
-	}
+.cinematic-nav-settings span {
+	display: none;
 }
 
 .cinematic-nav-link svg {
@@ -1427,14 +1431,29 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 		margin-right: 0.5rem;
 	}
 
-	.cinematic-brand-copy,
-	.cinematic-nav-link span {
+	.cinematic-brand-copy {
 		display: none;
 	}
 
-	.cinematic-nav-link {
-		min-width: 2.75rem;
-		padding: 0;
+	.cinematic-nav-link:not(.cinematic-nav-settings) {
+		min-width: 0;
+		gap: 0.45rem;
+		padding-inline: 0.65rem;
+	}
+}
+
+@media (max-width: 1280px) {
+	.cinematic-nav {
+		gap: 0.2rem;
+	}
+	.cinematic-nav-link:not(.cinematic-nav-settings) {
+		gap: 0.3rem;
+		padding-inline: 0.4rem;
+		font-size: 0.78rem;
+	}
+	.cinematic-nav-link svg {
+		width: 1.1rem;
+		height: 1.1rem;
 	}
 }
 
@@ -1613,6 +1632,26 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 	border-width: 1px;
 	border-style: solid;
 	pointer-events: none;
+}
+
+@media (max-width: 1280px), (max-height: 820px) {
+	.app-grid-layout:has(.cinematic-topbar),
+	.app-contents.cinematic-shell-contents {
+		--top-bar-height: 4rem;
+	}
+	.app-grid-layout:has(.cinematic-topbar) {
+		top: 8px;
+		width: calc(100vw - 16px);
+	}
+	.app-contents.cinematic-shell-contents {
+		top: calc(var(--top-bar-height) + 8px);
+		bottom: 8px;
+		width: calc(100vw - 16px);
+		height: calc(100vh - var(--top-bar-height) - 16px);
+	}
+	.cinematic-topbar {
+		padding-right: 0.6rem;
+	}
 }
 
 .sidebar-teleport-content {

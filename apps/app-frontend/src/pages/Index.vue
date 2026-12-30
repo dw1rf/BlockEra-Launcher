@@ -526,7 +526,7 @@ onUnmounted(() => {
 	max-width: 100%;
 	min-width: 0;
 	height: 100%;
-	min-height: 37rem;
+	min-height: 0;
 	overflow: hidden;
 	box-sizing: border-box;
 	padding: 0 clamp(2.25rem, 3.1vw, 3.75rem) 1.25rem;
@@ -548,7 +548,7 @@ onUnmounted(() => {
 	position: absolute;
 	z-index: 8;
 	top: 1.25rem;
-	right: clamp(2.25rem, 3.1vw, 3.75rem);
+	left: clamp(2.25rem, 3.1vw, 3.75rem);
 }
 
 .cinematic-scene {
@@ -767,7 +767,7 @@ onUnmounted(() => {
 	gap: 0.8rem;
 	width: 100%;
 	box-sizing: border-box;
-	min-height: 4.8rem;
+	min-height: 4rem;
 	padding: 0.8rem 1rem;
 	border: 1px solid transparent;
 	border-radius: 0.8rem;
@@ -824,8 +824,8 @@ onUnmounted(() => {
 .character-hud {
 	position: relative;
 	width: 100%;
-	height: min(25rem, 46vh);
-	min-height: 20rem;
+	height: clamp(13rem, 31vh, 20rem);
+	min-height: 0;
 	overflow: hidden;
 	padding: 1.05rem 1.15rem;
 	border: 1px solid transparent;
@@ -1068,7 +1068,7 @@ onUnmounted(() => {
 	display: flex;
 	align-items: flex-end;
 	min-width: 0;
-	height: 7.8rem;
+	height: 7rem;
 	overflow: hidden;
 	padding: 0.9rem;
 	border: 1px solid transparent;
@@ -1095,7 +1095,7 @@ onUnmounted(() => {
 	justify-content: center;
 	gap: 0.55rem;
 	min-width: 0;
-	height: 7.8rem;
+	height: 7rem;
 	border: 1px solid rgba(164, 174, 193, 0.28);
 	border-radius: 0.68rem;
 	background: rgba(17, 24, 39, 0.45);
@@ -1231,6 +1231,100 @@ onUnmounted(() => {
 
 	.instance-card {
 		height: 7rem;
+	}
+}
+
+@media (max-width: 1280px), (max-height: 820px) {
+	.cinematic-home {
+		gap: 0.55rem;
+		padding-inline: 1.5rem;
+		padding-bottom: 0.65rem;
+	}
+	.hero-content {
+		gap: 1rem;
+		grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+	}
+	.title-row h1 {
+		font-size: clamp(2rem, 3.2vw, 2.8rem);
+	}
+	.hero-description {
+		margin-top: 0.45rem;
+		font-size: 0.85rem;
+	}
+	.instance-meta {
+		margin-top: 0.55rem;
+	}
+	.play-button {
+		height: 3.25rem;
+		margin-top: 0.65rem;
+		font-size: 1.05rem;
+	}
+	.character-column {
+		gap: 0.45rem;
+	}
+	.home-support-card {
+		min-height: 3.25rem;
+		padding: 0.5rem 0.7rem;
+	}
+	.home-support-card > svg {
+		width: 1.7rem;
+		height: 1.7rem;
+	}
+	.home-support-card strong {
+		font-size: 0.76rem;
+	}
+	.home-support-card b {
+		padding: 0.35rem 0.45rem;
+	}
+	.character-hud {
+		height: clamp(11rem, 25vh, 15rem);
+		padding: 0.7rem 0.8rem;
+	}
+	.character-stage {
+		inset: 1.5rem 0 2.1rem;
+	}
+	.hud-status {
+		right: 0.7rem;
+		bottom: 0.5rem;
+		left: 0.7rem;
+		min-height: 2rem;
+		padding: 0.35rem 0.5rem;
+	}
+	.instance-dock {
+		padding: 0.6rem 0.7rem 0.55rem;
+	}
+	.dock-heading {
+		margin-bottom: 0.4rem;
+	}
+	.instance-card,
+	.instance-create-card {
+		height: 5.5rem;
+	}
+	.instance-carousel {
+		grid-auto-columns: min(16rem, 32vw);
+		gap: 0.55rem;
+	}
+	.home-background-picker {
+		top: 0.65rem;
+		left: 1.5rem;
+	}
+}
+
+@media (max-width: 1100px) {
+	.character-hud {
+		display: none;
+	}
+	.hero-content {
+		grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+	}
+}
+
+@media (max-width: 960px) {
+	.hero-content {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.character-column {
+		display: none;
 	}
 }
 

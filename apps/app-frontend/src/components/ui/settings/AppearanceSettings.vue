@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Combobox, Toggle } from '@modrinth/ui'
-import { ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings'
+import { getUiZoom, MAX_UI_ZOOM, MIN_UI_ZOOM, setUiZoom, UI_ZOOM_CHANGED } from '@/helpers/ui-zoom'
 import { getOS } from '@/helpers/utils'
 import { useTheming } from '@/store/state'
 
@@ -10,6 +11,16 @@ const themeStore = useTheming()
 
 const os = ref(await getOS())
 const { settings, saveKey } = await useAppSettings()
+const uiZoom = ref(getUiZoom())
+const syncUiZoom = (event: Event) => {
+	uiZoom.value = (event as CustomEvent<number>).detail
+}
+onMounted(() => window.addEventListener(UI_ZOOM_CHANGED, syncUiZoom))
+onUnmounted(() => window.removeEventListener(UI_ZOOM_CHANGED, syncUiZoom))
+const changeUiZoom = (value: number) =>
+	void setUiZoom(value).catch((error) =>
+		console.warn('Не удалось изменить масштаб интерфейса.', error),
+	)
 settings.value.theme = 'dark'
 themeStore.setThemeState('dark')
 
@@ -67,6 +78,31 @@ watch(
 		</section>
 
 		<section class="settings-section settings-list">
+			<div class="settings-row">
+				<div>
+					<h3>Масштаб интерфейса</h3>
+					<p>⌘/Ctrl + плюс или минус, ⌘/Ctrl + 0 для сброса.</p>
+				</div>
+				<div class="ui-zoom-control" aria-label="Масштаб интерфейса">
+					<button
+						type="button"
+						aria-label="Уменьшить масштаб"
+						:disabled="uiZoom <= MIN_UI_ZOOM"
+						@click="changeUiZoom(uiZoom - 10)"
+					>
+						−
+					</button>
+					<output>{{ uiZoom }}%</output>
+					<button
+						type="button"
+						aria-label="Увеличить масштаб"
+						:disabled="uiZoom >= MAX_UI_ZOOM"
+						@click="changeUiZoom(uiZoom + 10)"
+					>
+						+
+					</button>
+				</div>
+			</div>
 			<div class="settings-row">
 				<div>
 					<h3>Эффекты интерфейса</h3>
@@ -167,6 +203,35 @@ watch(
 </template>
 
 <style scoped>
+.ui-zoom-control {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex: 0 0 auto;
+}
+.ui-zoom-control button {
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 1px solid rgba(216, 180, 254, 0.35);
+	border-radius: 0.5rem;
+	background: rgba(91, 33, 182, 0.25);
+	color: #f3e8ff;
+	font: inherit;
+	cursor: pointer;
+}
+.ui-zoom-control button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.ui-zoom-control button:focus-visible {
+	outline: 2px solid #d8b4fe;
+	outline-offset: 2px;
+}
+.ui-zoom-control output {
+	min-width: 3.2rem;
+	color: #f8fafc;
+	text-align: center;
+}
 .theme-active-badge {
 	padding: 0.45rem 0.75rem;
 	border-left: 2px solid #c084fc;

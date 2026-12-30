@@ -679,6 +679,20 @@ onUnmounted(() => {
 	}
 }
 
+@media (max-width: 1280px), (max-height: 820px) {
+	.blockera-instance {
+		padding: 12px 16px 20px;
+	}
+	.instance-hero {
+		padding: 14px;
+		gap: 12px;
+	}
+	.side-cards {
+		max-height: calc(100vh - var(--top-bar-height, 4rem) - 16px);
+		min-height: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.blockera-instance {
 		animation: none;
