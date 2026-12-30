@@ -343,6 +343,7 @@ pub async fn update_project(
                 &state.pool,
                 &state.fetch_semaphore,
                 &state.io_semaphore,
+                Some(project_path),
             )
             .await?;
 
@@ -383,6 +384,7 @@ pub async fn add_project_from_version(
         &state.pool,
         &state.fetch_semaphore,
         &state.io_semaphore,
+        None,
     )
     .await?;
 

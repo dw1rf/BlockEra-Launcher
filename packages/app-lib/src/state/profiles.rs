@@ -1098,6 +1098,7 @@ impl Profile {
         pool: &SqlitePool,
         fetch_semaphore: &FetchSemaphore,
         io_semaphore: &IoSemaphore,
+        update_project_path: Option<&str>,
     ) -> crate::Result<String> {
         let version =
             CachedEntry::get_version(version_id, None, pool, fetch_semaphore)
@@ -1121,17 +1122,74 @@ impl Profile {
             .into());
         };
 
-        let bytes = util::fetch::fetch(
-            &file.url,
-            file.hashes.get("sha1").map(|x| &**x),
-            fetch_semaphore,
-            pool,
+        let profile_name = Self::get(profile_path, pool)
+            .await?
+            .ok_or_else(|| {
+                crate::ErrorKind::UnmanagedProfileError(profile_path.to_string())
+            })?
+            .name;
+        let bar_type = match update_project_path {
+            Some(original) => crate::LoadingBarType::ProjectUpdate {
+                profile_path: profile_path.to_owned(),
+                profile_name,
+                project_path: original.to_owned(),
+            },
+            None => crate::LoadingBarType::ProjectDownload {
+                profile_path: profile_path.to_owned(),
+                profile_name,
+                project_path: file.filename.clone(),
+            },
+        };
+        let loading_bar = crate::event::emit::init_loading(
+            bar_type,
+            1.0,
+            "Подготовка загрузки проекта",
         )
         .await?;
+        let download = async {
+            // The changed message also publishes the zero-percent event, after
+            // the individual update's control has been registered.
+            crate::event::emit::emit_loading(
+                &loading_bar,
+                0.0,
+                Some("Загрузка проекта"),
+            )?;
+            util::fetch::fetch_advanced(
+                reqwest::Method::GET,
+                &file.url,
+                file.hashes.get("sha1").map(|x| &**x),
+                None,
+                None,
+                Some((&loading_bar, 1.0)),
+                fetch_semaphore,
+                pool,
+            )
+            .await
+        };
+        let bytes = if update_project_path.is_some() {
+            // Cancelling the scoped fetch drops only this file's network
+            // worker. The original project is not touched until fetch returns.
+            crate::download_control::run(loading_bar.uuid(), download).await?
+        } else {
+            download.await?
+        };
 
+        // A commit must not be interrupted. The download control has exited
+        // before any filesystem or cache mutation is made.
+        crate::event::emit::emit_loading(
+            &loading_bar,
+            0.0,
+            Some("Установка проекта"),
+        )?;
+        let filename =
+            if update_project_path.is_some_and(|p| p.ends_with(".disabled")) {
+                format!("{}.disabled", file.filename)
+            } else {
+                file.filename.clone()
+            };
         let path = Self::add_project_bytes(
             profile_path,
-            &file.filename,
+            &filename,
             bytes,
             file.hashes.get("sha1").map(|x| &**x),
             ProjectType::get_from_loaders(version.loaders.clone()),

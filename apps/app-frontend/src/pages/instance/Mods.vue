@@ -1,12 +1,19 @@
 <template>
 	<HorizonContent v-if="instance.loader === 'horizon'" :instance="instance" :playing="playing" />
 	<div v-else class="blockera-content-manager">
-		<div v-if="loadingProjects" class="blockera-empty-state blockera-loading-state">
+		<div
+			v-if="loadingProjects && !hasLoadedProjects"
+			class="blockera-empty-state blockera-loading-state"
+		>
 			<LoadingIndicator />
 			<h2>Загружаем контент сборки</h2>
 			<p>Проверяем установленные моды, текстуры и шейдеры.</p>
 		</div>
-		<div v-else-if="projectsError" class="blockera-empty-state" role="alert">
+		<div
+			v-else-if="projectsError && projects.length === 0"
+			class="blockera-empty-state"
+			role="alert"
+		>
 			<div class="empty-state-icon"><UpdatedIcon /></div>
 			<span>КОНТЕНТ СБОРКИ</span>
 			<h2>Не удалось загрузить список</h2>
@@ -21,6 +28,9 @@
 			</div>
 		</div>
 		<template v-else-if="projects?.length > 0">
+			<div v-if="projectsError" class="projects-refresh-error" role="alert">
+				Не удалось обновить список: {{ projectsError }}
+			</div>
 			<section v-if="updateReport" class="update-report" aria-live="polite">
 				<div>
 					<strong>Итоги обновления</strong>
@@ -206,7 +216,11 @@
 				</template>
 				<template #header-actions>
 					<ButtonStyled type="transparent" color-fill="text" hover-color-fill="text">
-						<button :disabled="refreshingProjects" class="w-max" @click="refreshProjects">
+						<button
+							:disabled="refreshingProjects || hasModUpdateTasks(instance.path)"
+							class="w-max"
+							@click="refreshProjects"
+						>
 							<UpdatedIcon />
 							{{ $t('blockera.ui.56e3badc4e6c') }}
 						</button>
@@ -234,8 +248,55 @@
 					</ButtonStyled>
 				</template>
 				<template #actions="{ item }">
+					<button
+						v-if="rowUpdate(item.data)"
+						class="mod-update-progress"
+						:class="{ 'can-cancel': canCancelModUpdate(rowUpdate(item.data)) }"
+						type="button"
+						:disabled="!canCancelModUpdate(rowUpdate(item.data))"
+						:aria-label="
+							canCancelModUpdate(rowUpdate(item.data))
+								? `Отменить обновление ${item.data.name}`
+								: modUpdateLabel(rowUpdate(item.data)!)
+						"
+						v-tooltip="
+							canCancelModUpdate(rowUpdate(item.data))
+								? `${modUpdateLabel(rowUpdate(item.data)!)} · Нажмите для отмены`
+								: modUpdateLabel(rowUpdate(item.data)!)
+						"
+						@click="cancelProjectUpdate(item.data)"
+					>
+						<svg viewBox="0 0 32 32" aria-hidden="true">
+							<circle class="progress-track" cx="16" cy="16" r="13" />
+							<circle
+								class="progress-arc"
+								:class="{ 'is-indeterminate': rowUpdate(item.data)?.fraction == null }"
+								cx="16"
+								cy="16"
+								r="13"
+								pathLength="100"
+								:stroke-dasharray="
+									rowUpdate(item.data)?.fraction == null
+										? '27 73'
+										: `${rowUpdate(item.data)!.fraction! * 100} 100`
+								"
+							/>
+						</svg>
+						<span class="mod-update-percent" aria-hidden="true">
+							{{
+								rowUpdate(item.data)?.fraction == null
+									? '…'
+									: Math.floor(rowUpdate(item.data)!.fraction! * 100)
+							}}
+						</span>
+						<XIcon
+							v-if="canCancelModUpdate(rowUpdate(item.data))"
+							class="mod-update-cancel"
+							aria-hidden="true"
+						/>
+					</button>
 					<ButtonStyled
-						v-if="!isPackLocked && (item.data as any).outdated"
+						v-else-if="!isPackLocked && (item.data as any).outdated"
 						type="transparent"
 						color="brand"
 						circular
@@ -243,7 +304,7 @@
 						<button
 							v-tooltip="$t('blockera.ui.fb91e24fa52d')"
 							aria-label="Обновить проект"
-							:disabled="(item.data as ProjectListEntry).updating"
+							:disabled="togglingFiles.has(item.data.file_name)"
 							@click="updateProject(item.data)"
 						>
 							<DownloadIcon />
@@ -253,13 +314,14 @@
 					<Toggle
 						class="!mx-2"
 						:model-value="!item.data.disabled"
-						:disabled="togglingFiles.has(item.data.file_name)"
+						:disabled="togglingFiles.has(item.data.file_name) || !!rowUpdate(item.data)"
 						@update:model-value="toggleDisableMod(item.data)"
 					/>
 					<ButtonStyled type="transparent" circular>
 						<button
 							v-tooltip="$t('blockera.ui.e963907dac5c')"
 							aria-label="Удалить проект"
+							:disabled="!!rowUpdate(item.data)"
 							@click="removeMod(item)"
 						>
 							<TrashIcon />
@@ -378,6 +440,17 @@ import {
 import { profile_listener } from '@/helpers/events.js'
 import { type InstanceUpdateReport, runInstanceUpdate } from '@/helpers/instance-update'
 import {
+	canCancelModUpdate,
+	cancelModUpdate,
+	ensureModUpdateProgressListener,
+	enqueueModUpdate,
+	getModUpdateTask,
+	hasModUpdateTasks,
+	modUpdateLabel,
+	removeModUpdateTask,
+	startModUpdateTask,
+} from '@/helpers/mod-update-progress'
+import {
 	add_project_from_path,
 	get_projects,
 	remove_project,
@@ -417,7 +490,6 @@ type ProjectListEntry = {
 	updated: dayjs.Dayjs
 	project_type: string
 	id?: string
-	updating?: boolean
 	selected?: boolean
 }
 
@@ -433,6 +505,7 @@ const exportModal = ref(null)
 const projects = ref<ProjectListEntry[]>([])
 const updateReport = ref<InstanceUpdateReport | null>(null)
 const loadingProjects = ref(true)
+const hasLoadedProjects = ref(false)
 const projectsError = ref('')
 const PROJECTS_TIMEOUT_MS = 15_000
 const selectedFiles = ref<string[]>([])
@@ -530,9 +603,22 @@ const initProjects = async (cacheBehaviour?: CacheBehaviour, request?: { active:
 					project_type: project.project_type,
 					id: project.id,
 				})
+				continue
 			}
 
-			continue
+			// Temporary metadata/API failures must not erase installed files from
+			// the list. Retain the last known display metadata if it exists.
+			const previous = projects.value.find((entry) => entry.path === path)
+			if (previous) {
+				newProjects.push({
+					...previous,
+					file_name: file.file_name,
+					updateVersion: file.update_version_id,
+					outdated: !!file.update_version_id,
+					disabled: file.file_name.endsWith('.disabled'),
+				})
+				continue
+			}
 		}
 
 		newProjects.push({
@@ -543,7 +629,8 @@ const initProjects = async (cacheBehaviour?: CacheBehaviour, request?: { active:
 			file_name: file.file_name,
 			icon: undefined,
 			disabled: file.file_name.endsWith('.disabled'),
-			outdated: false,
+			outdated: !!file.update_version_id,
+			updateVersion: file.update_version_id,
 			updated: dayjs(0),
 			project_type: file.project_type === 'shaderpack' ? 'shader' : file.project_type,
 		})
@@ -552,6 +639,7 @@ const initProjects = async (cacheBehaviour?: CacheBehaviour, request?: { active:
 	if (request && !request.active) return
 
 	projects.value = newProjects ?? []
+	hasLoadedProjects.value = true
 
 	const newSelectionMap = new Map()
 	for (const project of projects.value) {
@@ -584,7 +672,7 @@ async function loadProjects(cacheBehaviour?: CacheBehaviour) {
 	const request = { active: true }
 	activeProjectsRequest = request
 	let timeoutId: ReturnType<typeof setTimeout> | undefined
-	loadingProjects.value = true
+	loadingProjects.value = !hasLoadedProjects.value
 	projectsError.value = ''
 	try {
 		await Promise.race([
@@ -743,26 +831,66 @@ const sortProjects = (filter: string) => {
 	}
 }
 
+const rowUpdate = (project: ProjectListEntry) => getModUpdateTask(props.instance.path, project.path)
+
+async function cancelProjectUpdate(project: ProjectListEntry) {
+	const task = rowUpdate(project)
+	if (task) await cancelModUpdate(task)
+}
+
+void ensureModUpdateProgressListener()
+let ownedUpdateBatches = 0
+
+// A batch continues when the user opens a different page. A newly mounted
+// content list refreshes once that instance's last queued update finishes.
+watch(
+	() => hasModUpdateTasks(props.instance.path),
+	(active, previous) => {
+		if (previous && !active && ownedUpdateBatches === 0) void loadProjects('must_revalidate')
+	},
+	{ flush: 'sync' },
+)
+
 const updateAll = async (targets = projects.value.filter((project) => project.outdated)) => {
-	const outdated = targets.filter((project) => project.outdated && !project.updating)
+	const instancePath = props.instance.path
+	const outdated = targets.filter(
+		(project) =>
+			project.outdated &&
+			!togglingFiles.value.has(project.file_name) &&
+			startModUpdateTask(instancePath, project.path),
+	)
 	if (outdated.length === 0) return
-	for (const project of outdated) project.updating = true
-	try {
-		updateReport.value = await runInstanceUpdate(props.instance.path, {
-			onlyPaths: outdated.map((project) => project.path),
-		})
-		await loadProjects('must_revalidate')
-		trackEvent('InstanceUpdateAll', {
-			loader: props.instance.loader,
-			game_version: props.instance.game_version,
-			count: updateReport.value.items.filter((item) => item.status === 'success').length,
-			selected: targets.length !== projects.value.length,
-		})
-	} catch (error) {
-		handleError(error instanceof Error ? error : new Error(String(error)))
-	} finally {
-		for (const project of outdated) project.updating = false
-	}
+	const taskFor = (path: string) => getModUpdateTask(instancePath, path)
+	ownedUpdateBatches++
+	await enqueueModUpdate(instancePath, async () => {
+		try {
+			await ensureModUpdateProgressListener()
+			updateReport.value = await runInstanceUpdate(instancePath, {
+				onlyPaths: outdated.map((project) => project.path),
+				shouldCancel: (path) => taskFor(path)?.cancellationRequested === true,
+				onStart: (path) => {
+					const task = taskFor(path)
+					if (task) task.phase = 'starting'
+				},
+				onItem: (item) => {
+					const task = taskFor(item.path)
+					if (task) task.phase = 'finished'
+				},
+			})
+			await loadProjects('must_revalidate')
+			trackEvent('InstanceUpdateAll', {
+				loader: props.instance.loader,
+				game_version: props.instance.game_version,
+				count: updateReport.value.items.filter((item) => item.status === 'success').length,
+				selected: targets.length !== projects.value.length,
+			})
+		} catch (error) {
+			handleError(error instanceof Error ? error : new Error(String(error)))
+		} finally {
+			for (const project of outdated) removeModUpdateTask(instancePath, project.path)
+			ownedUpdateBatches--
+		}
+	})
 }
 
 const updateProject = async (mod: ProjectListEntry) => {
@@ -784,6 +912,7 @@ const locks: Record<string, Promise<void> | undefined> = {}
 const togglingFiles = ref(new Set<string>())
 
 const toggleDisableMod = async (mod: ProjectListEntry) => {
+	if (rowUpdate(mod)) return
 	const key = mod.file_name
 	const previousOperation = locks[key] ?? Promise.resolve()
 	const operation = previousOperation
@@ -820,6 +949,7 @@ const toggleDisableMod = async (mod: ProjectListEntry) => {
 }
 
 const removeMod = async (mod: ContentItem<ProjectListEntry>) => {
+	if (rowUpdate(mod.data)) return
 	try {
 		await remove_project(props.instance.path, mod.path)
 		projects.value = projects.value.filter((x) => mod.path !== x.path)
@@ -842,7 +972,7 @@ const copyModLink = async (mod: ContentItem<ProjectListEntry>) => {
 }
 
 const deleteSelected = async () => {
-	const selectedForDeletion = [...functionValues.value]
+	const selectedForDeletion = functionValues.value.filter((project) => !rowUpdate(project))
 	if (selectedForDeletion.length === 0) return
 	const selectedPaths = new Set(selectedForDeletion.map((project) => project.path))
 	const previousProjects = projects.value
@@ -963,6 +1093,7 @@ async function registerProjectListeners() {
 			if (
 				event.profile_path_id === props.instance.path &&
 				event.event === 'synced' &&
+				!hasModUpdateTasks(props.instance.path) &&
 				props.instance.install_stage !== 'pack_installing'
 			) {
 				await loadProjects()
@@ -982,6 +1113,90 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
+/* Keep the action column stable: the original button and ring both use 36px. */
+.mod-update-progress {
+	position: relative;
+	width: 36px;
+	height: 36px;
+	flex: 0 0 36px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--color-brand);
+	padding: 0;
+}
+.mod-update-progress.can-cancel {
+	cursor: pointer;
+}
+.mod-update-progress:disabled {
+	opacity: 1;
+}
+.mod-update-progress:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+.mod-update-progress > svg:first-child {
+	width: 32px;
+	height: 32px;
+	position: absolute;
+	inset: 2px;
+	fill: none;
+	stroke-width: 2.5;
+}
+.progress-track {
+	stroke: currentColor;
+	opacity: 0.2;
+}
+.progress-arc {
+	stroke: currentColor;
+	stroke-linecap: round;
+	transform-origin: center;
+	transform: rotate(-90deg);
+	transition: stroke-dasharray 180ms ease;
+}
+.progress-arc.is-indeterminate {
+	animation: mod-update-spin 1.15s linear infinite;
+}
+.mod-update-percent {
+	font-size: 0.62rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.mod-update-progress > .mod-update-cancel {
+	display: none;
+	width: 14px;
+	height: 14px;
+}
+.mod-update-progress.can-cancel:hover .mod-update-percent,
+.mod-update-progress.can-cancel:focus-visible .mod-update-percent {
+	display: none;
+}
+.mod-update-progress.can-cancel:hover .mod-update-cancel,
+.mod-update-progress.can-cancel:focus-visible .mod-update-cancel {
+	display: block;
+}
+@keyframes mod-update-spin {
+	to {
+		transform: rotate(270deg);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.progress-arc.is-indeterminate {
+		animation: none;
+	}
+	.progress-arc {
+		transition: none;
+	}
+}
+.projects-refresh-error {
+	padding: 0.6rem 0.8rem;
+	margin-bottom: 0.75rem;
+	border-radius: 0.5rem;
+	color: var(--color-red);
+	background: var(--color-raised-bg);
+}
 .update-report {
 	margin-bottom: 1rem;
 	padding: 0.9rem;

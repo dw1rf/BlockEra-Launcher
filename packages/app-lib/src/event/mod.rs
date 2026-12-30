@@ -208,6 +208,16 @@ pub enum LoadingBarType {
         profile_path: String,
         profile_name: String,
     },
+    ProjectUpdate {
+        profile_path: String,
+        profile_name: String,
+        project_path: String,
+    },
+    ProjectDownload {
+        profile_path: String,
+        profile_name: String,
+        project_path: String,
+    },
     ZipExtract {
         profile_path: String,
         profile_name: String,

@@ -84,6 +84,44 @@ describe('runInstanceUpdate', () => {
 		expect(mocks.installDependencies).toHaveBeenCalledTimes(1)
 	})
 
+	it('cancels exactly one queued mod without changing the others', async () => {
+		mocks.getProjects
+			.mockResolvedValueOnce({
+				'a.jar': { file_name: 'a.jar', update_version_id: 'a2' },
+				'b.jar': { file_name: 'b.jar', update_version_id: 'b2' },
+			})
+			.mockResolvedValueOnce({
+				'a.jar': { file_name: 'a.jar', update_version_id: 'a2' },
+				'b.jar': { file_name: 'b.jar', metadata: { version_id: 'b2' } },
+			})
+		mocks.updateProject.mockResolvedValue('b.jar')
+		const onStart = vi.fn()
+		const report = await runInstanceUpdate('profile-a', {
+			shouldCancel: (path) => path === 'a.jar',
+			onStart,
+		})
+		expect(mocks.updateProject).toHaveBeenCalledExactlyOnceWith('profile-a', 'b.jar')
+		expect(onStart).toHaveBeenCalledExactlyOnceWith('b.jar')
+		expect(report.items.map(({ path, status }) => ({ path, status }))).toEqual([
+			{ path: 'a.jar', status: 'skipped' },
+			{ path: 'b.jar', status: 'success' },
+		])
+		expect(report.remainingUpdates).toBe(1)
+	})
+
+	it('reports a backend cancellation as skipped without installing dependencies', async () => {
+		const projects = { 'a.jar': { file_name: 'a.jar', update_version_id: 'a2' } }
+		mocks.getProjects.mockResolvedValue(projects)
+		mocks.updateProject.mockRejectedValue({
+			field_name: 'Theseus',
+			message: 'Invalid input: Загрузка отменена.',
+		})
+		const report = await runInstanceUpdate('profile-a')
+		expect(report.items[0]).toMatchObject({ status: 'skipped', error: 'Обновление отменено.' })
+		expect(mocks.installDependencies).not.toHaveBeenCalled()
+		expect(report.remainingUpdates).toBe(1)
+	})
+
 	it('retries only requested failed paths', async () => {
 		mocks.getProjects
 			.mockResolvedValueOnce({
