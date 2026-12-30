@@ -41,6 +41,9 @@ export async function runInstanceUpdate(
 	instancePath: string,
 	options: {
 		onItem?: (result: InstanceUpdateItemResult) => void
+		/** Check each queued project independently, including bulk updates. */
+		shouldCancel?: (path: string) => boolean
+		onStart?: (path: string) => void
 		onlyPaths?: string[]
 		backup?: boolean
 	} = {},
@@ -155,7 +158,15 @@ export async function runInstanceUpdate(
 			targetVersionId,
 			status: 'error',
 		}
+		if (options.shouldCancel?.(path)) {
+			result.status = 'skipped'
+			result.error = 'Обновление отменено.'
+			items.push(result)
+			options.onItem?.(result)
+			continue
+		}
 		try {
+			options.onStart?.(path)
 			result.newPath = await update_project(instancePath, path)
 			if (targetVersionId) {
 				const version = await get_version(targetVersionId, 'must_revalidate')
@@ -164,7 +175,16 @@ export async function runInstanceUpdate(
 			}
 			result.status = 'success'
 		} catch (error) {
-			result.error = error instanceof Error ? error.message : String(error)
+			result.error =
+				error && typeof error === 'object' && 'message' in error
+					? String(error.message)
+					: String(error)
+			// The backend leaves the original file alone when the cancellable
+			// download fails. A committed update must never be reported cancelled.
+			if (!result.newPath && result.error.includes('Загрузка отменена')) {
+				result.status = 'skipped'
+				result.error = 'Обновление отменено.'
+			}
 		}
 		items.push(result)
 		options.onItem?.(result)

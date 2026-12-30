@@ -59,6 +59,9 @@ jobs:
       - name: Debounced settings persistence regression tests
         working-directory: apps/app-frontend
         run: pnpm exec vitest run src/composables/use-app-settings.test.ts src/helpers/launcher-language.test.ts
+      - name: Download center and project update regression tests
+        working-directory: apps/app-frontend
+        run: pnpm exec vitest run src/helpers/download-progress.test.ts src/helpers/update.test.ts src/helpers/instance-update.test.ts src/helpers/mod-update-progress.test.ts
       - name: Library and crash analysis regression tests
         working-directory: apps/app-frontend
         run: node --experimental-strip-types --test src/helpers/library.test.ts src/helpers/crash-diagnostics.test.ts

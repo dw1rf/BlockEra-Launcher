@@ -1,36 +1,50 @@
 <template>
 	<div ref="root" class="update-center-root">
 		<button
+			v-if="updateState && !installState"
+			class="launcher-update-shortcut"
+			type="button"
+			aria-label="Обновить лаунчер"
+			@click="installUpdate(true)"
+		>
+			Обновить<span> лаунчер</span>
+		</button>
+		<button
 			ref="trigger"
-			v-tooltip="'Центр обновлений'"
+			v-tooltip="centerLabel"
 			class="update-center-trigger"
 			type="button"
-			aria-label="Открыть центр обновлений"
+			:aria-label="centerLabel"
+			:class="{
+				'has-downloads': taskCount > 0,
+				'is-indeterminate': totalProgress === null && taskCount > 0,
+			}"
+			:style="{ '--completed-turn': `${(totalProgress ?? 0) / 100}turn` }"
 			aria-controls="blockera-update-center-dialog"
 			:aria-expanded="open"
 			@click="toggleCenter"
 		>
-			<DownloadIcon />
-			<span v-if="updateState">1</span>
+			<span class="center-icon-ring" aria-hidden="true"><DownloadIcon /></span>
+			<span v-if="taskCount" class="center-count" aria-hidden="true">{{ taskCount }}</span>
 		</button>
 	</div>
 	<Teleport to="#teleports">
-		<transition name="update-popover">
+		<transition name="update-drawer">
 			<section
 				v-if="open"
 				id="blockera-update-center-dialog"
 				ref="panel"
-				class="update-center-popover"
+				class="update-center-drawer"
 				role="dialog"
 				aria-modal="false"
 				aria-labelledby="blockera-update-center-title"
 				tabindex="-1"
-				:style="popoverStyle"
+				:style="drawerStyle"
 			>
 				<header>
 					<div>
-						<span>ЦЕНТР ОБНОВЛЕНИЙ</span>
-						<h3 id="blockera-update-center-title">BlockEra</h3>
+						<h3 id="blockera-update-center-title">Загрузки и обновления</h3>
+						<p>{{ taskCount ? `Активные задачи: ${taskCount}` : 'Центр управления BlockEra' }}</p>
 					</div>
 					<button
 						type="button"
@@ -41,17 +55,28 @@
 					</button>
 				</header>
 
-				<nav class="update-tabs" role="tablist" aria-label="Разделы центра обновлений">
+				<nav
+					class="update-tabs"
+					role="tablist"
+					aria-label="Разделы центра обновлений"
+					@keydown="navigateTabs"
+				>
 					<button
+						id="center-downloads-tab"
 						role="tab"
+						aria-controls="center-downloads-panel"
+						:tabindex="activeTab === 'updates' ? 0 : -1"
 						:aria-selected="activeTab === 'updates'"
 						:class="{ active: activeTab === 'updates' }"
 						@click="activeTab = 'updates'"
 					>
-						Обновления
+						Загрузки
 					</button>
 					<button
+						id="center-notes-tab"
 						role="tab"
+						aria-controls="center-notes-panel"
+						:tabindex="activeTab === 'notes' ? 0 : -1"
 						:aria-selected="activeTab === 'notes'"
 						:class="{ active: activeTab === 'notes' }"
 						@click="activeTab = 'notes'"
@@ -60,8 +85,102 @@
 					</button>
 				</nav>
 
-				<div v-if="activeTab === 'updates'" class="update-tab-panel">
-					<div class="launcher-update" :class="{ available: updateState }">
+				<div
+					v-if="activeTab === 'updates'"
+					id="center-downloads-panel"
+					role="tabpanel"
+					aria-labelledby="center-downloads-tab"
+					class="update-tab-panel"
+				>
+					<section class="download-section" aria-labelledby="active-downloads-title">
+						<h4 id="active-downloads-title">Активные задачи</h4>
+						<p v-if="taskCount === 0" class="download-empty">
+							Сейчас нет активных загрузок. Новые задачи появятся здесь автоматически.
+						</p>
+						<div v-if="installState" class="download-task">
+							<div class="task-title">
+								<strong>BlockEra Launcher {{ launcherUpdateVersion }}</strong
+								><b>{{ launcherUpdateProgress === null ? '' : `${launcherUpdateProgress}%` }}</b>
+							</div>
+							<div
+								class="task-progress"
+								role="progressbar"
+								aria-label="Обновление лаунчера"
+								:aria-valuenow="launcherUpdateProgress ?? undefined"
+								aria-valuemin="0"
+								aria-valuemax="100"
+								:class="{ indeterminate: launcherUpdateProgress === null }"
+							>
+								<span :style="{ width: `${launcherUpdateProgress ?? 40}%` }" />
+							</div>
+							<p>
+								{{ launcherUpdateInstalling ? 'Установка и перезапуск…' : 'Загрузка обновления…' }}
+								· {{ formatDownloadBytes(launcherUpdateDownloadedBytes) }}
+							</p>
+						</div>
+						<article v-for="task in tasks" :key="task.loading_bar_uuid" class="download-task">
+							<div class="task-title">
+								<strong>{{ taskTitle(task) }}</strong
+								><b>{{
+									downloadTaskProgress(task) === null ? '' : `${downloadTaskProgress(task)}%`
+								}}</b>
+							</div>
+							<div
+								class="task-progress"
+								role="progressbar"
+								:aria-label="taskTitle(task)"
+								:aria-valuenow="downloadTaskProgress(task) ?? undefined"
+								aria-valuemin="0"
+								aria-valuemax="100"
+								:class="{
+									indeterminate: downloadTaskProgress(task) === null,
+									paused: task.download_state === 'paused',
+								}"
+							>
+								<span :style="{ width: `${downloadTaskProgress(task) ?? 40}%` }" />
+							</div>
+							<div class="task-details">
+								<span>{{
+									task.download_state === 'paused'
+										? 'Пауза'
+										: task.download_state === 'cancelled'
+											? 'Отмена…'
+											: downloadMessage(task.message)
+								}}</span
+								><span v-if="task.downloaded_bytes"
+									>{{ formatDownloadBytes(task.downloaded_bytes) }} ·
+									{{ formatDownloadSpeed(task.bytes_per_second) }}</span
+								>
+							</div>
+							<div
+								v-if="task.download_state && task.download_state !== 'cancelled'"
+								class="task-actions"
+							>
+								<button
+									type="button"
+									:disabled="pendingActions.has(task.loading_bar_uuid)"
+									@click="
+										controlTask(task, task.download_state === 'paused' ? 'running' : 'paused')
+									"
+								>
+									{{ task.download_state === 'paused' ? 'Продолжить' : 'Приостановить' }}
+								</button>
+								<button
+									type="button"
+									:aria-label="`Отменить ${taskTitle(task)}`"
+									:disabled="pendingActions.has(task.loading_bar_uuid)"
+									@click="controlTask(task, 'cancelled')"
+								>
+									Отменить
+								</button>
+							</div>
+						</article>
+						<p v-if="tasksError" role="status" class="update-error">
+							{{ tasksError }}
+							<button type="button" class="retry-tasks" @click="refreshTasks">Повторить</button>
+						</p>
+					</section>
+					<div v-if="!installState" class="launcher-update" :class="{ available: updateState }">
 						<div class="launcher-update-copy">
 							<span>ЛАУНЧЕР</span>
 							<strong v-if="updateState">Доступна версия {{ availableUpdate?.version }}</strong>
@@ -74,16 +193,14 @@
 							v-if="updateState"
 							type="button"
 							class="install-launcher-update"
-							:disabled="installState"
-							@click="installUpdate"
+							@click="installUpdate(false)"
 						>
-							<RefreshCwIcon v-if="installState" class="spin" />
-							<DownloadIcon v-else />
-							{{ installState ? 'Установка…' : 'Обновить' }}
+							<DownloadIcon />
+							Обновить
 						</button>
 					</div>
 					<p v-if="updateError" class="update-error">Проверка лаунчера: {{ updateError }}</p>
-					<footer>
+					<footer v-if="!installState">
 						<button
 							type="button"
 							:disabled="checkingState || installState"
@@ -94,7 +211,13 @@
 					</footer>
 				</div>
 
-				<div v-else class="update-tab-panel release-notes-panel">
+				<div
+					v-else
+					id="center-notes-panel"
+					role="tabpanel"
+					aria-labelledby="center-notes-tab"
+					class="update-tab-panel release-notes-panel"
+				>
 					<article v-for="note in releaseNotes" :key="note.version" class="release-note">
 						<header class="release-note-heading">
 							<div>
@@ -143,9 +266,21 @@
 <script setup lang="ts">
 import { DownloadIcon, RefreshCwIcon, XIcon } from '@modrinth/assets'
 import { getVersion } from '@tauri-apps/api/app'
-import { type CSSProperties, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { type CSSProperties, computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { releaseNotes } from '@/data/release-notes'
+import {
+	type DownloadTask,
+	combinedTaskProgress,
+	downloadTaskProgress,
+	formatDownloadBytes,
+	formatDownloadSpeed,
+	taskFileName,
+	visibleDownloadTasks,
+} from '@/helpers/download-progress'
+import { loading_listener } from '@/helpers/events'
+import { downloadMessage } from '@/helpers/launcher-language'
+import { download_control, progress_bars_list } from '@/helpers/state'
 import {
 	availableUpdate,
 	checkingState,
@@ -153,6 +288,10 @@ import {
 	formatUpdaterError,
 	installLauncherUpdate,
 	installState,
+	launcherUpdateDownloadedBytes,
+	launcherUpdateInstalling,
+	launcherUpdateProgress,
+	launcherUpdateVersion,
 	updateError,
 	updateState,
 } from '@/helpers/update'
@@ -162,11 +301,90 @@ const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLElement>()
 const open = ref(false)
 const openedFromTrigger = ref(false)
-const popoverStyle = ref<CSSProperties>({})
+const drawerStyle = ref<CSSProperties>({})
 const activeTab = ref<'updates' | 'notes'>('updates')
 const currentVersion = ref('')
 
-async function installUpdate() {
+const tasks = ref<DownloadTask[]>([])
+const tasksError = ref('')
+const pendingActions = ref(new Set<string>())
+const taskCount = computed(() => tasks.value.length + Number(installState.value))
+const totalProgress = computed(() =>
+	combinedTaskProgress([
+		...tasks.value.map(downloadTaskProgress),
+		...(installState.value ? [launcherUpdateProgress.value] : []),
+	]),
+)
+const centerLabel = computed(() =>
+	taskCount.value
+		? `Загрузки и обновления: ${taskCount.value}${totalProgress.value === null ? '' : ` · средний прогресс ${totalProgress.value}%`}`
+		: 'Загрузки и обновления',
+)
+
+function taskTitle(task: DownloadTask): string {
+	const type = task.bar_type
+	if (type.type === 'java_download') return `Java ${type.version}`
+	if (type.type === 'project_update' || type.type === 'project_download')
+		return taskFileName(type.project_path) || downloadMessage(task.message)
+	return (
+		type.pack_name ||
+		type.profile_name ||
+		taskFileName(type.profile_path) ||
+		downloadMessage(task.message) ||
+		'Подготовка файлов'
+	)
+}
+
+let disposed = false
+let refreshing = false
+let refreshAgain = false
+let unlisten: (() => void) | undefined
+async function refreshTasks() {
+	if (disposed) return
+	// Native notifications may arrive in bursts; serialize refreshes so old responses cannot overwrite new ones.
+	if (refreshing) {
+		refreshAgain = true
+		return
+	}
+	refreshing = true
+	try {
+		do {
+			refreshAgain = false
+			const snapshot = await progress_bars_list()
+			if (!disposed) {
+				tasks.value = visibleDownloadTasks(snapshot)
+				tasksError.value = ''
+			}
+		} while (refreshAgain && !disposed)
+	} catch {
+		if (!disposed)
+			tasksError.value = 'Не удалось получить состояние загрузок. Нажмите на центр ещё раз.'
+	} finally {
+		refreshing = false
+	}
+}
+
+async function controlTask(task: DownloadTask, action: 'running' | 'paused' | 'cancelled') {
+	const id = task.loading_bar_uuid
+	if (pendingActions.value.has(id)) return
+	pendingActions.value.add(id)
+	try {
+		await download_control(id, action)
+		await refreshTasks()
+	} catch (error) {
+		tasksError.value = formatUpdaterError(error)
+	} finally {
+		pendingActions.value.delete(id)
+	}
+}
+
+async function installUpdate(showTasks = false) {
+	if (showTasks) {
+		activeTab.value = 'updates'
+		positionDrawer()
+		open.value = true
+		openedFromTrigger.value = true
+	}
 	try {
 		await installLauncherUpdate()
 	} catch (error) {
@@ -174,31 +392,21 @@ async function installUpdate() {
 	}
 }
 
-function positionPopover() {
-	if (!trigger.value) return
-	const margin = 12
-	const gap = 10
-	const triggerBounds = trigger.value.getBoundingClientRect()
-	const width = Math.min(430, window.innerWidth - margin * 2)
-	const left = Math.min(
-		Math.max(margin, triggerBounds.right - width),
-		window.innerWidth - width - margin,
+function positionDrawer() {
+	const header = trigger.value?.closest('.cinematic-topbar, .app-grid-statusbar')
+	const bounds = header?.getBoundingClientRect() ?? trigger.value?.getBoundingClientRect()
+	const top = Math.min(
+		Math.max(0, (bounds?.bottom ?? 0) + 8),
+		Math.max(0, window.innerHeight - 160),
 	)
-	const top = triggerBounds.bottom + gap
-	const maxHeight = Math.max(240, window.innerHeight - top - margin)
-	popoverStyle.value = {
-		left: `${Math.round(left)}px`,
-		top: `${Math.round(top)}px`,
-		width: `${Math.round(width)}px`,
-		maxHeight: `${Math.round(maxHeight)}px`,
-	}
+	drawerStyle.value = { top: `${Math.round(top)}px` }
 }
 
 async function closeCenter(restoreFocus = false) {
 	if (!open.value) return
 	open.value = false
 	await nextTick()
-	if (restoreFocus && openedFromTrigger.value) trigger.value?.focus({ preventScroll: true })
+	if (restoreFocus) trigger.value?.focus({ preventScroll: true })
 	openedFromTrigger.value = false
 }
 
@@ -208,21 +416,44 @@ function toggleCenter() {
 		return
 	}
 	openedFromTrigger.value = true
-	positionPopover()
+	activeTab.value = 'updates'
+	positionDrawer()
 	open.value = true
+	void refreshTasks()
 }
 
 function handleOutside(event: MouseEvent) {
-	const target = event.target as Node
+	// A task button may be removed during the click (e.g. cancelling a download).
+	// Its original composed path still identifies the drawer as the intended target.
+	const path = event.composedPath()
 	if (
 		open.value &&
 		root.value &&
-		!root.value.contains(target) &&
 		panel.value &&
-		!panel.value.contains(target)
+		!path.includes(root.value) &&
+		!path.includes(panel.value)
 	) {
 		void closeCenter(false)
 	}
+}
+
+async function navigateTabs(event: KeyboardEvent) {
+	if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+	event.preventDefault()
+	activeTab.value =
+		event.key === 'Home'
+			? 'updates'
+			: event.key === 'End'
+				? 'notes'
+				: activeTab.value === 'updates'
+					? 'notes'
+					: 'updates'
+	await nextTick()
+	panel.value
+		?.querySelector<HTMLButtonElement>(
+			activeTab.value === 'updates' ? '#center-downloads-tab' : '#center-notes-tab',
+		)
+		?.focus()
 }
 
 function handleKey(event: KeyboardEvent) {
@@ -235,23 +466,39 @@ function handleKey(event: KeyboardEvent) {
 watch(open, async (isOpen) => {
 	if (!isOpen) return
 	await nextTick()
-	positionPopover()
+	positionDrawer()
 	if (openedFromTrigger.value) panel.value?.focus({ preventScroll: true })
 })
 
 onMounted(async () => {
 	document.addEventListener('click', handleOutside)
 	document.addEventListener('keydown', handleKey)
-	window.addEventListener('resize', positionPopover)
-	window.addEventListener('scroll', positionPopover, true)
-	currentVersion.value = await getVersion()
+	window.addEventListener('resize', positionDrawer)
+	window.addEventListener('scroll', positionDrawer, true)
+	try {
+		const stop = await loading_listener(() => void refreshTasks())
+		if (disposed) {
+			stop()
+			return
+		}
+		unlisten = stop
+	} catch {
+		tasksError.value = 'Не удалось подключиться к загрузкам.'
+	}
+	void refreshTasks()
+	try {
+		currentVersion.value = await getVersion()
+	} catch {
+		currentVersion.value = ''
+	}
+	if (disposed) return
 	const seenKey = 'blockera-release-notes-seen'
 	if (
 		releaseNotes.some((note) => note.version === currentVersion.value) &&
 		localStorage.getItem(seenKey) !== currentVersion.value
 	) {
 		activeTab.value = 'notes'
-		positionPopover()
+		positionDrawer()
 		open.value = true
 		localStorage.setItem(seenKey, currentVersion.value)
 	}
@@ -259,21 +506,27 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+	disposed = true
+	unlisten?.()
 	document.removeEventListener('click', handleOutside)
 	document.removeEventListener('keydown', handleKey)
-	window.removeEventListener('resize', positionPopover)
-	window.removeEventListener('scroll', positionPopover, true)
+	window.removeEventListener('resize', positionDrawer)
+	window.removeEventListener('scroll', positionDrawer, true)
 })
 </script>
 
 <style scoped lang="scss">
 .update-center-root {
 	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	flex: 0 0 auto;
 }
 .update-center-trigger {
 	position: relative;
-	width: 44px;
-	height: 44px;
+	width: 2.75rem;
+	height: 2.75rem;
 	display: grid;
 	place-items: center;
 	color: #d8b3ff;
@@ -282,82 +535,136 @@ onBeforeUnmount(() => {
 	border-radius: 9px;
 	cursor: pointer;
 }
-.update-center-trigger:hover {
-	background: rgba(255, 255, 255, 0.06);
+.update-center-trigger:hover,
+.update-center-trigger[aria-expanded='true'] {
+	background: rgba(255, 255, 255, 0.07);
 }
-.update-center-trigger svg {
-	width: 19px;
-}
-.update-center-trigger > span {
-	position: absolute;
-	min-width: 17px;
-	height: 17px;
-	right: -5px;
-	top: -5px;
+.center-icon-ring {
 	display: grid;
 	place-items: center;
-	color: white;
-	background: #9c42ef;
-	border: 2px solid #0b0e16;
-	border-radius: 999px;
-	font-size: 9px;
-	font-weight: 850;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	border: 2px solid transparent;
 }
-.update-center-popover {
+.has-downloads .center-icon-ring {
+	background:
+		linear-gradient(#171021, #171021) padding-box,
+		conic-gradient(#c084fc var(--completed-turn), #453355 0) border-box;
+}
+.is-indeterminate .center-icon-ring {
+	border-right-color: #c084fc;
+	border-bottom-color: #c084fc;
+	background: #171021;
+}
+.update-center-trigger svg {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+.center-count {
+	position: absolute;
+	min-width: 1rem;
+	height: 1rem;
+	right: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	padding-inline: 0.15rem;
+	color: white;
+	background: #8b36e0;
+	border: 1px solid #0b0e16;
+	border-radius: 999px;
+	font-size: 0.65rem;
+	font-weight: 750;
+}
+.launcher-update-shortcut {
+	color: #fff;
+	background: #702bb7;
+	border: 0;
+	border-radius: 9px;
+	padding: 0 0.65rem;
+	height: 2.75rem;
+	white-space: nowrap;
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 750;
+	cursor: pointer;
+}
+.launcher-update-shortcut:disabled {
+	opacity: 0.7;
+	cursor: wait;
+}
+.update-center-drawer {
 	position: fixed;
-	top: calc(4.75rem + 10px);
-	right: 12px;
+	top: 5rem;
+	right: 0;
+	bottom: 0;
 	z-index: 1;
 	display: grid;
 	grid-template-rows: auto auto minmax(0, 1fr);
-	width: min(430px, calc(100vw - 24px));
-	max-height: calc(100vh - 4.75rem - 22px);
+	width: min(28rem, 100vw);
 	box-sizing: border-box;
 	overflow: hidden;
-	padding: 15px;
+	padding: 1rem;
 	color: #f7f4fb;
 	background: #101520;
 	border: 1px solid #383e4c;
-	border-radius: 10px;
-	box-shadow: 0 16px 38px #0009;
+	border-radius: 14px 0 0 0;
+	box-shadow: -16px 8px 38px #0008;
 	outline: none;
 }
-.update-center-popover > header {
+.update-center-drawer h3 {
+	color: #f7f4fb;
+	font-size: 1.13rem;
+	margin: 0;
+}
+.update-center-drawer > header p {
+	color: #b7bfce;
+	font-size: 0.8rem;
+	margin: 0.25rem 0 0;
+}
+.update-center-drawer button:focus-visible,
+.update-center-trigger:focus-visible,
+.launcher-update-shortcut:focus-visible {
+	outline: 2px solid #c084fc;
+	outline-offset: 3px;
+}
+@media (max-width: 1280px) {
+	.launcher-update-shortcut span {
+		display: none;
+	}
+}
+.update-center-drawer > header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 10px;
 }
-.update-center-popover > header div {
+.update-center-drawer > header div {
 	display: flex;
 	flex-direction: column;
 }
-.update-center-popover > header span,
 .release-note-heading span {
 	color: #b96dff;
 	font-size: 9px;
 	font-weight: 850;
 	letter-spacing: 0.13em;
 }
-.update-center-popover h3 {
-	margin: 3px 0 0;
-	font-size: 18px;
-}
-.update-center-popover button {
+.update-center-drawer button {
 	font: inherit;
 	color: inherit;
 	border: 0;
 	cursor: pointer;
 }
-.update-center-popover > header button {
-	width: 32px;
-	height: 32px;
+.update-center-drawer > header button {
+	width: 2.75rem;
+	height: 2.75rem;
 	display: grid;
 	place-items: center;
 	background: transparent;
 	border-radius: 5px;
 }
-.update-center-popover > header svg {
+.update-center-drawer > header svg {
 	width: 16px;
 }
 .update-tabs {
@@ -370,8 +677,8 @@ onBeforeUnmount(() => {
 	border-bottom: 1px solid #343b49;
 }
 .update-tabs button {
-	padding: 8px;
-	color: #9399a7;
+	padding: 0.75rem;
+	color: #b7bfce;
 	background: transparent;
 	border-radius: 0;
 	font-size: 11px;
@@ -389,6 +696,110 @@ onBeforeUnmount(() => {
 	overflow-x: hidden;
 	overscroll-behavior: contain;
 	scrollbar-gutter: stable;
+}
+.download-section {
+	padding: 0.25rem 0 0.75rem;
+}
+.download-section h4 {
+	margin: 0.5rem 0;
+	font-size: 0.92rem;
+	color: #f7f4fb;
+}
+.download-empty {
+	margin: 0.6rem 0;
+	padding: 0.85rem;
+	background: #161a27;
+	border-radius: 10px;
+	color: #b7bfce;
+	font-size: 0.8rem;
+	line-height: 1.45;
+}
+.download-task {
+	padding: 0.85rem 0;
+	border-bottom: 1px solid #343b49;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	min-width: 0;
+}
+.task-title,
+.task-details {
+	display: flex;
+	gap: 0.75rem;
+	justify-content: space-between;
+	align-items: baseline;
+}
+.task-title strong {
+	font-size: 0.9rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.task-title b {
+	color: #d9b5ff;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.task-details,
+.download-task p {
+	color: #b7bfce;
+	font-size: 0.75rem;
+	line-height: 1.4;
+	margin: 0;
+	flex-wrap: wrap;
+	overflow-wrap: anywhere;
+}
+.task-progress {
+	position: relative;
+	overflow: hidden;
+	height: 0.3rem;
+	background: #2b3141;
+	border-radius: 99px;
+}
+.task-progress > span {
+	display: block;
+	height: 100%;
+	background: #c084fc;
+	border-radius: inherit;
+	transition: width 180ms ease;
+}
+.task-progress.indeterminate > span {
+	animation: task-pulse 1.1s ease-in-out infinite alternate;
+}
+.task-progress.paused > span {
+	background: #9ba1ae;
+	animation-play-state: paused;
+}
+@keyframes task-pulse {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(150%);
+	}
+}
+.task-actions {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+.task-actions button {
+	padding: 0.5rem 0.75rem;
+	min-height: 2.25rem;
+	background: #232938;
+	border-radius: 0.5rem;
+	font-size: 0.75rem;
+}
+.retry-tasks {
+	color: #e9d5ff !important;
+	background: transparent;
+	text-decoration: underline;
+}
+.task-actions button:hover {
+	background: #383145;
+}
+.task-actions button:last-child {
+	color: #ffb1c2;
 }
 .launcher-update {
 	padding: 12px 0;
@@ -444,14 +855,6 @@ onBeforeUnmount(() => {
 .install-launcher-update svg {
 	width: 14px;
 }
-.spin {
-	animation: update-spin 900ms linear infinite;
-}
-@keyframes update-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
 .release-notes-panel {
 	display: flex;
 	flex-direction: column;
@@ -473,7 +876,7 @@ onBeforeUnmount(() => {
 .update-tab-panel > footer svg {
 	width: 14px;
 }
-.update-center-popover button:disabled {
+.update-center-drawer button:disabled {
 	opacity: 0.5;
 	cursor: wait;
 }
@@ -556,21 +959,25 @@ onBeforeUnmount(() => {
 	border-radius: 8px;
 	font-size: 10px;
 }
-.update-popover-enter-active,
-.update-popover-leave-active {
+.update-drawer-enter-active,
+.update-drawer-leave-active {
 	transition:
 		opacity 170ms ease,
 		transform 170ms ease;
 }
-.update-popover-enter-from,
-.update-popover-leave-to {
+.update-drawer-enter-from,
+.update-drawer-leave-to {
 	opacity: 0;
-	transform: translateY(-7px) scale(0.98);
+	transform: translateX(100%);
 }
 @media (prefers-reduced-motion: reduce) {
-	.update-popover-enter-active,
-	.update-popover-leave-active {
+	.update-drawer-enter-active,
+	.update-drawer-leave-active {
 		transition-duration: 1ms;
+	}
+	.task-progress > span {
+		transition: none;
+		animation: none;
 	}
 }
 </style>

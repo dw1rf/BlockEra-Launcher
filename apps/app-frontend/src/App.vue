@@ -6,7 +6,6 @@ import {
 	ChangeSkinIcon,
 	CollectionIcon,
 	CompassIcon,
-	DownloadIcon,
 	ExternalIcon,
 	HomeIcon,
 	LeftArrowIcon,
@@ -48,7 +47,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { type } from '@tauri-apps/plugin-os'
 import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
-import { computed, nextTick, onMounted, onUnmounted, provide, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
 import ModrinthLoadingIndicator from '@/components/LoadingIndicatorBar.vue'
@@ -83,7 +82,7 @@ import { getRouteShellKey } from '@/helpers/route-shell-key'
 import { get as getSettings, set as setSettings } from '@/helpers/settings.ts'
 import { get_opening_command, initialize_state } from '@/helpers/state'
 import { getUiZoom, handleUiZoomShortcut, setUiZoom } from '@/helpers/ui-zoom'
-import { getRemote, updateState } from '@/helpers/update.js'
+import { getRemote, launcherUpdateProgress, launcherUpdateVersion } from '@/helpers/update.js'
 import { getOS, isDev } from '@/helpers/utils.js'
 import i18n from '@/i18n.config'
 import { provideAppUpdateDownloadProgress } from '@/providers/download-progress.ts'
@@ -591,6 +590,14 @@ const appUpdateDownload = {
 	progress: ref(0),
 	version: ref(),
 }
+watch(
+	[launcherUpdateProgress, launcherUpdateVersion],
+	([progress, version]) => {
+		appUpdateDownload.progress.value = (progress ?? 0) / 100
+		appUpdateDownload.version.value = version
+	},
+	{ immediate: true },
+)
 
 let updateCheckInterval
 
@@ -721,33 +728,12 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 				<PlusIcon />
 			</NavButton>
 			<div class="flex flex-grow"></div>
-			<Transition name="nav-button-animated">
-				<div v-if="updateState">
-					<NavButton
-						v-tooltip.right="'Доступно обновление BlockEra Launcher'"
-						:to="() => $refs.settingsModal.show()"
-					>
-						<DownloadIcon class="text-brand" />
-					</NavButton>
-				</div>
-			</Transition>
-			<template v-if="updateState">
-				<NavButton
-					v-tooltip.right="formatMessage(commonMessages.settingsLabel)"
-					class="neon-icon pulse"
-					:to="() => $refs.settingsModal.toggle()"
-				>
-					<SettingsIcon />
-				</NavButton>
-			</template>
-			<template v-else>
-				<NavButton
-					v-tooltip.right="formatMessage(commonMessages.settingsLabel)"
-					:to="() => $refs.settingsModal.toggle()"
-				>
-					<SettingsIcon />
-				</NavButton>
-			</template>
+			<NavButton
+				v-tooltip.right="formatMessage(commonMessages.settingsLabel)"
+				:to="() => $refs.settingsModal.toggle()"
+			>
+				<SettingsIcon />
+			</NavButton>
 			<OverflowMenu
 				v-if="credentials"
 				v-tooltip.right="`Modrinth account`"
@@ -828,6 +814,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 						<RunningAppBar />
 					</Suspense>
 				</div>
+				<BlockEraUpdateCenter v-if="!showOnboarding" />
 				<section v-if="!nativeDecorations" class="window-controls" data-tauri-drag-region-exclude>
 					<Button
 						v-tooltip="$t('blockera.ui.1c5b768c8e72')"
@@ -916,19 +903,16 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 					<ChangeSkinIcon />
 					<span>{{ $t('blockera.ui.3e03229d39e4') }}</span>
 				</router-link>
+			</nav>
+			<div class="cinematic-topbar-actions" data-tauri-drag-region-exclude>
 				<button
 					class="cinematic-nav-link cinematic-nav-settings"
+					v-tooltip="$t('blockera.ui.c7f73bb54d92')"
 					:aria-label="$t('blockera.ui.c7f73bb54d92')"
 					@click="$refs.settingsModal.toggle($event)"
 				>
 					<SettingsIcon />
-					<span>{{ $t('blockera.ui.c7f73bb54d92') }}</span>
 				</button>
-			</nav>
-			<div class="cinematic-topbar-actions" data-tauri-drag-region-exclude>
-				<Suspense>
-					<RunningAppBar v-if="route.path !== '/'" compact />
-				</Suspense>
 				<Suspense>
 					<BlockEraUpdateCenter v-if="!showOnboarding" />
 				</Suspense>
@@ -1346,12 +1330,10 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 }
 
 .cinematic-nav-settings {
+	width: 2.75rem;
 	min-width: 2.75rem;
-	padding-inline: 0.65rem;
-}
-
-.cinematic-nav-settings span {
-	display: none;
+	flex: 0 0 2.75rem;
+	padding: 0;
 }
 
 .cinematic-nav-link svg {
@@ -1454,6 +1436,14 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 	.cinematic-nav-link svg {
 		width: 1.1rem;
 		height: 1.1rem;
+	}
+}
+
+@media (max-width: 1280px) {
+	.cinematic-topbar:has(.launcher-update-shortcut)
+		.cinematic-nav-link:not(.cinematic-nav-settings)
+		span {
+		display: none;
 	}
 }
 
