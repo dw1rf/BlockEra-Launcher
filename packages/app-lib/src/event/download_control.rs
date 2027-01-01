@@ -252,6 +252,38 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn cancel_during_metadata_preparation_prevents_download_and_commit() {
+        let id = Uuid::new_v4();
+        let (ready_tx, ready_rx) = tokio::sync::oneshot::channel();
+        let (continue_tx, continue_rx) = tokio::sync::oneshot::channel::<()>();
+        let reached_write = Arc::new(AtomicUsize::new(0));
+        let reached_write_worker = reached_write.clone();
+        let task = tokio::spawn(async move {
+            run(id, async move {
+                // Metadata lookup hasn't completed, so the file is untouched.
+                ready_tx.send(()).unwrap();
+                let _ = continue_rx.await;
+                Ok(())
+            })
+            .await?;
+            reached_write_worker.fetch_add(1, Ordering::SeqCst);
+            Ok::<(), crate::Error>(())
+        });
+        ready_rx.await.unwrap();
+        set(id, DownloadState::Cancelled).unwrap();
+        assert!(
+            tokio::time::timeout(std::time::Duration::from_secs(2), task)
+                .await
+                .unwrap()
+                .unwrap()
+                .is_err()
+        );
+        assert_eq!(reached_write.load(Ordering::SeqCst), 0);
+        assert!(continue_tx.send(()).is_err());
+        assert!(!states().contains_key(&id));
+    }
+
+    #[tokio::test]
     async fn failed_and_completed_operations_release_controls() {
         let id = Uuid::new_v4();
         assert!(

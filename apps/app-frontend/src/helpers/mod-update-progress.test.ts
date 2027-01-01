@@ -62,7 +62,12 @@ describe('per-mod update progress', () => {
 		emit(b, 'bar-b', 0.5)
 		await cancelModUpdate(first)
 		expect(first.cancellationRequested).toBe(true)
+		expect(getModUpdateTask(profile, a)).toBeUndefined()
 		expect(mocks.downloadControl).not.toHaveBeenCalled()
+		const retry = task(a)
+		expect(retry.cancellationRequested).toBe(false)
+		removeModUpdateTask(profile, a, first)
+		expect(getModUpdateTask(profile, a)).toBe(retry)
 	})
 
 	it('does not interrupt file commit or confuse an old bar with the active update', async () => {

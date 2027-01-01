@@ -122,6 +122,50 @@ describe('runInstanceUpdate', () => {
 		expect(report.remainingUpdates).toBe(1)
 	})
 
+	it('does no filesystem scan or backup for a fully cancelled queued batch', async () => {
+		const onItem = vi.fn()
+		const report = await runInstanceUpdate('profile-a', {
+			onlyPaths: ['a.jar', 'b.jar'],
+			shouldCancel: () => true,
+			onItem,
+		})
+		expect(report.items.map((item) => item.status)).toEqual(['skipped', 'skipped'])
+		expect(mocks.getProfile).not.toHaveBeenCalled()
+		expect(mocks.getProjects).not.toHaveBeenCalled()
+		expect(mocks.backupProfileWorlds).not.toHaveBeenCalled()
+		expect(onItem).toHaveBeenCalledTimes(2)
+	})
+
+	it('skips repeated verification for a cancelled download and skips dependency installation', async () => {
+		mocks.getProjects.mockResolvedValue({
+			'a.jar': { file_name: 'a.jar', update_version_id: 'a2' },
+		})
+		mocks.updateProject.mockRejectedValue(new Error('Загрузка отменена.'))
+		const onVerifiedProjects = vi.fn()
+		const report = await runInstanceUpdate('profile-a', {
+			onlyPaths: ['a.jar'],
+			onVerifiedProjects,
+		})
+		expect(report.items[0].status).toBe('skipped')
+		expect(mocks.getProjects).toHaveBeenCalledTimes(1)
+		expect(mocks.installDependencies).not.toHaveBeenCalled()
+		expect(onVerifiedProjects).not.toHaveBeenCalled()
+	})
+
+	it('provides the verified snapshot without asking the UI to rescan', async () => {
+		const after = { 'a.jar': { file_name: 'a.jar', metadata: { version_id: 'a2' } } }
+		mocks.getProjects
+			.mockResolvedValueOnce({ 'a.jar': { file_name: 'a.jar', update_version_id: 'a2' } })
+			.mockResolvedValueOnce(after)
+		mocks.updateProject.mockResolvedValue('a.jar')
+		const onVerifiedProjects = vi.fn()
+		const report = await runInstanceUpdate('profile-a', { onVerifiedProjects })
+		expect(report.success).toBe(true)
+		expect(onVerifiedProjects).toHaveBeenCalledExactlyOnceWith(after)
+		expect(mocks.getProjects).toHaveBeenCalledTimes(2)
+		expect(mocks.getVersion).toHaveBeenCalledTimes(1)
+	})
+
 	it('retries only requested failed paths', async () => {
 		mocks.getProjects
 			.mockResolvedValueOnce({

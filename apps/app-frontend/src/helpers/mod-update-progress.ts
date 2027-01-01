@@ -6,6 +6,8 @@ import { download_control, progress_bars_list } from '@/helpers/state'
 export type ModUpdateTask = {
 	profilePath: string
 	projectPath: string
+	projectName?: string
+	profileName?: string
 	phase: 'queued' | 'starting' | 'download' | 'commit' | 'finished'
 	fraction: number | null
 	barId?: string
@@ -37,12 +39,23 @@ export function getModUpdateTask(profilePath: string, projectPath: string) {
 	return tasks.get(key(profilePath, projectPath))
 }
 
-export function startModUpdateTask(profilePath: string, projectPath: string) {
+export function listModUpdateTasks(): ModUpdateTask[] {
+	return [...tasks.values()]
+}
+
+export function startModUpdateTask(
+	profilePath: string,
+	projectPath: string,
+	projectName?: string,
+	profileName?: string,
+) {
 	const taskKey = key(profilePath, projectPath)
 	if (tasks.has(taskKey)) return false
 	tasks.set(taskKey, {
 		profilePath,
 		projectPath,
+		projectName,
+		profileName,
 		phase: 'queued',
 		fraction: null,
 		cancellationRequested: false,
@@ -51,8 +64,13 @@ export function startModUpdateTask(profilePath: string, projectPath: string) {
 	return true
 }
 
-export function removeModUpdateTask(profilePath: string, projectPath: string) {
-	tasks.delete(key(profilePath, projectPath))
+export function removeModUpdateTask(
+	profilePath: string,
+	projectPath: string,
+	expected?: ModUpdateTask,
+) {
+	const taskKey = key(profilePath, projectPath)
+	if (!expected || tasks.get(taskKey) === expected) tasks.delete(taskKey)
 }
 
 export function hasModUpdateTasks(profilePath: string) {
@@ -79,6 +97,12 @@ export function canCancelModUpdate(task?: ModUpdateTask) {
 export async function cancelModUpdate(task: ModUpdateTask) {
 	if (!canCancelModUpdate(task)) return
 	task.cancellationRequested = true
+	if (task.phase === 'queued') {
+		// No native write has started. Release the row immediately; the batch
+		// keeps this task's identity so a subsequent retry is not cancelled.
+		removeModUpdateTask(task.profilePath, task.projectPath, task)
+		return
+	}
 	if (task.phase === 'download' && task.barId) {
 		await sendCancellation(task)
 	}

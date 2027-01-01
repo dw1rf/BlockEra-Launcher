@@ -939,6 +939,20 @@ impl Profile {
         pool: &SqlitePool,
         fetch_semaphore: &FetchSemaphore,
     ) -> crate::Result<DashMap<String, ProfileFile>> {
+        self.get_projects_filtered(None, cache_behaviour, pool, fetch_semaphore)
+            .await
+    }
+
+    /// Check just one existing file for an individual update. The path is
+    /// matched against discovered project files, never joined to the disk as
+    /// an unchecked parameter. Do not rehash every mod for every update.
+    pub(crate) async fn get_projects_filtered(
+        &self,
+        requested_path: Option<&str>,
+        cache_behaviour: Option<CacheBehaviour>,
+        pool: &SqlitePool,
+        fetch_semaphore: &FetchSemaphore,
+    ) -> crate::Result<DashMap<String, ProfileFile>> {
         let path = crate::api::profile::get_full_path(&self.path).await?;
 
         struct InitialScanFile {
@@ -953,6 +967,17 @@ impl Profile {
 
         for project_type in ProjectType::iterator() {
             let folder = project_type.get_folder();
+            let wanted_name = if let Some(requested) = requested_path {
+                let Some(name) = requested
+                    .strip_prefix(folder)
+                    .and_then(|suffix| suffix.strip_prefix('/'))
+                else {
+                    continue;
+                };
+                Some(name)
+            } else {
+                None
+            };
             let path = path.join(folder);
 
             if path.exists() {
@@ -965,6 +990,9 @@ impl Profile {
                         && let Some(file_name) =
                             subdirectory.file_name().and_then(|x| x.to_str())
                     {
+                        if wanted_name.is_some_and(|name| name != file_name) {
+                            continue;
+                        }
                         let file_size = subdirectory
                             .metadata()
                             .map_err(io::IOError::from)?
@@ -1091,6 +1119,61 @@ impl Profile {
         )
     }
 
+    pub(crate) async fn get_project_version(
+        version_id: &str,
+        pool: &SqlitePool,
+        fetch_semaphore: &FetchSemaphore,
+    ) -> crate::Result<crate::state::Version> {
+        CachedEntry::get_version(version_id, None, pool, fetch_semaphore)
+            .await?
+            .ok_or_else(|| {
+                crate::ErrorKind::InputError(format!(
+                    "Unable to install version id {version_id}. Not found."
+                ))
+                .as_error()
+            })
+    }
+
+    pub(crate) fn primary_project_file(
+        version: &crate::state::Version,
+    ) -> crate::Result<&crate::state::VersionFile> {
+        version
+            .files
+            .iter()
+            .find(|file| file.primary)
+            .or_else(|| version.files.first())
+            .ok_or_else(|| {
+                crate::ErrorKind::InputError(
+                    "No files for input version present!".to_string(),
+                )
+                .as_error()
+            })
+    }
+
+    pub(crate) async fn download_project_file(
+        file: &crate::state::VersionFile,
+        loading_bar: &crate::event::LoadingBarId,
+        fetch_semaphore: &FetchSemaphore,
+        pool: &SqlitePool,
+    ) -> crate::Result<bytes::Bytes> {
+        crate::event::emit::emit_loading(
+            loading_bar,
+            0.0,
+            Some("Загрузка проекта"),
+        )?;
+        util::fetch::fetch_advanced(
+            reqwest::Method::GET,
+            &file.url,
+            file.hashes.get("sha1").map(|x| &**x),
+            None,
+            None,
+            Some((loading_bar, 1.0)),
+            fetch_semaphore,
+            pool,
+        )
+        .await
+    }
+
     #[tracing::instrument(skip(pool))]
     pub async fn add_project_version(
         profile_path: &str,
@@ -1101,26 +1184,8 @@ impl Profile {
         update_project_path: Option<&str>,
     ) -> crate::Result<String> {
         let version =
-            CachedEntry::get_version(version_id, None, pool, fetch_semaphore)
-                .await?
-                .ok_or_else(|| {
-                    crate::ErrorKind::InputError(format!(
-                        "Unable to install version id {version_id}. Not found."
-                    ))
-                    .as_error()
-                })?;
-
-        let file = if let Some(file) = version.files.iter().find(|x| x.primary)
-        {
-            file
-        } else if let Some(file) = version.files.first() {
-            file
-        } else {
-            return Err(crate::ErrorKind::InputError(
-                "No files for input version present!".to_string(),
-            )
-            .into());
-        };
+            Self::get_project_version(version_id, pool, fetch_semaphore).await?;
+        let file = Self::primary_project_file(&version)?;
 
         let profile_name = Self::get(profile_path, pool)
             .await?
@@ -1146,26 +1211,12 @@ impl Profile {
             "Подготовка загрузки проекта",
         )
         .await?;
-        let download = async {
-            // The changed message also publishes the zero-percent event, after
-            // the individual update's control has been registered.
-            crate::event::emit::emit_loading(
-                &loading_bar,
-                0.0,
-                Some("Загрузка проекта"),
-            )?;
-            util::fetch::fetch_advanced(
-                reqwest::Method::GET,
-                &file.url,
-                file.hashes.get("sha1").map(|x| &**x),
-                None,
-                None,
-                Some((&loading_bar, 1.0)),
-                fetch_semaphore,
-                pool,
-            )
-            .await
-        };
+        let download = Self::download_project_file(
+            file,
+            &loading_bar,
+            fetch_semaphore,
+            pool,
+        );
         let bytes = if update_project_path.is_some() {
             // Cancelling the scoped fetch drops only this file's network
             // worker. The original project is not touched until fetch returns.

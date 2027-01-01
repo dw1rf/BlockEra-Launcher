@@ -2,6 +2,7 @@ import { backupProfileWorlds, getWorldBackupSettings } from '@/helpers/backups'
 import { get_version } from '@/helpers/cache'
 import { get_by_profile_path } from '@/helpers/process'
 import { get, get_projects, update_project } from '@/helpers/profile'
+import type { ContentFile } from '@/helpers/types'
 import { installVersionDependencies } from '@/store/install'
 
 export type UpdateResultStatus = 'success' | 'error' | 'skipped'
@@ -31,12 +32,6 @@ export type InstanceUpdateReport = {
 	success: boolean
 }
 
-type ContentFile = {
-	file_name?: string
-	update_version_id?: string
-	metadata?: { version_id?: string }
-}
-
 export async function runInstanceUpdate(
 	instancePath: string,
 	options: {
@@ -44,14 +39,33 @@ export async function runInstanceUpdate(
 		/** Check each queued project independently, including bulk updates. */
 		shouldCancel?: (path: string) => boolean
 		onStart?: (path: string) => void
+		onVerifiedProjects?: (projects: Record<string, ContentFile>) => void
 		onlyPaths?: string[]
 		backup?: boolean
 	} = {},
 ): Promise<InstanceUpdateReport> {
 	const steps: InstanceUpdateStep[] = []
 	const items: InstanceUpdateItemResult[] = []
+	const allRequestedCancelled = () =>
+		!!options.onlyPaths?.length && options.onlyPaths.every((path) => options.shouldCancel?.(path))
+	const cancelledReport = (): InstanceUpdateReport => {
+		for (const path of options.onlyPaths ?? []) {
+			const item: InstanceUpdateItemResult = {
+				path,
+				name: path.split(/[\\/]/).pop() ?? path,
+				status: 'skipped',
+				error: 'Обновление отменено.',
+			}
+			items.push(item)
+			options.onItem?.(item)
+		}
+		return { instancePath, steps, items, remainingUpdates: null, success: true }
+	}
+	if (allRequestedCancelled()) return cancelledReport()
 	const profile = await get(instancePath)
+	if (allRequestedCancelled()) return cancelledReport()
 	const running = await get_by_profile_path(instancePath)
+	if (allRequestedCancelled()) return cancelledReport()
 
 	if (profile.install_stage !== 'installed') {
 		steps.push({
@@ -82,6 +96,7 @@ export async function runInstanceUpdate(
 	})
 
 	const shouldBackup = options.backup ?? (await getWorldBackupSettings()).enabled
+	if (allRequestedCancelled()) return cancelledReport()
 	if (shouldBackup) {
 		try {
 			const backup = await backupProfileWorlds(instancePath, 'pre_update')
@@ -111,6 +126,7 @@ export async function runInstanceUpdate(
 		})
 	}
 
+	if (allRequestedCancelled()) return cancelledReport()
 	const before = (await get_projects(instancePath, 'must_revalidate')) as Record<
 		string,
 		ContentFile
@@ -122,6 +138,7 @@ export async function runInstanceUpdate(
 				options.onlyPaths.includes(path) ||
 				options.onlyPaths.includes(file.file_name ?? '')),
 	)
+	if (allRequestedCancelled()) return cancelledReport()
 	if (options.onlyPaths) {
 		const candidatePaths = new Set(
 			candidates.flatMap(([path, file]) => [path, file.file_name ?? '']),
@@ -147,7 +164,14 @@ export async function runInstanceUpdate(
 		})
 		steps.push({ id: 'dependencies', label: 'Обязательные зависимости', status: 'skipped' })
 		steps.push({ id: 'verify', label: 'Повторная проверка', status: 'success' })
-		return { instancePath, steps, items, remainingUpdates: 0, success: true }
+		options.onVerifiedProjects?.(before)
+		return {
+			instancePath,
+			steps,
+			items,
+			remainingUpdates: Object.values(before).filter((file) => file.update_version_id).length,
+			success: true,
+		}
 	}
 
 	for (const [path, file] of candidates) {
@@ -205,7 +229,20 @@ export async function runInstanceUpdate(
 		detail: failed.length > 0 ? 'Для неудачных обновлений зависимости не изменялись.' : undefined,
 	})
 
+	// A cancelled download did not touch the installed file. Do not scan/hash
+	// the entire instance again merely to clear a cancelled spinner.
+	if (items.length && items.every((item) => item.status === 'skipped' && !item.newPath)) {
+		return {
+			instancePath,
+			steps,
+			items,
+			remainingUpdates: Object.values(before).filter((file) => file.update_version_id).length,
+			success: true,
+		}
+	}
+
 	const after = (await get_projects(instancePath, 'must_revalidate')) as Record<string, ContentFile>
+	options.onVerifiedProjects?.(after)
 	const remainingUpdates = Object.values(after).filter((file) => file.update_version_id).length
 	let verificationFailed = false
 	for (const item of items) {
@@ -221,7 +258,10 @@ export async function runInstanceUpdate(
 				: 'Backend всё ещё сообщает о доступном обновлении.'
 			continue
 		}
-		if (installed.metadata?.version_id) {
+		if (
+			installed.metadata?.version_id &&
+			(!item.installedVersion || installed.metadata.version_id !== item.targetVersionId)
+		) {
 			try {
 				item.installedVersion = (
 					await get_version(installed.metadata.version_id, 'must_revalidate')
