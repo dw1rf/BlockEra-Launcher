@@ -62,9 +62,12 @@ jobs:
       - name: Download center and project update regression tests
         working-directory: apps/app-frontend
         run: pnpm exec vitest run src/helpers/download-progress.test.ts src/helpers/update.test.ts src/helpers/instance-update.test.ts src/helpers/mod-update-progress.test.ts
+      - name: Skin catalogue and outfit regression tests
+        working-directory: apps/app-frontend
+        run: pnpm exec vitest run src/helpers/mosaicary-catalog.test.ts src/helpers/skin-catalog-online.test.ts src/helpers/skin-outfit.test.ts
       - name: Library and crash analysis regression tests
         working-directory: apps/app-frontend
-        run: node --experimental-strip-types --test src/helpers/library.test.ts src/helpers/crash-diagnostics.test.ts
+        run: node --experimental-strip-types --test src/helpers/library.test.ts src/helpers/crash-diagnostics.test.ts src/helpers/skin-dress.test.ts
 
   release-windows:
     needs: [native-toolchain-smoke, frontend-validation]
@@ -300,14 +303,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.frontend-validation.outputs.version }}
           RELEASE_NOTES: |
-            BlockEra Launcher 1.0.2 — компактный интерфейс для небольших окон.
+            BlockEra Launcher 1.0.3 — новый конструктор скинов и удобнее повседневная работа.
 
-            - Верхние разделы показывают подписи; настройки остаются компактной кнопкой.
-            - Главная страница и разделы лучше помещаются в небольших окнах macOS, Windows и Linux.
-            - Масштаб интерфейса сохраняется в диапазоне 80–120% и меняется сочетаниями Cmd/Ctrl + плюс, минус и 0.
-            - Единая панель загрузок справа показывает прогресс установок и обновлений.
-            - Список модов остаётся на экране; прогресс и отмена доступны для каждого мода отдельно.
-            - Настройки всегда компактны, доступное обновление лаунчера видно в верхнем меню.
+            - Онлайн-каталог Mosaicary, открытые коллекции, одежда и аксессуары по частям, 3D-превью выбранной области.
+            - Поиск, фильтрация, автоматические оттенки, отмена изменений, PNG и студия рендера.
+            - Каталог обновляется независимо от версии лаунчера.
+            - Улучшена навигация по папкам сборок и прокрутка карусели колесом мыши.
+            - Исправлены меню выбора фона, повторное открытие мастера и расположение кнопок.
+            - Выбор языка перед первой настройкой, локализованный интерфейс и фирменный установщик Windows.
 
             Windows x64 — setup.exe. macOS — DMG для Apple Silicon или Intel. Linux x64 — AppImage или DEB.
             Контрольные суммы SHA-256 всех файлов приведены в SHA256SUMS.
