@@ -400,67 +400,147 @@ Var AppStartMenuFolder
 !define MUI_PAGE_CUSTOMFUNCTION_DESTROYED BlockEraFinishDestroyed
 !insertmacro MUI_PAGE_FINISH
 
-Var BlockEraFinishLogoBitmap
+Var BlockEraFinishLogoIcon
 Var BlockEraFinishTitleFont
+Var BlockEraFinishBrandFont
+Var BlockEraFinishButtonBitmap
 
 Function BlockEraFinishShow
-  ; Respect system accessibility and retain MUI's special reboot finish page.
+  ; Only change a normal interactive completion, not the reboot or accessible UI.
   ${If} ${RebootFlag}
     Return
   ${EndIf}
   ${If} ${IsHighContrastModeActive}
     Return
   ${EndIf}
-  SetCtlColors $mui.FinishPage "E7E2EE" "111522"
+  SetCtlColors $HWNDPARENT "E7E2EE" "0C0D16"
+  SetCtlColors $mui.FinishPage "E7E2EE" "0C0D16"
+  ; Extend the child dialog across the footer so the parent background cannot
+  ; leave a bright strip even on Windows versions with light system controls.
+  System::Call '* (i 0,i 0,i 0,i 0) p .r0'
+  System::Call 'user32::GetClientRect(p $HWNDPARENT,p r0)i'
+  System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
+  System::Free $0
+  System::Call 'user32::SetWindowPos(p $mui.FinishPage,p 0,i 0,i 0,i r3,i r4,i 0x0014)i'
+  ; Remove the standard footer chrome. The real MUI Next button is retained,
+  ; moved above the page, and receives its existing translated label.
+  ShowWindow $mui.Button.Back ${SW_HIDE}
+  ShowWindow $mui.Button.Cancel ${SW_HIDE}
+  ShowWindow $mui.Line.Standard ${SW_HIDE}
+  ShowWindow $mui.Line.FullWindow ${SW_HIDE}
+  ShowWindow $mui.Branding.Text ${SW_HIDE}
+  ShowWindow $mui.Branding.Background ${SW_HIDE}
   ShowWindow $mui.FinishPage.Image ${SW_HIDE}
   ShowWindow $mui.FinishPage.Title ${SW_HIDE}
   ShowWindow $mui.FinishPage.Text ${SW_HIDE}
   ShowWindow $mui.FinishPage.Link ${SW_HIDE}
 
-  ; Use the existing BlockEra header art as a centered brand plate.
-  InitPluginsDir
-  File "/oname=$PLUGINSDIR\blockera-finish-brand.bmp" "${HEADERIMAGE}"
-  ${NSD_CreateBitmap} 105u 9u 110u 38u ""
+  ; Use the existing icon from the signed installer itself, not another asset.
+  ${NSD_CreateIcon} 0u 11u 100% 34u ""
   Pop $0
-  ${NSD_SetImage} $0 "$PLUGINSDIR\blockera-finish-brand.bmp" $BlockEraFinishLogoBitmap
-  SetCtlColors $0 "E7E2EE" "111522"
-
-  ${NSD_CreateLabel} 8u 53u 305u 24u "$(MUI_TEXT_FINISH_TITLE)"
+  ${NSD_AddStyle} $0 0x200 ; SS_CENTERIMAGE
+  ${NSD_SetIconFromInstaller} $0 $BlockEraFinishLogoIcon
+  SetCtlColors $0 "E7E2EE" "0C0D16"
+  ${NSD_CreateLabel} 0u 51u 100% 16u "${PRODUCTNAME}"
   Pop $0
   ${NSD_AddStyle} $0 ${SS_CENTER}
-  SetCtlColors $0 "F5EEFF" "111522"
-  CreateFont $BlockEraFinishTitleFont "$(^Font)" "16" "700"
+  SetCtlColors $0 "F5EEFF" "0C0D16"
+  CreateFont $BlockEraFinishBrandFont "$(^Font)" "12" "700"
+  SendMessage $0 ${WM_SETFONT} $BlockEraFinishBrandFont 0
+
+  ${NSD_CreateLabel} 8u 76u 305u 30u "$(MUI_TEXT_FINISH_TITLE)"
+  Pop $0
+  ${NSD_AddStyle} $0 ${SS_CENTER}
+  SetCtlColors $0 "F5EEFF" "0C0D16"
+  CreateFont $BlockEraFinishTitleFont "$(^Font)" "14" "700"
   SendMessage $0 ${WM_SETFONT} $BlockEraFinishTitleFont 0
 
-  ${NSD_CreateLabel} 10u 81u 301u 24u "$(MUI_TEXT_FINISH_SUBTITLE)"
-  Pop $0
-  ${NSD_AddStyle} $0 ${SS_CENTER}
-  SetCtlColors $0 "BDB7D1" "111522"
-
-  ; The original MUI leave function reads these variables, so launch and
-  ; shortcut behavior, default check states, and silent updates stay intact.
+  ; Retain the stock check states and the real control handles used by MUI.
   ${NSD_GetState} $mui.FinishPage.Run $1
   ShowWindow $mui.FinishPage.Run ${SW_HIDE}
-  ${NSD_CreateCheckbox} 86u 112u 226u 15u "$(MUI_TEXT_FINISH_RUN)"
+  ${NSD_CreateCheckbox} 84u 109u 229u 15u "$(MUI_TEXT_FINISH_RUN)"
   Pop $mui.FinishPage.Run
   ${NSD_SetState} $mui.FinishPage.Run $1
   System::Call 'UXTHEME::SetWindowTheme(p$mui.FinishPage.Run,w" ",w" ")'
-  SetCtlColors $mui.FinishPage.Run "E7E2EE" "111522"
-
+  SetCtlColors $mui.FinishPage.Run "E7E2EE" "0C0D16"
   ${NSD_GetState} $mui.FinishPage.ShowReadme $1
   ShowWindow $mui.FinishPage.ShowReadme ${SW_HIDE}
-  ${NSD_CreateCheckbox} 86u 136u 226u 15u "$(createDesktop)"
+  ${NSD_CreateCheckbox} 84u 128u 229u 15u "$(createDesktop)"
   Pop $mui.FinishPage.ShowReadme
   ${NSD_SetState} $mui.FinishPage.ShowReadme $1
   System::Call 'UXTHEME::SetWindowTheme(p$mui.FinishPage.ShowReadme,w" ",w" ")'
-  SetCtlColors $mui.FinishPage.ShowReadme "E7E2EE" "111522"
+  SetCtlColors $mui.FinishPage.ShowReadme "E7E2EE" "0C0D16"
 
-  ${NSD_CreateLink} 0u 172u 100% 12u "blockera.space"
+  ${NSD_CreateLink} 0u 180u 100% 12u "blockera.space"
   Pop $0
   ${NSD_AddStyle} $0 ${SS_CENTER}
-  SetCtlColors $0 "C084FC" "111522"
+  SetCtlColors $0 "C084FC" "0C0D16"
   ${NSD_OnClick} $0 BlockEraFinishLink
+
+  ; Map the button layout through dialog units, then raise the genuine Next
+  ; control above the dark page. It still owns IDOK, keyboard activation,
+  ; and the original MUI leave event (Run/shortcut/etc.).
+  System::Call '* (i 106,i 151,i 214,i 174) p .r0'
+  System::Call 'user32::MapDialogRect(p $mui.FinishPage,p r0)i .r1'
+  System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
+  System::Free $0
+  IntOp $3 $3 - $1
+  IntOp $4 $4 - $2
+  ; Map child-dialog coordinates into the parent client area.
+  System::Call '* (i r1,i r2) p .r0'
+  System::Call 'user32::MapWindowPoints(p $mui.FinishPage,p $HWNDPARENT,p r0,i 1)i'
+  System::Call '*$0(i .r1,i .r2)'
+  System::Free $0
+  System::Call 'user32::SetWindowPos(p $mui.Button.Next,p 0,i r1,i r2,i r3,i r4,i 0x0040)i'
+  ; On the newer Windows shell, also use a dark system caption. Older Windows
+  ; simply ignores this optional DWM attribute.
+  System::Call 'dwmapi::DwmSetWindowAttribute(p $HWNDPARENT,i 20,*i 1,i 4)i'
+  Call BlockEraFinishPaintButton
   ${NSD_SetFocus} $mui.Button.Next
+FunctionEnd
+
+Function BlockEraFinishPaintButton
+  ; Use a standard bitmap button (not a simulated clickable image). Draw the
+  ; already-localized native button caption using GDI at its actual pixel size.
+  System::Call '* (i 0,i 0,i 0,i 0) p .r0'
+  System::Call 'user32::GetClientRect(p $mui.Button.Next,p r0)i'
+  System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
+  System::Free $0
+  IntOp $3 $3 - 4
+  IntOp $4 $4 - 4
+  ${If} $3 < 1
+  ${OrIf} $4 < 1
+    Return
+  ${EndIf}
+  System::Call 'user32::GetDC(p $mui.Button.Next)p .r5'
+  System::Call 'gdi32::CreateCompatibleDC(p r5)p .r6'
+  System::Call 'gdi32::CreateCompatibleBitmap(p r5,i r3,i r4)p .r7'
+  ${If} $7 == 0
+    System::Call 'gdi32::DeleteDC(p r6)'
+    System::Call 'user32::ReleaseDC(p $mui.Button.Next,p r5)'
+    Return
+  ${EndIf}
+  System::Call 'gdi32::SelectObject(p r6,p r7)p .r8'
+  System::Call '* (i 0,i 0,i r3,i r4) p .r0'
+  ; COLORREF values are BGR. Purple #AA6CF1, dark ink #160D22.
+  System::Call 'gdi32::CreateSolidBrush(i 0xF16CAA)p .r9'
+  System::Call 'user32::FillRect(p r6,p r0,p r9)i'
+  System::Call 'gdi32::DeleteObject(p r9)i'
+  System::Call 'gdi32::SetTextColor(p r6,i 0x220D16)i'
+  System::Call 'gdi32::SetBkMode(p r6,i 1)i'
+  System::Call 'gdi32::SelectObject(p r6,p $BlockEraFinishBrandFont)p .r9'
+  ${NSD_GetText} $mui.Button.Next $1
+  System::Call 'user32::DrawTextW(p r6,w r1,i -1,p r0,i 0x25)i'
+  System::Free $0
+  System::Call 'gdi32::SelectObject(p r6,p r9)p'
+  System::Call 'gdi32::SelectObject(p r6,p r8)p'
+  System::Call 'gdi32::DeleteDC(p r6)'
+  System::Call 'user32::ReleaseDC(p $mui.Button.Next,p r5)'
+  StrCpy $BlockEraFinishButtonBitmap $7
+  System::Call 'UXTHEME::SetWindowTheme(p$mui.Button.Next,w" ",w" ")'
+  ${NSD_AddStyle} $mui.Button.Next 0x8080 ; BS_FLAT | BS_BITMAP
+  SendMessage $mui.Button.Next ${BM_SETIMAGE} 0 $BlockEraFinishButtonBitmap
+  System::Call 'user32::InvalidateRect(p $mui.Button.Next,p 0,i 1)i'
 FunctionEnd
 
 Function BlockEraFinishLink
@@ -469,13 +549,22 @@ Function BlockEraFinishLink
 FunctionEnd
 
 Function BlockEraFinishDestroyed
-  ${If} $BlockEraFinishLogoBitmap != ""
-    ${NSD_FreeImage} $BlockEraFinishLogoBitmap
-    StrCpy $BlockEraFinishLogoBitmap ""
+  ${If} $BlockEraFinishLogoIcon != ""
+    ${NSD_FreeIcon} $BlockEraFinishLogoIcon
+    StrCpy $BlockEraFinishLogoIcon ""
+  ${EndIf}
+  ${If} $BlockEraFinishButtonBitmap != ""
+    SendMessage $mui.Button.Next ${BM_SETIMAGE} 0 0
+    System::Call 'gdi32::DeleteObject(p $BlockEraFinishButtonBitmap)'
+    StrCpy $BlockEraFinishButtonBitmap ""
   ${EndIf}
   ${If} $BlockEraFinishTitleFont != ""
     System::Call 'gdi32::DeleteObject(p $BlockEraFinishTitleFont)'
     StrCpy $BlockEraFinishTitleFont ""
+  ${EndIf}
+  ${If} $BlockEraFinishBrandFont != ""
+    System::Call 'gdi32::DeleteObject(p $BlockEraFinishBrandFont)'
+    StrCpy $BlockEraFinishBrandFont ""
   ${EndIf}
 FunctionEnd
 
