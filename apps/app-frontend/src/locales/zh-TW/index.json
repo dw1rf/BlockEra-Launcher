@@ -4556,6 +4556,9 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "找不到結果"
   },
+  "blockera.skin-studio.dress-full-view": {
+    "message": "完整造型"
+  },
   "blockera.skin-studio.dress-catalog-more": {
     "message": "顯示更多"
   },

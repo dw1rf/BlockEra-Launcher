@@ -86,6 +86,13 @@ const saveChoiceFirst = useTemplateRef('saveChoiceFirst')
 const revision = ref(0)
 const editorMode = ref<'dress' | 'paint'>('dress')
 const dressCategory = ref<DressCategory>('base')
+const dressFullView = ref(false)
+const hasDetailView = computed(() =>
+	['head', 'top', 'pants', 'shoes'].includes(dressCategory.value),
+)
+const dressFrame = computed<DressCategory>(() =>
+	dressFullView.value ? 'base' : dressCategory.value,
+)
 const dressLayer = ref<DressLayer>('both')
 const dressCanvas = document.createElement('canvas')
 dressCanvas.width = dressCanvas.height = SKIN_SIZE
@@ -181,6 +188,7 @@ function chooseCategory(category: DressCategory) {
 	if (dressCategory.value === category) return
 	cancelDressPreview()
 	dressCategory.value = category
+	dressFullView.value = false
 	dressSource.value = 'presets'
 }
 function chooseSource(source: 'saved' | 'templates' | 'presets' | 'catalog') {
@@ -1126,7 +1134,20 @@ onMounted(async () => {
 			</aside>
 			<section class="workshop-canvas" :aria-label="tr('workspace')">
 				<div v-if="editorMode === 'dress'" class="canvas-toolbar dress-preview-toolbar">
-					<strong>{{ tr('model-view') }}</strong>
+					<div
+						v-if="hasDetailView"
+						class="segments dress-camera-segments"
+						role="group"
+						:aria-label="tr('workspace')"
+					>
+						<button type="button" :aria-pressed="!dressFullView" @click="dressFullView = false">
+							{{ tr('dress-' + dressCategory) }}
+						</button>
+						<button type="button" :aria-pressed="dressFullView" @click="dressFullView = true">
+							{{ tr('dress-full-view') }}
+						</button>
+					</div>
+					<strong v-else>{{ tr('dress-full-view') }}</strong>
 					<span v-if="dressHasPreview" class="dress-status">{{ tr('dress-preview') }}</span>
 					<span v-else-if="dressApplied" class="dress-status"
 						><CheckIcon />{{ tr('dress-applied') }}</span
@@ -1181,6 +1202,7 @@ onMounted(async () => {
 							:hidden-parts="editorMode === 'dress' ? { base: [], outer: [] } : hiddenParts"
 							:locked-part="editorMode === 'dress' ? '' : lockedPart"
 							:rotate="editorMode === 'dress' || tool === 'rotate'"
+							:frame-category="editorMode === 'dress' ? dressFrame : undefined"
 							:disabled="busy"
 							@start="startStroke"
 							@paint="drawPixel"
@@ -1320,12 +1342,10 @@ onMounted(async () => {
 								:disabled="busy || donorLoading"
 								@click="selectCatalogItem(item)"
 							>
-								<img
-									:src="catalogPreviewUrl(item)"
-									alt=""
-									loading="lazy"
-									decoding="async"
-								/><span>{{ item.name }}</span>
+								<span class="catalog-preview" :data-part="dressCategory">
+									<img :src="catalogPreviewUrl(item)" alt="" loading="lazy" decoding="async" />
+								</span>
+								<span>{{ item.name }}</span>
 							</button>
 							<template
 								v-if="
@@ -2175,6 +2195,29 @@ select {
 .catalog-grid .catalog-item {
 	min-height: 10.1rem;
 	padding: 0.3rem 0.3rem 0.65rem;
+}
+.catalog-preview {
+	display: block;
+	width: 100%;
+	height: 8rem;
+	overflow: hidden;
+	border-radius: 0.3rem;
+}
+.catalog-preview[data-part='head'] img {
+	transform: scale(1.7);
+	transform-origin: 50% 0%;
+}
+.catalog-preview[data-part='top'] img {
+	transform: scale(1.27);
+	transform-origin: 50% 42%;
+}
+.catalog-preview[data-part='pants'] img {
+	transform: scale(1.5);
+	transform-origin: 50% 77%;
+}
+.catalog-preview[data-part='shoes'] img {
+	transform: scale(1.8);
+	transform-origin: 50% 100%;
 }
 .catalog-grid .catalog-item img {
 	max-width: 100%;

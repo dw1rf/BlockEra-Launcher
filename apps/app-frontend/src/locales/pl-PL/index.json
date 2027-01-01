@@ -4556,6 +4556,9 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "Nic nie znaleziono"
   },
+  "blockera.skin-studio.dress-full-view": {
+    "message": "Cały skin"
+  },
   "blockera.skin-studio.dress-catalog-more": {
     "message": "Pokaż więcej"
   },

@@ -5,6 +5,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 
+import { skinCameraBounds, skinCameraFrame } from '@/helpers/rendering/skin-camera'
+import type { DressCategory } from '@/helpers/skin-dress'
 import { type Pixel, SKIN_SIZE, type SkinLayer, type SkinPart } from '@/helpers/skin-paint'
 import type { SkinModel } from '@/helpers/skins'
 
@@ -18,6 +20,7 @@ const props = defineProps<{
 	hiddenParts: Record<SkinLayer, SkinPart[]>
 	lockedPart: SkinPart | ''
 	rotate: boolean
+	frameCategory?: DressCategory
 	disabled: boolean
 }>()
 const emit = defineEmits<{ start: [pixel: Pixel]; paint: [pixel: Pixel]; end: [] }>()
@@ -63,6 +66,51 @@ let meshes: THREE.Mesh[] = []
 let modelRequest = 0
 let painting: number | undefined
 let disposed = false
+let frameAnimation: number | undefined
+const defaultDirection = new THREE.Vector3(1.35, 0.5, 4.2)
+
+function stopFraming() {
+	if (frameAnimation !== undefined) cancelAnimationFrame(frameAnimation)
+	frameAnimation = undefined
+}
+function frameWardrobe(animate: boolean) {
+	if (!controls || !props.frameCategory || !meshes.length || !props.active) return
+	stopFraming()
+	const bounds = skinCameraBounds(
+		meshes
+			.filter((mesh) => mesh.visible && mesh.userData.part)
+			.map((mesh) => ({
+				part: mesh.userData.part as SkinPart,
+				bounds: new THREE.Box3().setFromObject(mesh),
+			})),
+		props.frameCategory,
+	)
+	if (bounds.isEmpty()) return
+	const direction = camera.position.clone().sub(controls.target)
+	const frame = skinCameraFrame(
+		bounds,
+		direction.lengthSq() > 0.001 ? direction : defaultDirection,
+		camera.aspect,
+		camera.fov,
+	)
+	controls.minDistance = 0.45
+	controls.maxDistance = Math.max(12, frame.position.distanceTo(frame.target))
+	const fromPosition = camera.position.clone()
+	const fromTarget = controls.target.clone()
+	const start = performance.now()
+	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+	const step = (now: number) => {
+		if (!controls || disposed) return
+		const progress = animate && !reduced ? Math.min((now - start) / 280, 1) : 1
+		const eased = 1 - (1 - progress) ** 3
+		camera.position.lerpVectors(fromPosition, frame.position, eased)
+		controls.target.lerpVectors(fromTarget, frame.target, eased)
+		controls.update()
+		draw()
+		frameAnimation = progress < 1 ? requestAnimationFrame(step) : undefined
+	}
+	step(start)
+}
 
 function draw() {
 	renderer?.render(scene, camera)
@@ -79,6 +127,7 @@ function resizeStage() {
 	renderer.setSize(width, height, false)
 	camera.aspect = width / height
 	camera.updateProjectionMatrix()
+	frameWardrobe(false)
 	draw()
 }
 function syncLayers() {
@@ -150,6 +199,7 @@ async function loadSkinModel() {
 		root.add(model)
 		meshes = body
 		syncLayers()
+		frameWardrobe(false)
 	} catch {
 		if (request === modelRequest && !disposed) failed.value = true
 	} finally {
@@ -211,12 +261,17 @@ onMounted(() => {
 	controls.maxDistance = 7
 	controls.mouseButtons.RIGHT = THREE.MOUSE.ROTATE
 	controls.addEventListener('change', draw)
+	controls.addEventListener('start', stopFraming)
 	controls.update()
 	resize = new ResizeObserver(resizeStage)
 	resize.observe(stage.value)
 	resizeStage()
 	void loadSkinModel()
 })
+watch(
+	() => props.frameCategory,
+	() => frameWardrobe(true),
+)
 watch(
 	() => props.variant,
 	() => {
@@ -243,6 +298,7 @@ watch(
 )
 onBeforeUnmount(() => {
 	disposed = true
+	stopFraming()
 	resize?.disconnect()
 	controls?.dispose()
 	texture.dispose()

@@ -4556,6 +4556,9 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "Sonuç bulunamadı"
   },
+  "blockera.skin-studio.dress-full-view": {
+    "message": "Tüm görünüm"
+  },
   "blockera.skin-studio.dress-catalog-more": {
     "message": "Daha fazla göster"
   },
