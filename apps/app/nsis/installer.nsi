@@ -412,6 +412,7 @@ Var BlockEraFinishStrongFace
 Var BlockEraFinishTitleFont
 Var BlockEraFinishBrandFont
 Var BlockEraFinishButtonBitmap
+Var BlockEraFinishButton
 
 !macro BlockEraLoadScaledBitmap CONTROL FILEPATH HANDLE
   Push $1
@@ -448,8 +449,9 @@ Function BlockEraFinishShow
   System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
   System::Free $0
   System::Call 'user32::SetWindowPos(p $mui.FinishPage,p 0,i 0,i 0,i r3,i r4,i 0x0014)i'
-  ; Remove the standard footer chrome. The real MUI Next button is retained,
-  ; moved above the page, and receives its existing translated label.
+  ; Remove the standard footer chrome. Keep the original MUI IDOK enabled
+  ; (but hidden); the visible child button forwards its native click to it.
+  ShowWindow $mui.Button.Next ${SW_HIDE}
   ShowWindow $mui.Button.Back ${SW_HIDE}
   ShowWindow $mui.Button.Cancel ${SW_HIDE}
   ShowWindow $mui.Line.Standard ${SW_HIDE}
@@ -563,35 +565,26 @@ Function BlockEraFinishShow
 
   ; Lower the noninteractive image after all other child controls exist.
   System::Call 'user32::SetWindowPos(p $BlockEraFinishBackgroundControl,p 1,i 0,i 0,i 0,i 0,i 0x0013)i'
-  ; Map the button layout through dialog units, then raise the genuine Next
-  ; control above the dark page. It still owns IDOK, keyboard activation,
-  ; and the original MUI leave event (Run/shortcut/etc.).
-  System::Call '* (i 18,i 177,i 111,i 200) p .r0'
-  System::Call 'user32::MapDialogRect(p $mui.FinishPage,p r0)i .r1'
-  System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
-  System::Free $0
-  IntOp $3 $3 - $1
-  IntOp $4 $4 - $2
-  ; Map child-dialog coordinates into the parent client area.
-  System::Call '* (i r1,i r2) p .r0'
-  System::Call 'user32::MapWindowPoints(p $mui.FinishPage,p $HWNDPARENT,p r0,i 1)i'
-  System::Call '*$0(i .r1,i .r2)'
-  System::Free $0
-  System::Call 'user32::SetWindowPos(p $mui.Button.Next,p 0,i r1,i r2,i r3,i r4,i 0x0040)i'
+  ; A button owned by the parent can be painted behind the nsDialogs page
+  ; after Show. Create a genuine native BUTTON in the child dialog instead.
+  ; Keep the original localized MUI IDOK and route the click to its normal
+  ; WM_COMMAND handler so launch/shortcut and MUI leave semantics are unchanged.
+  ${NSD_CreateButton} 18u 177u 93u 23u "$(MUI_BUTTONTEXT_FINISH)"
+  Pop $BlockEraFinishButton
+  ${NSD_AddStyle} $BlockEraFinishButton 1 ; BS_DEFPUSHBUTTON
+  ${NSD_OnClick} $BlockEraFinishButton BlockEraFinishClick
   ; On the newer Windows shell, also use a dark system caption. Older Windows
   ; simply ignores this optional DWM attribute.
   System::Call 'dwmapi::DwmSetWindowAttribute(p $HWNDPARENT,i 20,*i 1,i 4)i'
-  ; Reassert the localized native caption after page layout.
-  ${NSD_SetText} $mui.Button.Next "$(MUI_BUTTONTEXT_FINISH)"
   Call BlockEraFinishPaintButton
-  ${NSD_SetFocus} $mui.Button.Next
+  ${NSD_SetFocus} $BlockEraFinishButton
 FunctionEnd
 
 Function BlockEraFinishPaintButton
   ; Use a standard bitmap button (not a simulated clickable image). Draw the
   ; already-localized native button caption using GDI at its actual pixel size.
   System::Call '* (i 0,i 0,i 0,i 0) p .r0'
-  System::Call 'user32::GetClientRect(p $mui.Button.Next,p r0)i'
+  System::Call 'user32::GetClientRect(p $BlockEraFinishButton,p r0)i'
   System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
   System::Free $0
   IntOp $3 $3 - 4
@@ -600,12 +593,12 @@ Function BlockEraFinishPaintButton
   ${OrIf} $4 < 1
     Return
   ${EndIf}
-  System::Call 'user32::GetDC(p $mui.Button.Next)p .r5'
+  System::Call 'user32::GetDC(p $BlockEraFinishButton)p .r5'
   System::Call 'gdi32::CreateCompatibleDC(p r5)p .r6'
   System::Call 'gdi32::CreateCompatibleBitmap(p r5,i r3,i r4)p .r7'
   ${If} $7 == 0
     System::Call 'gdi32::DeleteDC(p r6)'
-    System::Call 'user32::ReleaseDC(p $mui.Button.Next,p r5)'
+    System::Call 'user32::ReleaseDC(p $BlockEraFinishButton,p r5)'
     Return
   ${EndIf}
   System::Call 'gdi32::SelectObject(p r6,p r7)p .r8'
@@ -617,18 +610,25 @@ Function BlockEraFinishPaintButton
   System::Call 'gdi32::SetTextColor(p r6,i 0xFFFFFF)i'
   System::Call 'gdi32::SetBkMode(p r6,i 1)i'
   System::Call 'gdi32::SelectObject(p r6,p $BlockEraFinishBrandFont)p .r9'
-  ${NSD_GetText} $mui.Button.Next $1
+  ${NSD_GetText} $BlockEraFinishButton $1
   System::Call 'user32::DrawTextW(p r6,w r1,i -1,p r0,i 0x25)i'
   System::Free $0
   System::Call 'gdi32::SelectObject(p r6,p r9)p'
   System::Call 'gdi32::SelectObject(p r6,p r8)p'
   System::Call 'gdi32::DeleteDC(p r6)'
-  System::Call 'user32::ReleaseDC(p $mui.Button.Next,p r5)'
+  System::Call 'user32::ReleaseDC(p $BlockEraFinishButton,p r5)'
   StrCpy $BlockEraFinishButtonBitmap $7
-  System::Call 'UXTHEME::SetWindowTheme(p$mui.Button.Next,w" ",w" ")'
-  ${NSD_AddStyle} $mui.Button.Next 0x8080 ; BS_FLAT | BS_BITMAP
-  SendMessage $mui.Button.Next ${BM_SETIMAGE} 0 $BlockEraFinishButtonBitmap
-  System::Call 'user32::InvalidateRect(p $mui.Button.Next,p 0,i 1)i'
+  System::Call 'UXTHEME::SetWindowTheme(p$BlockEraFinishButton,w" ",w" ")'
+  ${NSD_AddStyle} $BlockEraFinishButton 0x8080 ; BS_FLAT | BS_BITMAP
+  SendMessage $BlockEraFinishButton ${BM_SETIMAGE} 0 $BlockEraFinishButtonBitmap
+  System::Call 'user32::InvalidateRect(p $BlockEraFinishButton,p 0,i 1)i'
+FunctionEnd
+
+Function BlockEraFinishClick
+  Pop $0
+  ; BN_CLICKED is zero; IDOK is one. Post rather than SendMessage to avoid
+  ; re-entering nsDialogs while its child notification callback is running.
+  System::Call 'user32::PostMessageW(p $HWNDPARENT,i ${WM_COMMAND},p 1,p $mui.Button.Next)i'
 FunctionEnd
 
 Function BlockEraFinishLink
@@ -646,7 +646,6 @@ Function BlockEraFinishDestroyed
     StrCpy $BlockEraFinishBackgroundBitmap ""
   ${EndIf}
   ${If} $BlockEraFinishButtonBitmap != ""
-    SendMessage $mui.Button.Next ${BM_SETIMAGE} 0 0
     System::Call 'gdi32::DeleteObject(p $BlockEraFinishButtonBitmap)'
     StrCpy $BlockEraFinishButtonBitmap ""
   ${EndIf}

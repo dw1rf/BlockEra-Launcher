@@ -63,8 +63,8 @@ foreach ($lang in @(@{Id=1049;Title='Время начать игру.';Status='
         $printed = [NativeSetupSmoke]::PrintWindow($main,$dc,2); $graphics.ReleaseHdc($dc)
         if ($printed) { $bmp.Save((Join-Path $Output "finish-$($lang.Id).png")) }
         $graphics.Dispose(); $bmp.Dispose()
-        $button=$controls | Where-Object { $_.Id -eq 1 -and $_.Text -eq $lang.Finish } | Select-Object -First 1
-        if (!$button) { throw 'Native localized IDOK is missing' }
+        $button=$controls | Where-Object { $_.Class -eq 'Button' -and $_.Text -eq $lang.Finish } | Select-Object -First 1
+        if (!$button -or $button.Id -eq 1) { throw 'Native localized child Finish button is missing' }
         [NativeSetupSmoke]::PostMessage($button.Handle,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null
         if (!$process.WaitForExit(10000)) { throw 'Native Finish button did not exit the installer' }
         if ($process.ExitCode -ne 0) { throw "Installer exit $($process.ExitCode)" }
