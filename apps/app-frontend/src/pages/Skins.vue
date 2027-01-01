@@ -331,8 +331,11 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 		v-if="workshop"
 		:initial-skin="workshop.skin"
 		:templates="defaultSkins"
+		:saved-skins="savedSkins"
+		:donor-image="(skin) => getBakedSkinTextures(skin)?.forwards"
 		:account-id="workshop.accountId"
 		:active-account-id="currentUserId"
+		:player-name="username"
 		@close="workshop = null"
 		@saved="onWorkshopSaved"
 	/>

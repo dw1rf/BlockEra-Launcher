@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import test from 'node:test'
+import * as skinTone from '../src/helpers/skin-tone.js'
 import { runInNewContext } from 'node:vm'
 
 const require = createRequire(import.meta.url)
@@ -51,6 +52,8 @@ function editor() {
 				return { ...vue, useTemplateRef: () => vue.shallowRef(null), onMounted() {} }
 			if (id === 'vue-i18n') return { useI18n: () => ({ t: (key) => key }) }
 			if (id === 'vue-router') return { onBeforeRouteLeave() {} }
+			if (id.endsWith('/skin-tone')) return skinTone
+			if (id.endsWith('/skin-dress')) return { DRESS_CATEGORIES: [], DRESS_PRESETS: [] }
 			if (id.endsWith('/skin-paint'))
 				return {
 					SKIN_SIZE: 64,
@@ -64,6 +67,7 @@ function editor() {
 	})
 	const state = exports.default.setup({ templates: [] }, { expose() {}, emit() {} })
 	state.loading.value = false
+	state.editorMode.value = 'paint'
 	return { state, pixels: () => pixels }
 }
 
@@ -156,4 +160,29 @@ test('canvas interaction focuses the scoped editor without stealing control focu
 	assert.equal(root.focusCount, 1)
 	assert.match(descriptor.template.content, /@keydown="shortcuts"/)
 	assert.doesNotMatch(source, /(?:window|document)\.addEventListener\(['"]keydown/)
+})
+
+test('auto tone draws varying pixel shades, does not compound on revisit, and is one undo step', () => {
+	const { state, pixels } = editor()
+	state.tool.value = 'auto-tone'
+	state.color.value = '#383838'
+	state.toneStrength.value = 25
+	state.brushSize.value = 3
+	state.brushShape.value = 'round'
+	state.startStroke({ x: 8, y: 8 })
+	const painted = pixels().slice()
+	const samples = []
+	for (let i = 0; i < painted.length; i += 4) {
+		if (painted[i + 3]) samples.push(painted[i])
+	}
+	assert.equal(samples.length, 5)
+	assert.ok(new Set(samples).size > 1)
+	state.drawPixel({ x: 8, y: 8 })
+	assert.deepEqual(pixels(), painted)
+	state.endStroke()
+	assert.equal(state.undoStack.value.length, 1)
+	state.history('undo')
+	assert.ok(pixels().every((value) => value === 0))
+	state.history('redo')
+	assert.deepEqual(pixels(), painted)
 })

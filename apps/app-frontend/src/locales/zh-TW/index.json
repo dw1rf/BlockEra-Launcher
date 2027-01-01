@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} 小時 {minutes} 分鐘"
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "已儲存的皮膚"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "完成"
+  },
+  "blockera.skin-media.close": {
+    "message": "關閉"
+  },
+  "blockera.skin-media.background": {
+    "message": "背景"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "取消"
+  },
+  "blockera.skin-media.saving": {
+    "message": "正在儲存…"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "換裝"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "繪製"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "服裝分類"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "基礎皮膚"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "頭部與帽子"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "上衣"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "褲子"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "鞋子"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "整個外層"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "兩個圖層"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "選擇來源"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "匯入來源 PNG"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "預設服裝"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "選擇分類，然後選擇皮膚或服裝。"
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "僅預覽"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "套用所選部分以保留它。其他像素不會變更。"
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "套用部分"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "取消預覽"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "該部分已與目前皮膚一致。"
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "部分已套用"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "來源模型"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "無法載入此皮膚。"
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "紫色街頭穿搭"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "黑瑪瑙夾克"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "夜色牛仔褲"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "黑曜石靴子"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "紫色棒球帽"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "紫色兜帽"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "使用上方控制項儲存或匯出完成的皮膚。"
+  },
+  "blockera.skin-media.title": {
+    "message": "渲染工作室"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "建立圖片或皮膚的 4 秒旋轉影片。"
+  },
+  "blockera.skin-media.frame": {
+    "message": "畫幅格式"
+  },
+  "blockera.skin-media.square": {
+    "message": "正方形"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "直向"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "橫向"
+  },
+  "blockera.skin-media.pose": {
+    "message": "姿勢"
+  },
+  "blockera.skin-media.stand": {
+    "message": "站立"
+  },
+  "blockera.skin-media.walk": {
+    "message": "行走"
+  },
+  "blockera.skin-media.wave": {
+    "message": "揮手"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "殭屍"
+  },
+  "blockera.skin-media.hero": {
+    "message": "英雄"
+  },
+  "blockera.skin-media.sit": {
+    "message": "坐姿"
+  },
+  "blockera.skin-media.scene": {
+    "message": "場景"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "透明"
+  },
+  "blockera.skin-media.violet": {
+    "message": "紫色"
+  },
+  "blockera.skin-media.night": {
+    "message": "夜色"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "日落"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "海洋"
+  },
+  "blockera.skin-media.mint": {
+    "message": "薄荷綠"
+  },
+  "blockera.skin-media.floor": {
+    "message": "地面與陰影"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "光照"
+  },
+  "blockera.skin-media.soft": {
+    "message": "柔和"
+  },
+  "blockera.skin-media.studio": {
+    "message": "影棚"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "戲劇化"
+  },
+  "blockera.skin-media.camera": {
+    "message": "相機"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "重設相機"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "拖曳旋轉 · 滾輪縮放"
+  },
+  "blockera.skin-media.render": {
+    "message": "儲存圖片"
+  },
+  "blockera.skin-media.video": {
+    "message": "錄製旋轉影片"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 秒 · 360° · 無音訊"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "此版本的 WebView 不支援影片錄製。仍可匯出圖片。"
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "圖片背景透明時，影片將使用深色背景。"
+  },
+  "blockera.skin-media.recording": {
+    "message": "正在錄製…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "已儲存。"
+  },
+  "blockera.skin-media.loading": {
+    "message": "正在載入模型…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "無法開啟 3D 預覽。請檢查顯示卡驅動程式，然後重試。"
+  },
+  "blockera.skin-media.export-error": {
+    "message": "無法匯出檔案。請嘗試其他格式或儲存位置。"
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "錄製已中斷。請保持工作室開啟，然後重試。"
+  },
+  "blockera.skin-media.show-name": {
+    "message": "顯示玩家名稱"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "正在載入皮膚…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "淺色角色基礎"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "中色角色基礎"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "深色角色基礎"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "自動色調"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "色調強度"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "改變每個像素的色調，使紋理更自然。"
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "方形筆刷"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "圓形筆刷"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "全身"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "特寫"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "側面"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "背面"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "尚無已儲存的造型。請選擇範本或匯入 PNG。"
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "對稱"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "約 4 秒 · 360° · 無音訊"
   }
 }

@@ -121,6 +121,7 @@ fn main() {
                         "normalize_skin_texture",
                         "get_dragged_skin_data",
                         "export_skin_png",
+                        "export_skin_media",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

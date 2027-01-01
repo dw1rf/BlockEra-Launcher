@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} jam {minutes} min"
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "Skin disimpan"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "Selesai"
+  },
+  "blockera.skin-media.close": {
+    "message": "Tutup"
+  },
+  "blockera.skin-media.background": {
+    "message": "Latar belakang"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "Batal"
+  },
+  "blockera.skin-media.saving": {
+    "message": "Menyimpan…"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "Pakaikan"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "Lukis"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "Kategori pakaian"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "Skin asas"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "Kepala dan topi"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "Bahagian atas"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "Seluar"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "Kasut"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "Seluruh lapisan luar"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "Kedua-dua lapisan"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "Pilih sumber"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "Import PNG sumber"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "Templat pakaian"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "Pilih kategori, kemudian pilih skin atau item pakaian."
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "Pratonton sahaja"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "Gunakan bahagian yang dipilih untuk mengekalkannya. Piksel lain tidak berubah."
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "Gunakan bahagian"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "Batalkan pratonton"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "Bahagian ini sudah sepadan dengan skin."
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "Bahagian digunakan"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "Model sumber"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "Skin ini tidak dapat dimuatkan."
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "Pakaian jalanan ungu"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "Jaket oniks"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "Seluar jeans malam"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "But obsidian"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "Topi ungu"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "Hud ungu"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "Simpan atau eksport skin yang siap menggunakan kawalan di atas."
+  },
+  "blockera.skin-media.title": {
+    "message": "Studio render"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "Cipta imej atau video putaran 4 saat untuk skin anda."
+  },
+  "blockera.skin-media.frame": {
+    "message": "Format bingkai"
+  },
+  "blockera.skin-media.square": {
+    "message": "Segi empat sama"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "Menegak"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "Melintang"
+  },
+  "blockera.skin-media.pose": {
+    "message": "Pose"
+  },
+  "blockera.skin-media.stand": {
+    "message": "Berdiri"
+  },
+  "blockera.skin-media.walk": {
+    "message": "Berjalan"
+  },
+  "blockera.skin-media.wave": {
+    "message": "Melambai"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "Zombi"
+  },
+  "blockera.skin-media.hero": {
+    "message": "Wira"
+  },
+  "blockera.skin-media.sit": {
+    "message": "Duduk"
+  },
+  "blockera.skin-media.scene": {
+    "message": "Adegan"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "Lutsinar"
+  },
+  "blockera.skin-media.violet": {
+    "message": "Ungu"
+  },
+  "blockera.skin-media.night": {
+    "message": "Malam"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "Matahari terbenam"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "Lautan"
+  },
+  "blockera.skin-media.mint": {
+    "message": "Pudina"
+  },
+  "blockera.skin-media.floor": {
+    "message": "Lantai dan bayang-bayang"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "Pencahayaan"
+  },
+  "blockera.skin-media.soft": {
+    "message": "Lembut"
+  },
+  "blockera.skin-media.studio": {
+    "message": "Studio"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "Dramatik"
+  },
+  "blockera.skin-media.camera": {
+    "message": "Kamera"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "Tetapkan semula kamera"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "Seret untuk putar · Tatal untuk zum"
+  },
+  "blockera.skin-media.render": {
+    "message": "Simpan imej"
+  },
+  "blockera.skin-media.video": {
+    "message": "Rakam putaran"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 s · 360° · Tiada audio"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "Versi WebView ini tidak menyokong rakaman video. Imej masih boleh dieksport."
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "Video menggunakan latar belakang gelap jika latar imej lutsinar."
+  },
+  "blockera.skin-media.recording": {
+    "message": "Sedang merakam…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "Disimpan."
+  },
+  "blockera.skin-media.loading": {
+    "message": "Memuatkan model…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "Pratonton 3D tidak dapat dibuka. Semak pemacu grafik dan cuba lagi."
+  },
+  "blockera.skin-media.export-error": {
+    "message": "Fail tidak dapat dieksport. Cuba format atau lokasi lain."
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "Rakaman terganggu. Biarkan studio terbuka dan cuba lagi."
+  },
+  "blockera.skin-media.show-name": {
+    "message": "Paparkan nama pemain"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "Memuatkan skin…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "Asas watak cerah"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "Asas watak sederhana"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "Asas watak gelap"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "Tona automatik"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "Keamatan tona"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "Mempelbagaikan tona setiap piksel untuk tekstur semula jadi."
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "Berus segi empat"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "Berus bulat"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "Seluruh badan"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "Jarak dekat"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "Sisi"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "Belakang"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "Tiada skin disimpan lagi. Pilih templat atau import PNG."
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "Simetri"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "Kira-kira 4 s · 360° · Tanpa audio"
   }
 }

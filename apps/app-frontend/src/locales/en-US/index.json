@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} h {minutes} min"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "Dress"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "Paint"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "Clothing categories"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "Base skin"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "Head and hat"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "Top"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "Pants"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "Shoes"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "Outer layer (all)"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "Both layers"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "Choose a source"
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "Saved skins"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "Import donor PNG"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "Clothing presets"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "Choose a category, then select a skin or clothing item."
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "Preview only"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "Apply the selected part to keep it. Unrelated pixels are preserved."
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "Apply part"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "Cancel preview"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "This part already matches the skin."
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "Part applied"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "Source model"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "Could not load this skin."
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "Violet streetwear"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "Onyx jacket"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "Night jeans"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "Obsidian boots"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "Violet cap"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "Violet hood"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "Finish"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "Save or export the finished skin using the controls above."
+  },
+  "blockera.skin-media.title": {
+    "message": "Render studio"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "Create an image or a 4-second turntable video of your skin."
+  },
+  "blockera.skin-media.close": {
+    "message": "Close"
+  },
+  "blockera.skin-media.frame": {
+    "message": "Output frame"
+  },
+  "blockera.skin-media.square": {
+    "message": "Square"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "Portrait"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "Landscape"
+  },
+  "blockera.skin-media.pose": {
+    "message": "Pose"
+  },
+  "blockera.skin-media.stand": {
+    "message": "Standing"
+  },
+  "blockera.skin-media.walk": {
+    "message": "Walking"
+  },
+  "blockera.skin-media.wave": {
+    "message": "Waving"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "Zombie"
+  },
+  "blockera.skin-media.hero": {
+    "message": "Hero"
+  },
+  "blockera.skin-media.sit": {
+    "message": "Sitting"
+  },
+  "blockera.skin-media.scene": {
+    "message": "Scene"
+  },
+  "blockera.skin-media.background": {
+    "message": "Background"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "Transparent"
+  },
+  "blockera.skin-media.violet": {
+    "message": "Violet"
+  },
+  "blockera.skin-media.night": {
+    "message": "Night"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "Sunset"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "Ocean"
+  },
+  "blockera.skin-media.mint": {
+    "message": "Mint"
+  },
+  "blockera.skin-media.floor": {
+    "message": "Floor and shadow"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "Lighting"
+  },
+  "blockera.skin-media.soft": {
+    "message": "Soft"
+  },
+  "blockera.skin-media.studio": {
+    "message": "Studio"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "Dramatic"
+  },
+  "blockera.skin-media.camera": {
+    "message": "Camera"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "Reset camera"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "Drag to orbit · Scroll to zoom"
+  },
+  "blockera.skin-media.render": {
+    "message": "Save image"
+  },
+  "blockera.skin-media.video": {
+    "message": "Record turntable"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 s · 360° · No audio"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "Video recording is not supported by this WebView. Image export is still available."
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "Video uses a dark backdrop when the image background is transparent."
+  },
+  "blockera.skin-media.recording": {
+    "message": "Recording…"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "Cancel"
+  },
+  "blockera.skin-media.saving": {
+    "message": "Saving…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "Saved."
+  },
+  "blockera.skin-media.loading": {
+    "message": "Loading model…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "The 3D preview could not be opened. Check your graphics drivers and try again."
+  },
+  "blockera.skin-media.export-error": {
+    "message": "Could not export the file. Try a different format or destination."
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "Recording was interrupted. Keep the studio open and try again."
+  },
+  "blockera.skin-media.show-name": {
+    "message": "Show player name"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "Loading skin…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "Light character base"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "Medium character base"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "Dark character base"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "Auto tone"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "Tone strength"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "Varies the shade of each pixel for natural texture."
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "Square brush"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "Round brush"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "Full body"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "Close-up"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "Side"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "Back"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "No saved skins yet. Choose a template or import a PNG."
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "Symmetry"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "About 4 s · 360° · No audio"
   }
 }

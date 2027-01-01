@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} sa. {minutes} dk."
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "Kayıtlı kaplamalar"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "Tamamla"
+  },
+  "blockera.skin-media.close": {
+    "message": "Kapat"
+  },
+  "blockera.skin-media.background": {
+    "message": "Arka plan"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "İptal"
+  },
+  "blockera.skin-media.saving": {
+    "message": "Kaydediliyor…"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "Giydir"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "Boya"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "Giysi kategorileri"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "Temel kaplama"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "Baş ve başlık"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "Üst giysi"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "Pantolon"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "Ayakkabı"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "Tüm dış katman"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "Her iki katman"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "Kaynak seç"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "Kaynak PNG içe aktar"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "Hazır giysiler"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "Bir kategori seçin, ardından bir kaplama veya giysi seçin."
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "Yalnızca önizleme"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "Seçilen parçayı korumak için uygulayın. Diğer pikseller değişmez."
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "Parçayı uygula"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "Önizlemeyi iptal et"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "Bu parça zaten kaplamayla aynı."
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "Parça uygulandı"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "Kaynak model"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "Bu kaplama yüklenemedi."
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "Mor sokak giyimi"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "Oniks ceket"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "Gece kotu"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "Obsidyen botlar"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "Mor şapka"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "Mor kapüşon"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "Tamamlanan kaplamayı yukarıdaki kontrollerle kaydedin veya dışa aktarın."
+  },
+  "blockera.skin-media.title": {
+    "message": "Render stüdyosu"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "Kaplamanızın bir görselini veya 4 saniyelik dönüş videosunu oluşturun."
+  },
+  "blockera.skin-media.frame": {
+    "message": "Çıktı çerçevesi"
+  },
+  "blockera.skin-media.square": {
+    "message": "Kare"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "Dikey"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "Yatay"
+  },
+  "blockera.skin-media.pose": {
+    "message": "Poz"
+  },
+  "blockera.skin-media.stand": {
+    "message": "Ayakta"
+  },
+  "blockera.skin-media.walk": {
+    "message": "Yürüme"
+  },
+  "blockera.skin-media.wave": {
+    "message": "El sallama"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "Zombi"
+  },
+  "blockera.skin-media.hero": {
+    "message": "Kahraman"
+  },
+  "blockera.skin-media.sit": {
+    "message": "Oturarak"
+  },
+  "blockera.skin-media.scene": {
+    "message": "Sahne"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "Şeffaf"
+  },
+  "blockera.skin-media.violet": {
+    "message": "Mor"
+  },
+  "blockera.skin-media.night": {
+    "message": "Gece"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "Gün batımı"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "Okyanus"
+  },
+  "blockera.skin-media.mint": {
+    "message": "Nane"
+  },
+  "blockera.skin-media.floor": {
+    "message": "Zemin ve gölge"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "Aydınlatma"
+  },
+  "blockera.skin-media.soft": {
+    "message": "Yumuşak"
+  },
+  "blockera.skin-media.studio": {
+    "message": "Stüdyo"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "Dramatik"
+  },
+  "blockera.skin-media.camera": {
+    "message": "Kamera"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "Kamerayı sıfırla"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "Döndürmek için sürükle · Yakınlaştırmak için kaydır"
+  },
+  "blockera.skin-media.render": {
+    "message": "Görseli kaydet"
+  },
+  "blockera.skin-media.video": {
+    "message": "Dönüşü kaydet"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 sn · 360° · Sessiz"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "Bu WebView sürümü video kaydını desteklemiyor. Görselleri dışa aktarabilirsiniz."
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "Görselin arka planı şeffafsa video koyu bir arka plan kullanır."
+  },
+  "blockera.skin-media.recording": {
+    "message": "Kaydediliyor…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "Kaydedildi."
+  },
+  "blockera.skin-media.loading": {
+    "message": "Model yükleniyor…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "3D önizleme açılamadı. Grafik sürücülerinizi kontrol edip tekrar deneyin."
+  },
+  "blockera.skin-media.export-error": {
+    "message": "Dosya dışa aktarılamadı. Farklı bir biçim veya hedef deneyin."
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "Kayıt kesildi. Stüdyoyu açık tutup tekrar deneyin."
+  },
+  "blockera.skin-media.show-name": {
+    "message": "Oyuncu adını göster"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "Kaplama yükleniyor…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "Açık karakter tabanı"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "Orta tonlu karakter tabanı"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "Koyu karakter tabanı"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "Otomatik ton"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "Ton gücü"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "Doğal doku için her pikselin tonunu değiştirir."
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "Kare fırça"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "Yuvarlak fırça"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "Tam boy"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "Yakın çekim"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "Yandan"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "Arkadan"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "Henüz kayıtlı skin yok. Bir şablon seç veya PNG içe aktar."
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "Simetri"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "Yaklaşık 4 sn. · 360° · Sessiz"
   }
 }

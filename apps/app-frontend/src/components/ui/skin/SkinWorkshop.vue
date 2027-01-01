@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import {
+	CheckIcon,
 	DownloadIcon,
+	ImageIcon,
 	PaintbrushIcon,
 	RedoIcon,
 	RotateClockwiseIcon,
 	SaveIcon,
+	SparklesIcon,
 	UndoIcon,
+	UserIcon,
 	UploadIcon,
 } from '@modrinth/assets'
 import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
@@ -14,6 +18,16 @@ import { onBeforeRouteLeave } from 'vue-router'
 
 import steveSkin from '@/assets/skins/steve.png'
 import SkinPaintPreview from '@/components/ui/skin/SkinPaintPreview.vue'
+import SkinMediaStudio from '@/components/ui/skin/SkinMediaStudio.vue'
+import {
+	composeSkinPart,
+	DRESS_CATEGORIES,
+	DRESS_PRESETS,
+	type DressCategory,
+	type DressLayer,
+	type DressPreset,
+	presetPixels,
+} from '@/helpers/skin-dress'
 import {
 	fillSkinFace,
 	partForRegion,
@@ -26,6 +40,7 @@ import {
 	type SkinPart,
 	visitLine,
 } from '@/helpers/skin-paint'
+import { autoTonePixel, brushOffsets, createSkinMirrorMap } from '@/helpers/skin-tone'
 import {
 	add_and_equip_custom_skin,
 	add_custom_skin,
@@ -41,8 +56,11 @@ import {
 const props = defineProps<{
 	initialSkin?: Skin
 	templates: Skin[]
+	savedSkins?: Skin[]
+	donorImage?: (skin: Skin) => string | undefined
 	accountId?: string
 	activeAccountId?: string
+	playerName?: string
 }>()
 const emit = defineEmits<{ close: []; saved: [] }>()
 const { t } = useI18n()
@@ -57,6 +75,268 @@ const upload = useTemplateRef('upload')
 const saveTrigger = useTemplateRef('saveTrigger')
 const saveChoiceFirst = useTemplateRef('saveChoiceFirst')
 const revision = ref(0)
+const editorMode = ref<'dress' | 'paint'>('dress')
+const dressCategory = ref<DressCategory>('base')
+const dressLayer = ref<DressLayer>('both')
+const dressCanvas = document.createElement('canvas')
+dressCanvas.width = dressCanvas.height = SKIN_SIZE
+const dressContext = dressCanvas.getContext('2d', { willReadFrequently: true })!
+const dressRevision = ref(0)
+const donorInput = useTemplateRef('donorInput')
+const donor = shallowRef<{
+	id: string
+	label: string
+	pixels: ImageData
+	variant: 'CLASSIC' | 'SLIM'
+	preset: boolean
+}>()
+const donorLoading = ref(false)
+const donorError = ref('')
+const dressApplied = ref(false)
+const dressChanged = ref(false)
+const dressSource = ref<'saved' | 'templates' | 'presets'>('presets')
+const donorModel = ref<'CLASSIC' | 'SLIM'>('CLASSIC')
+let donorRequest = 0
+
+const dressPresets = computed(() =>
+	DRESS_PRESETS.filter((item) => item.category === dressCategory.value),
+)
+const availableDonors = computed(() =>
+	dressSource.value === 'saved' ? (props.savedSkins ?? []) : props.templates,
+)
+const dressLayerMode = computed<DressLayer>(() =>
+	dressCategory.value === 'base'
+		? 'base'
+		: dressCategory.value === 'accessories' || donor.value?.preset
+			? 'outer'
+			: dressLayer.value,
+)
+const dressHasPreview = computed(() => !!donor.value && dressChanged.value)
+const dressedRevision = computed(() =>
+	editorMode.value === 'dress' ? dressRevision.value : revision.value,
+)
+const activeTexture = computed(() => (editorMode.value === 'dress' ? dressCanvas : texture))
+const visibleView = computed(() => (editorMode.value === 'dress' ? 'model' : view.value))
+
+function modelType(model: SkinModel): 'CLASSIC' | 'SLIM' {
+	return model === 'SLIM' ? 'SLIM' : 'CLASSIC'
+}
+function cancelDressPreview() {
+	donorRequest++
+	donor.value = undefined
+	donorLoading.value = false
+	donorError.value = ''
+	dressApplied.value = false
+	refreshDressPreview()
+}
+function switchMode(mode: 'dress' | 'paint') {
+	if (busy.value || mode === editorMode.value) return
+	endStroke()
+	if (mode === 'paint') cancelDressPreview()
+	editorMode.value = mode
+	if (mode === 'dress') refreshDressPreview()
+}
+function chooseCategory(category: DressCategory) {
+	if (dressCategory.value === category) return
+	cancelDressPreview()
+	dressCategory.value = category
+	dressSource.value = dressPresets.value.length
+		? 'presets'
+		: props.savedSkins?.length
+			? 'saved'
+			: 'templates'
+}
+function chooseSource(source: 'saved' | 'templates' | 'presets') {
+	cancelDressPreview()
+	dressSource.value = source
+}
+async function loadDonor(
+	id: string,
+	label: string,
+	getSource: () => Promise<{ pixels: ImageData; variant: 'CLASSIC' | 'SLIM' }>,
+) {
+	if (busy.value) return
+	const request = ++donorRequest
+	donorLoading.value = true
+	donorError.value = ''
+	donor.value = undefined
+	dressApplied.value = false
+	refreshDressPreview()
+	try {
+		const source = await getSource()
+		if (request !== donorRequest) return
+		donor.value = { ...source, id, label, preset: false }
+		if (dressLayerMode.value !== 'base') outerVisible.value = true
+		donorModel.value = source.variant
+		refreshDressPreview()
+	} catch {
+		if (request === donorRequest) donorError.value = tr('dress-load-error')
+	} finally {
+		if (request === donorRequest) donorLoading.value = false
+	}
+}
+function selectDonor(skin?: Skin) {
+	const id = skin ? skin.texture_key + ':' + skin.variant : 'steve'
+	void loadDonor(id, skin?.name || (skin ? tr('dress-source') : tr('steve')), async () => {
+		const url = skin ? await get_normalized_skin_texture(skin) : steveSkin
+		const sourceModel =
+			skin?.variant === 'UNKNOWN'
+				? await determineModelType(url)
+				: modelType(skin?.variant ?? 'CLASSIC')
+		return { pixels: await imageData(url), variant: sourceModel }
+	})
+}
+async function importDonor(event: Event) {
+	const input = event.target as HTMLInputElement
+	const file = input.files?.[0]
+	input.value = ''
+	if (!file) return
+	await loadDonor('import:' + file.name, file.name, async () => {
+		if (!file.name.toLowerCase().endsWith('.png') || file.size > 2 * 1024 * 1024)
+			throw new Error(tr('png-size'))
+		const bytes = await normalize_skin_texture(new Uint8Array(await file.arrayBuffer()))
+		const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
+		try {
+			return { pixels: await imageData(url), variant: await determineModelType(url) }
+		} finally {
+			URL.revokeObjectURL(url)
+		}
+	})
+}
+function selectPreset(preset: DressPreset) {
+	cancelDressPreview()
+	outerVisible.value = true
+	const pixels = ctx.createImageData(SKIN_SIZE, SKIN_SIZE)
+	const model = modelType(variant.value)
+	pixels.data.set(presetPixels(preset, model))
+	donor.value = {
+		id: 'preset:' + preset.id,
+		label: tr('dress-preset-' + preset.id),
+		pixels,
+		variant: model,
+		preset: true,
+	}
+	donorModel.value = model
+	refreshDressPreview()
+}
+function presetPreview(preset: DressPreset) {
+	const source = document.createElement('canvas')
+	source.width = source.height = SKIN_SIZE
+	const context = source.getContext('2d')!
+	const data = context.createImageData(SKIN_SIZE, SKIN_SIZE)
+	data.data.set(presetPixels(preset, 'CLASSIC'))
+	context.putImageData(data, 0, 0)
+	const preview = document.createElement('canvas')
+	preview.width = 16
+	preview.height = 32
+	const out = preview.getContext('2d')!
+	const faces =
+		preset.category === 'base'
+			? [
+					[8, 8, 8, 8, 4, 0],
+					[20, 20, 8, 12, 4, 8],
+					[44, 20, 4, 12, 0, 8],
+					[36, 52, 4, 12, 12, 8],
+					[4, 20, 4, 12, 4, 20],
+					[20, 52, 4, 12, 8, 20],
+				]
+			: [
+					[40, 8, 8, 8, 4, 0],
+					[20, 36, 8, 12, 4, 8],
+					[44, 36, 4, 12, 0, 8],
+					[52, 52, 4, 12, 12, 8],
+					[4, 36, 4, 12, 4, 20],
+					[4, 52, 4, 12, 8, 20],
+				]
+	for (const [x, y, w, h, dx, dy] of faces) {
+		out.drawImage(source, x, y, w, h, dx, dy, w, h)
+	}
+	const result = document.createElement('canvas')
+	const crop =
+		preset.category === 'head'
+			? [4, 0, 8, 8]
+			: preset.category === 'top'
+				? [0, 8, 16, 12]
+				: preset.category === 'pants'
+					? [4, 20, 8, 8]
+					: preset.category === 'shoes'
+						? [4, 28, 8, 4]
+						: [0, 0, 16, 32]
+	result.width = crop[2]
+	result.height = crop[3]
+	result
+		.getContext('2d')!
+		.drawImage(
+			preview,
+			...(crop as [number, number, number, number]),
+			0,
+			0,
+			result.width,
+			result.height,
+		)
+	return result.toDataURL()
+}
+const stevePreview = ref(steveSkin)
+async function loadStevePreview() {
+	try {
+		const pixels = await imageData(steveSkin)
+		const source = document.createElement('canvas')
+		source.width = source.height = 64
+		source.getContext('2d')!.putImageData(pixels, 0, 0)
+		const front = document.createElement('canvas')
+		front.width = 16
+		front.height = 32
+		const render = front.getContext('2d')!
+		for (const [x, y, w, h, dx, dy] of [
+			[8, 8, 8, 8, 4, 0],
+			[20, 20, 8, 12, 4, 8],
+			[44, 20, 4, 12, 0, 8],
+			[36, 52, 4, 12, 12, 8],
+			[4, 20, 4, 12, 4, 20],
+			[20, 52, 4, 12, 8, 20],
+			[40, 8, 8, 8, 4, 0],
+			[20, 36, 8, 12, 4, 8],
+			[44, 36, 4, 12, 0, 8],
+			[52, 52, 4, 12, 12, 8],
+			[4, 36, 4, 12, 4, 20],
+			[4, 52, 4, 12, 8, 20],
+		]) {
+			render.drawImage(source, x, y, w, h, dx, dy, w, h)
+		}
+		stevePreview.value = front.toDataURL()
+	} catch {
+		/* The built-in texture remains usable as a fallback. */
+	}
+}
+const presetImages = Object.fromEntries(
+	DRESS_PRESETS.map((preset) => [preset.id, presetPreview(preset)]),
+)
+function refreshDressPreview() {
+	const base = ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
+	if (donor.value) {
+		const result = composeSkinPart(
+			base.data,
+			donor.value.pixels.data,
+			modelType(variant.value),
+			donorModel.value,
+			dressCategory.value,
+			dressLayerMode.value,
+		)
+		dressChanged.value = result.some((pixel, i) => pixel !== base.data[i])
+		base.data.set(result)
+	} else dressChanged.value = false
+	dressContext.putImageData(base, 0, 0)
+	dressRevision.value++
+}
+function applyDressPart() {
+	if (busy.value || donorLoading.value || !dressHasPreview.value) return
+	remember(snapshot())
+	ctx.putImageData(dressContext.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE), 0, 0)
+	cancelDressPreview()
+	dressApplied.value = true
+	updated()
+}
+
 const variant = ref<SkinModel>('CLASSIC')
 const layer = ref<SkinLayer>('base')
 const outerVisible = ref(true)
@@ -65,15 +345,21 @@ const lockedPart = ref<SkinPart | ''>('')
 const grid = ref(true)
 const atlasZoom = ref(10)
 const view = ref<'split' | 'model' | 'texture'>('split')
-const tool = ref<'brush' | 'fill' | 'erase' | 'sample' | 'rotate'>('brush')
+const tool = ref<'brush' | 'auto-tone' | 'fill' | 'erase' | 'sample' | 'rotate'>('brush')
 const color = ref('#a855f7')
 const brushSize = ref(1)
+const brushShape = ref<'square' | 'round'>('square')
+const toneStrength = ref(16)
+const symmetry = ref(false)
+const mirrorMap = computed(() => createSkinMirrorMap(skinFaceMask(variant.value, layer.value)))
+let toneStrokeSeed = 0
 const error = ref('')
 const loading = ref(true)
 const saving = ref(false)
 const saved = ref(false)
 const savedLocally = ref(false)
 const saveDialogOpen = ref(false)
+const mediaOpen = ref(false)
 const templateIndex = ref('')
 const position = ref<Pixel>({ x: 8, y: 8 })
 const palette = [
@@ -163,6 +449,7 @@ function updated() {
 	savedLocally.value = false
 	revision.value++
 	refreshAtlas()
+	if (editorMode.value === 'dress') refreshDressPreview()
 }
 function remember(previous: Snapshot) {
 	undoStack.value = [...undoStack.value.slice(-49), previous]
@@ -175,6 +462,7 @@ function restore(state: Snapshot) {
 }
 function history(direction: 'undo' | 'redo') {
 	if (busy.value) return
+	if (editorMode.value === 'dress') cancelDressPreview()
 	// Commit the current gesture before undoing it. Further pointer moves are
 	// ignored until the user releases and starts a new stroke.
 	endStroke()
@@ -189,6 +477,7 @@ function history(direction: 'undo' | 'redo') {
 function changeModel(event: Event) {
 	const model = (event.target as HTMLSelectElement).value as SkinModel
 	if (variant.value === model) return
+	cancelDressPreview()
 	remember(snapshot())
 	const pixels = ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
 	resizeSkinArms(pixels.data, variant.value, model)
@@ -211,25 +500,51 @@ function drawPixel(pixel: Pixel) {
 	const pixels = ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
 	const paint = rgba()
 	let changed = false
-	if (tool.value === 'fill') changed = fillSkinFace(pixels.data, mask.value, pixel, paint)
-	else {
+	if (tool.value === 'fill') {
+		changed = fillSkinFace(pixels.data, mask.value, pixel, paint)
+		if (symmetry.value) {
+			const target = mirrorMap.value[pixel.y * SKIN_SIZE + pixel.x]
+			if (target >= 0 && mask.value[target]) {
+				changed =
+					fillSkinFace(
+						pixels.data,
+						mask.value,
+						{ x: target % SKIN_SIZE, y: Math.floor(target / SKIN_SIZE) },
+						paint,
+					) || changed
+			}
+		}
+	} else {
 		const start = last && mask.value[last.y * SKIN_SIZE + last.x] === region ? last : pixel
-		const low = -Math.floor(brushSize.value / 2)
+		const offsets = brushOffsets(brushSize.value, brushShape.value)
+		function applyAt(index: number, shade: number[]) {
+			if (!mask.value[index] || shade.every((value, i) => value === pixels.data[index * 4 + i]))
+				return
+			pixels.data.set(shade, index * 4)
+			changed = true
+		}
 		visitLine(start, pixel, (x, y) => {
-			for (let dy = low; dy < low + brushSize.value; dy++) {
-				for (let dx = low; dx < low + brushSize.value; dx++) {
-					const px = x + dx
-					const py = y + dy
-					if (px < 0 || px >= SKIN_SIZE || py < 0 || py >= SKIN_SIZE) continue
-					const index = py * SKIN_SIZE + px
-					if (
-						mask.value[index] !== region ||
-						paint.every((value, i) => value === pixels.data[index * 4 + i])
-					)
-						continue
-					pixels.data.set(paint, index * 4)
-					changed = true
-				}
+			for (const offset of offsets) {
+				const px = x + offset.x
+				const py = y + offset.y
+				if (px < 0 || px >= SKIN_SIZE || py < 0 || py >= SKIN_SIZE) continue
+				const index = py * SKIN_SIZE + px
+				if (mask.value[index] !== region) continue
+				const mirrored = symmetry.value ? mirrorMap.value[index] : -1
+				// Canonical pair coordinates keep symmetric autotone pixels identical.
+				const toneIndex = mirrored >= 0 && mask.value[mirrored] ? Math.min(index, mirrored) : index
+				const shade =
+					tool.value === 'auto-tone'
+						? autoTonePixel(
+								paint,
+								toneIndex % SKIN_SIZE,
+								Math.floor(toneIndex / SKIN_SIZE),
+								toneStrokeSeed,
+								toneStrength.value,
+							)
+						: paint
+				applyAt(index, shade)
+				if (mirrored >= 0 && mirrored !== index) applyAt(mirrored, shade)
 			}
 		})
 	}
@@ -241,7 +556,7 @@ function drawPixel(pixel: Pixel) {
 	}
 }
 function startStroke(pixel: Pixel) {
-	if (busy.value || before || tool.value === 'rotate') return
+	if (busy.value || before || editorMode.value === 'dress' || tool.value === 'rotate') return
 	position.value = pixel
 	if (tool.value === 'sample') {
 		if (!mask.value[pixel.y * SKIN_SIZE + pixel.x]) return
@@ -251,6 +566,7 @@ function startStroke(pixel: Pixel) {
 		return
 	}
 	before = snapshot()
+	toneStrokeSeed = (toneStrokeSeed + 1) >>> 0
 	last = undefined
 	strokeChanged = false
 	drawPixel(pixel)
@@ -318,6 +634,7 @@ async function imageData(url: string) {
 }
 async function replaceSkin(getSource: () => Promise<{ pixels: ImageData; variant: SkinModel }>) {
 	if (busy.value) return
+	cancelDressPreview()
 	loading.value = true
 	error.value = ''
 	try {
@@ -372,7 +689,7 @@ async function pngBytes() {
 	return new Uint8Array(await blob.arrayBuffer())
 }
 async function exportSkin() {
-	if (busy.value) return
+	if (busy.value || dressHasPreview.value) return
 	saving.value = true
 	error.value = ''
 	try {
@@ -384,7 +701,7 @@ async function exportSkin() {
 	}
 }
 async function saveSkin(apply: boolean) {
-	if (busy.value || !canApply.value) return
+	if (busy.value || !canApply.value || dressHasPreview.value) return
 	saveDialogOpen.value = false
 	saving.value = true
 	error.value = ''
@@ -405,7 +722,13 @@ async function saveSkin(apply: boolean) {
 function mayLeave() {
 	return !saving.value && (!dirty.value || window.confirm(tr('discard')))
 }
+function openMediaStudio() {
+	if (busy.value || donorLoading.value || dressHasPreview.value) return
+	endStroke()
+	mediaOpen.value = true
+}
 function close() {
+	if (mediaOpen.value) return
 	if (saveDialogOpen.value) {
 		saveDialogOpen.value = false
 		return
@@ -430,9 +753,16 @@ function shortcuts(event: KeyboardEvent) {
 					!!target.closest('input, textarea, select, [role="textbox"]'),
 			)
 	) {
-		const tools = { b: 'brush', f: 'fill', e: 'erase', i: 'sample', r: 'rotate' } as const
+		const tools = {
+			b: 'brush',
+			a: 'auto-tone',
+			f: 'fill',
+			e: 'erase',
+			i: 'sample',
+			r: 'rotate',
+		} as const
 		const selected = tools[event.key.toLowerCase() as keyof typeof tools]
-		if (selected && !busy.value) {
+		if (selected && !busy.value && editorMode.value === 'paint') {
 			tool.value = selected
 			return
 		}
@@ -466,7 +796,12 @@ function focusWorkshop(event: PointerEvent) {
 	if (control && control !== workshop.value) return
 	workshop.value?.focus({ preventScroll: true })
 }
-watch([mask, view], refreshAtlas, { flush: 'post' })
+watch([mask, view, editorMode], refreshAtlas, { flush: 'post' })
+watch([dressLayer, donorModel], () => {
+	if (editorMode.value === 'dress' && donor.value && dressLayerMode.value !== 'base')
+		outerVisible.value = true
+	refreshDressPreview()
+})
 watch(saveDialogOpen, async (open) => {
 	await nextTick()
 	if (open) saveChoiceFirst.value?.focus()
@@ -477,6 +812,7 @@ watch(layer, (value) => {
 })
 onBeforeRouteLeave(mayLeave)
 onMounted(async () => {
+	void loadStevePreview()
 	workshop.value?.focus({ preventScroll: true })
 	try {
 		const skin = props.initialSkin
@@ -510,12 +846,38 @@ onMounted(async () => {
 					<h1>{{ tr('title') }}</h1>
 				</div>
 			</div>
+			<div class="mode-switch segments" role="group" :aria-label="tr('workspace')">
+				<button
+					type="button"
+					:disabled="busy"
+					:aria-pressed="editorMode === 'dress'"
+					@click="switchMode('dress')"
+				>
+					<SparklesIcon /> {{ tr('mode-dress') }}
+				</button>
+				<button
+					type="button"
+					:disabled="busy"
+					:aria-pressed="editorMode === 'paint'"
+					@click="switchMode('paint')"
+				>
+					<PaintbrushIcon /> {{ tr('mode-paint') }}
+				</button>
+			</div>
 			<div class="workshop-actions">
 				<input ref="upload" type="file" accept="image/png,.png" hidden @change="importSkin" />
 				<button type="button" :disabled="busy" @click="upload?.click()">
 					<UploadIcon /> {{ tr('import') }}
 				</button>
-				<button type="button" :disabled="busy" @click="exportSkin">
+				<button
+					v-if="editorMode === 'paint'"
+					type="button"
+					:disabled="busy"
+					@click="openMediaStudio"
+				>
+					<ImageIcon /> {{ t('blockera.skin-media.title') }}
+				</button>
+				<button type="button" :disabled="busy || dressHasPreview" @click="exportSkin">
 					<DownloadIcon /> {{ tr('export') }}
 				</button>
 				<button
@@ -523,7 +885,7 @@ onMounted(async () => {
 					ref="saveTrigger"
 					type="button"
 					class="primary"
-					:disabled="busy"
+					:disabled="busy || dressHasPreview"
 					@click="saveDialogOpen = true"
 				>
 					<SaveIcon /> {{ tr(saving ? 'saving' : 'save') }}
@@ -534,27 +896,85 @@ onMounted(async () => {
 		<p v-else-if="saved" class="studio-success" role="status">
 			{{ tr(savedLocally ? 'saved-local' : 'saved') }}
 		</p>
-		<div class="workshop-layout" :inert="saveDialogOpen">
-			<aside class="tool-panel">
+		<div
+			class="workshop-layout"
+			:class="{ 'dress-layout': editorMode === 'dress' }"
+			:inert="saveDialogOpen"
+		>
+			<aside v-if="editorMode === 'dress'" class="dress-nav tool-panel">
+				<h2>{{ tr('dress-categories') }}</h2>
+				<div class="dress-categories" role="group" :aria-label="tr('dress-categories')">
+					<button
+						v-for="(category, index) in DRESS_CATEGORIES"
+						:key="category"
+						type="button"
+						:aria-pressed="dressCategory === category"
+						:disabled="busy"
+						@click="chooseCategory(category)"
+					>
+						<span class="category-index" aria-hidden="true">{{
+							String(index + 1).padStart(2, '0')
+						}}</span
+						><span>{{ tr('dress-' + category) }}</span>
+					</button>
+				</div>
+				<label class="field"
+					>{{ tr('model')
+					}}<select :value="variant" :disabled="busy" @change="changeModel">
+						<option value="CLASSIC">{{ tr('classic') }}</option>
+						<option value="SLIM">{{ tr('slim') }}</option>
+					</select></label
+				>
+				<label class="toggle"
+					><input v-model="outerVisible" type="checkbox" :disabled="busy" />{{
+						tr('show-outer')
+					}}</label
+				>
+				<div class="history-tools">
+					<button
+						type="button"
+						:aria-label="tr('undo')"
+						:title="tr('undo')"
+						:disabled="busy || !undoStack.length"
+						@click="history('undo')"
+					>
+						<UndoIcon />
+					</button>
+					<button
+						type="button"
+						:aria-label="tr('redo')"
+						:title="tr('redo')"
+						:disabled="busy || !redoStack.length"
+						@click="history('redo')"
+					>
+						<RedoIcon />
+					</button>
+				</div>
+			</aside>
+			<aside v-else class="tool-panel">
 				<h2>{{ tr('tools') }}</h2>
 				<div class="tools">
 					<button
-						v-for="item in ['brush', 'fill', 'erase', 'sample', 'rotate'] as const"
+						v-for="item in ['brush', 'auto-tone', 'fill', 'erase', 'sample', 'rotate'] as const"
 						:key="item"
 						type="button"
 						:aria-pressed="tool === item"
-						:title="`${tr(item)} · ${{ brush: 'B', fill: 'F', erase: 'E', sample: 'I', rotate: 'R' }[item]}`"
+						:title="`${tr(item)} · ${{ brush: 'B', 'auto-tone': 'A', fill: 'F', erase: 'E', sample: 'I', rotate: 'R' }[item]}`"
 						:disabled="busy"
 						@click="tool = item"
 					>
-						<PaintbrushIcon v-if="item === 'brush'" /><RotateClockwiseIcon
-							v-else-if="item === 'rotate'"
-						/>
+						<PaintbrushIcon v-if="item === 'brush'" /><SparklesIcon
+							v-else-if="item === 'auto-tone'"
+						/><RotateClockwiseIcon v-else-if="item === 'rotate'" />
 						<span v-else class="tool-symbol" aria-hidden="true">{{
 							{ fill: '◩', erase: '▱', sample: '◉' }[item]
 						}}</span
 						>{{ tr(item) }}
-						<kbd>{{ { brush: 'B', fill: 'F', erase: 'E', sample: 'I', rotate: 'R' }[item] }}</kbd>
+						<kbd>{{
+							{ brush: 'B', 'auto-tone': 'A', fill: 'F', erase: 'E', sample: 'I', rotate: 'R' }[
+								item
+							]
+						}}</kbd>
 					</button>
 				</div>
 				<label class="field"
@@ -563,6 +983,43 @@ onMounted(async () => {
 						<option v-for="size in [1, 2, 3, 4]" :key="size" :value="size">{{ size }} px</option>
 					</select></label
 				>
+				<div class="segments brush-shapes">
+					<button
+						type="button"
+						:disabled="busy"
+						:aria-pressed="brushShape === 'square'"
+						:aria-label="tr('brush-square')"
+						:title="tr('brush-square')"
+						@click="brushShape = 'square'"
+					>
+						□
+					</button>
+					<button
+						type="button"
+						:disabled="busy"
+						:aria-pressed="brushShape === 'round'"
+						:aria-label="tr('brush-round')"
+						:title="tr('brush-round')"
+						@click="brushShape = 'round'"
+					>
+						○
+					</button>
+				</div>
+				<label class="toggle"
+					><input v-model="symmetry" type="checkbox" :disabled="busy" /> {{ tr('symmetry') }}</label
+				>
+				<label v-if="tool === 'auto-tone'" class="field tone-control">
+					<span>{{ tr('auto-tone-strength') }} · {{ toneStrength }}%</span>
+					<input
+						v-model.number="toneStrength"
+						type="range"
+						min="0"
+						max="50"
+						step="1"
+						:disabled="busy"
+					/>
+					<small class="account-hint">{{ tr('auto-tone-hint') }}</small>
+				</label>
 				<label class="color-field"
 					><input v-model="color" type="color" :disabled="busy" />{{ color.toUpperCase() }}</label
 				>
@@ -600,7 +1057,15 @@ onMounted(async () => {
 				</div>
 			</aside>
 			<section class="workshop-canvas" :aria-label="tr('workspace')">
-				<div class="canvas-toolbar">
+				<div v-if="editorMode === 'dress'" class="canvas-toolbar dress-preview-toolbar">
+					<strong>{{ tr('model-view') }}</strong>
+					<span v-if="dressHasPreview" class="dress-status">{{ tr('dress-preview') }}</span>
+					<span v-else-if="dressApplied" class="dress-status"
+						><CheckIcon />{{ tr('dress-applied') }}</span
+					>
+					<span>64 × 64 · PNG</span>
+				</div>
+				<div v-else class="canvas-toolbar">
 					<div class="segments">
 						<button
 							v-for="mode in ['split', 'model', 'texture'] as const"
@@ -635,18 +1100,19 @@ onMounted(async () => {
 						<span>64 × 64 · PNG</span>
 					</div>
 				</div>
-				<div class="canvas-panes" :class="{ split: view === 'split' }">
-					<div v-show="view !== 'texture'" class="model-pane">
+				<div class="canvas-panes" :class="{ split: visibleView === 'split' }">
+					<div v-show="visibleView !== 'texture'" class="model-pane">
 						<SkinPaintPreview
-							:texture="texture"
-							:active="view !== 'texture'"
-							:revision="revision"
+							:key="editorMode"
+							:texture="activeTexture"
+							:active="visibleView !== 'texture'"
+							:revision="dressedRevision"
 							:variant="variant"
 							:layer="layer"
-							:show-outer="outerVisible || layer === 'outer'"
-							:hidden-parts="hiddenParts"
-							:locked-part="lockedPart"
-							:rotate="tool === 'rotate'"
+							:show-outer="outerVisible || (editorMode === 'paint' && layer === 'outer')"
+							:hidden-parts="editorMode === 'dress' ? { base: [], outer: [] } : hiddenParts"
+							:locked-part="editorMode === 'dress' ? '' : lockedPart"
+							:rotate="editorMode === 'dress' || tool === 'rotate'"
 							:disabled="busy"
 							@start="startStroke"
 							@paint="drawPixel"
@@ -654,7 +1120,7 @@ onMounted(async () => {
 						/>
 						<span class="pane-hint">{{ tr('rotate-hint') }}</span>
 					</div>
-					<div v-show="view !== 'model'" class="atlas-pane">
+					<div v-show="visibleView !== 'model'" class="atlas-pane">
 						<div
 							class="atlas-wrap"
 							:class="{ grid }"
@@ -681,14 +1147,175 @@ onMounted(async () => {
 						</div>
 					</div>
 				</div>
-				<footer class="canvas-footer">
+				<footer v-if="editorMode === 'paint'" class="canvas-footer">
 					<span
 						>{{ tr(layer === 'base' ? 'base' : 'outer')
 						}}<template v-if="lockedPart"> · {{ tr(lockedPart) }}</template></span
 					><span>X {{ position.x }} · Y {{ position.y }}</span>
 				</footer>
 			</section>
-			<aside class="settings-panel">
+			<aside v-if="editorMode === 'dress'" class="dress-catalog settings-panel">
+				<header class="catalog-heading">
+					<div>
+						<small>{{ tr('dress-source') }}</small>
+						<h2>{{ tr('dress-' + dressCategory) }}</h2>
+					</div>
+					<input
+						ref="donorInput"
+						type="file"
+						accept="image/png,.png"
+						hidden
+						@change="importDonor"
+					/>
+					<button
+						type="button"
+						:disabled="busy || donorLoading"
+						:title="tr('dress-import')"
+						@click="donorInput?.click()"
+					>
+						<UploadIcon />{{ tr('dress-import') }}
+					</button>
+				</header>
+				<p class="account-hint">{{ tr('dress-select-category') }}</p>
+				<div v-if="dressCategory === 'base'" class="dress-base-options">
+					<button type="button" :disabled="busy" @click="blankSkin">
+						<SparklesIcon />{{ tr('blank') }}
+					</button>
+					<button
+						v-if="initialSkin"
+						type="button"
+						:disabled="busy"
+						@click="selectDonor(initialSkin)"
+					>
+						<UserIcon />{{ tr('original') }}
+					</button>
+				</div>
+				<div class="dress-source-tabs" role="group" :aria-label="tr('dress-source')">
+					<button
+						v-for="source in ['presets', 'saved', 'templates'] as const"
+						:key="source"
+						v-show="source !== 'presets' || dressPresets.length"
+						type="button"
+						:aria-pressed="dressSource === source"
+						:disabled="busy"
+						@click="chooseSource(source)"
+					>
+						{{
+							tr(
+								source === 'presets'
+									? 'dress-preset'
+									: source === 'saved'
+										? 'dress-saved'
+										: 'templates',
+							)
+						}}
+					</button>
+				</div>
+				<div v-if="dressSource === 'presets'" class="dress-item-grid">
+					<button
+						v-for="preset in dressPresets"
+						:key="preset.id"
+						type="button"
+						class="dress-item"
+						:aria-pressed="donor?.id === 'preset:' + preset.id"
+						:disabled="busy"
+						@click="selectPreset(preset)"
+					>
+						<img :src="presetImages[preset.id]" alt="" /><span>{{
+							tr('dress-preset-' + preset.id)
+						}}</span>
+					</button>
+				</div>
+				<div v-else class="dress-item-grid">
+					<button
+						v-if="dressSource === 'templates'"
+						type="button"
+						class="dress-item"
+						:aria-pressed="donor?.id === 'steve'"
+						:disabled="busy"
+						@click="selectDonor()"
+					>
+						<img :src="stevePreview" alt="" /><span>{{ tr('steve') }}</span>
+					</button>
+					<button
+						v-for="skin in availableDonors"
+						:key="skin.texture_key + skin.variant"
+						type="button"
+						class="dress-item"
+						:aria-pressed="donor?.id === skin.texture_key + ':' + skin.variant"
+						:disabled="busy"
+						@click="selectDonor(skin)"
+					>
+						<img v-if="donorImage?.(skin)" :src="donorImage?.(skin)" alt="" /><UserIcon v-else />
+						<span>{{ skin.name || tr(dressSource === 'saved' ? 'dress-saved' : 'standard') }}</span>
+					</button>
+				</div>
+				<p v-if="dressSource === 'saved' && !availableDonors.length" class="account-hint">
+					{{ tr('dress-no-saved') }}
+				</p>
+				<p v-if="donorError" class="studio-error" role="alert">{{ donorError }}</p>
+				<div v-if="donor" class="dress-selection">
+					<strong>{{ donor.label }}</strong>
+					<label class="field"
+						>{{ tr('dress-donor-model')
+						}}<select v-model="donorModel" :disabled="donor.preset || busy">
+							<option value="CLASSIC">{{ tr('classic') }}</option>
+							<option value="SLIM">{{ tr('slim') }}</option>
+						</select></label
+					>
+					<label class="field"
+						>{{ tr('layer') }}
+						<select
+							v-if="dressCategory !== 'base' && dressCategory !== 'accessories' && !donor.preset"
+							v-model="dressLayer"
+							:disabled="busy"
+						>
+							<option value="both">{{ tr('dress-layer-both') }}</option>
+							<option value="base">{{ tr('base') }}</option>
+							<option value="outer">{{ tr('outer') }}</option>
+						</select>
+						<span v-else>{{ tr(dressLayerMode) }}</span>
+					</label>
+					<p class="account-hint">
+						{{ tr(dressHasPreview ? 'dress-preview-hint' : 'dress-no-changes') }}
+					</p>
+					<div class="dress-selection-actions">
+						<button type="button" :disabled="busy" @click="cancelDressPreview">
+							{{ tr('dress-cancel-preview') }}
+						</button>
+						<button
+							type="button"
+							class="primary"
+							:disabled="busy || !dressHasPreview"
+							@click="applyDressPart"
+						>
+							<CheckIcon />{{ tr('dress-apply-part') }}
+						</button>
+					</div>
+				</div>
+				<p v-else-if="donorLoading" role="status" class="account-hint">{{ tr('dress-loading') }}</p>
+				<div class="dress-finish">
+					<h2>{{ tr('dress-finish') }}</h2>
+					<p class="account-hint">{{ tr('dress-finish-hint') }}</p>
+					<button
+						type="button"
+						class="dress-media-button"
+						:disabled="busy || donorLoading || dressHasPreview"
+						@click="openMediaStudio"
+					>
+						<ImageIcon />
+						<span
+							><strong>{{ t('blockera.skin-media.title') }}</strong
+							><small>{{ t('blockera.skin-media.subtitle') }}</small></span
+						>
+					</button>
+					<slot name="dress-finish" :texture="texture" :revision="revision" :variant="variant" />
+				</div>
+				<p v-if="!canApply" class="account-hint">
+					{{ tr(accountId ? 'account-changed' : 'sign-in') }}
+				</p>
+			</aside>
+			<aside v-else class="settings-panel">
 				<h2>{{ tr('parameters') }}</h2>
 				<label class="field"
 					>{{ tr('model')
@@ -796,6 +1423,14 @@ onMounted(async () => {
 				</p>
 			</aside>
 		</div>
+		<SkinMediaStudio
+			v-if="mediaOpen"
+			:texture="texture"
+			:variant="variant"
+			:revision="revision"
+			:name="playerName"
+			@close="mediaOpen = false"
+		/>
 		<div v-if="saveDialogOpen" class="save-backdrop" @click.self="saveDialogOpen = false">
 			<section
 				class="save-dialog"
@@ -1259,6 +1894,228 @@ select {
 	justify-self: end;
 	border-color: transparent;
 	background: transparent;
+}
+.mode-switch {
+	background: #090d17;
+	border: 1px solid #d8b4fe26;
+	border-radius: 0.65rem;
+	padding: 0.25rem;
+}
+.mode-switch button {
+	border-color: transparent;
+	background: transparent;
+	min-width: 6rem;
+}
+.mode-switch button[aria-pressed='true'] {
+	background: #7535d5;
+	color: white;
+}
+.workshop-layout.dress-layout {
+	grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr) minmax(17rem, 25rem);
+}
+.dress-layout .canvas-panes {
+	height: clamp(27rem, 60vh, 42rem);
+}
+.dress-layout .model-pane {
+	background: radial-gradient(ellipse at 50% 46%, #302347 0%, #161829 46%, #0b101b 78%);
+}
+.dress-categories {
+	display: grid;
+	gap: 0.25rem;
+}
+.dress-categories button {
+	justify-content: flex-start;
+	min-height: 3rem;
+	text-align: left;
+	font-size: 0.82rem;
+	font-weight: 650;
+	background: transparent;
+	border-radius: 0.5rem;
+	border-color: transparent;
+}
+.dress-categories button[aria-pressed='true'] {
+	background: #a855f724;
+	border-color: #c084fc54;
+	color: #f3e8ff;
+}
+.category-index {
+	color: #bc83f7;
+	font-size: 0.69rem;
+	font-variant-numeric: tabular-nums;
+}
+.catalog-heading {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+.catalog-heading small {
+	display: block;
+	color: #c99cf9;
+	font-size: 0.68rem;
+	margin-bottom: 0.2rem;
+}
+.catalog-heading h2 {
+	font-size: 1.15rem;
+}
+.catalog-heading button {
+	font-size: 0.72rem;
+}
+.dress-source-tabs,
+.dress-base-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+.dress-source-tabs button,
+.dress-base-options button {
+	font-size: 0.74rem;
+	flex: 1;
+}
+.dress-item-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+	gap: 0.45rem;
+	max-height: 20rem;
+	overflow-y: auto;
+	padding: 0.15rem;
+}
+.dress-item {
+	flex-direction: column;
+	align-items: center;
+	gap: 0.45rem;
+	min-width: 0;
+	min-height: 8rem;
+	padding: 0.6rem 0.3rem;
+	background: linear-gradient(145deg, #242137, #131927 75%);
+	text-align: center;
+	font-size: 0.75rem;
+}
+.dress-item[aria-pressed='true'] {
+	background: linear-gradient(135deg, #38234e, #1d2032);
+	border-color: #c084fc;
+	box-shadow: 0 0 0 1px #c084fc55;
+}
+.dress-item span {
+	overflow-wrap: anywhere;
+}
+.dress-item img {
+	width: 100%;
+	max-width: 5rem;
+	height: 5rem;
+	object-fit: contain;
+	image-rendering: pixelated;
+}
+.dress-item img.texture-thumbnail {
+	object-fit: none;
+	object-position: 0 0;
+	image-rendering: pixelated;
+}
+.dress-item svg {
+	width: 2rem;
+	height: 2rem;
+	color: #b6a3d2;
+}
+.dress-selection {
+	display: grid;
+	gap: 0.6rem;
+	border: 1px solid #d8b4fe36;
+	border-radius: 0.75rem;
+	padding: 0.8rem;
+	background: #17192a;
+}
+.dress-selection strong {
+	overflow-wrap: anywhere;
+	font-size: 0.85rem;
+}
+.dress-selection-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+.dress-selection-actions button {
+	flex: 1;
+	font-size: 0.75rem;
+}
+.dress-preview-toolbar strong {
+	font-size: 0.82rem;
+	color: #f1e8fb;
+}
+.dress-status {
+	color: #e9d5ff;
+	border: 1px solid #c084fc55;
+	background: #a855f71c;
+	padding: 0.35rem 0.55rem;
+	border-radius: 0.4rem;
+	display: inline-flex;
+	gap: 0.35rem;
+	align-items: center;
+}
+.dress-status svg {
+	width: 0.95rem;
+	height: 0.95rem;
+}
+.dress-media-button {
+	width: 100%;
+	text-align: left;
+	justify-content: flex-start;
+	padding: 0.75rem;
+	border-color: #b985ef70;
+	background: linear-gradient(110deg, #201735, #161c2b);
+}
+.dress-media-button svg {
+	flex: 0 0 1.3rem;
+}
+.dress-media-button span {
+	display: grid;
+	gap: 0.25rem;
+	min-width: 0;
+}
+.dress-media-button small {
+	font-size: 0.72rem;
+	color: #c1b4d7;
+	white-space: normal;
+}
+.tone-control input[type='range'] {
+	width: 100%;
+	accent-color: #c084fc;
+}
+.brush-shapes {
+	display: flex;
+	gap: 0.35rem;
+}
+.brush-shapes button {
+	flex: 1;
+	font-size: 1.1rem;
+}
+.dress-finish {
+	border-top: 1px solid #d8b4fe26;
+	padding-top: 0.65rem;
+	display: grid;
+	gap: 0.35rem;
+}
+@media (max-width: 1100px) {
+	.workshop-layout.dress-layout {
+		grid-template-columns: 12rem minmax(0, 1fr);
+	}
+	.dress-layout .dress-catalog {
+		grid-column: 1 / -1;
+	}
+	.dress-layout .canvas-panes {
+		height: clamp(22rem, 46vh, 32rem);
+	}
+}
+@media (max-width: 700px) {
+	.workshop-layout.dress-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.dress-nav .dress-categories {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.dress-layout .dress-catalog {
+		grid-column: auto;
+	}
 }
 @media (max-width: 950px) {
 	.workshop-layout {

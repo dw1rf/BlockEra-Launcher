@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} h {minutes} min"
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "Skin salvate"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "Termina"
+  },
+  "blockera.skin-media.close": {
+    "message": "Chiudi"
+  },
+  "blockera.skin-media.background": {
+    "message": "Sfondo"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "Annulla"
+  },
+  "blockera.skin-media.saving": {
+    "message": "Salvataggio…"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "Vesti"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "Disegna"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "Categorie di abbigliamento"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "Skin di base"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "Testa e copricapo"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "Parte superiore"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "Pantaloni"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "Scarpe"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "Intero livello esterno"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "Entrambi i livelli"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "Scegli una sorgente"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "Importa PNG sorgente"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "Abiti predefiniti"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "Scegli una categoria, quindi una skin o un indumento."
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "Solo anteprima"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "Applica la parte selezionata per mantenerla. Gli altri pixel resteranno invariati."
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "Applica parte"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "Annulla anteprima"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "Questa parte corrisponde già alla skin."
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "Parte applicata"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "Modello sorgente"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "Impossibile caricare questa skin."
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "Streetwear viola"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "Giacca onice"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "Jeans notturni"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "Stivali di ossidiana"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "Berretto viola"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "Cappuccio viola"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "Salva o esporta la skin completata usando i controlli in alto."
+  },
+  "blockera.skin-media.title": {
+    "message": "Studio di rendering"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "Crea un’immagine o un video di rotazione di 4 secondi della tua skin."
+  },
+  "blockera.skin-media.frame": {
+    "message": "Formato dell’immagine"
+  },
+  "blockera.skin-media.square": {
+    "message": "Quadrato"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "Verticale"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "Orizzontale"
+  },
+  "blockera.skin-media.pose": {
+    "message": "Posa"
+  },
+  "blockera.skin-media.stand": {
+    "message": "In piedi"
+  },
+  "blockera.skin-media.walk": {
+    "message": "Camminata"
+  },
+  "blockera.skin-media.wave": {
+    "message": "Saluto"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "Zombi"
+  },
+  "blockera.skin-media.hero": {
+    "message": "Eroe"
+  },
+  "blockera.skin-media.sit": {
+    "message": "Seduto"
+  },
+  "blockera.skin-media.scene": {
+    "message": "Scena"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "Trasparente"
+  },
+  "blockera.skin-media.violet": {
+    "message": "Viola"
+  },
+  "blockera.skin-media.night": {
+    "message": "Notte"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "Tramonto"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "Oceano"
+  },
+  "blockera.skin-media.mint": {
+    "message": "Menta"
+  },
+  "blockera.skin-media.floor": {
+    "message": "Pavimento e ombra"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "Illuminazione"
+  },
+  "blockera.skin-media.soft": {
+    "message": "Morbida"
+  },
+  "blockera.skin-media.studio": {
+    "message": "Da studio"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "Drammatica"
+  },
+  "blockera.skin-media.camera": {
+    "message": "Fotocamera"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "Reimposta fotocamera"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "Trascina per ruotare · Scorri per ingrandire o ridurre"
+  },
+  "blockera.skin-media.render": {
+    "message": "Salva immagine"
+  },
+  "blockera.skin-media.video": {
+    "message": "Registra rotazione"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 s · 360° · Senza audio"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "Questa versione di WebView non supporta la registrazione video. Puoi comunque esportare immagini."
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "Se lo sfondo dell’immagine è trasparente, il video usa uno sfondo scuro."
+  },
+  "blockera.skin-media.recording": {
+    "message": "Registrazione…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "Salvato."
+  },
+  "blockera.skin-media.loading": {
+    "message": "Caricamento modello…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "Impossibile aprire l’anteprima 3D. Controlla i driver grafici e riprova."
+  },
+  "blockera.skin-media.export-error": {
+    "message": "Impossibile esportare il file. Prova un altro formato o percorso di destinazione."
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "La registrazione è stata interrotta. Lascia aperto lo studio e riprova."
+  },
+  "blockera.skin-media.show-name": {
+    "message": "Mostra nome del giocatore"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "Caricamento skin…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "Base personaggio chiara"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "Base personaggio media"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "Base personaggio scura"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "Tono automatico"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "Intensità del tono"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "Varia la tonalità di ogni pixel per una texture naturale."
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "Pennello quadrato"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "Pennello rotondo"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "Figura intera"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "Primo piano"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "Di lato"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "Da dietro"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "Non hai ancora skin salvate. Scegli un modello o importa un PNG."
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "Simmetria"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "Circa 4 s · 360° · Senza audio"
   }
 }

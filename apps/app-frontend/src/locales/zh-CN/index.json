@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} 小时 {minutes} 分钟"
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "已保存的皮肤"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "完成"
+  },
+  "blockera.skin-media.close": {
+    "message": "关闭"
+  },
+  "blockera.skin-media.background": {
+    "message": "背景"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "取消"
+  },
+  "blockera.skin-media.saving": {
+    "message": "正在保存…"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "换装"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "绘制"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "服装类别"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "基础皮肤"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "头部与帽子"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "上衣"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "裤子"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "鞋子"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "整个外层"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "两个图层"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "选择来源"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "导入来源 PNG"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "预设服装"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "选择类别，然后选择皮肤或服装。"
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "仅预览"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "应用所选部分以保留它。其他像素不会改变。"
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "应用部分"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "取消预览"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "该部分已与当前皮肤一致。"
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "部分已应用"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "来源模型"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "无法加载此皮肤。"
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "紫色街头穿搭"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "黑玛瑙夹克"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "夜色牛仔裤"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "黑曜石靴子"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "紫色棒球帽"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "紫色兜帽"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "使用上方控件保存或导出完成的皮肤。"
+  },
+  "blockera.skin-media.title": {
+    "message": "渲染工作室"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "创建图片或皮肤的 4 秒旋转视频。"
+  },
+  "blockera.skin-media.frame": {
+    "message": "画幅格式"
+  },
+  "blockera.skin-media.square": {
+    "message": "正方形"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "竖屏"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "横屏"
+  },
+  "blockera.skin-media.pose": {
+    "message": "姿势"
+  },
+  "blockera.skin-media.stand": {
+    "message": "站立"
+  },
+  "blockera.skin-media.walk": {
+    "message": "行走"
+  },
+  "blockera.skin-media.wave": {
+    "message": "挥手"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "僵尸"
+  },
+  "blockera.skin-media.hero": {
+    "message": "英雄"
+  },
+  "blockera.skin-media.sit": {
+    "message": "坐姿"
+  },
+  "blockera.skin-media.scene": {
+    "message": "场景"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "透明"
+  },
+  "blockera.skin-media.violet": {
+    "message": "紫色"
+  },
+  "blockera.skin-media.night": {
+    "message": "夜色"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "日落"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "海洋"
+  },
+  "blockera.skin-media.mint": {
+    "message": "薄荷绿"
+  },
+  "blockera.skin-media.floor": {
+    "message": "地面与阴影"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "光照"
+  },
+  "blockera.skin-media.soft": {
+    "message": "柔和"
+  },
+  "blockera.skin-media.studio": {
+    "message": "影棚"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "戏剧化"
+  },
+  "blockera.skin-media.camera": {
+    "message": "相机"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "重置相机"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "拖动旋转 · 滚轮缩放"
+  },
+  "blockera.skin-media.render": {
+    "message": "保存图片"
+  },
+  "blockera.skin-media.video": {
+    "message": "录制旋转视频"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 秒 · 360° · 无音频"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "此版本的 WebView 不支持视频录制。仍可导出图片。"
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "图片背景透明时，视频将使用深色背景。"
+  },
+  "blockera.skin-media.recording": {
+    "message": "正在录制…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "已保存。"
+  },
+  "blockera.skin-media.loading": {
+    "message": "正在加载模型…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "无法打开 3D 预览。请检查显卡驱动程序，然后重试。"
+  },
+  "blockera.skin-media.export-error": {
+    "message": "无法导出文件。请尝试其他格式或保存位置。"
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "录制已中断。请保持工作室打开，然后重试。"
+  },
+  "blockera.skin-media.show-name": {
+    "message": "显示玩家名称"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "正在加载皮肤…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "浅色角色基础"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "中色角色基础"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "深色角色基础"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "自动色调"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "色调强度"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "改变每个像素的色调，使纹理更自然。"
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "方形画笔"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "圆形画笔"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "全身"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "特写"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "侧面"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "背面"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "尚无已保存的皮肤。请选择模板或导入 PNG。"
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "对称"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "约 4 秒 · 360° · 无音频"
   }
 }

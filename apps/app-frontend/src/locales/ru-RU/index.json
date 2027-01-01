@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} ч. {minutes} мин."
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "Одеть"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "Рисовать"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "Категории одежды"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "Основа скина"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "Голова и головной убор"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "Верх"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "Штаны"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "Обувь"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "Внешний слой целиком"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "Оба слоя"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "Выберите источник"
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "Сохранённые скины"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "Импорт PNG-донора"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "Готовая одежда"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "Выберите категорию, затем скин или предмет одежды."
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "Только предпросмотр"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "Примените выбранную часть, чтобы сохранить её. Остальные пиксели не изменятся."
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "Применить часть"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "Отменить предпросмотр"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "Эта часть уже совпадает со скином."
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "Часть применена"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "Модель источника"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "Не удалось загрузить этот скин."
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "Фиолетовый стритвир"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "Куртка «Оникс»"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "Ночные джинсы"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "Обсидиановые ботинки"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "Фиолетовая кепка"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "Фиолетовый капюшон"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "Завершение"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "Сохраните или экспортируйте готовый скин кнопками выше."
+  },
+  "blockera.skin-media.title": {
+    "message": "Студия рендера"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "Создайте изображение или 4-секундное видео с оборотом скина."
+  },
+  "blockera.skin-media.close": {
+    "message": "Закрыть"
+  },
+  "blockera.skin-media.frame": {
+    "message": "Формат кадра"
+  },
+  "blockera.skin-media.square": {
+    "message": "Квадрат"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "Вертикальный"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "Горизонтальный"
+  },
+  "blockera.skin-media.pose": {
+    "message": "Поза"
+  },
+  "blockera.skin-media.stand": {
+    "message": "Стоя"
+  },
+  "blockera.skin-media.walk": {
+    "message": "Ходьба"
+  },
+  "blockera.skin-media.wave": {
+    "message": "Приветствие"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "Зомби"
+  },
+  "blockera.skin-media.hero": {
+    "message": "Герой"
+  },
+  "blockera.skin-media.sit": {
+    "message": "Сидя"
+  },
+  "blockera.skin-media.scene": {
+    "message": "Сцена"
+  },
+  "blockera.skin-media.background": {
+    "message": "Фон"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "Прозрачный"
+  },
+  "blockera.skin-media.violet": {
+    "message": "Фиолетовый"
+  },
+  "blockera.skin-media.night": {
+    "message": "Ночной"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "Закат"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "Океан"
+  },
+  "blockera.skin-media.mint": {
+    "message": "Мятный"
+  },
+  "blockera.skin-media.floor": {
+    "message": "Пол и тень"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "Освещение"
+  },
+  "blockera.skin-media.soft": {
+    "message": "Мягкое"
+  },
+  "blockera.skin-media.studio": {
+    "message": "Студийное"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "Драматичное"
+  },
+  "blockera.skin-media.camera": {
+    "message": "Камера"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "Сбросить камеру"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "Перетаскивайте для поворота · Колёсико для масштаба"
+  },
+  "blockera.skin-media.render": {
+    "message": "Сохранить изображение"
+  },
+  "blockera.skin-media.video": {
+    "message": "Записать оборот"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 с · 360° · Без звука"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "Эта версия WebView не поддерживает запись видео. Изображение можно сохранить."
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "При прозрачном фоне видео записывается на тёмном фоне."
+  },
+  "blockera.skin-media.recording": {
+    "message": "Запись…"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "Отмена"
+  },
+  "blockera.skin-media.saving": {
+    "message": "Сохранение…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "Сохранено."
+  },
+  "blockera.skin-media.loading": {
+    "message": "Загрузка модели…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "Не удалось открыть 3D-превью. Проверьте драйверы видеокарты и повторите попытку."
+  },
+  "blockera.skin-media.export-error": {
+    "message": "Не удалось экспортировать файл. Выберите другой формат или место сохранения."
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "Запись прервана. Оставьте студию открытой и повторите попытку."
+  },
+  "blockera.skin-media.show-name": {
+    "message": "Показывать имя игрока"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "Загрузка скина…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "Светлая основа персонажа"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "Средняя основа персонажа"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "Тёмная основа персонажа"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "Автотон"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "Сила автотона"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "Меняет оттенок каждого пикселя для естественной текстуры."
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "Квадратная кисть"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "Круглая кисть"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "В полный рост"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "Крупный план"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "Сбоку"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "Со спины"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "Сохранённых скинов пока нет. Выберите шаблон или импортируйте PNG."
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "Симметрия"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "Около 4 с · 360° · Без звука"
   }
 }

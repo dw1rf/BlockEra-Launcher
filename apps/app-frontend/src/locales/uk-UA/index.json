@@ -4258,5 +4258,278 @@
   },
   "blockera.library.playtime-hours": {
     "message": "{hours} год. {minutes} хв."
+  },
+  "blockera.skin-studio.dress-saved": {
+    "message": "Збережені скіни"
+  },
+  "blockera.skin-studio.dress-finish": {
+    "message": "Завершення"
+  },
+  "blockera.skin-media.close": {
+    "message": "Закрити"
+  },
+  "blockera.skin-media.background": {
+    "message": "Тло"
+  },
+  "blockera.skin-media.cancel": {
+    "message": "Скасувати"
+  },
+  "blockera.skin-media.saving": {
+    "message": "Збереження…"
+  },
+  "blockera.skin-studio.mode-dress": {
+    "message": "Одягнути"
+  },
+  "blockera.skin-studio.mode-paint": {
+    "message": "Малювати"
+  },
+  "blockera.skin-studio.dress-categories": {
+    "message": "Категорії одягу"
+  },
+  "blockera.skin-studio.dress-base": {
+    "message": "Основа скіна"
+  },
+  "blockera.skin-studio.dress-head": {
+    "message": "Голова й головний убір"
+  },
+  "blockera.skin-studio.dress-top": {
+    "message": "Верх"
+  },
+  "blockera.skin-studio.dress-pants": {
+    "message": "Штани"
+  },
+  "blockera.skin-studio.dress-shoes": {
+    "message": "Взуття"
+  },
+  "blockera.skin-studio.dress-accessories": {
+    "message": "Увесь зовнішній шар"
+  },
+  "blockera.skin-studio.dress-layer-both": {
+    "message": "Обидва шари"
+  },
+  "blockera.skin-studio.dress-source": {
+    "message": "Виберіть джерело"
+  },
+  "blockera.skin-studio.dress-import": {
+    "message": "Імпорт PNG-джерела"
+  },
+  "blockera.skin-studio.dress-preset": {
+    "message": "Готовий одяг"
+  },
+  "blockera.skin-studio.dress-select-category": {
+    "message": "Виберіть категорію, а потім скін або предмет одягу."
+  },
+  "blockera.skin-studio.dress-preview": {
+    "message": "Лише попередній перегляд"
+  },
+  "blockera.skin-studio.dress-preview-hint": {
+    "message": "Застосуйте вибрану частину, щоб зберегти її. Інші пікселі залишаться незмінними."
+  },
+  "blockera.skin-studio.dress-apply-part": {
+    "message": "Застосувати частину"
+  },
+  "blockera.skin-studio.dress-cancel-preview": {
+    "message": "Скасувати попередній перегляд"
+  },
+  "blockera.skin-studio.dress-no-changes": {
+    "message": "Ця частина вже збігається зі скіном."
+  },
+  "blockera.skin-studio.dress-applied": {
+    "message": "Частину застосовано"
+  },
+  "blockera.skin-studio.dress-donor-model": {
+    "message": "Модель джерела"
+  },
+  "blockera.skin-studio.dress-load-error": {
+    "message": "Не вдалося завантажити цей скін."
+  },
+  "blockera.skin-studio.dress-preset-violet": {
+    "message": "Фіолетовий стрітвир"
+  },
+  "blockera.skin-studio.dress-preset-onyx": {
+    "message": "Куртка «Онікс»"
+  },
+  "blockera.skin-studio.dress-preset-jeans": {
+    "message": "Нічні джинси"
+  },
+  "blockera.skin-studio.dress-preset-boots": {
+    "message": "Обсидіанові черевики"
+  },
+  "blockera.skin-studio.dress-preset-cap": {
+    "message": "Фіолетова кепка"
+  },
+  "blockera.skin-studio.dress-preset-hood": {
+    "message": "Фіолетовий капюшон"
+  },
+  "blockera.skin-studio.dress-finish-hint": {
+    "message": "Збережіть або експортуйте готовий скін кнопками вище."
+  },
+  "blockera.skin-media.title": {
+    "message": "Студія рендерингу"
+  },
+  "blockera.skin-media.subtitle": {
+    "message": "Створіть зображення або 4-секундне відео з обертанням скіна."
+  },
+  "blockera.skin-media.frame": {
+    "message": "Формат кадру"
+  },
+  "blockera.skin-media.square": {
+    "message": "Квадратний"
+  },
+  "blockera.skin-media.portrait": {
+    "message": "Вертикальний"
+  },
+  "blockera.skin-media.landscape": {
+    "message": "Горизонтальний"
+  },
+  "blockera.skin-media.pose": {
+    "message": "Поза"
+  },
+  "blockera.skin-media.stand": {
+    "message": "Стоячи"
+  },
+  "blockera.skin-media.walk": {
+    "message": "Ходьба"
+  },
+  "blockera.skin-media.wave": {
+    "message": "Привітання"
+  },
+  "blockera.skin-media.zombie": {
+    "message": "Зомбі"
+  },
+  "blockera.skin-media.hero": {
+    "message": "Герой"
+  },
+  "blockera.skin-media.sit": {
+    "message": "Сидячи"
+  },
+  "blockera.skin-media.scene": {
+    "message": "Сцена"
+  },
+  "blockera.skin-media.transparent": {
+    "message": "Прозоре"
+  },
+  "blockera.skin-media.violet": {
+    "message": "Фіолетове"
+  },
+  "blockera.skin-media.night": {
+    "message": "Нічне"
+  },
+  "blockera.skin-media.sunset": {
+    "message": "Захід сонця"
+  },
+  "blockera.skin-media.ocean": {
+    "message": "Океан"
+  },
+  "blockera.skin-media.mint": {
+    "message": "М’ятне"
+  },
+  "blockera.skin-media.floor": {
+    "message": "Підлога й тінь"
+  },
+  "blockera.skin-media.lighting": {
+    "message": "Освітлення"
+  },
+  "blockera.skin-media.soft": {
+    "message": "М’яке"
+  },
+  "blockera.skin-media.studio": {
+    "message": "Студійне"
+  },
+  "blockera.skin-media.dramatic": {
+    "message": "Драматичне"
+  },
+  "blockera.skin-media.camera": {
+    "message": "Камера"
+  },
+  "blockera.skin-media.reset-camera": {
+    "message": "Скинути камеру"
+  },
+  "blockera.skin-media.camera-hint": {
+    "message": "Перетягуйте для обертання · Коліщатко для масштабування"
+  },
+  "blockera.skin-media.render": {
+    "message": "Зберегти зображення"
+  },
+  "blockera.skin-media.video": {
+    "message": "Записати обертання"
+  },
+  "blockera.skin-media.video-detail": {
+    "message": "4 с · 360° · Без звуку"
+  },
+  "blockera.skin-media.video-unavailable": {
+    "message": "Ця версія WebView не підтримує запис відео. Експорт зображень залишається доступним."
+  },
+  "blockera.skin-media.video-transparent": {
+    "message": "Якщо тло зображення прозоре, відео записуватиметься на темному тлі."
+  },
+  "blockera.skin-media.recording": {
+    "message": "Запис…"
+  },
+  "blockera.skin-media.saved": {
+    "message": "Збережено."
+  },
+  "blockera.skin-media.loading": {
+    "message": "Завантаження моделі…"
+  },
+  "blockera.skin-media.preview-error": {
+    "message": "Не вдалося відкрити 3D-перегляд. Перевірте драйвери відеокарти та повторіть спробу."
+  },
+  "blockera.skin-media.export-error": {
+    "message": "Не вдалося експортувати файл. Спробуйте інший формат або місце збереження."
+  },
+  "blockera.skin-media.recording-error": {
+    "message": "Запис перервано. Залиште студію відкритою та повторіть спробу."
+  },
+  "blockera.skin-media.show-name": {
+    "message": "Показувати ім’я гравця"
+  },
+  "blockera.skin-studio.dress-loading": {
+    "message": "Завантаження скіна…"
+  },
+  "blockera.skin-studio.dress-preset-base-light": {
+    "message": "Світла основа персонажа"
+  },
+  "blockera.skin-studio.dress-preset-base-medium": {
+    "message": "Середня основа персонажа"
+  },
+  "blockera.skin-studio.dress-preset-base-dark": {
+    "message": "Темна основа персонажа"
+  },
+  "blockera.skin-studio.auto-tone": {
+    "message": "Автотон"
+  },
+  "blockera.skin-studio.auto-tone-strength": {
+    "message": "Сила автотону"
+  },
+  "blockera.skin-studio.auto-tone-hint": {
+    "message": "Змінює відтінок кожного пікселя для природної текстури."
+  },
+  "blockera.skin-studio.brush-square": {
+    "message": "Квадратний пензель"
+  },
+  "blockera.skin-studio.brush-round": {
+    "message": "Круглий пензель"
+  },
+  "blockera.skin-media.camera-front": {
+    "message": "На повний зріст"
+  },
+  "blockera.skin-media.camera-portrait": {
+    "message": "Крупний план"
+  },
+  "blockera.skin-media.camera-side": {
+    "message": "Збоку"
+  },
+  "blockera.skin-media.camera-back": {
+    "message": "Зі спини"
+  },
+  "blockera.skin-studio.dress-no-saved": {
+    "message": "Збережених скінів поки немає. Виберіть шаблон або імпортуйте PNG."
+  },
+  "blockera.skin-studio.symmetry": {
+    "message": "Симетрія"
+  },
+  "blockera.skin-media.video-detail-approx": {
+    "message": "Близько 4 с · 360° · Без звуку"
   }
 }
