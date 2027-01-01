@@ -193,12 +193,12 @@ export async function fetchCompleteSkinCatalog(kind: CatalogKind, client: typeof
 	const abort = new AbortController()
 	const timeout = setTimeout(() => abort.abort(), 12000)
 	try {
+		const cachedIndex = lastIndex && Date.now() - lastIndex.time < CACHE_AGE ? lastIndex : undefined
 		const rawIndex =
-			lastIndex && Date.now() - lastIndex.time < CACHE_AGE
-				? lastIndex.value
-				: await readCatalogJson(ORIGIN + 'full-index.json', client, abort.signal)
+			cachedIndex?.value ??
+			(await readCatalogJson(ORIGIN + 'full-index.json', client, abort.signal))
 		const { index, chunks, count } = verifyIndex(rawIndex, kind)
-		lastIndex = { time: Date.now(), value: index }
+		if (!cachedIndex) lastIndex = { time: Date.now(), value: index }
 		const supplementary = fetchOnlineSkinCatalog(kind, client)
 		const mint: SkinCatalogItem[] = []
 		for (let start = 0; start < chunks.length; start += 6) {

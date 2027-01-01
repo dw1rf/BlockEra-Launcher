@@ -401,9 +401,33 @@ Var AppStartMenuFolder
 !insertmacro MUI_PAGE_FINISH
 
 Var BlockEraFinishLogoIcon
+Var BlockEraFinishBackgroundBitmap
+Var BlockEraFinishBackgroundControl
+Var BlockEraFinishTextFont
+Var BlockEraFinishDisplayFace
+Var BlockEraFinishTextFace
+Var BlockEraFinishStrongFace
 Var BlockEraFinishTitleFont
 Var BlockEraFinishBrandFont
 Var BlockEraFinishButtonBitmap
+
+!macro BlockEraLoadScaledBitmap CONTROL FILEPATH HANDLE
+  Push $1
+  Push $2
+  Push $3
+  System::Call '* (i 0,i 0,i 0,i 0) p .r1'
+  System::Call 'user32::GetClientRect(p ${CONTROL},p r1)i'
+  System::Call '*$1(i,i,i .r2,i .r3)'
+  System::Free $1
+  System::Call 'user32::LoadImageW(p 0,w "${FILEPATH}",i 0,i r2,i r3,i 0x10)p .s'
+  Pop ${HANDLE}
+  ${If} ${HANDLE} != 0
+    SendMessage ${CONTROL} ${STM_SETIMAGE} 0 ${HANDLE}
+  ${EndIf}
+  Pop $3
+  Pop $2
+  Pop $1
+!macroend
 
 Function BlockEraFinishShow
   ; Only change a normal interactive completion, not the reboot or accessible UI.
@@ -413,8 +437,8 @@ Function BlockEraFinishShow
   ${If} ${IsHighContrastModeActive}
     Return
   ${EndIf}
-  SetCtlColors $HWNDPARENT "E7E2EE" "0C0D16"
-  SetCtlColors $mui.FinishPage "E7E2EE" "0C0D16"
+  SetCtlColors $HWNDPARENT "E7E2EE" "0B0D16"
+  SetCtlColors $mui.FinishPage "E7E2EE" "0B0D16"
   ; Extend the child dialog across the footer so the parent background cannot
   ; leave a bright strip even on Windows versions with light system controls.
   System::Call '* (i 0,i 0,i 0,i 0) p .r0'
@@ -435,52 +459,93 @@ Function BlockEraFinishShow
   ShowWindow $mui.FinishPage.Text ${SW_HIDE}
   ShowWindow $mui.FinishPage.Link ${SW_HIDE}
 
-  ; Use the existing icon from the signed installer itself, not another asset.
-  ${NSD_CreateIcon} 0u 11u 100% 34u ""
+  ; Extract the artwork and OFL typefaces only for normal interactive completion.
+  ; FR_PRIVATE does not install a system font or make it available to other apps.
+  InitPluginsDir
+  File "/oname=$PLUGINSDIR\blockera-setup-bg.bmp" "${BLOCKERA_PORTAL_ASSETS}\background.bmp"
+  File "/oname=$PLUGINSDIR\blockera-setup-logo.bmp" "${BLOCKERA_PORTAL_ASSETS}\logo.bmp"
+  File "/oname=$PLUGINSDIR\blockera-setup-display.ttf" "${BLOCKERA_PORTAL_ASSETS}\Display.ttf"
+  File "/oname=$PLUGINSDIR\blockera-setup-text.ttf" "${BLOCKERA_PORTAL_ASSETS}\Text.ttf"
+  File "/oname=$PLUGINSDIR\blockera-setup-strong.ttf" "${BLOCKERA_PORTAL_ASSETS}\Strong.ttf"
+  StrCpy $BlockEraFinishDisplayFace "$(^Font)"
+  StrCpy $BlockEraFinishTextFace "$(^Font)"
+  StrCpy $BlockEraFinishStrongFace "$(^Font)"
+  ; The two Chinese locales need the native CJK face. All other bundled
+  ; strings are Latin/Cyrillic and covered by the private faces.
+  ${If} $LANGUAGE != ${LANG_SIMPCHINESE}
+  ${AndIf} $LANGUAGE != ${LANG_TRADCHINESE}
+    System::Call 'gdi32::AddFontResourceExW(w "$PLUGINSDIR\blockera-setup-display.ttf",i 0x10,p 0)i .r0'
+    ${If} $0 > 0
+      StrCpy $BlockEraFinishDisplayFace "BlockEra Setup Display"
+    ${EndIf}
+    System::Call 'gdi32::AddFontResourceExW(w "$PLUGINSDIR\blockera-setup-text.ttf",i 0x10,p 0)i .r0'
+    ${If} $0 > 0
+      StrCpy $BlockEraFinishTextFace "BlockEra Setup Text"
+    ${EndIf}
+    System::Call 'gdi32::AddFontResourceExW(w "$PLUGINSDIR\blockera-setup-strong.ttf",i 0x10,p 0)i .r0'
+    ${If} $0 > 0
+      StrCpy $BlockEraFinishStrongFace "BlockEra Setup Strong"
+    ${EndIf}
+  ${EndIf}
+  CreateFont $BlockEraFinishBrandFont "$BlockEraFinishStrongFace" "11" "650"
+  CreateFont $BlockEraFinishTitleFont "$BlockEraFinishDisplayFace" "19" "650"
+  CreateFont $BlockEraFinishTextFont "$BlockEraFinishTextFace" "9" "450"
+
+  ; The selected cinematic is composed using the repository art and logo.
+  ; Left half remains a solid ink color for legible, native controls.
+  ${NSD_CreateBitmap} 0u 0u 100% 100% ""
+  Pop $BlockEraFinishBackgroundControl
+  !insertmacro BlockEraLoadScaledBitmap $BlockEraFinishBackgroundControl "$PLUGINSDIR\blockera-setup-bg.bmp" $BlockEraFinishBackgroundBitmap
+  System::Call 'user32::SetWindowPos(p $BlockEraFinishBackgroundControl,p 1,i 0,i 0,i 0,i 0,i 0x0013)i'
+  ${NSD_CreateBitmap} 18u 26u 24u 24u ""
   Pop $0
-  ${NSD_AddStyle} $0 0x200 ; SS_CENTERIMAGE
-  ${NSD_SetIconFromInstaller} $0 $BlockEraFinishLogoIcon
-  SetCtlColors $0 "E7E2EE" "0C0D16"
-  ${NSD_CreateLabel} 0u 51u 100% 16u "${PRODUCTNAME}"
+  !insertmacro BlockEraLoadScaledBitmap $0 "$PLUGINSDIR\blockera-setup-logo.bmp" $BlockEraFinishLogoIcon
+  ${NSD_CreateLabel} 48u 30u 145u 22u "${PRODUCTNAME}"
   Pop $0
-  ${NSD_AddStyle} $0 ${SS_CENTER}
-  SetCtlColors $0 "F5EEFF" "0C0D16"
-  CreateFont $BlockEraFinishBrandFont "$(^Font)" "12" "700"
+  SetCtlColors $0 "F5EEFF" "0B0D16"
   SendMessage $0 ${WM_SETFONT} $BlockEraFinishBrandFont 0
 
-  ${NSD_CreateLabel} 8u 76u 305u 30u "$(MUI_TEXT_FINISH_TITLE)"
+  ${NSD_CreateLabel} 18u 61u 165u 14u "$(MUI_TEXT_FINISH_TITLE)"
   Pop $0
-  ${NSD_AddStyle} $0 ${SS_CENTER}
-  SetCtlColors $0 "F5EEFF" "0C0D16"
-  CreateFont $BlockEraFinishTitleFont "$(^Font)" "14" "700"
+  SetCtlColors $0 "B4A1DE" "0B0D16"
+  SendMessage $0 ${WM_SETFONT} $BlockEraFinishTextFont 0
+  ${NSD_CreateLabel} 18u 78u 175u 40u "$(blockeraPlayTitle)"
+  Pop $0
+  SetCtlColors $0 "F5EEFF" "0B0D16"
   SendMessage $0 ${WM_SETFONT} $BlockEraFinishTitleFont 0
+  ${NSD_CreateLabel} 18u 117u 172u 19u "$(blockeraPlaySubtitle)"
+  Pop $0
+  SetCtlColors $0 "A8AFC0" "0B0D16"
+  SendMessage $0 ${WM_SETFONT} $BlockEraFinishTextFont 0
 
-  ; Retain the stock check states and the real control handles used by MUI.
+  ; Preserve MUI's real checkbox handles and checked defaults.
   ${NSD_GetState} $mui.FinishPage.Run $1
   ShowWindow $mui.FinishPage.Run ${SW_HIDE}
-  ${NSD_CreateCheckbox} 84u 109u 229u 15u "$(MUI_TEXT_FINISH_RUN)"
+  ${NSD_CreateCheckbox} 18u 138u 175u 14u "$(blockeraPlayRun)"
   Pop $mui.FinishPage.Run
   ${NSD_SetState} $mui.FinishPage.Run $1
   System::Call 'UXTHEME::SetWindowTheme(p$mui.FinishPage.Run,w" ",w" ")'
-  SetCtlColors $mui.FinishPage.Run "E7E2EE" "0C0D16"
+  SetCtlColors $mui.FinishPage.Run "CDD0DC" "0B0D16"
+  SendMessage $mui.FinishPage.Run ${WM_SETFONT} $BlockEraFinishTextFont 0
   ${NSD_GetState} $mui.FinishPage.ShowReadme $1
   ShowWindow $mui.FinishPage.ShowReadme ${SW_HIDE}
-  ${NSD_CreateCheckbox} 84u 128u 229u 15u "$(createDesktop)"
+  ${NSD_CreateCheckbox} 18u 153u 175u 15u "$(blockeraPlayShortcut)"
   Pop $mui.FinishPage.ShowReadme
   ${NSD_SetState} $mui.FinishPage.ShowReadme $1
   System::Call 'UXTHEME::SetWindowTheme(p$mui.FinishPage.ShowReadme,w" ",w" ")'
-  SetCtlColors $mui.FinishPage.ShowReadme "E7E2EE" "0C0D16"
+  SetCtlColors $mui.FinishPage.ShowReadme "CDD0DC" "0B0D16"
+  SendMessage $mui.FinishPage.ShowReadme ${WM_SETFONT} $BlockEraFinishTextFont 0
 
-  ${NSD_CreateLink} 0u 180u 100% 12u "blockera.space"
+  ${NSD_CreateLink} 8u 204u 90u 11u "blockera.space"
   Pop $0
-  ${NSD_AddStyle} $0 ${SS_CENTER}
-  SetCtlColors $0 "C084FC" "0C0D16"
+  SetCtlColors $0 "B0A2CE" "0B0D16"
+  SendMessage $0 ${WM_SETFONT} $BlockEraFinishTextFont 0
   ${NSD_OnClick} $0 BlockEraFinishLink
 
   ; Map the button layout through dialog units, then raise the genuine Next
   ; control above the dark page. It still owns IDOK, keyboard activation,
   ; and the original MUI leave event (Run/shortcut/etc.).
-  System::Call '* (i 106,i 151,i 214,i 174) p .r0'
+  System::Call '* (i 18,i 177,i 111,i 200) p .r0'
   System::Call 'user32::MapDialogRect(p $mui.FinishPage,p r0)i .r1'
   System::Call '*$0(i .r1,i .r2,i .r3,i .r4)'
   System::Free $0
@@ -522,11 +587,11 @@ Function BlockEraFinishPaintButton
   ${EndIf}
   System::Call 'gdi32::SelectObject(p r6,p r7)p .r8'
   System::Call '* (i 0,i 0,i r3,i r4) p .r0'
-  ; COLORREF values are BGR. Purple #AA6CF1, dark ink #160D22.
-  System::Call 'gdi32::CreateSolidBrush(i 0xF16CAA)p .r9'
+  ; COLORREF values are BGR. Purple #8C45DD, white ink.
+  System::Call 'gdi32::CreateSolidBrush(i 0xDD458C)p .r9'
   System::Call 'user32::FillRect(p r6,p r0,p r9)i'
   System::Call 'gdi32::DeleteObject(p r9)i'
-  System::Call 'gdi32::SetTextColor(p r6,i 0x220D16)i'
+  System::Call 'gdi32::SetTextColor(p r6,i 0xFFFFFF)i'
   System::Call 'gdi32::SetBkMode(p r6,i 1)i'
   System::Call 'gdi32::SelectObject(p r6,p $BlockEraFinishBrandFont)p .r9'
   ${NSD_GetText} $mui.Button.Next $1
@@ -550,8 +615,12 @@ FunctionEnd
 
 Function BlockEraFinishDestroyed
   ${If} $BlockEraFinishLogoIcon != ""
-    ${NSD_FreeIcon} $BlockEraFinishLogoIcon
+    ${NSD_FreeImage} $BlockEraFinishLogoIcon
     StrCpy $BlockEraFinishLogoIcon ""
+  ${EndIf}
+  ${If} $BlockEraFinishBackgroundBitmap != ""
+    ${NSD_FreeImage} $BlockEraFinishBackgroundBitmap
+    StrCpy $BlockEraFinishBackgroundBitmap ""
   ${EndIf}
   ${If} $BlockEraFinishButtonBitmap != ""
     SendMessage $mui.Button.Next ${BM_SETIMAGE} 0 0
@@ -565,6 +634,19 @@ Function BlockEraFinishDestroyed
   ${If} $BlockEraFinishBrandFont != ""
     System::Call 'gdi32::DeleteObject(p $BlockEraFinishBrandFont)'
     StrCpy $BlockEraFinishBrandFont ""
+  ${EndIf}
+  ${If} $BlockEraFinishTextFont != ""
+    System::Call 'gdi32::DeleteObject(p $BlockEraFinishTextFont)'
+    StrCpy $BlockEraFinishTextFont ""
+  ${EndIf}
+  ${If} $BlockEraFinishDisplayFace == "BlockEra Setup Display"
+    System::Call 'gdi32::RemoveFontResourceExW(w "$PLUGINSDIR\blockera-setup-display.ttf",i 0x10,p 0)i'
+  ${EndIf}
+  ${If} $BlockEraFinishTextFace == "BlockEra Setup Text"
+    System::Call 'gdi32::RemoveFontResourceExW(w "$PLUGINSDIR\blockera-setup-text.ttf",i 0x10,p 0)i'
+  ${EndIf}
+  ${If} $BlockEraFinishStrongFace == "BlockEra Setup Strong"
+    System::Call 'gdi32::RemoveFontResourceExW(w "$PLUGINSDIR\blockera-setup-strong.ttf",i 0x10,p 0)i'
   ${EndIf}
 FunctionEnd
 
@@ -622,6 +704,8 @@ FunctionEnd
 !insertmacro MUI_LANGUAGE "{{this}}"
 {{/each}}
 !insertmacro MUI_RESERVEFILE_LANGDLL
+!include "${BLOCKERA_PORTAL_ASSETS}\strings.nsh"
+
 {{#each language_files}}
   !include "{{this}}"
 {{/each}}

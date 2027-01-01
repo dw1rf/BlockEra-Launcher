@@ -4622,6 +4622,9 @@
   "blockera.skin-studio.mosaicary-open-collections": {
     "message": "開放合集"
   },
+  "blockera.skin-studio.mosaicary-category-all": {
+    "message": "所有分類"
+  },
   "blockera.skin-studio.mosaicary-category": {
     "message": "類別"
   },

@@ -4622,6 +4622,9 @@
   "blockera.skin-studio.mosaicary-open-collections": {
     "message": "Koleksi terbuka"
   },
+  "blockera.skin-studio.mosaicary-category-all": {
+    "message": "Semua kategori"
+  },
   "blockera.skin-studio.mosaicary-category": {
     "message": "Kategori"
   },

@@ -4622,6 +4622,9 @@
   "blockera.skin-studio.mosaicary-open-collections": {
     "message": "Otwarte kolekcje"
   },
+  "blockera.skin-studio.mosaicary-category-all": {
+    "message": "Wszystkie kategorie"
+  },
   "blockera.skin-studio.mosaicary-category": {
     "message": "Kategoria"
   },

@@ -778,7 +778,9 @@ function history(direction: 'undo' | 'redo') {
 	restore(item)
 }
 function changeModel(event: Event) {
-	const model = (event.target as HTMLSelectElement).value as SkinModel
+	setSkinModel((event.target as HTMLSelectElement).value as SkinModel)
+}
+function setSkinModel(model: SkinModel) {
 	if (variant.value === model) return
 	cancelDressPreview()
 	remember(snapshot())
@@ -1292,18 +1294,17 @@ onMounted(async () => {
 						</div>
 					</template>
 				</div>
-				<label class="field"
-					>{{ tr('model')
-					}}<select :value="variant" :disabled="busy" @change="changeModel">
-						<option value="CLASSIC">{{ tr('classic') }}</option>
-						<option value="SLIM">{{ tr('slim') }}</option>
-					</select></label
-				>
-				<label class="toggle"
-					><input v-model="outerVisible" type="checkbox" :disabled="busy" />{{
-						tr('show-outer')
-					}}</label
-				>
+				<div class="wardrobe-model" role="group" :aria-label="tr('model')">
+					<span>{{ tr('model') }}</span>
+					<div class="wardrobe-model-options">
+						<button v-for="model in ['CLASSIC','SLIM'] as const" :key="model" type="button" :disabled="busy" :aria-pressed="variant === model" @click="setSkinModel(model)">{{ tr(model === 'CLASSIC' ? 'classic' : 'slim') }}</button>
+					</div>
+				</div>
+				<label class="toggle wardrobe-toggle">
+					<input v-model="outerVisible" type="checkbox" :disabled="busy" />
+					<span class="wardrobe-switch" aria-hidden="true"></span>
+					{{ tr('show-outer') }}
+				</label>
 				<div class="history-tools">
 					<button
 						type="button"
@@ -1547,7 +1548,6 @@ onMounted(async () => {
 			<aside v-if="editorMode === 'dress'" class="dress-catalog settings-panel">
 				<header class="catalog-heading">
 					<div>
-						<small>{{ tr('dress-source') }}</small>
 						<h2>{{ tr('dress-' + dressCategory) }}</h2>
 					</div>
 					<input
@@ -1557,29 +1557,14 @@ onMounted(async () => {
 						hidden
 						@change="importDonor"
 					/>
-					<button
-						type="button"
-						:disabled="busy || donorLoading"
-						:title="tr('dress-import')"
-						@click="donorInput?.click()"
-					>
-						<UploadIcon />{{ tr('dress-import') }}
-					</button>
+					<div class="catalog-actions">
+						<template v-if="dressCategory === 'base'">
+							<button type="button" :disabled="busy" @click="blankSkin"><SparklesIcon />{{ tr('blank') }}</button>
+							<button v-if="initialSkin" type="button" :disabled="busy" @click="selectDonor(initialSkin)"><UserIcon />{{ tr('original') }}</button>
+						</template>
+						<button type="button" :disabled="busy || donorLoading" :title="tr('dress-import')" @click="donorInput?.click()"><UploadIcon />{{ tr('dress-import') }}</button>
+					</div>
 				</header>
-				<p class="account-hint">{{ tr('dress-select-category') }}</p>
-				<div v-if="dressCategory === 'base'" class="dress-base-options">
-					<button type="button" :disabled="busy" @click="blankSkin">
-						<SparklesIcon />{{ tr('blank') }}
-					</button>
-					<button
-						v-if="initialSkin"
-						type="button"
-						:disabled="busy"
-						@click="selectDonor(initialSkin)"
-					>
-						<UserIcon />{{ tr('original') }}
-					</button>
-				</div>
 				<div class="dress-source-tabs" role="group" :aria-label="tr('dress-source')">
 					<button
 						v-for="source in ['mosaicary', 'presets', 'catalog', 'saved', 'templates'] as const"
@@ -2634,28 +2619,53 @@ select {
 	gap: 0.5rem;
 	flex-wrap: wrap;
 }
-.catalog-heading small {
-	display: block;
-	color: #c99cf9;
-	font-size: 0.68rem;
-	margin-bottom: 0.2rem;
-}
+.catalog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.wardrobe-model { display:grid; gap:.35rem; font-size:.75rem; color:#bfc3d1; }
+.wardrobe-model-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.2rem; padding:.2rem; background:#0e121f; border:1px solid #343a50; border-radius:.55rem; }
+.wardrobe-model-options button { min-width:0; min-height:2rem; padding:.25rem .25rem; font-size:.69rem; line-height:1.15; border-color:transparent; background:transparent; }
+.wardrobe-model-options button[aria-pressed="true"] { background:#62319c; color:#fff; }
+.wardrobe-toggle { position:relative; gap:.5rem; min-height:2rem; cursor:pointer; }
+.wardrobe-toggle input { position:absolute; opacity:0; width:1px; height:1px; }
+.wardrobe-switch { flex:none; width:2rem; height:1.15rem; display:inline-flex; align-items:center; padding:2px; background:#363e51; border-radius:1rem; }
+.wardrobe-switch::before { content:""; width:.85rem; height:.85rem; border-radius:50%; background:#e9e4f2; transform:translateX(0); transition:transform .16s; }
+.wardrobe-toggle input:checked + .wardrobe-switch { background:#8b42d8; }
+.wardrobe-toggle input:checked + .wardrobe-switch::before { transform:translateX(.85rem); }
+.wardrobe-toggle input:focus-visible + .wardrobe-switch { outline:2px solid #d8b4fe; outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) { .wardrobe-switch::before { transition:none; } }
 .catalog-heading h2 {
 	font-size: 1.15rem;
 }
 .catalog-heading button {
 	font-size: 0.72rem;
 }
-.dress-source-tabs,
-.dress-base-options {
+.dress-source-tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.35rem;
 }
-.dress-source-tabs button,
-.dress-base-options button {
-	font-size: 0.74rem;
-	flex: 1;
+.dress-source-tabs {
+	padding: 0.25rem;
+	background: #0e121f;
+	border: 1px solid #272e40;
+	border-radius: 0.6rem;
+	gap: 0.2rem;
+}
+.dress-source-tabs button {
+	font-size: 0.77rem;
+	flex: 1 1 auto;
+	min-height: 2.2rem;
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0.35rem;
+}
+.dress-source-tabs button[aria-pressed='true'] { background: #6534a1; color: #fff; }
+.catalog-actions button {
+	font-size: .74rem;
+	flex: 0 1 auto;
+	min-height: 1.85rem;
+	padding: .25rem .55rem;
+	border-color: #363d50;
+	background: #181e2b;
 }
 .dress-item-grid {
 	display: grid;
@@ -2687,9 +2697,16 @@ select {
 	flex-shrink: 0;
 	color: #b6a3d2;
 }
+.catalog-search:focus-within {
+	border-color: #b282f2;
+	box-shadow: 0 0 0 2px #a855f72a;
+}
 .catalog-search input {
+	appearance: none;
 	background: transparent;
-	border: 0;
+	border: 0 !important;
+	outline: 0 !important;
+	box-shadow: none !important;
 	color: #eee8f8;
 	padding: 0.5rem 0;
 	min-width: 0;
