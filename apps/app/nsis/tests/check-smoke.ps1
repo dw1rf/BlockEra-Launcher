@@ -34,6 +34,7 @@ foreach ($lang in @(@{Id=1049;Title='Время начать игру.';Status='
     $process = Start-Process $installer -ArgumentList "/LANG=$($lang.Id)" -PassThru
     try {
         $found = $false
+        $texts = @($lang.Title,$lang.Status,$lang.Run,$lang.Shortcut,$lang.Finish,'BlockEra Launcher','blockera.space')
         foreach ($attempt in 1..60) {
             Start-Sleep -Milliseconds 500
             $main = [NativeSetupSmoke]::FindMain($process.Id)
@@ -41,15 +42,18 @@ foreach ($lang in @(@{Id=1049;Title='Время начать игру.';Status='
             $controls = @([NativeSetupSmoke]::Children($main) | Where-Object { [NativeSetupSmoke]::IsWindowVisible($_) } | ForEach-Object {
                 [pscustomobject]@{ Handle=$_; Text=([NativeSetupSmoke]::Text($_) -replace '&',''); Class=[NativeSetupSmoke]::Class($_); Style=[NativeSetupSmoke]::GetWindowLong($_,-16); Rect=[NativeSetupSmoke]::Bounds($_); Id=[NativeSetupSmoke]::GetDlgCtrlID($_) }
             })
-            if ($controls.Text -contains $lang.Title) { $found=$true; break }
+            $missing = @($texts | Where-Object { $controls.Text -notcontains $_ })
+            if ($missing.Count -eq 0) { $found=$true; break }
+            # nsDialogs creates controls sequentially; do not capture half a page.
+            if ($controls.Text -contains $lang.Title) { continue }
             # The payload-free fixture may leave the user on the completed install page.
             # Click an enabled Next if it exists; never click Cancel or uninstall anything.
             $next = $controls | Where-Object { $_.Id -eq 1 -and ($_.Style -band 0x08000000) -eq 0 } | Select-Object -First 1
             if ($next -and $next.Text -ne $lang.Finish) { [NativeSetupSmoke]::PostMessage($next.Handle,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null }
         }
-        if (!$found) { throw "Finish title not found in language $($lang.Id)" }
+        if (!$found) { throw "Missing finished controls in language $($lang.Id): $($missing -join ', ')" }
+        Start-Sleep -Milliseconds 400
         $controls | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $Output "controls-$($lang.Id).json")
-        $texts = @($lang.Title,$lang.Status,$lang.Run,$lang.Shortcut,$lang.Finish,'BlockEra Launcher','blockera.space')
         $picture = $controls | Where-Object { $_.Class -eq 'Static' -and ($_.Style -band 31) -eq 14 } | Sort-Object { ($_.Rect.Right-$_.Rect.Left)*($_.Rect.Bottom-$_.Rect.Top) } -Descending | Select-Object -First 1
         if (!$picture) { throw 'Portal bitmap is missing' }
         foreach ($text in $texts) {
