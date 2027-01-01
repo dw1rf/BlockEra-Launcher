@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Paylaşırken orijinal yaratıcıyı ve kaynağı belirt."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Opaklık"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "Minecraft temel katmanın tamamen opak olmasını gerektirir."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "%0 saydam, %100 opaktır. Boyanan her piksel bu alfa değerini korur."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Dış katman vücut parçaları"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Yalnızca seçilen parçalardaki görünür aksesuar pikselleri eklenir. Diğer pikseller değişmez."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Yalnızca seçilen dış parçalar değiştirilir; diğerleri korunur."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Donör önizlemesi"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Donörün tam görünümü. Karakterin değişmez."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Aktarılacak pikseller özgün renkleriyle gösterilir. Kalanlar karartılır veya gizlenir."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "En az bir vücut parçası seç."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Görünümün değişmedi"
   }
 }

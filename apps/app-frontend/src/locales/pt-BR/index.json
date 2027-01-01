@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Ao compartilhar, cite o autor e a fonte."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Opacidade"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "O Minecraft exige que a camada base seja totalmente opaca."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0% é transparente, 100% é opaco. Cada pixel pintado mantém esse valor alfa."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Partes do corpo da camada externa"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Apenas os pixels visíveis do acessório nas partes selecionadas serão adicionados. Os demais não mudam."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Apenas as partes externas selecionadas serão substituídas; as demais serão mantidas."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Prévia do doador"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Skin completo do doador. Seu personagem permanece inalterado."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Os pixels a transferir aparecem nas cores originais. O restante fica escurecido ou oculto."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "Selecione pelo menos uma parte do corpo."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Seu skin permanece inalterado"
   }
 }

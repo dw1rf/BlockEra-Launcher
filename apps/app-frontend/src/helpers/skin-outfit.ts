@@ -5,6 +5,8 @@ import {
 	type DressLayer,
 } from './skin-dress.ts'
 
+import type { SkinPart } from './skin-paint.ts'
+
 type Model = 'CLASSIC' | 'SLIM'
 
 export interface OutfitOperation {
@@ -15,6 +17,7 @@ export interface OutfitOperation {
 	donorModel: Model
 	layer: DressLayer
 	additive: boolean
+	accessoryParts?: readonly SkinPart[]
 }
 
 export interface OutfitState {
@@ -31,7 +34,14 @@ export function recordOutfit(
 	return {
 		baseName: state.baseName,
 		original: state.original ?? before.slice(),
-		operations: [...state.operations, { ...operation, pixels: operation.pixels.slice() }],
+		operations: [
+			...state.operations,
+			{
+				...operation,
+				pixels: operation.pixels.slice(),
+				accessoryParts: operation.accessoryParts?.slice(),
+			},
+		],
 	}
 }
 
@@ -52,8 +62,16 @@ export function removeOutfitCategory(state: OutfitState, category: DressCategory
 	let pixels: Uint8ClampedArray = state.original.slice()
 	for (const op of operations) {
 		pixels = op.additive
-			? addSkinAccessory(pixels, op.pixels, model, op.donorModel)
-			: composeSkinPart(pixels, op.pixels, model, op.donorModel, op.category, op.layer)
+			? addSkinAccessory(pixels, op.pixels, model, op.donorModel, op.accessoryParts)
+			: composeSkinPart(
+					pixels,
+					op.pixels,
+					model,
+					op.donorModel,
+					op.category,
+					op.layer,
+					op.accessoryParts,
+				)
 	}
 	return {
 		pixels,

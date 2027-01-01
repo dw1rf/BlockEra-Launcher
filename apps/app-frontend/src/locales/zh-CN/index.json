@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "分享时请注明原作者及来源。"
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "不透明度"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "Minecraft 的基础层必须完全不透明。"
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0% 为透明，100% 为不透明。每个绘制的像素都会保留此 Alpha 值。"
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "外层身体部位"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "仅添加所选部位中可见的配饰像素，其他像素保持不变。"
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "仅替换所选外层部位，其他部位保持不变。"
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "来源皮肤预览"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "完整来源皮肤。你的角色保持不变。"
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "要转移的像素显示原始颜色，其余部分变暗或隐藏。"
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "至少选择一个身体部位。"
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "你的皮肤保持不变"
   }
 }

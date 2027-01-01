@@ -46,8 +46,14 @@ texture.magFilter = texture.minFilter = THREE.NearestFilter
 texture.generateMipmaps = false
 const material = new THREE.MeshLambertMaterial({
 	map: texture,
-	alphaTest: 0.1,
 	side: THREE.DoubleSide,
+})
+const outerMaterial = new THREE.MeshLambertMaterial({
+	map: texture,
+	transparent: true,
+	alphaTest: 0.0001,
+	depthWrite: false,
+	side: THREE.FrontSide,
 })
 const raycaster = new THREE.Raycaster()
 const cursor = new THREE.Vector2()
@@ -175,8 +181,8 @@ async function loadSkinModel() {
 				capes.push(mesh)
 				return
 			}
-			mesh.material = material
 			mesh.userData.outer = mesh.name.endsWith('_Layer')
+			mesh.material = mesh.userData.outer ? outerMaterial : material
 			const parts: Record<string, SkinPart> = {
 				Head: 'head',
 				Hat: 'head',
@@ -303,6 +309,7 @@ onBeforeUnmount(() => {
 	controls?.dispose()
 	texture.dispose()
 	material.dispose()
+	outerMaterial.dispose()
 	highlight.dispose()
 	renderer?.dispose()
 	for (const model of models.values()) {

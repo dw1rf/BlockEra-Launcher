@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Indica el autor y la fuente al compartir."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Opacidad"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "Minecraft exige que la capa base sea totalmente opaca."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0 % es transparente y 100 % opaco. Cada píxel pintado conserva este valor alfa."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Partes de la capa exterior"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Solo se añadirán los píxeles visibles del accesorio de las partes seleccionadas. Los demás no cambiarán."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Solo se sustituirán las partes exteriores seleccionadas; las demás se conservarán."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Vista previa del donante"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Skin completo del donante. Tu personaje no cambia."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Los píxeles que se transferirán aparecen en sus colores originales. El resto está atenuado u oculto."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "Selecciona al menos una parte del cuerpo."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Tu skin no ha cambiado"
   }
 }

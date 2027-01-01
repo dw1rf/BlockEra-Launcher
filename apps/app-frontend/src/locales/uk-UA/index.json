@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Під час публікації зазначте автора та джерело."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Непрозорість"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "У Minecraft базовий шар має бути повністю непрозорим."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0% — прозорий, 100% — непрозорий. Кожен намальований піксель зберігає це значення альфа-каналу."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Частини зовнішнього шару"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Додадуться лише видимі пікселі аксесуара на вибраних частинах. Решта не зміниться."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Заміняться лише вибрані частини зовнішнього шару; решта залишиться без змін."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Попередній перегляд донора"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Повний скін донора. Ваш персонаж не змінюється."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Пікселі для перенесення показано в оригінальних кольорах. Решта затемнена або прихована."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "Виберіть хоча б одну частину тіла."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Ваш скін не змінився"
   }
 }

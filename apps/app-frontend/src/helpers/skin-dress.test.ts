@@ -100,3 +100,59 @@ test('a wardrobe accessory overlays only its nontransparent outer pixels', () =>
 		if (i < selected * 4 || i >= selected * 4 + 4) assert.equal(result[i], target[i])
 	assert.deepEqual([...target.slice(selected * 4, selected * 4 + 4)], [42, 42, 42, 42])
 })
+
+test('accessory selection preserves all other parts and exact alpha in both arm models', () => {
+	for (const targetModel of ['CLASSIC', 'SLIM'] as const) {
+		for (const donorModel of ['CLASSIC', 'SLIM'] as const) {
+			const target = new Uint8ClampedArray(64 * 64 * 4).fill(219)
+			const donor = new Uint8ClampedArray(64 * 64 * 4)
+			for (let i = 0; i < donor.length; i += 4) donor.set([17, 81, 200, 1 + ((i / 4) % 254)], i)
+			const parts = ['left-leg', 'right-arm'] as const
+			const selected = dressLayerMask(targetModel, 'accessories', 'outer', parts)
+			const aligned = donor.slice()
+			resizeSkinArms(aligned, donorModel, targetModel)
+			const replaced = composeSkinPart(
+				target,
+				donor,
+				targetModel,
+				donorModel,
+				'accessories',
+				'outer',
+				parts,
+			)
+			const added = addSkinAccessory(target, donor, targetModel, donorModel, parts)
+			for (let i = 0; i < selected.length; i++) {
+				const expected = selected[i] ? aligned : target
+				assert.deepEqual(replaced.slice(i * 4, i * 4 + 4), expected.slice(i * 4, i * 4 + 4))
+				assert.deepEqual(added.slice(i * 4, i * 4 + 4), expected.slice(i * 4, i * 4 + 4))
+			}
+			assert.deepEqual(
+				composeSkinPart(target, donor, targetModel, donorModel, 'accessories', 'outer', []),
+				target,
+			)
+			assert.deepEqual(addSkinAccessory(target, donor, targetModel, donorModel, []), target)
+		}
+	}
+})
+
+test('donor mannequin exposes exactly selected outer alpha while dimming only unrelated mannequin pixels', async () => {
+	const { donorPartPreview } = await import('./skin-dress.ts')
+	const donor = new Uint8ClampedArray(64 * 64 * 4)
+	for (let i = 0; i < donor.length; i += 4) donor.set([20, 150, 220, 127], i)
+	const before = donor.slice()
+	const selection = dressLayerMask('SLIM', 'accessories', 'outer', ['head', 'left-leg'])
+	const outer = skinFaceMask('SLIM', 'outer')
+	const base = skinFaceMask('SLIM', 'base')
+	const preview = donorPartPreview(donor, 'SLIM', 'accessories', 'outer', ['head', 'left-leg'])
+	for (let pixel = 0; pixel < selection.length; pixel++) {
+		const i = pixel * 4
+		if (selection[pixel]) assert.deepEqual(preview.slice(i, i + 4), donor.slice(i, i + 4))
+		else if (outer[pixel]) assert.equal(preview[i + 3], 0)
+		else if (base[pixel]) {
+			assert.equal(preview[i], preview[i + 1])
+			assert.equal(preview[i + 1], preview[i + 2])
+			assert.equal(preview[i + 3], 255)
+		}
+	}
+	assert.deepEqual(donor, before)
+})

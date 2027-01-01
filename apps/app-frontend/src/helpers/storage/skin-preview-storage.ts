@@ -7,7 +7,7 @@ interface StoredPreview {
 }
 
 export class SkinPreviewStorage {
-	private dbName = 'skin-previews'
+	private dbName = 'skin-previews-alpha-v2'
 	private version = 1
 	private db: IDBDatabase | null = null
 

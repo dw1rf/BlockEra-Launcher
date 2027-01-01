@@ -60,6 +60,7 @@ export class SkinMediaRenderer {
 	private readonly turntable = new THREE.Group()
 	private readonly texture: THREE.CanvasTexture
 	private readonly material: THREE.MeshLambertMaterial
+	private readonly outerMaterial: THREE.MeshLambertMaterial
 	private readonly hemi = new THREE.HemisphereLight(0xfff5ff, 0x796687, 2)
 	private readonly key = new THREE.DirectionalLight(0xffffff, 1.4)
 	private readonly rim = new THREE.DirectionalLight(0xb794f4, 0.6)
@@ -98,8 +99,14 @@ export class SkinMediaRenderer {
 		this.texture.generateMipmaps = false
 		this.material = new THREE.MeshLambertMaterial({
 			map: this.texture,
-			alphaTest: 0.1,
 			side: THREE.DoubleSide,
+		})
+		this.outerMaterial = new THREE.MeshLambertMaterial({
+			map: this.texture,
+			transparent: true,
+			alphaTest: 0.0001,
+			depthWrite: false,
+			side: THREE.FrontSide,
 		})
 		this.key.position.set(3.2, 5, 4)
 		this.key.castShadow = true
@@ -161,8 +168,9 @@ export class SkinMediaRenderer {
 				capes.push(mesh)
 				return
 			}
-			mesh.material = this.material
-			mesh.castShadow = true
+			const outer = mesh.name.endsWith('_Layer')
+			mesh.material = outer ? this.outerMaterial : this.material
+			mesh.castShadow = !outer
 			mesh.receiveShadow = false
 		})
 		for (const cape of capes) {
@@ -360,6 +368,7 @@ export class SkinMediaRenderer {
 		this.label.material.dispose()
 		this.texture.dispose()
 		this.material.dispose()
+		this.outerMaterial.dispose()
 		this.key.shadow.map?.dispose()
 		this.renderer.dispose()
 	}
