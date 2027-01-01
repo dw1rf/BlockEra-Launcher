@@ -207,6 +207,7 @@ async function loadSkinModel() {
 		model.position.copy(center.multiplyScalar(-scale))
 		root.clear()
 		root.add(model)
+		root.updateMatrixWorld(true)
 		meshes = body
 		syncLayers()
 		frameWardrobe(false)
