@@ -34,6 +34,10 @@ const root = new THREE.Group()
 const highlightBounds = new THREE.Box3()
 const highlight = new THREE.Box3Helper(highlightBounds, 0xd8b4fe)
 highlight.visible = false
+const highlightLine = highlight.material as THREE.LineBasicMaterial
+highlightLine.depthTest = false
+highlightLine.depthWrite = false
+highlight.renderOrder = 1000
 scene.add(highlight)
 scene.add(root, new THREE.HemisphereLight(0xf3eaff, 0x8a749e, 2.3))
 const light = new THREE.DirectionalLight(0xffffff, 1.4)
