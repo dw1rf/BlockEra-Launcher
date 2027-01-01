@@ -54,7 +54,7 @@ const handleSearchContent = async () => {
 				<DropdownIcon />
 				<template #from_file>
 					<FolderOpenIcon />
-					<span class="no-wrap"> Добавить из файла </span>
+					<span class="no-wrap"> {{ $t('blockera.localized.ru.c18dc1af5d40') }} </span>
 				</template>
 			</OverflowMenu>
 		</ButtonStyled>

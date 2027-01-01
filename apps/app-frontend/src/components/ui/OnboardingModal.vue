@@ -22,24 +22,23 @@ const { saveKey } = await useAppSettings()
 
 const steps = [
 	{
-		title: 'Добавьте аккаунт',
-		description: 'Войдите через Microsoft или Ely.by либо создайте офлайн-профиль.',
-		action: 'Открыть аккаунты',
+		title: 'blockera.dynamic.a8235901ebe1',
+		description: 'blockera.dynamic.8548a2422391',
+		action: 'blockera.dynamic.987ff0ebf0a9',
 		icon: UserIcon,
 		event: 'accounts' as const,
 	},
 	{
-		title: 'Выберите первую сборку',
-		description: 'Создайте свою, импортируйте .mrpack или выберите готовую сборку из каталога.',
-		action: 'Создать или импортировать',
+		title: 'blockera.dynamic.a534ff745758',
+		description: 'blockera.dynamic.69a1ea95a441',
+		action: 'blockera.dynamic.5d142dbd0780',
 		icon: GameIcon,
 		event: 'create' as const,
 	},
 	{
-		title: 'Проверьте Java и запустите игру',
-		description:
-			'BlockEra подберёт Java автоматически и покажет диагностику перед первым запуском.',
-		action: 'Открыть настройки Java',
+		title: 'blockera.dynamic.95258fa8f681',
+		description: 'blockera.dynamic.401715d221d6',
+		action: 'blockera.dynamic.7da0d48bef08',
 		icon: CoffeeIcon,
 		event: 'java' as const,
 	},
@@ -82,22 +81,24 @@ function show() {
 	completed.value = new Set()
 	modal.value?.show()
 }
-
 </script>
 
 <template>
 	<ModalWrapper
 		ref="modal"
 		class="onboarding-modal"
-		header="Добро пожаловать в BlockEra"
+		:header="$t('blockera.localized.ru.1be5b7d2f7a6')"
 		:on-hide="() => emit('close')"
 	>
 		<div class="onboarding-shell">
 			<header>
-				<span>ПЕРВЫЙ ЗАПУСК</span>
-				<h2>Три шага до первого мира</h2>
-				<p>Можно пропустить любой шаг и вернуться к мастеру из раздела «О BlockEra».</p>
-				<div class="onboarding-progress" :aria-label="`Выполнено ${progress}%`">
+				<span>{{ $t('blockera.localized.ru.df2f322b05b5') }}</span>
+				<h2>{{ $t('blockera.localized.ru.6c5732660a75') }}</h2>
+				<p>{{ $t('blockera.localized.ru.e8003aff40e6') }}</p>
+				<div
+					class="onboarding-progress"
+					:aria-label="$t('blockera.dynamic.acdeb5d0af8a', { progress })"
+				>
 					<i :style="{ width: `${progress}%` }" />
 				</div>
 			</header>
@@ -111,19 +112,21 @@ function show() {
 					<button type="button" @click="currentStep = index">
 						<component :is="completed.has(index) ? CheckIcon : step.icon" aria-hidden="true" />
 						<span
-							><strong>{{ index + 1 }}. {{ step.title }}</strong
-							><small>{{ step.description }}</small></span
+							><strong>{{ index + 1 }}. {{ $t(step.title) }}</strong
+							><small>{{ $t(step.description) }}</small></span
 						>
 					</button>
 				</li>
 			</ol>
 
 			<footer>
-				<Button @click="skipStep">Пропустить шаг</Button>
+				<Button @click="skipStep">{{ $t('blockera.localized.ru.790dd71e7912') }}</Button>
 				<Button v-if="completed.size < steps.length" color="primary" @click="runStep">
-					{{ steps[currentStep].action }} <RightArrowIcon />
+					{{ $t(steps[currentStep].action) }} <RightArrowIcon />
 				</Button>
-				<Button v-else color="primary" @click="finish"><CheckIcon /> Завершить</Button>
+				<Button v-else color="primary" @click="finish"
+					><CheckIcon /> {{ $t('blockera.localized.ru.5b1713041f7b') }}</Button
+				>
 			</footer>
 		</div>
 	</ModalWrapper>

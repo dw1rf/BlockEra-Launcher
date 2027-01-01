@@ -388,8 +388,8 @@ const filteredResults = computed(() => {
 			<input
 				v-model="search"
 				type="text"
-				placeholder="Название, версия игры или тег"
-				aria-label="Поиск сборок"
+				:placeholder="$t('blockera.localized.ru.ddf4ba7f27ee')"
+				:aria-label="$t('blockera.localized.ru.f16bfc1e05f5')"
 			/>
 			<Button class="r-btn" @click="() => (search = '')">
 				<XIcon />
@@ -427,14 +427,14 @@ const filteredResults = computed(() => {
 			:class="{ active: favoritesOnly }"
 			@click="favoritesOnly = !favoritesOnly"
 		>
-			★ Избранные
+			{{ $t('blockera.localized.ru.ba7cbe9dcf25') }}
 		</button>
-		<select v-model="folderFilter" aria-label="Фильтр по папке">
-			<option value="">Все папки</option>
+		<select v-model="folderFilter" :aria-label="$t('blockera.localized.ru.7bee9adac8cc')">
+			<option value="">{{ $t('blockera.localized.ru.d6f0a59388a5') }}</option>
 			<option v-for="folder in folders" :key="folder" :value="folder">{{ folder }}</option>
 		</select>
-		<select v-model="tagFilter" aria-label="Фильтр по тегу">
-			<option value="">Все теги</option>
+		<select v-model="tagFilter" :aria-label="$t('blockera.localized.ru.5213ee2316e4')">
+			<option value="">{{ $t('blockera.localized.ru.4c3689f4bd55') }}</option>
 			<option v-for="tag in tags" :key="tag" :value="tag">{{ tag }}</option>
 		</select>
 		<button
@@ -442,11 +442,11 @@ const filteredResults = computed(() => {
 			type="button"
 			@click="resetFilters"
 		>
-			Сбросить фильтры
+			{{ $t('blockera.localized.ru.03ead01c5b2d') }}
 		</button>
 	</div>
 	<p v-if="![...filteredResults.values()].some((items) => items.length)" role="status">
-		Сборки не найдены. Измените поиск или фильтры.
+		{{ $t('blockera.localized.ru.1c94fb0290aa') }}
 	</p>
 	<dialog
 		ref="organizeDialog"
@@ -457,24 +457,31 @@ const filteredResults = computed(() => {
 		<form @submit.prevent="saveOrganization">
 			<h2 id="organize-title">{{ organizeTarget?.name }} · Организация</h2>
 			<label
-				>Папка<input
+				>{{ $t('blockera.localized.ru.bc5431b599ff')
+				}}<input
 					v-model="draftFolder"
 					list="library-folder-names"
 					maxlength="64"
-					placeholder="Например, Выживание"
+					:placeholder="$t('blockera.localized.ru.a4108805102c')"
 			/></label>
 			<datalist id="library-folder-names">
 				<option v-for="folder in folders" :key="folder" :value="folder" />
 			</datalist>
 			<label
-				>Теги через запятую<input v-model="draftTags" maxlength="700" placeholder="Друзья, Техника"
+				>{{ $t('blockera.localized.ru.d8203fae6b31')
+				}}<input
+					v-model="draftTags"
+					maxlength="700"
+					:placeholder="$t('blockera.localized.ru.3e3844ac77b4')"
 			/></label>
-			<p>Папки организуют библиотеку. Теги доступны также в настройках сборки.</p>
+			<p>{{ $t('blockera.localized.ru.edc9d383b6cb') }}</p>
 			<div class="library-filters">
 				<button type="button" :disabled="savingOrganization" @click="organizeDialog.close()">
-					Отмена</button
+					{{ $t('blockera.ui.77dfd2135f4d') }}</button
 				><button type="submit" :disabled="savingOrganization">
-					{{ savingOrganization ? 'Сохраняем…' : 'Сохранить' }}
+					{{
+						savingOrganization ? $t('blockera.skin-studio.saving') : $t('blockera.ui.efc007a393f6')
+					}}
 				</button>
 			</div>
 		</form>
@@ -520,17 +527,23 @@ const filteredResults = computed(() => {
 		<template #play> <PlayIcon /> {{ $t('blockera.ui.5d12bd53552c') }} </template>
 		<template #stop> <StopCircleIcon /> {{ $t('blockera.ui.9e253470c876') }} </template>
 		<template #add_content> <PlusIcon /> {{ $t('blockera.ui.3ba372ed53e9') }} </template>
-		<template #settings> <EyeIcon /> Настройки сборки </template>
-		<template #mods> <PlusIcon /> Установленные моды </template>
+		<template #settings> <EyeIcon /> {{ $t('blockera.localized.29178a29ccf9') }} </template>
+		<template #mods> <PlusIcon /> {{ $t('blockera.localized.331f1a6c3d2e') }} </template>
 		<template #resource_packs> <FolderOpenIcon /> {{ $t('blockera.ui.5aa8824d5c30') }} </template>
 		<template #shader_packs> <FolderOpenIcon /> {{ $t('blockera.ui.92973587e76f') }} </template>
 		<template #saves> <FolderOpenIcon /> {{ $t('blockera.ui.8e4d9728828a') }} </template>
-		<template #export> <ClipboardCopyIcon /> Экспорт </template>
-		<template #repair> <DownloadIcon /> Ремонт </template>
-		<template #duplicate> <ClipboardCopyIcon /> Дублировать</template>
+		<template #export>
+			<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.dd5016c82982') }}
+		</template>
+		<template #repair> <DownloadIcon /> {{ $t('blockera.localized.ru.22df14bc9141') }} </template>
+		<template #duplicate>
+			<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.c9a3458cb504') }}</template
+		>
 		<template #delete> <TrashIcon /> {{ $t('blockera.ui.e963907dac5c') }} </template>
 		<template #open> <FolderOpenIcon /> {{ $t('blockera.ui.f963014162aa') }} </template>
-		<template #copy> <ClipboardCopyIcon /> Копировать путь </template>
+		<template #copy>
+			<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.8a5b6a5addb1') }}
+		</template>
 	</ContextMenu>
 </template>
 <style lang="scss" scoped>

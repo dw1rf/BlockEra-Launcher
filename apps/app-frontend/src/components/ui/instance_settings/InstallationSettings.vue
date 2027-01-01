@@ -658,8 +658,7 @@ const messages = defineMessages({
 			</template>
 		</div>
 		<p v-if="instance.loader === 'horizon'" class="text-secondary">
-			Horizon — нативный клиент на Rust. Для выбора другой сборки создайте новый профиль Horizon.
-			Кнопка восстановления повторно установит клиент и подготовит ресурсы, сохранив ваши миры.
+			{{ $t('blockera.localized.ru.a92f337a6fed') }}
 		</p>
 		<template v-else-if="!instance.linked_data || !instance.linked_data.locked">
 			<h2 class="m-0 mt-4 text-lg font-extrabold text-contrast block">

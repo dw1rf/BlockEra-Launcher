@@ -1,13 +1,12 @@
 <template>
 	<ModalWrapper
 		ref="incompatibleModal"
-		header="Предупреждение о совместимости"
+		:header="$t('blockera.localized.ru.0a2e75c83c7d')"
 		:on-hide="handleHide"
 	>
 		<div class="modal-body">
 			<p>
-				Проект не заявляет совместимость с выбранной сборкой. Продолжить без автоматической
-				установки зависимостей?
+				{{ $t('blockera.localized.ru.16605c0e337c') }}
 			</p>
 			<table>
 				<thead>
@@ -53,7 +52,8 @@
 					><XIcon />{{ $t('blockera.ui.77dfd2135f4d') }}</Button
 				>
 				<Button color="primary" :disabled="installing" @click="install()">
-					<DownloadIcon /> {{ installing ? 'Устанавливаем…' : 'Установить' }}
+					<DownloadIcon />
+					{{ installing ? $t('blockera.localized.8d27882331d1') : $t('blockera.ui.fd6c3ebf7bef') }}
 				</Button>
 			</div>
 		</div>

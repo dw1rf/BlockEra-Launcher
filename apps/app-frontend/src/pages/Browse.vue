@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import { ClipboardCopyIcon, ExternalIcon, GlobeIcon, SearchIcon, XIcon } from '@modrinth/assets'
 import type { ProjectType, SortType, Tags } from '@modrinth/ui'
 import {
@@ -66,51 +67,51 @@ const [categories, loaders, availableGameVersions] = await Promise.all([
 ])
 
 const categoryLabels: Record<string, string> = {
-	adventure: 'Приключения',
-	audio: 'Звуки',
-	blocks: 'Блоки',
-	cartoon: 'Мультяшные',
-	challenging: 'Сложные',
-	combat: 'Сражения',
-	'core-shaders': 'Основные шейдеры',
-	cursed: 'Безумные',
-	decoration: 'Декор',
-	economy: 'Экономика',
-	entities: 'Существа',
-	environment: 'Окружение',
-	equipment: 'Экипировка',
-	exploration: 'Исследования',
-	fantasy: 'Фэнтези',
-	food: 'Еда',
-	fonts: 'Шрифты',
-	'game-mechanics': 'Игровая механика',
-	gui: 'Интерфейс',
-	items: 'Предметы',
-	'kitchen-sink': 'Всё в одном',
-	library: 'Библиотеки',
-	lightweight: 'Лёгкие',
-	locale: 'Локализация',
-	magic: 'Магия',
-	management: 'Управление',
-	minigame: 'Мини-игры',
-	mobs: 'Мобы',
-	modded: 'Для модов',
-	models: 'Модели',
-	multiplayer: 'Мультиплеер',
-	optimization: 'Оптимизация',
-	quests: 'Задания',
-	realistic: 'Реалистичные',
-	'semi-realistic': 'Полуреалистичные',
-	simplistic: 'Упрощённые',
-	social: 'Социальные',
-	storage: 'Хранилища',
-	technology: 'Технологии',
-	themed: 'Тематические',
-	transportation: 'Транспорт',
-	tweaks: 'Улучшения',
-	utility: 'Утилиты',
-	'vanilla-like': 'В стиле ванилы',
-	worldgen: 'Генерация мира',
+	adventure: 'blockera.dynamic.8c13a6f039b6',
+	audio: 'blockera.dynamic.942710b352b5',
+	blocks: 'blockera.dynamic.4f2dfacaa34b',
+	cartoon: 'blockera.dynamic.c35abb302a3b',
+	challenging: 'blockera.dynamic.572021248cb0',
+	combat: 'blockera.dynamic.f02b24584dab',
+	'core-shaders': 'blockera.dynamic.518564ae8b39',
+	cursed: 'blockera.dynamic.8d3fefa68310',
+	decoration: 'blockera.dynamic.beaf8326818c',
+	economy: 'blockera.dynamic.221597307553',
+	entities: 'blockera.dynamic.c3e5054ebd7c',
+	environment: 'blockera.dynamic.4c5c517fb3fd',
+	equipment: 'blockera.dynamic.a619c80a6855',
+	exploration: 'blockera.dynamic.87338cca41ac',
+	fantasy: 'blockera.dynamic.362a19b1529f',
+	food: 'blockera.dynamic.2af9ea590327',
+	fonts: 'blockera.dynamic.7f850ce1b890',
+	'game-mechanics': 'blockera.dynamic.e6d08c2daee1',
+	gui: 'blockera.ui.7b4db7ef1fa2',
+	items: 'blockera.dynamic.a794b2be8fc8',
+	'kitchen-sink': 'blockera.dynamic.385a606a4b9c',
+	library: 'blockera.dynamic.17608c3182e1',
+	lightweight: 'blockera.dynamic.96dbf8150a87',
+	locale: 'blockera.dynamic.73dcc01e47ee',
+	magic: 'blockera.dynamic.86796661aaeb',
+	management: 'blockera.dynamic.81edf08c5b84',
+	minigame: 'blockera.dynamic.6f4f13895975',
+	mobs: 'blockera.dynamic.8db2ff8ba6f4',
+	modded: 'blockera.dynamic.97c695a164d8',
+	models: 'blockera.dynamic.51170ea8c1ae',
+	multiplayer: 'blockera.dynamic.edc9dfb27633',
+	optimization: 'blockera.dynamic.04bd464156cc',
+	quests: 'blockera.dynamic.a11acfa0699a',
+	realistic: 'blockera.dynamic.573ecd16f98c',
+	'semi-realistic': 'blockera.dynamic.9919034cae31',
+	simplistic: 'blockera.dynamic.1c79c27782f3',
+	social: 'blockera.dynamic.001a65ab98b3',
+	storage: 'blockera.dynamic.6eb80400ba46',
+	technology: 'blockera.dynamic.8f318d2e49b3',
+	themed: 'blockera.dynamic.65c468257eca',
+	transportation: 'blockera.dynamic.e25d2d0eed35',
+	tweaks: 'blockera.dynamic.464debdd80ea',
+	utility: 'blockera.dynamic.7747b7276846',
+	'vanilla-like': 'blockera.dynamic.376036ef1d6c',
+	worldgen: 'blockera.dynamic.aac0c181e375',
 }
 
 function normalizeCategoryName(name: string) {
@@ -118,7 +119,8 @@ function normalizeCategoryName(name: string) {
 }
 
 function categoryLabel(name: string, fallback?: string) {
-	return categoryLabels[normalizeCategoryName(name)] ?? fallback ?? name
+	const key = categoryLabels[normalizeCategoryName(name)]
+	return key ? launcherMessage(key) : (fallback ?? name)
 }
 
 const localizedCategories = computed(() =>
@@ -140,19 +142,22 @@ function filterLabel(filter: { id: string; formatted_name: string }) {
 		return (
 			(
 				{
-					categories: 'Категории',
-					features: 'Особенности',
-					resolutions: 'Разрешение',
-					performance_impact: 'Влияние на производительность',
+					categories: launcherMessage('blockera.dynamic.4cfaa12a9e81'),
+					features: launcherMessage('blockera.dynamic.ad57058c1223'),
+					resolutions: launcherMessage('blockera.dynamic.b70e31877010'),
+					performance_impact: launcherMessage('blockera.dynamic.352216d05217'),
 				} as Record<string, string>
-			)[categoryHeader] ?? 'Категории'
+			)[categoryHeader] ?? launcherMessage('blockera.dynamic.4cfaa12a9e81')
 		)
 	}
-	if (filter.id === 'game_version') return 'Версия игры'
-	if (filter.id.endsWith('_loader') || filter.id === 'mod_loader') return 'Загрузчик'
-	if (filter.id === 'plugin_platform') return 'Платформа'
-	if (filter.id === 'environment') return 'Сторона запуска'
-	if (filter.id === 'license') return 'Лицензия'
+	if (filter.id === 'game_version')
+		return launcherMessage('instance.settings.tabs.installation.game-version')
+	if (filter.id.endsWith('_loader') || filter.id === 'mod_loader')
+		return launcherMessage('blockera.ui.ec6f9069daa8')
+	if (filter.id === 'plugin_platform')
+		return launcherMessage('instance.settings.tabs.installation.platform')
+	if (filter.id === 'environment') return launcherMessage('blockera.dynamic.89ef1be5d8e4')
+	if (filter.id === 'license') return launcherMessage('blockera.dynamic.7f1ef7b94b88')
 	return filter.formatted_name
 }
 
@@ -160,12 +165,18 @@ function filterOptionLabel(filterId: string, optionId: string, fallback?: string
 	if (filterId.startsWith('category')) return categoryLabel(optionId, fallback)
 	if (filterId === 'environment') {
 		return (
-			({ client: 'Клиент', server: 'Сервер' } as Record<string, string>)[optionId] ??
+			(
+				{
+					client: launcherMessage('blockera.localized.ru.190a9bec3866'),
+					server: launcherMessage('instance.worlds.type.server'),
+				} as Record<string, string>
+			)[optionId] ??
 			fallback ??
 			optionId
 		)
 	}
-	if (filterId === 'license' && optionId === 'open_source') return 'Открытый исходный код'
+	if (filterId === 'license' && optionId === 'open_source')
+		return launcherMessage('blockera.dynamic.d52a472ebd3d')
 	return fallback ?? optionId
 }
 
@@ -173,14 +184,14 @@ function sortLabel(label?: string) {
 	return (
 		(
 			{
-				Relevance: 'Релевантность',
-				Downloads: 'Загрузки',
-				Followers: 'Подписки',
-				Follows: 'Подписки',
-				'Date published': 'Дата публикации',
-				'Date updated': 'Дата обновления',
-				Newest: 'Новые',
-				Updated: 'Обновлённые',
+				Relevance: launcherMessage('blockera.dynamic.f5406bbb7601'),
+				Downloads: launcherMessage('blockera.localized.ru.dbf2a0e234cb'),
+				Followers: launcherMessage('blockera.dynamic.9f52d47392aa'),
+				Follows: launcherMessage('blockera.dynamic.9f52d47392aa'),
+				'Date published': launcherMessage('blockera.dynamic.8ad0765b3c02'),
+				'Date updated': launcherMessage('blockera.dynamic.62dbf0f44311'),
+				Newest: launcherMessage('blockera.dynamic.db9d03da2151'),
+				Updated: launcherMessage('blockera.dynamic.3ff4384146cf'),
 			} as Record<string, string>
 		)[label ?? ''] ?? label
 	)
@@ -308,7 +319,10 @@ const localizedFilters = computed(() =>
 		})),
 		toggle_groups: filter.toggle_groups?.map((group) => ({
 			...group,
-			formatted_name: group.id === 'all_versions' ? 'Показать все версии' : group.formatted_name,
+			formatted_name:
+				group.id === 'all_versions'
+					? launcherMessage('blockera.dynamic.292b47d37091')
+					: group.formatted_name,
 		})),
 	})),
 )
@@ -461,7 +475,9 @@ async function fetchSearchResults(params: string, requestId: number): Promise<Se
 			}).then(async (response) => {
 				if (!response.ok) {
 					if (response.status >= 500) throw new Error(MODRINTH_SERVICE_ERROR)
-					throw new Error(`Modrinth вернул ошибку ${response.status}.`)
+					throw new Error(
+						launcherMessage('blockera.dynamic.7244e6ff5740', { status: response.status }),
+					)
 				}
 				return (await response.json()) as SearchResults
 			}),
@@ -585,11 +601,19 @@ const selectableProjectTypes = computed(() => {
 	}
 
 	const links = [
-		{ label: 'Сборки', href: `/browse/modpack`, shown: modpacks },
-		{ label: 'Моды', href: `/browse/mod`, shown: mods },
-		{ label: 'Ресурс-паки', href: `/browse/resourcepack` },
-		{ label: 'Дата-паки', href: `/browse/datapack`, shown: dataPacks },
-		{ label: 'Шейдеры', href: `/browse/shader` },
+		{
+			label: launcherMessage('blockera.dynamic.88cea0c1841b'),
+			href: `/browse/modpack`,
+			shown: modpacks,
+		},
+		{ label: launcherMessage('blockera.ui.cc459f63a7ae'), href: `/browse/mod`, shown: mods },
+		{ label: launcherMessage('blockera.dynamic.b5b3937f12a7'), href: `/browse/resourcepack` },
+		{
+			label: launcherMessage('blockera.dynamic.89823305cf7c'),
+			href: `/browse/datapack`,
+			shown: dataPacks,
+		},
+		{ label: launcherMessage('blockera.ui.92973587e76f'), href: `/browse/shader` },
 	]
 
 	if (params) {
@@ -631,13 +655,13 @@ const browseTitle = computed(
 	() =>
 		(
 			({
-				modpack: 'Сборки',
-				mod: 'Моды',
-				resourcepack: 'Ресурс-паки',
-				datapack: 'Дата-паки',
-				shader: 'Шейдеры',
+				modpack: launcherMessage('blockera.dynamic.88cea0c1841b'),
+				mod: launcherMessage('blockera.ui.cc459f63a7ae'),
+				resourcepack: launcherMessage('blockera.dynamic.b5b3937f12a7'),
+				datapack: launcherMessage('blockera.dynamic.89823305cf7c'),
+				shader: launcherMessage('blockera.ui.92973587e76f'),
 			}) as Record<string, string>
-		)[String(projectType.value)] ?? 'Контент',
+		)[String(projectType.value)] ?? launcherMessage('blockera.ui.4f9be057f0ea'),
 )
 const handleRightClick = (event: MouseEvent, result: SearchResult) => {
 	options.value?.showMenu(event, result, [
@@ -669,13 +693,13 @@ void refreshSearch()
 	<main ref="searchWrapper" class="browse-page">
 		<template v-if="instance">
 			<InstanceIndicator :instance="instance ?? undefined" />
-			<h1 class="m-0 mb-1 text-xl">Установка контента в сборку</h1>
+			<h1 class="m-0 mb-1 text-xl">{{ $t('blockera.localized.ru.3408cff17da4') }}</h1>
 		</template>
 		<section class="browse-hero">
 			<div class="browse-heading">
-				<p>КАТАЛОГ КОНТЕНТА</p>
-				<h1>{{ instance ? 'Контент для сборки' : browseTitle }}</h1>
-				<span>Дополняйте игру проверенными модами, шейдерами и ресурсами.</span>
+				<p>{{ $t('blockera.localized.ru.9d324aac5b84') }}</p>
+				<h1>{{ instance ? $t('blockera.localized.ru.c2fb2767e22c') : browseTitle }}</h1>
+				<span>{{ $t('blockera.localized.ru.307061f145e2') }}</span>
 			</div>
 			<NavTabs class="browse-tabs" :links="selectableProjectTypes" />
 			<div class="iconified-input browse-search">
@@ -686,7 +710,7 @@ void refreshSearch()
 					autocomplete="off"
 					spellcheck="false"
 					type="text"
-					:placeholder="`Найти ${projectType === 'mod' ? 'мод' : 'контент'}...`"
+					:placeholder="$t('blockera.dynamic.3ad850e4382c')"
 				/>
 				<Button v-if="query" class="r-btn" @click="() => clearSearch()"><XIcon /></Button>
 			</div>
@@ -697,13 +721,16 @@ void refreshSearch()
 				<div v-if="instance" class="instance-filter-toggle">
 					<Checkbox
 						v-model="instanceHideInstalled"
-						label="Скрыть установленное"
+						:label="$t('blockera.localized.ru.5f698f378c27')"
 						class="filter-checkbox"
 						@update:model-value="onSearchChangeToTop()"
 					/>
 				</div>
 				<div class="filter-title">
-					<span>Фильтры</span><small>{{ results?.total_hits ?? 0 }} проектов</small>
+					<span>{{ $t('blockera.localized.ru.67e16da29928') }}</span
+					><small>{{
+						$t('blockera.dynamic.23459218ed1e', { count: results?.total_hits ?? 0 })
+					}}</small>
 				</div>
 				<SearchSidebarFilter
 					v-for="filter in localizedFilters.filter((item) => item.display !== 'none')"
@@ -738,7 +765,7 @@ void refreshSearch()
 						v-slot="{ selected }"
 						v-model="currentSortType"
 						class="max-w-[16rem]"
-						name="Сортировка"
+						:name="$t('blockera.ui.7addb39ba68d')"
 						:options="sortTypes as any"
 						:display-name="(option: SortType | undefined) => sortLabel(option?.display)"
 					>
@@ -748,11 +775,13 @@ void refreshSearch()
 					<DropdownSelect
 						v-slot="{ selected }"
 						v-model="maxResults"
-						name="Количество результатов"
+						:name="$t('blockera.localized.ru.7dbc65b651ab')"
 						:options="[5, 10, 15, 20, 50, 100]"
 						class="max-w-[9rem]"
 					>
-						<span class="font-semibold text-primary">Показывать: </span>
+						<span class="font-semibold text-primary"
+							>{{ $t('blockera.localized.ru.1780b893477b') }}
+						</span>
 						<span class="font-semibold text-secondary">{{ selected }}</span>
 					</DropdownSelect>
 					<Pagination
@@ -775,8 +804,8 @@ void refreshSearch()
 						<div class="browse-loading-heading">
 							<span class="browse-loading-spinner" aria-hidden="true"></span>
 							<div>
-								<strong>Загружаем каталог</strong>
-								<small>Подбираем совместимый контент для вашей сборки</small>
+								<strong>{{ $t('blockera.localized.ru.c5805825aa40') }}</strong>
+								<small>{{ $t('blockera.localized.ru.f026196ef0df') }}</small>
 							</div>
 						</div>
 						<div v-for="index in 3" :key="index" class="browse-loading-card" aria-hidden="true">
@@ -785,12 +814,12 @@ void refreshSearch()
 						</div>
 					</section>
 					<section v-else-if="searchState === 'error'" class="offline browse-error" role="alert">
-						<strong>Не удалось загрузить каталог</strong>
+						<strong>{{ $t('blockera.localized.ru.590459701c01') }}</strong>
 						<span>{{ searchError }}</span>
 						<Button @click="refreshSearch">{{ $t('blockera.ui.042c862e4467') }}</Button>
 					</section>
 					<section v-else-if="offline && results?.total_hits === 0" class="offline">
-						Каталог недоступен без сети. Проверьте подключение к интернету и повторите попытку.
+						{{ $t('blockera.localized.ru.e645409265ed') }}
 					</section>
 					<section v-else class="project-list display-mode--list instance-results" role="list">
 						<SearchCard
@@ -819,8 +848,12 @@ void refreshSearch()
 							@contextmenu.prevent.stop="(event) => handleRightClick(event, result)"
 						/>
 						<ContextMenu ref="options" @option-clicked="handleOptionsClick">
-							<template #open_link> <GlobeIcon /> Открыть страницу <ExternalIcon /> </template>
-							<template #copy_link> <ClipboardCopyIcon /> Копировать ссылку </template>
+							<template #open_link>
+								<GlobeIcon /> {{ $t('blockera.localized.ru.e3f8fee00ae5') }} <ExternalIcon />
+							</template>
+							<template #copy_link>
+								<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.69d7d7248a02') }}
+							</template>
 						</ContextMenu>
 					</section>
 					<div class="flex justify-end">

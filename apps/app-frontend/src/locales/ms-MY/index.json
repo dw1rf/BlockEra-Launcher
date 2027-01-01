@@ -532,5 +532,3656 @@
   },
   "search.filter.locked.instance.sync": {
     "message": "Selaraskan dengan pemasangan"
+  },
+  "blockera.ui.dc1649a16c14": {
+    "message": "Daftar keluar"
+  },
+  "blockera.ui.34c808d0a63f": {
+    "message": "Berita"
+  },
+  "blockera.ui.77966641b7a9": {
+    "message": "Lihat semua berita"
+  },
+  "blockera.ui.fd6c3ebf7bef": {
+    "message": "Pasang"
+  },
+  "blockera.ui.77dfd2135f4d": {
+    "message": "Batal"
+  },
+  "blockera.ui.bbfa773e5a63": {
+    "message": "Tutup"
+  },
+  "blockera.ui.4c806c855ac8": {
+    "message": "Maklumat nyahpepijat:"
+  },
+  "blockera.ui.55f8ebc805e6": {
+    "message": "Keterangan"
+  },
+  "blockera.ui.bb54db510a92": {
+    "message": "Terima"
+  },
+  "blockera.ui.ada2e9e96fa9": {
+    "message": "Daftar masuk"
+  },
+  "blockera.ui.709a23220f2c": {
+    "message": "Nama"
+  },
+  "blockera.ui.e01fa717bacc": {
+    "message": "Luar Talian"
+  },
+  "blockera.ui.4438cd21edb7": {
+    "message": "Lihat pemasangan"
+  },
+  "blockera.ui.b04ba49f8486": {
+    "message": "Sedang memuat..."
+  },
+  "blockera.ui.5d12bd53552c": {
+    "message": "Main"
+  },
+  "blockera.ui.9e253470c876": {
+    "message": "Hentikan"
+  },
+  "blockera.ui.5301648dcf6b": {
+    "message": "Sunting"
+  },
+  "blockera.ui.f963014162aa": {
+    "message": "Buka folder"
+  },
+  "blockera.ui.66587a7a62a9": {
+    "message": "Ikut"
+  },
+  "blockera.ui.efc007a393f6": {
+    "message": "Simpan"
+  },
+  "blockera.ui.ee45c30326b7": {
+    "message": "Lapor"
+  },
+  "blockera.ui.164b3d4809f9": {
+    "message": "Log perubahan"
+  },
+  "blockera.ui.a9a96ec01949": {
+    "message": "Utama"
+  },
+  "blockera.ui.bce06414177f": {
+    "message": "Cari"
+  },
+  "blockera.ui.f6fdbe48dc54": {
+    "message": "Padam"
+  },
+  "blockera.ui.86c0a35ec883": {
+    "message": "Lebih banyak pilihan"
+  },
+  "blockera.ui.91a5327cbb34": {
+    "message": "Versi permainan"
+  },
+  "blockera.ui.98a5e115c36d": {
+    "message": "Sebuah ralat telah berlaku"
+  },
+  "blockera.ui.d77989c1e3c0": {
+    "message": "Kenapa?"
+  },
+  "blockera.ui.9407e9ca65ce": {
+    "message": "Bahasa antara muka"
+  },
+  "blockera.ui.ce810d5657ec": {
+    "message": "Pilih bahasa untuk menu, pemberitahuan dan dialog."
+  },
+  "blockera.ui.89b86ab0e66f": {
+    "message": "Bahasa"
+  },
+  "blockera.ui.9370d4df1eae": {
+    "message": "Pilihan anda disimpan secara automatik. Sesetengah terjemahan komuniti mungkin tidak lengkap."
+  },
+  "blockera.ui.ae7e887517b0": {
+    "message": "Menyimpan…"
+  },
+  "blockera.ui.ec6f9069daa8": {
+    "message": "Pemuat"
+  },
+  "blockera.ui.c7f73bb54d92": {
+    "message": "Tetapan"
+  },
+  "blockera.ui.70f8bb9a8a53": {
+    "message": "Halaman utama"
+  },
+  "blockera.ui.b8100f5ba8bd": {
+    "message": "Pustaka"
+  },
+  "blockera.ui.448e244903a8": {
+    "message": "Cipta instans"
+  },
+  "blockera.ui.95f5e3fa9d62": {
+    "message": "Instans baharu"
+  },
+  "blockera.ui.e963907dac5c": {
+    "message": "Alih keluar"
+  },
+  "blockera.ui.3ba372ed53e9": {
+    "message": "Cari mod"
+  },
+  "blockera.ui.56e3badc4e6c": {
+    "message": "Segar Semula"
+  },
+  "blockera.ui.cf01481f626d": {
+    "message": "Privasi"
+  },
+  "blockera.ui.ed98902aa712": {
+    "message": "Fail dan muat turun"
+  },
+  "blockera.ui.11c5a1b8fd12": {
+    "message": "Sedia untuk dilancarkan"
+  },
+  "blockera.ui.2e02623966f9": {
+    "message": "Teruskan"
+  },
+  "blockera.ui.b52b36b7269f": {
+    "message": "Kembali"
+  },
+  "blockera.ui.92973587e76f": {
+    "message": "Pembayang"
+  },
+  "blockera.ui.cc459f63a7ae": {
+    "message": "Mod"
+  },
+  "blockera.skin-studio.cancel": {
+    "message": "Batal"
+  },
+  "blockera.localized.1ee2ea7931b0": {
+    "message": "Cipta instans pertama anda"
+  },
+  "blockera.localized.6e1b9ec39079": {
+    "message": "Instans BlockEra baharu"
+  },
+  "blockera.localized.fc77ac72f676": {
+    "message": "Buka folder instans"
+  },
+  "blockera.localized.2e0b67fa0538": {
+    "message": "Selesaikan pemasangan"
+  },
+  "blockera.localized.d63259e5a0a9": {
+    "message": "Pemasangan diperlukan"
+  },
+  "blockera.localized.04de58123a77": {
+    "message": "Tukar latar belakang utama"
+  },
+  "blockera.localized.c7c207c250ab": {
+    "message": "Belum pernah dilancarkan"
+  },
+  "blockera.localized.331f1a6c3d2e": {
+    "message": "Mod dipasang"
+  },
+  "blockera.localized.11c5a1b8fd12": {
+    "message": "Sedia untuk dilancarkan"
+  },
+  "blockera.localized.29178a29ccf9": {
+    "message": "Tetapan instans"
+  },
+  "blockera.localized.f47cee2e23f5": {
+    "message": "Pemuat mod"
+  },
+  "blockera.localized.bb48de1ef2e1": {
+    "message": "Sesuaikan skin"
+  },
+  "blockera.localized.bbe716c14000": {
+    "message": "INSTANS SEMASA"
+  },
+  "blockera.localized.20e97c984450": {
+    "message": "Pilih folder"
+  },
+  "blockera.localized.84245fe17d7b": {
+    "message": "PANDUAN INSTANS"
+  },
+  "blockera.localized.39a1dfe2911f": {
+    "message": "WATAK ANDA"
+  },
+  "blockera.localized.0ed7e603e8c1": {
+    "message": "Sedia untuk bermain"
+  },
+  "blockera.localized.311a31b32817": {
+    "message": "Pilih latar belakang"
+  },
+  "blockera.localized.d3a274f90fa3": {
+    "message": "Semua instans"
+  },
+  "blockera.localized.ffbcc7485f2a": {
+    "message": "INSTANS SAYA"
+  },
+  "blockera.localized.9f5cd8a2e880": {
+    "message": "Cuba semula"
+  },
+  "blockera.localized.9b4592f9ae45": {
+    "message": "Sedang memuat turun"
+  },
+  "blockera.localized.a733b809d2f1": {
+    "message": "Aktif"
+  },
+  "blockera.localized.42a8f651d79f": {
+    "message": "Berjaya"
+  },
+  "blockera.localized.7f2f6a15cf8d": {
+    "message": "Ralat"
+  },
+  "blockera.localized.6403f2b7eb2a": {
+    "message": "Baharu"
+  },
+  "blockera.localized.64dd60fe1a04": {
+    "message": "Latar belakang"
+  },
+  "blockera.home.last-launch": {
+    "message": "Pelancaran terakhir: {time}"
+  },
+  "blockera.settings.tabs.language": {
+    "message": "Bahasa"
+  },
+  "blockera.settings.tabs.privacy": {
+    "message": "Privasi"
+  },
+  "blockera.settings.tabs.storage": {
+    "message": "Fail dan muat turun"
+  },
+  "blockera.localized.ru.5b16fcdd971f": {
+    "message": "Akaun"
+  },
+  "blockera.localized.ru.667904ef22a4": {
+    "message": "Aktif"
+  },
+  "blockera.localized.ru.97c248cbe048": {
+    "message": "Versi"
+  },
+  "blockera.localized.ru.29f3b29df0d0": {
+    "message": "Pulihkan"
+  },
+  "blockera.localized.ru.c9a3458cb504": {
+    "message": "Cipta salinan"
+  },
+  "blockera.localized.ru.179acde72207": {
+    "message": "Muat turun dan kemas kini"
+  },
+  "blockera.localized.ru.190a9bec3866": {
+    "message": "Pelanggan"
+  },
+  "blockera.localized.ru.ce35c96d391e": {
+    "message": "Pelanggan dan pelayan"
+  },
+  "blockera.localized.ru.604651e8ae84": {
+    "message": "Pelanggan atau pelayan"
+  },
+  "blockera.localized.ru.62d0080315db": {
+    "message": "Instans saya"
+  },
+  "blockera.localized.ru.ed6e1d0308c4": {
+    "message": "Cari"
+  },
+  "blockera.localized.ru.8167a52f1a3c": {
+    "message": "Tidak disokong"
+  },
+  "blockera.localized.ru.413a24839e55": {
+    "message": "Baharu"
+  },
+  "blockera.localized.ru.555ad1c0c33d": {
+    "message": "Batal"
+  },
+  "blockera.localized.ru.14f7c63cc128": {
+    "message": "Kata laluan"
+  },
+  "blockera.localized.ru.858794aaacd7": {
+    "message": "Pembolehubah persekitaran"
+  },
+  "blockera.localized.ru.99ce26e80688": {
+    "message": "Kongsi"
+  },
+  "blockera.localized.ru.e793d7d895c5": {
+    "message": "Gunakan folder"
+  },
+  "blockera.localized.ru.22df14bc9141": {
+    "message": "Perbaiki"
+  },
+  "blockera.localized.ru.930d472538c7": {
+    "message": "Instans"
+  },
+  "blockera.localized.ru.67976486f09c": {
+    "message": "projek"
+  },
+  "blockera.auth.xbox-device-unreachable": {
+    "message": "Layanan pengesahan perangkat Xbox tidak dapat dicapai. Sebuah akun Microsoft menggunakan layanan Xbox untuk mengotorisasi layanan otentikasi perangkat Minecraft Java Edition yang dilisensikan; tidak perlu memiliki konsol Xbox. Periksa sambungan anda, proksi sistem Windows, firewall dan automatic tanggal/waktu, kemudian coba lagi. Profil offline yang ada terpisah dan jangan diotentikasikan pada server online-mode."
+  },
+  "blockera.auth.xbox-status": {
+    "message": "Status layanan Xbox"
+  },
+  "blockera.ui.a02107c35fb1": {
+    "message": "Signed in as"
+  },
+  "blockera.ui.5fd415e25ac4": {
+    "message": "Hei, ada pengguna Modrinth!"
+  },
+  "blockera.ui.b82e18096718": {
+    "message": "Playing as"
+  },
+  "blockera.ui.9bb640e5a014": {
+    "message": "Urut menurut:"
+  },
+  "blockera.ui.e357306c9e50": {
+    "message": "Dikelompokkan oleh:"
+  },
+  "blockera.ui.f16fceebe8ec": {
+    "message": "Buka di Modrinth"
+  },
+  "blockera.ui.2f84eea5d45d": {
+    "message": "pautan Salin"
+  },
+  "blockera.ui.4616cb5e5445": {
+    "message": "Kesalahan terjadi ketika log masuk."
+  },
+  "blockera.ui.042c862e4467": {
+    "message": "Cuba lagi"
+  },
+  "blockera.ui.abf3397267cb": {
+    "message": "Galat terjadi ketika menambahkan akun Ely.by. Silakan ikuti instruksi di bawah."
+  },
+  "blockera.ui.1ff7356d08d9": {
+    "message": "Periksa bahwa Anda telah memasukkan nama pemain atau email yang benar."
+  },
+  "blockera.ui.b452f5d3d23b": {
+    "message": "Periksa bahwa Anda telah memasukkan sandi yang benar."
+  },
+  "blockera.ui.4df2b5c61229": {
+    "message": "Kesalahan transfigener terjadi ketika menambahkan akun luring. Silakan ikuti instruksi di bawah ini."
+  },
+  "blockera.ui.785abfa6f8b4": {
+    "message": "Periksa bahwa Anda telah memasukkan nama pemain yang benar."
+  },
+  "blockera.ui.77db5cb326a2": {
+    "message": "Nama pemain haruslah paling tidak"
+  },
+  "blockera.ui.b06ed46f727b": {
+    "message": "karakter karakter lama dan tidak lebih dari"
+  },
+  "blockera.ui.a5cec9ea22e0": {
+    "message": "aksara ν."
+  },
+  "blockera.ui.b7831c917e2d": {
+    "message": "Pastikan nama Anda memenuhi persyaratan format `"
+  },
+  "blockera.ui.8de506289d6f": {
+    "message": "Kesalahan tak terduga telah terjadi. Silakan coba lagi nanti."
+  },
+  "blockera.ui.7cfb4ece229d": {
+    "message": "Kode Kode Profil Profil Profil Profil Kota Bogo"
+  },
+  "blockera.ui.53910b44c66c": {
+    "message": "Informasi Profil (Inggris) Profile Information"
+  },
+  "blockera.ui.71dd2eff9b4d": {
+    "message": "Nama:"
+  },
+  "blockera.ui.2c560c673ce0": {
+    "message": "Isu-isu jaringan Taktik"
+  },
+  "blockera.ui.3dee43ecd306": {
+    "message": "Artikel dukungan kami"
+  },
+  "blockera.ui.4f4e49d062f2": {
+    "message": "Tak ada pilihan."
+  },
+  "blockera.ui.a0f20ab6097f": {
+    "message": "Untuk langkah-langkah bagaimana memperbaiki masalah ini."
+  },
+  "blockera.ui.a15f2216ac28": {
+    "message": "Coba coba akun Microsoft lain"
+  },
+  "blockera.ui.b7b62f61a300": {
+    "message": "Periksa ganda Anda telah mendaftar masuk dengan akun yang tepat. Anda mungkin memiliki Minecraft pada akun Microsoft yang berbeda."
+  },
+  "blockera.ui.1c3eb22a2c17": {
+    "message": "Cuba akun lain"
+  },
+  "blockera.ui.6f614eb6b772": {
+    "message": "Dia menggunakan PC Game Pass, datang dari Bedrock, atau baru saja membeli permainan?"
+  },
+  "blockera.ui.0f0e301d0134": {
+    "message": "Try daftar masuk dengan"
+  },
+  "blockera.ui.55db19d25943": {
+    "message": "Setelah selesai, kembali ke sini dan masuk!"
+  },
+  "blockera.ui.a0eab8b25fc6": {
+    "message": "pelancar rasmi Minecraft"
+  },
+  "blockera.ui.c265097df2f4": {
+    "message": "Cuba mendaftar masuk lagi"
+  },
+  "blockera.ui.44e6d88dd13f": {
+    "message": "Keizinan direktori perubahan direktori"
+  },
+  "blockera.ui.4785c5c50f00": {
+    "message": "Ruang angkasa tidak cukup"
+  },
+  "blockera.ui.2f95463cdb9d": {
+    "message": "Gagal mencoba kembali perubahan direktori"
+  },
+  "blockera.ui.9d2ac8f9d7d8": {
+    "message": "Batal perubahan direktori"
+  },
+  "blockera.ui.5a69a39cf505": {
+    "message": "Situs web Minecraft"
+  },
+  "blockera.ui.04b27c1aebd9": {
+    "message": "Sign in to Minecraft"
+  },
+  "blockera.ui.9854df32b631": {
+    "message": "Anda mungkin dapat memperbaikinya melalui salah satu cara berikut:"
+  },
+  "blockera.ui.e74f49f3d1f5": {
+    "message": "Memerhatikan Anda terhubung ke internet, kemudian mencoba memulai ulang aplikasi."
+  },
+  "blockera.ui.fea9ac65cca0": {
+    "message": "¡Reloading aplikasi."
+  },
+  "blockera.ui.9545b2b662f9": {
+    "message": "BlockEra Launcher gagal menemukan versi loader untuk kejadian ini."
+  },
+  "blockera.ui.fbcbffec1854": {
+    "message": "Untuk menyelesaikan ini, Anda perlu memperbaiki kejadian. Klik tombol di bawah untuk melakukannya."
+  },
+  "blockera.ui.e6619b65c69f": {
+    "message": "Instansi perbaikan yang baik"
+  },
+  "blockera.ui.9ed2d5a98dab": {
+    "message": "Jika tak ada yang berhasil dan kau butuh bantuan, kunjungi"
+  },
+  "blockera.ui.8f5b343647fd": {
+    "message": "Halaman dukungan kami"
+  },
+  "blockera.ui.4541e7a202c6": {
+    "message": "Mendapatkan dukungan"
+  },
+  "blockera.ui.b7c3ca0ee379": {
+    "message": "Copied!"
+  },
+  "blockera.ui.c3511494d913": {
+    "message": "Info debug CopyCopy"
+  },
+  "blockera.ui.f98714ca604d": {
+    "message": "Nama Modpack"
+  },
+  "blockera.ui.29156f5ef29f": {
+    "message": "Versi nomor"
+  },
+  "blockera.ui.9bcb6ba81b62": {
+    "message": "Pilih fail dan folder untuk dimasukkan ke dalam pek"
+  },
+  "blockera.ui.f3e4fadb9e37": {
+    "message": "Ekspor"
+  },
+  "blockera.ui.f28a76e90b95": {
+    "message": "Anda tidak memiliki permintaan teman yang tertunda :C"
+  },
+  "blockera.ui.ac72c5eba49e": {
+    "message": "Kau diminta oleh teman."
+  },
+  "blockera.ui.d25dee44ac48": {
+    "message": "Kau mengirim"
+  },
+  "blockera.ui.fb01eb1bad82": {
+    "message": "Permintaan teman"
+  },
+  "blockera.ui.681f08495e81": {
+    "message": "Permintaan teman"
+  },
+  "blockera.ui.98f55db57c8e": {
+    "message": "Abai Diagnona"
+  },
+  "blockera.ui.91d5082c1dc5": {
+    "message": "Dimainkan"
+  },
+  "blockera.ui.6e46a0f17494": {
+    "message": "Tidak pernah dimainkan"
+  },
+  "blockera.ui.4516d56af62f": {
+    "message": "Kembali ke contoh"
+  },
+  "blockera.ui.4bc72928eb5f": {
+    "message": "Woinski menggunakan Java baku"
+  },
+  "blockera.ui.9bc1c91ffdea": {
+    "message": "instalasi lowongan:"
+  },
+  "blockera.ui.51656b027e25": {
+    "message": "Tak dapat mencari Java default"
+  },
+  "blockera.ui.4eec0ba33692": {
+    "message": "instalasi. Silakan tetapkan satu di bawah ini:"
+  },
+  "blockera.ui.67f46635a4f8": {
+    "message": "Tak dapat secara otomatis menentukan pemasangan Java untuk digunakan. Silakan tetapkan satu di bawah ini:"
+  },
+  "blockera.ui.2f9dc55094a8": {
+    "message": "Tolong tanda tangan di jendela browser yang baru saja dibuka untuk melanjutkan."
+  },
+  "blockera.ui.da0eed8ce4ff": {
+    "message": "Sodium Dukungan"
+  },
+  "blockera.ui.8f44dc9b8e8b": {
+    "message": "Tidak ada kejadian yang berjalan"
+  },
+  "blockera.ui.4962177988ce": {
+    "message": "Gunakan jubah baku"
+  },
+  "blockera.ui.4bab2d8fe13f": {
+    "message": "Amerika Serikat"
+  },
+  "blockera.ui.2ec856f75b29": {
+    "message": "Kerudung Kerudung"
+  },
+  "blockera.ui.6eef6648406c": {
+    "message": "None"
+  },
+  "blockera.ui.8598222918d3": {
+    "message": "♪ Pilih ♪"
+  },
+  "blockera.ui.3a2af56614b7": {
+    "message": "Tidak dimainkan belum"
+  },
+  "blockera.ui.ad79dd395a11": {
+    "message": "Memuatkan moduler..."
+  },
+  "blockera.ui.1d9181b4dde7": {
+    "message": "♪ Terjun kembali ke ♪"
+  },
+  "blockera.ui.684d9903aa1c": {
+    "message": "Versi tidak kompatibel tanpa nama"
+  },
+  "blockera.ui.2dbc2fd2358e": {
+    "message": "♪\\\"Online"
+  },
+  "blockera.ui.b53526456e1c": {
+    "message": "Tambah kandungan"
+  },
+  "blockera.ui.9804556fd4b8": {
+    "message": "Path Salinan"
+  },
+  "blockera.ui.8e2bdc99ce2a": {
+    "message": "Salin nama"
+  },
+  "blockera.ui.8e3b3f51939e": {
+    "message": "Slugs Copy"
+  },
+  "blockera.ui.d2de5d61f95f": {
+    "message": "Jungkit dipilih"
+  },
+  "blockera.ui.bdc16fe15871": {
+    "message": "Tidak ada yang dipilih"
+  },
+  "blockera.ui.745d209fc42c": {
+    "message": "Benar-benar dipilih"
+  },
+  "blockera.ui.521977540f00": {
+    "message": "Tunjuk/sembunyikan tak dipilih"
+  },
+  "blockera.ui.b4b2734a2398": {
+    "message": "Pilihlah Yobel"
+  },
+  "blockera.ui.eeab067e8c95": {
+    "message": "Nama Projek:"
+  },
+  "blockera.ui.c4bb047317cb": {
+    "message": "Nama-nama Fail"
+  },
+  "blockera.ui.c11652f1708d": {
+    "message": "Projek/Project link"
+  },
+  "blockera.ui.4a71c8d824be": {
+    "message": "pautan Markdown"
+  },
+  "blockera.ui.b8634f87eb93": {
+    "message": "Keluaran GitHub · .mrpack"
+  },
+  "blockera.ui.052269b2c823": {
+    "message": "(Inggris) Dibuka di IMDb"
+  },
+  "blockera.ui.5726f65625c8": {
+    "message": "Data proyek tidak dapat dimuat."
+  },
+  "blockera.ui.93dbf84cf287": {
+    "message": "Situs web Modrinth"
+  },
+  "blockera.ui.6ce6c512ea43": {
+    "message": "Fail-fail di mana-mana"
+  },
+  "blockera.ui.0562f32dc56f": {
+    "message": "Kebergantungan"
+  },
+  "blockera.ui.251edc0eb5a8": {
+    "message": "Metadata"
+  },
+  "blockera.ui.ddb05bbae80d": {
+    "message": "Saluran Keluaran Melepas Cair"
+  },
+  "blockera.ui.d94ba951992b": {
+    "message": "Nomor Versi Verson"
+  },
+  "blockera.ui.4f514b04ed6b": {
+    "message": "Perancis"
+  },
+  "blockera.ui.5c0639a491b7": {
+    "message": "Versi Permainan"
+  },
+  "blockera.ui.a862c2b21b5e": {
+    "message": "Muaturun"
+  },
+  "blockera.ui.0e510417e930": {
+    "message": "Tarikh Publikasi"
+  },
+  "blockera.ui.5fda23d62015": {
+    "message": "Pengarang"
+  },
+  "blockera.ui.a5534656b0ca": {
+    "message": "ID Versi Versi X"
+  },
+  "blockera.ui.78d738be87fe": {
+    "message": "Tambah ke contoh lain"
+  },
+  "blockera.ui.8e4d9728828a": {
+    "message": "Dunia"
+  },
+  "blockera.ui.b92e64f8b332": {
+    "message": "Pilih..."
+  },
+  "blockera.ui.ce48c5ce17ea": {
+    "message": "Anda yakin ingin menghapus kejadian ini?"
+  },
+  "blockera.ui.5d501fa5d0c8": {
+    "message": "Jika Anda melanjutkan, semua data untuk contoh Anda akan dihapus. Anda tidak akan dapat memulihkannya."
+  },
+  "blockera.ui.157052a2028b": {
+    "message": "Jika Anda melanjutkan, semua data untuk kejadian Anda akan dihapus secara permanen, termasuk dunia Anda. Anda tidak akan dapat memulihkannya."
+  },
+  "blockera.ui.eacd1a78acf7": {
+    "message": "Galat ketika melanjutkan peristiwa pengesahan dengan Ely.by"
+  },
+  "blockera.ui.88644fc91d5a": {
+    "message": "Galat ketika melanjutkan peristiwa input dengan Ely.by"
+  },
+  "blockera.ui.e985fea7bf7e": {
+    "message": "Ralat ketika melanjutkan peristiwa input dengan akun luring"
+  },
+  "blockera.ui.ae312bc773a3": {
+    "message": "Terjadi galat yang tidak diduga-duga"
+  },
+  "blockera.ui.78582309ac7e": {
+    "message": "Kod profil CurseForge"
+  },
+  "blockera.ui.565c7f6f9c1a": {
+    "message": "Ekspor paket modul"
+  },
+  "blockera.ui.d7144817e844": {
+    "message": "Nama Modpack"
+  },
+  "blockera.ui.c5e2d4de6596": {
+    "message": "Terapkan modulpack description..."
+  },
+  "blockera.ui.1dacc0980553": {
+    "message": "Versi vocal"
+  },
+  "blockera.ui.7abe09135358": {
+    "message": "Pemasangan Java suai"
+  },
+  "blockera.ui.fef0cbd756b5": {
+    "message": "Lihat permintaan teman memo"
+  },
+  "blockera.ui.f4cb180ae6e3": {
+    "message": "Contoh UMUM:"
+  },
+  "blockera.ui.4c3958dd9176": {
+    "message": "Log log log log"
+  },
+  "blockera.ui.7201a863cb15": {
+    "message": "Terakhir dimainkan"
+  },
+  "blockera.ui.621b5f951daa": {
+    "message": "Tarikh diciptakan"
+  },
+  "blockera.ui.dcef8297cd84": {
+    "message": "Tarikh diubahsuai"
+  },
+  "blockera.ui.7addb39ba68d": {
+    "message": "Urutkan Dropdown"
+  },
+  "blockera.ui.ae0632ca0be8": {
+    "message": "Grup Group Group Dropdown"
+  },
+  "blockera.ui.86d67413e7f1": {
+    "message": "Instans"
+  },
+  "blockera.ui.4999efb1e67a": {
+    "message": "Tidak boleh masuk ke Minecraft"
+  },
+  "blockera.ui.2df83aeed195": {
+    "message": "Tak dapat mengubah direktori aplikasi"
+  },
+  "blockera.ui.d81fae20b27e": {
+    "message": "Tak ada pemuat yang dipilih"
+  },
+  "blockera.ui.d42058570989": {
+    "message": "Ralat memulakan BlockEra Launcher"
+  },
+  "blockera.ui.f3c7e2b8a976": {
+    "message": "Tidak ada pesan kesalahan."
+  },
+  "blockera.ui.781961bc81c2": {
+    "message": "Jeda"
+  },
+  "blockera.ui.b3bd0b5a7049": {
+    "message": "Sambung semula"
+  },
+  "blockera.ui.67bb11d08df2": {
+    "message": "Batalkan muat turun"
+  },
+  "blockera.ui.c7dfb6f1d9c5": {
+    "message": "Diistirahatkan"
+  },
+  "blockera.ui.cb8f0ceaaa3a": {
+    "message": "Memuat turun modpack"
+  },
+  "blockera.ui.4ed1bfa63e63": {
+    "message": "Memuat turun Minecraft"
+  },
+  "blockera.ui.d54b189bb66c": {
+    "message": "Memuat turun berkas paket"
+  },
+  "blockera.ui.d332d0d13372": {
+    "message": "Versi pengambilan gambar"
+  },
+  "blockera.ui.80240685779d": {
+    "message": "Memerlukan data meta proyek"
+  },
+  "blockera.ui.addef936e914": {
+    "message": "Ikon pengambilan gambar"
+  },
+  "blockera.ui.b2d4d8a76932": {
+    "message": "Memuat turun versi java"
+  },
+  "blockera.ui.cec7d751bb19": {
+    "message": "Kutip versi java"
+  },
+  "blockera.ui.05626368f432": {
+    "message": "Pengekstrakan pemintasan"
+  },
+  "blockera.ui.385ef31dc145": {
+    "message": "Pemroses forge sedang dijalankan"
+  },
+  "blockera.ui.49a7083645de": {
+    "message": "Mengekstrak berkas"
+  },
+  "blockera.ui.1798b3ba42ee": {
+    "message": "Selesai"
+  },
+  "blockera.ui.0951c9cfadf4": {
+    "message": "Sepertinya ada masalah dengan BlockEra Launcher yang menyambung ke server Microsoft. Ini sering kali merupakan hasil dari koneksi yang buruk, jadi kami menyarankan untuk mencoba lagi apakah itu berhasil. Jika isu terus berlanjut, ikuti langkah-langkah dalam"
+  },
+  "blockera.ui.94f7df82f77c": {
+    "message": "Sepertinya BlockEra Launcher tidak dapat menulis ke direktori yang anda pilih. Harap sesuaikan keizinan direktori dan coba lagi atau batalkan perubahan direktori."
+  },
+  "blockera.ui.e8609c4f76c6": {
+    "message": "Sepertinya tidak ada cukup ruang pada disk yang memuat direktori yang Anda pilih. Silakan bebaskan sedikit ruang dan coba lagi atau batalkan perubahan direktori."
+  },
+  "blockera.ui.81d29ff5cd35": {
+    "message": "Untuk memainkan kejadian ini, anda harus mendaftar masuk melalui Microsoft di bawah ini. Jika anda tidak memiliki akun Minecraft, anda dapat membeli permainan pada"
+  },
+  "blockera.ui.3a75e1310eef": {
+    "message": "dan memulai chatting menggunakan widget di kanan bawah dan kami akan lebih senang membantu! Pastikan untuk memberikan informasi debug berikut kepada agen:"
+  },
+  "blockera.ui.cf1ac793741a": {
+    "message": "⁇ Migrasi issue ⁇ Notis Penting"
+  },
+  "blockera.ui.b931cddd4a11": {
+    "message": "Kami telah mendeteksi masalah dengan sistem migrasi basis data kami yang disebabkan oleh akhir baris yang tidak konsisten antara sistem operasi (Windows vs macOS/Linux). Ini mungkin mempengaruhi stabilitas aplikasi."
+  },
+  "blockera.ui.617696c8133e": {
+    "message": "Apa yang terjadi?"
+  },
+  "blockera.ui.206a57f9baad": {
+    "message": "Ogori migrasi kami validator salah membaca migrasi yang dimodifikasi ketika baris berakhir berbeda (CRLF ⁇ LF), yang dapat membuat aplikasi tidak dapat digunakan."
+  },
+  "blockera.ui.cea1024f4105": {
+    "message": "Perpindahan otomatis garis keturunan dan perbedaan OS yang berakhir secara otomatis oleh Vigonia Git dapat menyebabkan ketidakkonsistenan ini selama membangun."
+  },
+  "blockera.ui.bca70bf7a9fa": {
+    "message": "Apa selanjutnya?"
+  },
+  "blockera.ui.b0afbfcb925b": {
+    "message": "Sementara itu, Anda dapat menerapkan salah satu perbaikan cepat di bawah ini bergantung pada sistem Anda."
+  },
+  "blockera.ui.8a49d2b769ee": {
+    "message": "Apa aku harus menerapkan perbaikan sekarang?"
+  },
+  "blockera.ui.590a977f879d": {
+    "message": "Jika Anda menghadapi kesalahan saat melakukan migrasi, seperti ⁇ Error saat menerapkan migrasi: migrasi XXXXXXXX sebelumnya diterapkan tetapi telah dimodifikasi ⁇ atau masalah serupa dengan migrasi, tindakan berikut mungkin membantu:"
+  },
+  "blockera.ui.af199f0f220c": {
+    "message": "Jika tidak ada bantuan dari tangga diatas, anda dapat mencoba menyimpan salinan dari berkas"
+  },
+  "blockera.ui.34847c4c35c4": {
+    "message": "Ke tempat yang aman, seperti"
+  },
+  "blockera.ui.31d066ed215e": {
+    "message": "Zafine pada Windows atau"
+  },
+  "blockera.ui.7c829d26d870": {
+    "message": "Di macOS, kemudian menghapus berkas asli dan membiarkan aplikasi membuat ulang berkas basis data. Perlu dicatat bahwa ini dapat menyebabkan kehilangan data di dalam aplikasi, jadi pastikan untuk backup data peluncur Anda sebelum menerapkan perbaikan ini."
+  },
+  "blockera.ui.4a0880ea8254": {
+    "message": "Terapkan fix untuk sistem seperti Unix (Debian, Ubuntu, macOS dan lain-lain)"
+  },
+  "blockera.ui.66d05094e407": {
+    "message": "Terapkan fix untuk Windows"
+  },
+  "blockera.ui.964071606403": {
+    "message": "⁇ Perbaikan migrasi telah berhasil diterapkan. Silakan jalankan ulang peluncur dan coba log masuk ke permainan :)"
+  },
+  "blockera.ui.cf24c9e25b78": {
+    "message": "Jika masalah terus berlanjut, silakan coba memperbaiki yang lain."
+  },
+  "blockera.ui.bab90054367c": {
+    "message": "⁇ Perbaikan migrasi gagal atau tidak berpengaruh."
+  },
+  "blockera.ui.19a24d79867c": {
+    "message": "Aspect"
+  },
+  "blockera.ui.7d759c79c980": {
+    "message": "Peruntukan memori langganan"
+  },
+  "blockera.ui.383561111117": {
+    "message": "Argumen java suai"
+  },
+  "blockera.ui.030ab422ea7e": {
+    "message": "Masukan argumen java..."
+  },
+  "blockera.ui.260f3b6bd8ee": {
+    "message": "Variabel lingkungan ustom forfous"
+  },
+  "blockera.ui.81b0e8164c11": {
+    "message": "Masukkan variabel lingkungan..."
+  },
+  "blockera.ui.2eb4ac18a602": {
+    "message": "Konversikan semua akhir baris dalam berkas migrasi ke LF (gaya-Unix: ⁇ n)"
+  },
+  "blockera.ui.80f02196acd1": {
+    "message": "Konversi semua akhir baris dalam berkas migrasi ke CRLF (gaya-Windows: ⁇ r ⁇ n)"
+  },
+  "blockera.ui.e30d3bd53b9b": {
+    "message": "⁇ Laporan perbaikan migrasi"
+  },
+  "blockera.ui.44db19896dea": {
+    "message": "Zoom, Minimap, FPS..."
+  },
+  "blockera.ui.171a0606f7c7": {
+    "message": "Kumpulan"
+  },
+  "blockera.ui.27e90dfa57c3": {
+    "message": "BAHASA DI"
+  },
+  "blockera.ui.4a88d27bbae1": {
+    "message": "Katalog"
+  },
+  "blockera.ui.44651c97a627": {
+    "message": "Instansiku"
+  },
+  "blockera.ui.3e03229d39e4": {
+    "message": "Kulit"
+  },
+  "blockera.ui.0efc2e6be4c2": {
+    "message": "SELAMANYA"
+  },
+  "blockera.ui.4f9be057f0ea": {
+    "message": "Konten Ukur"
+  },
+  "blockera.ui.126dd3b70a5c": {
+    "message": "Logs"
+  },
+  "blockera.ui.e98a2eb26d10": {
+    "message": "Nama Instans Instans"
+  },
+  "blockera.ui.49af9b931cd8": {
+    "message": "Versi dan pemuat"
+  },
+  "blockera.ui.fb91e24fa52d": {
+    "message": "Update"
+  },
+  "blockera.ui.20063ad90532": {
+    "message": "♪ Aktifkan ♪"
+  },
+  "blockera.ui.9a7d4e0687b1": {
+    "message": "Matikan"
+  },
+  "blockera.ui.7bb4405cdfc9": {
+    "message": "Terpasang"
+  },
+  "blockera.ui.7b4db7ef1fa2": {
+    "message": "Antara muka"
+  },
+  "blockera.ui.f5e068a05331": {
+    "message": "Pelancaran permainan"
+  },
+  "blockera.ui.df76cafe14c1": {
+    "message": "Perihal BlockEra"
+  },
+  "blockera.ui.f360b84e2ce2": {
+    "message": "Manajemen Akun nama pengguna"
+  },
+  "blockera.ui.c4e348afa8f2": {
+    "message": "Pilihan sign-in"
+  },
+  "blockera.ui.9cb46625360a": {
+    "message": "Nama pemain lokal Ogos"
+  },
+  "blockera.ui.f1abbaf60748": {
+    "message": "akun Microsoft"
+  },
+  "blockera.ui.61cc55aa0453": {
+    "message": "Add"
+  },
+  "blockera.ui.78b7c9f6d6d7": {
+    "message": "Pilih"
+  },
+  "blockera.ui.04a212215ef9": {
+    "message": "Konfirmasi"
+  },
+  "blockera.ui.4fe284aa847a": {
+    "message": "Periksa fail-fail"
+  },
+  "blockera.ui.530cc25bdc7d": {
+    "message": "Sandar"
+  },
+  "blockera.ui.8a772f3c6b5f": {
+    "message": "Backup otomatis _Naik:"
+  },
+  "blockera.ui.75aad268487b": {
+    "message": "Kandungan Terbuka"
+  },
+  "blockera.ui.1c5b768c8e72": {
+    "message": "Minimalkan"
+  },
+  "blockera.ui.e3896a930398": {
+    "message": "Tutup jendela"
+  },
+  "blockera.ui.72115aba2cad": {
+    "message": "Jendela Minimal"
+  },
+  "blockera.ui.1855c75e374a": {
+    "message": "Memaksimalkan atau memulihkan"
+  },
+  "blockera.ui.5aa8824d5c30": {
+    "message": "Tekstur"
+  },
+  "blockera.ui.ea50217c903c": {
+    "message": "accountn tidak ditambahkan"
+  },
+  "blockera.ui.e5f58095ac29": {
+    "message": "♪ Mulai... ♪"
+  },
+  "blockera.ui.0c43c38d9ef0": {
+    "message": "Membaiki..."
+  },
+  "blockera.ui.7ccd783ad2ed": {
+    "message": "Memuat turun profil ZIP..."
+  },
+  "blockera.ui.df237503973c": {
+    "message": "Memuat turun mod..."
+  },
+  "blockera.ui.c781b18cdad8": {
+    "message": "Mengekstrak java"
+  },
+  "blockera.ui.09601a94e3c3": {
+    "message": "Selesai mengekstrak java"
+  },
+  "blockera.horizon.what-it-adds": {
+    "message": "Apa yang ditambahkan oleh mod ini"
+  },
+  "blockera.horizon.no-description": {
+    "message": "Penulis belum menambahkan deskripsinya."
+  },
+  "blockera.skin-studio.title": {
+    "message": "Editor Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit Kulit"
+  },
+  "blockera.skin-studio.wardrobe": {
+    "message": "Andorrabe"
+  },
+  "blockera.skin-studio.import": {
+    "message": "Open PNG"
+  },
+  "blockera.skin-studio.export": {
+    "message": "Muaturun PNG"
+  },
+  "blockera.skin-studio.apply": {
+    "message": "Simpan dan perlengkapan"
+  },
+  "blockera.skin-studio.save": {
+    "message": "Simpan..."
+  },
+  "blockera.skin-studio.save-options-title": {
+    "message": "Apa yang ingin kau selamatkan?"
+  },
+  "blockera.skin-studio.save-copy-hint": {
+    "message": "editmu disimpan sebagai salinan baru."
+  },
+  "blockera.skin-studio.save-to-wardrobe": {
+    "message": "Selamatkan pakaian"
+  },
+  "blockera.skin-studio.save-to-wardrobe-hint": {
+    "message": "Tambahkan salinan tanpa mengubah kulit yang dilengkapi"
+  },
+  "blockera.skin-studio.save-and-apply-hint": {
+    "message": "* Tambahkan salinan dan perlengkapkan untuk akun ini *"
+  },
+  "blockera.skin-studio.saving": {
+    "message": "Menyimpan..."
+  },
+  "blockera.skin-studio.tools": {
+    "message": "Alat-alat"
+  },
+  "blockera.skin-studio.brush": {
+    "message": "Pensil"
+  },
+  "blockera.skin-studio.fill": {
+    "message": "Isian"
+  },
+  "blockera.skin-studio.erase": {
+    "message": "Pemadam"
+  },
+  "blockera.skin-studio.sample": {
+    "message": "Tetes Mata Tetesan Mata"
+  },
+  "blockera.skin-studio.rotate": {
+    "message": "Putar"
+  },
+  "blockera.skin-studio.brush-size": {
+    "message": "Berus Berus Berus"
+  },
+  "blockera.skin-studio.undo": {
+    "message": "Amerika/Obd"
+  },
+  "blockera.skin-studio.redo": {
+    "message": "Redo"
+  },
+  "blockera.skin-studio.workspace": {
+    "message": "Ruang kerja kulit kulit"
+  },
+  "blockera.skin-studio.split": {
+    "message": "2D + 2D"
+  },
+  "blockera.skin-studio.model": {
+    "message": "Model"
+  },
+  "blockera.skin-studio.texture": {
+    "message": "Tekstur"
+  },
+  "blockera.skin-studio.rotate-hint": {
+    "message": "Seret kanan untuk memutar, roda untuk memperbesar"
+  },
+  "blockera.skin-studio.atlas-label": {
+    "message": "Tekstur kulit. Gunakan anak panah untuk bergerak dan Masuk untuk melukis."
+  },
+  "blockera.skin-studio.model-view": {
+    "message": "Model kulit 3D yang dapat dicat"
+  },
+  "blockera.skin-studio.parameters": {
+    "message": "Tatanan kulit kulit"
+  },
+  "blockera.skin-studio.classic": {
+    "message": "Klasik"
+  },
+  "blockera.skin-studio.slim": {
+    "message": "Senjata lentur"
+  },
+  "blockera.skin-studio.layer": {
+    "message": "Lapisan Cat"
+  },
+  "blockera.skin-studio.base": {
+    "message": "Basis"
+  },
+  "blockera.skin-studio.outer": {
+    "message": "Lapisan Luar"
+  },
+  "blockera.skin-studio.show-outer": {
+    "message": "Tunjukkan Lapisan Luar"
+  },
+  "blockera.skin-studio.grid": {
+    "message": "Pixel kisi"
+  },
+  "blockera.skin-studio.templates": {
+    "message": "Template"
+  },
+  "blockera.skin-studio.steve": {
+    "message": "Steve"
+  },
+  "blockera.skin-studio.blank": {
+    "message": "** Kosong **"
+  },
+  "blockera.skin-studio.original": {
+    "message": "Kulit asli"
+  },
+  "blockera.skin-studio.standard": {
+    "message": "Kulit baku ibt"
+  },
+  "blockera.skin-studio.choose": {
+    "message": "Pilih sebuah templat..."
+  },
+  "blockera.skin-studio.sign-in": {
+    "message": "Kau masih bisa mengunduh PNG."
+  },
+  "blockera.skin-studio.account-changed": {
+    "message": "Akun aktif berubah. Buka kembali editor dari lemari pakaian untuk akun yang dituju."
+  },
+  "blockera.skin-studio.png-size": {
+    "message": "AYAN Pilih a 64 × 64 atau 64 × 32 PNG di bawah 2 MB."
+  },
+  "blockera.skin-studio.load-error": {
+    "message": "Tidak dapat memuat kulit. coba templat lain atau PNG."
+  },
+  "blockera.skin-studio.save-error": {
+    "message": "Anda dapat memuatnya sebagai PNG."
+  },
+  "blockera.skin-studio.discard": {
+    "message": "Apakah Anda meninggalkan editor dan mengabaikan perubahan yang tidak diinginkan?"
+  },
+  "blockera.skin-studio.loading": {
+    "message": "Memuatkan model..."
+  },
+  "blockera.skin-studio.preview-unavailable": {
+    "message": "Model 3D tidak tersedia. Anda dapat melukis pada tekstur."
+  },
+  "blockera.skin-studio.saved": {
+    "message": "Kulitnya disimpan dan dilengkapi."
+  },
+  "blockera.skin-studio.saved-local": {
+    "message": "Salin yang disimpan di lemari pakaianmu, kulit yang dilengkap tidak berubah."
+  },
+  "blockera.skin-studio.zoom": {
+    "message": "Zuzum Tekstur"
+  },
+  "blockera.skin-studio.zoom-in": {
+    "message": "Kemuliaan dalam tekstur"
+  },
+  "blockera.skin-studio.zoom-out": {
+    "message": "Kemuliaan ke luar pada tekstur"
+  },
+  "blockera.skin-studio.focus-part": {
+    "message": "Cat pada"
+  },
+  "blockera.skin-studio.body-parts": {
+    "message": "Bagian tubuh tubuh"
+  },
+  "blockera.skin-studio.head": {
+    "message": "Kepala"
+  },
+  "blockera.skin-studio.torso": {
+    "message": "Torso"
+  },
+  "blockera.skin-studio.right-arm": {
+    "message": "Tangan kanan"
+  },
+  "blockera.skin-studio.left-arm": {
+    "message": "Lengan kiri"
+  },
+  "blockera.skin-studio.right-leg": {
+    "message": "Kaki kanan"
+  },
+  "blockera.skin-studio.left-leg": {
+    "message": "Kaki kiri"
+  },
+  "blockera.skin-studio.parts-hint": {
+    "message": "Pilih bagian yang bisa dicat."
+  },
+  "blockera.skin-studio.lock-part": {
+    "message": "Cat hanya pada"
+  },
+  "blockera.skin-studio.all-parts": {
+    "message": "Semua bagian tampak"
+  },
+  "blockera.skin-studio.show-all-parts": {
+    "message": "Semua bagian ditampilkan"
+  },
+  "blockera.horizon.version-mismatch": {
+    "message": "Para Mods menargetkan versi Horizon yang berbeda"
+  },
+  "blockera.horizon.version-mismatch-body": {
+    "message": "build ini dipilih revisi {revision}. Matikan modul yang terdaftar atau coba untuk membangunnya bersama."
+  },
+  "blockera.horizon.open-installed": {
+    "message": "Modul terpasang Openacy"
+  },
+  "blockera.horizon.try-build": {
+    "message": "Cobalah membangun bersama-sama"
+  },
+  "blockera.horizon.retry-note": {
+    "message": "Horizon akan mencoba revisi terbaru yang paling baru. Kompilasi akan menentukan apakah modul bekerja sama."
+  },
+  "blockera.horizon.build-failed": {
+    "message": "Tidak dapat membangun klien Horizon. Lihat log di atas tab untuk rincian."
+  },
+  "blockera.horizon.build-dependency-failed": {
+    "message": "Bangunan Horizon dihentikan di dependensi {dependency}. Lihat log di atas tab untuk rincian."
+  },
+  "blockera.horizon.build-missing-target": {
+    "message": "Para mod berikut mensyaratkan fungsi revisi Horizon ini kurang ({mods}). Cari versi yang kompatibel dalam katalog atau lumpuhkan mod yang terpengaruh."
+  },
+  "blockera.horizon.original-description": {
+    "message": "⁇ ⁇ ⁇ ⁇ Asli"
+  },
+  "blockera.horizon.russian-description": {
+    "message": "Rusia"
+  },
+  "blockera.horizon.short-translation": {
+    "message": "Ringkasan bahasa Rusia, rincian lengkap tersedia dalam aslinya."
+  },
+  "blockera.localized.ff3b58fb6d63": {
+    "message": "Pilihlah versi Minecraft, loader dan modul favorit Anda — BlockEra Launcher melakukan sisanya."
+  },
+  "blockera.localized.5c23187986f3": {
+    "message": "¡ObC Pilih metode — BlockEra mempersiapkan berkas dan menunjukkan kemajuan pemasangan."
+  },
+  "blockera.localized.e064b37e50d7": {
+    "message": "Tak dapat memuatkan binaan Horizon. Periksa sambungan Anda dan coba lagi."
+  },
+  "blockera.localized.e6b28902dba2": {
+    "message": "Instansi Minecraft pribadi Anda: semua dunia Anda, mod dan pengaturan di ujung jari Anda."
+  },
+  "blockera.localized.f4bfccda3372": {
+    "message": "Kabur, transparansi dan transisi yang lancar Matikan kartu grafis berkekuatan rendah."
+  },
+  "blockera.localized.a0851be0a0f0": {
+    "message": "BlockEra akan memvalidasi berkas dan menunjukkan setiap langkah pemasangan di pusat unduhan."
+  },
+  "blockera.localized.805406bc5e49": {
+    "message": "tema ungu gelap dioptimalkan untuk setiap layar peluncur."
+  },
+  "blockera.localized.bb987651b86e": {
+    "message": "Kelayakan menggunakan dekorasi window Windows standar. Memerlukan start ulang."
+  },
+  "blockera.localized.492df435a8c2": {
+    "message": "Sebuah modulpack lengkap dengan konten tersinkronisasi, mod dan pengaturan peluncuran."
+  },
+  "blockera.localized.936825cd5530": {
+    "message": "Layar yang terbuka ketika BlockEra Launcher dimulai."
+  },
+  "blockera.localized.0c3d0067b407": {
+    "message": "Tema tunggal berkontras tinggi tanpa konflik tema cahaya atau sistem."
+  },
+  "blockera.localized.253dd792e3ac": {
+    "message": "Berkas tak didukung. Gunakan berkas .mrpackZ."
+  },
+  "blockera.localized.a2a232e0b4e1": {
+    "message": "Takison Java Edition atau klien Rust berbasis Horizon asli."
+  },
+  "blockera.localized.e591ecc29339": {
+    "message": "Memungkinkan menyembunyikan batang sisi di halaman detail."
+  },
+  "blockera.localized.861f84f273f3": {
+    "message": "Sembunyikan tag nama di atas karakter Anda pada halaman kulit."
+  },
+  "blockera.localized.571e50ae4a61": {
+    "message": "Secara otomatis menyembunyikan peluncur setelah memulai Minecraft."
+  },
+  "blockera.localized.b5be1781c8d6": {
+    "message": "Mengkostumkan penampilan, perilaku jendela dan layar startup."
+  },
+  "blockera.localized.2fa0dfb9d7aa": {
+    "message": "Memainkan jalan pintas bagi dunia yang baru dimainkan."
+  },
+  "blockera.localized.3aa7a9b3575f": {
+    "message": "Bina Horizon tidak tersedia untuk platform ini."
+  },
+  "blockera.localized.e0a160cd1ba8": {
+    "message": "⁇ /Ctrl + + atau minus, ⁇ /Ctrl + 0 untuk reset."
+  },
+  "blockera.localized.5f69605326e5": {
+    "message": "Mengkustomisasi peluncuran, Java dan sumber daya permainan"
+  },
+  "blockera.localized.84ef29739aff": {
+    "message": "KOSIN Pilih satu modul dalam format .mrpack."
+  },
+  "blockera.localized.1bf9d485e5dd": {
+    "message": "Kartu SIM akan menggunakan latar belakang yang dipilih."
+  },
+  "blockera.localized.e12985f69dbc": {
+    "message": "Woindon Seting ini disimpan pada komputer ini"
+  },
+  "blockera.localized.6d786490c6e8": {
+    "message": "Klik untuk mengganti imej"
+  },
+  "blockera.localized.086b7eca56fe": {
+    "message": "Pilih versi Minecraft terlebih dahulu."
+  },
+  "blockera.localized.eba876f076d0": {
+    "message": "Sebuah penutup akan dipilih secara otomatis"
+  },
+  "blockera.localized.cef9922cf86a": {
+    "message": "PNG, JPG atau WebP dari komputer Anda"
+  },
+  "blockera.localized.0108d8dcaa40": {
+    "message": "mode pengembang toggle"
+  },
+  "blockera.localized.1cdab9e6356d": {
+    "message": "Format yang didukung: Modrinth"
+  },
+  "blockera.localized.46501c6d59ea": {
+    "message": "Bantuan BlockEra berkembang"
+  },
+  "blockera.localized.5fc15792a3b6": {
+    "message": "Versi anda terkini"
+  },
+  "blockera.localized.81e7ac36460f": {
+    "message": "Sisibar yang mudah dilewati"
+  },
+  "blockera.localized.96fc0c3812ac": {
+    "message": "Update BlockEra Launcher"
+  },
+  "blockera.localized.4f5aa7d14a18": {
+    "message": "Tetapan BlockEra Launcher"
+  },
+  "blockera.localized.f78767bd01df": {
+    "message": "I Kejadian yang akan diimport"
+  },
+  "blockera.localized.c19664088d78": {
+    "message": "Aku akan mengambil berkasnya di sini."
+  },
+  "blockera.localized.a81df388ab15": {
+    "message": "Hide uid tag nama dalam preview kulit"
+  },
+  "blockera.localized.9dd0bc854741": {
+    "message": "Memeriksa dan memasang..."
+  },
+  "blockera.localized.04856d96c925": {
+    "message": "Sedang memasang kemas kini…"
+  },
+  "blockera.localized.5c97ffd8cd4d": {
+    "message": "Tetapan instansi Open"
+  },
+  "blockera.localized.1f027852f4b0": {
+    "message": "Dunia-dunia terkini di halaman utama"
+  },
+  "blockera.localized.8cef3b28e6c7": {
+    "message": "Versi pemuat eksekutif"
+  },
+  "blockera.localized.024d906ba59c": {
+    "message": "Diminimumkan saat peluncuran"
+  },
+  "blockera.localized.8c694b162815": {
+    "message": "Tema BlockEra"
+  },
+  "blockera.localized.52c5be8aa0f2": {
+    "message": "Muat turun dan mulakan semula"
+  },
+  "blockera.localized.4729cafdd060": {
+    "message": "Pilihlah sebuah bangunan Horizon"
+  },
+  "blockera.localized.6730863f707a": {
+    "message": "******* ***** gambar Anda sendiri **"
+  },
+  "blockera.localized.0a3f26c5aaa6": {
+    "message": "Pilih folder pelancar"
+  },
+  "blockera.localized.27113a969535": {
+    "message": "Klien pribumi · Rust"
+  },
+  "blockera.localized.9f7512fca4fe": {
+    "message": "Daftar instansi baru"
+  },
+  "blockera.localized.5d5d4b803689": {
+    "message": "Metode penciptaan Instansi Instans"
+  },
+  "blockera.localized.979d28d04957": {
+    "message": "Impor berdasarkan kode profil"
+  },
+  "blockera.localized.c95c402ea7a3": {
+    "message": "Aksara dan aktivitas"
+  },
+  "blockera.localized.2817459eb07e": {
+    "message": "Sedang menyemak kemas kini…"
+  },
+  "blockera.localized.658bf9d2fe17": {
+    "message": "Hiasan jendela asli"
+  },
+  "blockera.localized.ede8ef97ce33": {
+    "message": "Memasang di latar belakang..."
+  },
+  "blockera.localized.8b6f5fe95e35": {
+    "message": "Daripada pelancar lain"
+  },
+  "blockera.localized.5d74d37f6c46": {
+    "message": "Misalnya, Survival+"
+  },
+  "blockera.localized.7b6ca4df8548": {
+    "message": "Gagal untuk menguji semula"
+  },
+  "blockera.localized.f8da11d24c77": {
+    "message": "Snapshots"
+  },
+  "blockera.localized.6389e0e600d0": {
+    "message": "Minecraft sedang berjalan"
+  },
+  "blockera.localized.10aa295024cf": {
+    "message": "Latar belakang otomatisnya"
+  },
+  "blockera.localized.0ee27ccaaf72": {
+    "message": "Antara muka pelancar"
+  },
+  "blockera.localized.0e06dc45b037": {
+    "message": "Skala interface"
+  },
+  "blockera.localized.d45f948ef1c5": {
+    "message": "Efek antarmuka gorgia"
+  },
+  "blockera.localized.c324fe2fb604": {
+    "message": "Buka kemas kini"
+  },
+  "blockera.localized.98322696f315": {
+    "message": "Moda pengembang"
+  },
+  "blockera.localized.255673bf7d05": {
+    "message": "Muat turun ulang uji coba"
+  },
+  "blockera.localized.a0a0f5bdb9b5": {
+    "message": "SUPPORT PROYEK"
+  },
+  "blockera.localized.35e9ccdc89cb": {
+    "message": "Halaman Startup anime"
+  },
+  "blockera.localized.4fc05f2763ba": {
+    "message": "Zoom in"
+  },
+  "blockera.localized.a4ae4b24a1f5": {
+    "message": "Zoom keluar"
+  },
+  "blockera.localized.1adf3481f97f": {
+    "message": "Versi loader voice"
+  },
+  "blockera.localized.4180bfe5a5dc": {
+    "message": "KANTOR Tidak ada versi dipilih"
+  },
+  "blockera.localized.7ffab7072878": {
+    "message": "Ekosistem fleksibel"
+  },
+  "blockera.localized.1f110b282573": {
+    "message": "Konfigurasikan secara manual"
+  },
+  "blockera.localized.c6382602ae06": {
+    "message": "Tidak ada contoh yang ditemukan"
+  },
+  "blockera.localized.3900779b7033": {
+    "message": "Binalah duniamu"
+  },
+  "blockera.localized.1542501c4f85": {
+    "message": "Forge Modern"
+  },
+  "blockera.localized.0139615b45a6": {
+    "message": "SELAMA"
+  },
+  "blockera.localized.aa54ccd8a5b1": {
+    "message": "Rincian Instans"
+  },
+  "blockera.localized.898322d1c6d8": {
+    "message": "Versi Minecraft"
+  },
+  "blockera.localized.e76a8d89c777": {
+    "message": "Fast dan ringan ringan"
+  },
+  "blockera.localized.26bd901bc39c": {
+    "message": "Pemain Minecraft"
+  },
+  "blockera.localized.2262ab1db0c1": {
+    "message": "Mopacks besar yang indah"
+  },
+  "blockera.localized.8336b27623ae": {
+    "message": "Open .mrpack"
+  },
+  "blockera.localized.4b656c0fa2ac": {
+    "message": "Laluan pelancar"
+  },
+  "blockera.localized.e9ef5179d1be": {
+    "message": "Modepack Modrinth"
+  },
+  "blockera.localized.8d27882331d1": {
+    "message": "Memasang..."
+  },
+  "blockera.localized.e2a29c6a9e92": {
+    "message": "Hasil import"
+  },
+  "blockera.localized.f440b52bcf7a": {
+    "message": "Menyediakan..."
+  },
+  "blockera.localized.e6619b65c69f": {
+    "message": "Instansi perbaikan yang baik"
+  },
+  "blockera.localized.f0201c096b2f": {
+    "message": "Gambaran biasa"
+  },
+  "blockera.localized.63f72dce8563": {
+    "message": "Pilih berkas"
+  },
+  "blockera.localized.820599da89a1": {
+    "message": "Mengimport..."
+  },
+  "blockera.localized.50e19fda0d5b": {
+    "message": "Imej"
+  },
+  "blockera.localized.13636008cc19": {
+    "message": "PELAJARAN"
+  },
+  "blockera.localized.d177b60d4207": {
+    "message": "Permainan Vanilla"
+  },
+  "blockera.localized.d96e5b2dd07c": {
+    "message": "Stabil"
+  },
+  "blockera.localized.33ce417454bf": {
+    "message": "Sedang dimuatkan…"
+  },
+  "blockera.localized.5a000ad7bd1b": {
+    "message": "Skipped"
+  },
+  "blockera.localized.decd7ca80010": {
+    "message": "Terkini"
+  },
+  "blockera.localized.cd38869a9340": {
+    "message": "Dari berkas"
+  },
+  "blockera.localized.94d7d8ee473f": {
+    "message": "Menciptakan..."
+  },
+  "blockera.localized.6e157c5da441": {
+    "message": "Cipta"
+  },
+  "blockera.localized.cbb4cc49824b": {
+    "message": "Pindahan"
+  },
+  "blockera.localized.e9b450d14bc2": {
+    "message": "Selesai"
+  },
+  "blockera.localized.8e4d9728828a": {
+    "message": "Dunia"
+  },
+  "blockera.home.running": {
+    "message": "{name} sedang berjalan"
+  },
+  "blockera.update.available-version": {
+    "message": "Versi {version} tersedia"
+  },
+  "blockera.update.current-version": {
+    "message": "Versi semasa: {version}"
+  },
+  "blockera.wizard.horizon-build": {
+    "message": "Bina Horizon"
+  },
+  "blockera.wizard.loader-error": {
+    "message": "Tak dapat memuat versi {loader}."
+  },
+  "blockera.wizard.import-results": {
+    "message": "Berhasil: {success}, gagal: {error}, dilewati: {skipped}"
+  },
+  "blockera.wizard.folder": {
+    "message": "Folder {name}"
+  },
+  "blockera.wizard.import-count": {
+    "message": "Impor: {count}"
+  },
+  "blockera.settings.tabs.interface": {
+    "message": "Antara muka"
+  },
+  "blockera.settings.tabs.java": {
+    "message": "Java"
+  },
+  "blockera.settings.tabs.game-launch": {
+    "message": "Pelancaran permainan"
+  },
+  "blockera.settings.tabs.about": {
+    "message": "Perihal BlockEra"
+  },
+  "blockera.localized.ru.b2ca44758370": {
+    "message": "Secara otomatis BlockEra Launcher memilih versi Java yang sesuai untuk setiap versi Minecraft."
+  },
+  "blockera.localized.ru.98c597f472e0": {
+    "message": "BlockEra tidak menggunakan iklan yang dipersonalisasi."
+  },
+  "blockera.localized.ru.880b1e700356": {
+    "message": "Pencipta Kreator Discord"
+  },
+  "blockera.localized.ru.a92f337a6fed": {
+    "message": "Horizon adalah klien asli Rust. membuat profil Horizon baru untuk memilih build yang lain. memperbaiki instalasi ulang klien dan menyiapkan sumber daya tanpa menghapus dunia Anda."
+  },
+  "blockera.localized.ru.092702a8247e": {
+    "message": "PNG PNG hanya disimpan pada komputer ini dan terhubung tanpa Ely.by. Anda akan selalu melihatnya dalam permainan Anda; pemain lain membutuhkan server atau dukungan klien yang kompatibel."
+  },
+  "blockera.localized.ru.c855e88a5aa8": {
+    "message": "JENIS GAME"
+  },
+  "blockera.localized.ru.c794175df4b1": {
+    "message": "Penulis Modpack"
+  },
+  "blockera.localized.ru.fc3e0213f6d6": {
+    "message": "Publikasi Penciptaan eksekutif secara eksekutif terpisah dari proyek Modrinth, dengan penulis dan saluran resmi tercantum dengan jelas."
+  },
+  "blockera.localized.ru.4a95fe4e1468": {
+    "message": "akun Ely.by"
+  },
+  "blockera.localized.ru.30c2f62aaea7": {
+    "message": "akun Minecraft"
+  },
+  "blockera.localized.ru.6f54e4358374": {
+    "message": "Akun , contoh pertama dan cek Java."
+  },
+  "blockera.localized.ru.5bb53759d7e2": {
+    "message": "akun BlockEra"
+  },
+  "blockera.localized.ru.5d4d3bfb3e2f": {
+    "message": "Tugasan aktif"
+  },
+  "blockera.localized.ru.a8081c159f19": {
+    "message": "Akun aktif yang akan digunakan saat permainan berikutnya diluncurkan."
+  },
+  "blockera.localized.ru.1b00018a5d95": {
+    "message": "Analytics Anonim"
+  },
+  "blockera.localized.ru.d33d9fa47f14": {
+    "message": "Arsip Cache archive"
+  },
+  "blockera.localized.ru.0026af54ba36": {
+    "message": "KAKI MASUK"
+  },
+  "blockera.localized.ru.db97270d12e9": {
+    "message": "KEBILANG"
+  },
+  "blockera.localized.ru.46e6b35b8316": {
+    "message": "PERINGATAN PERINGATAN"
+  },
+  "blockera.localized.ru.ddba3e9529a3": {
+    "message": "AKSES KHASIL"
+  },
+  "blockera.localized.ru.9425088ecdd9": {
+    "message": "ORANG KEMBAS"
+  },
+  "blockera.localized.ru.599445ea12a4": {
+    "message": "saklar cepat"
+  },
+  "blockera.localized.ru.916a4f3e402b": {
+    "message": "Peluncuran cepat"
+  },
+  "blockera.localized.ru.fa5b3aeac4a1": {
+    "message": "Sandar"
+  },
+  "blockera.localized.ru.edf8b8ec5817": {
+    "message": "backup dunia"
+  },
+  "blockera.localized.ru.3460cdb083fa": {
+    "message": "KOLLEKSI ANDA"
+  },
+  "blockera.localized.ru.27fff72abca9": {
+    "message": "VERSI UNGKAPAN"
+  },
+  "blockera.localized.ru.6b58b992d535": {
+    "message": "PICKS BLOCKERA"
+  },
+  "blockera.localized.ru.e05769221f0d": {
+    "message": "Masukkan kode konfirmasi"
+  },
+  "blockera.localized.ru.d155365ca527": {
+    "message": "♪ Kembali ♪"
+  },
+  "blockera.localized.ru.a4700a367d60": {
+    "message": "Sel Sel Seljuk tab"
+  },
+  "blockera.localized.ru.77c754815662": {
+    "message": "Sign in to Minecraft"
+  },
+  "blockera.localized.ru.1d7fb04548b9": {
+    "message": "Log masuk ke akun"
+  },
+  "blockera.localized.ru.c6df0cca87b5": {
+    "message": "Memulihkan..."
+  },
+  "blockera.localized.ru.5729ed0a497e": {
+    "message": "KANTOR Maju"
+  },
+  "blockera.localized.ru.ee147a207e54": {
+    "message": "Data proyek sementara dari L.F. akan dihapus."
+  },
+  "blockera.localized.ru.abd79efb8cf9": {
+    "message": "Semua dunia Anda, modul dan profil peluncuran di satu tempat."
+  },
+  "blockera.localized.ru.abdf99ec181c": {
+    "message": "♪ Semua mod ♪"
+  },
+  "blockera.localized.ru.0949fe70a990": {
+    "message": "Umpamanya dunia pemain tunggal dalam hal ini"
+  },
+  "blockera.localized.ru.d6f0a59388a5": {
+    "message": "folder semua folder"
+  },
+  "blockera.localized.ru.c66db688c639": {
+    "message": "Semua rekomendasi dari anda."
+  },
+  "blockera.localized.ru.4c3689f4bd55": {
+    "message": "Semua tag tag"
+  },
+  "blockera.localized.ru.03940f356026": {
+    "message": "Semua fail"
+  },
+  "blockera.localized.ru.046d65652a65": {
+    "message": "Selalu jalankan Minecraft di layar penuh."
+  },
+  "blockera.localized.ru.50410ff26702": {
+    "message": "Selalu off"
+  },
+  "blockera.localized.ru.fea2fc419f84": {
+    "message": "Sign in dengan Ely.by"
+  },
+  "blockera.localized.ru.8b257e2d2776": {
+    "message": "Pilih Java"
+  },
+  "blockera.localized.ru.90403312201b": {
+    "message": "Pilih Berkas Kulit PNG"
+  },
+  "blockera.localized.ru.241642b30c55": {
+    "message": "¡Pilih backup dan download arsip paket modul. Arsip yang dicache memenuhi syarat untuk pembersihan 24 jam setelah mereka disimpan. Latar belakang Horizon, ikon dan alat dihitung ke arah ukuran cache tetapi tidak dapat dibersihkan di sini."
+  },
+  "blockera.localized.ru.7418296d31f5": {
+    "message": "Dipilih oleh:"
+  },
+  "blockera.localized.ru.841a32a48a7b": {
+    "message": "gambar yang dipilih digunakan pada halaman utama dan kartu instans."
+  },
+  "blockera.localized.ru.47a31a6fe82c": {
+    "message": "Pilihlah sebuah akun"
+  },
+  "blockera.localized.ru.210695157dfe": {
+    "message": "Pilih akun Minecraft"
+  },
+  "blockera.localized.ru.1ad1397fa97d": {
+    "message": "Pilih latar belakang instan"
+  },
+  "blockera.localized.ru.6eb7540d7c53": {
+    "message": "Amerika Serikat"
+  },
+  "blockera.localized.ru.a673e34ea28f": {
+    "message": "Makelar pencipta yang sudah siap dibuat"
+  },
+  "blockera.localized.ru.4dd0afc81bab": {
+    "message": "Data dan integrasi"
+  },
+  "blockera.localized.ru.2ab7669bfcf6": {
+    "message": "Tanggal peluncuran"
+  },
+  "blockera.localized.ru.b896ce99fd03": {
+    "message": "Otentikasi dua-faktor Ely.by"
+  },
+  "blockera.localized.ru.4fe9c0675c39": {
+    "message": "Aksi"
+  },
+  "blockera.localized.ru.0b90c7381ff5": {
+    "message": "Permainan lemachi keluar diagnostik"
+  },
+  "blockera.localized.ru.501cf5fe4170": {
+    "message": "Untuk pengguna berpengalaman dan konfigurasi non-standar"
+  },
+  "blockera.localized.ru.5be9cc339bae": {
+    "message": "Untuk kulit ini sudah memilih jubah yang terpisah."
+  },
+  "blockera.localized.ru.e6794c0df674": {
+    "message": "* Tambahkan ke favorit *"
+  },
+  "blockera.localized.ru.c18dc1af5d40": {
+    "message": "Tambah dari berkas"
+  },
+  "blockera.localized.ru.e596d64570ba": {
+    "message": "Tambah ke desktop"
+  },
+  "blockera.localized.ru.85c44f2c15b4": {
+    "message": "folder %s: %s"
+  },
+  "blockera.localized.ru.451828ad8edc": {
+    "message": "Ada kulit"
+  },
+  "blockera.localized.ru.5a0328b3389a": {
+    "message": "* Menambah kulit *"
+  },
+  "blockera.localized.ru.f94c2ea866df": {
+    "message": "XADZ Tambah Microsoft, Ely.by atau profil luring."
+  },
+  "blockera.localized.ru.176f39be7543": {
+    "message": "Tambah modul, tekstur, loker atau datapack dari katalog BlockEra."
+  },
+  "blockera.localized.ru.1be5b7d2f7a6": {
+    "message": "Selamat Datang di BlockEra"
+  },
+  "blockera.localized.ru.8bf03fb567f6": {
+    "message": "Aku percaya kodenya — membangun klien"
+  },
+  "blockera.localized.ru.2ce7dd334dc2": {
+    "message": "Parameter month= yang tidak diketahui akan diabaikan (bantuan)Pemeliharaan CS1: Menggunakan parameter penulis (link)"
+  },
+  "blockera.localized.ru.307061f145e2": {
+    "message": "Pertingkatkan permainan Anda dengan modifikasi yang telah diverifikasi, penggelap dan paket sumber daya."
+  },
+  "blockera.localized.ru.3e3844ac77b4": {
+    "message": "Sahabat, Teknologi"
+  },
+  "blockera.localized.ru.05e6bdf962da": {
+    "message": "LOADER"
+  },
+  "blockera.localized.ru.5b1713041f7b": {
+    "message": "Selesai"
+  },
+  "blockera.localized.ru.c5805825aa40": {
+    "message": "katalog pemuatan"
+  },
+  "blockera.localized.ru.ed951c20fc56": {
+    "message": "Memuat katalog Horizon..."
+  },
+  "blockera.localized.ru.d4ffe437d63c": {
+    "message": "Memuat isi instans"
+  },
+  "blockera.localized.ru.0694e4db54e3": {
+    "message": "Bagian pemuatan..."
+  },
+  "blockera.localized.ru.c15b97007396": {
+    "message": "Memuat dunia"
+  },
+  "blockera.localized.ru.7ee9dd10e2c2": {
+    "message": "Memuatturunkan pemutakhiran..."
+  },
+  "blockera.localized.ru.5e2709e0a12a": {
+    "message": "Bagian pemuatan"
+  },
+  "blockera.localized.ru.d15f483c4df7": {
+    "message": "Memuatkan kulit"
+  },
+  "blockera.localized.ru.dbf2a0e234cb": {
+    "message": "Muaturun"
+  },
+  "blockera.localized.ru.9b08665732ed": {
+    "message": "Meratakan tekstur"
+  },
+  "blockera.localized.ru.aa76d6f58121": {
+    "message": "peluncuran Minecraft"
+  },
+  "blockera.localized.ru.7ffd0ae62c2a": {
+    "message": "Tidak ada konten di sini belum"
+  },
+  "blockera.localized.ru.bbc05a3586db": {
+    "message": "Instans, perpustakaan dan berkas layanan disimpan di sini. Perubahan berlaku setelah restart."
+  },
+  "blockera.localized.ru.7e7f3f471102": {
+    "message": "PELANCAR PERMAINAN"
+  },
+  "blockera.localized.ru.ebcad44514ac": {
+    "message": "GAMEPLAY"
+  },
+  "blockera.localized.ru.3c03709189c1": {
+    "message": "Permainan dijalankan"
+  },
+  "blockera.localized.ru.de666642d765": {
+    "message": "Pemain Pemain Borched"
+  },
+  "blockera.localized.ru.d268b37b5a66": {
+    "message": "♪ Edit kulit ♪"
+  },
+  "blockera.localized.ru.81eb05bb4b08": {
+    "message": "Kulit berubah"
+  },
+  "blockera.localized.ru.a321a0b4d357": {
+    "message": "Nama Pemain Adam"
+  },
+  "blockera.localized.ru.cc6837c94e6a": {
+    "message": "Nama pemain atau email dari nama pemain"
+  },
+  "blockera.localized.ru.67077ece715a": {
+    "message": "Nama atau email"
+  },
+  "blockera.localized.ru.cadfcb033ff5": {
+    "message": "Saat ini example sedang digunakan"
+  },
+  "blockera.localized.ru.313fe3d30a98": {
+    "message": "Fixes"
+  },
+  "blockera.localized.ru.c36e8e0b2251": {
+    "message": "Kode sumber"
+  },
+  "blockera.localized.ru.46536a2e1ef9": {
+    "message": "Keputusan kemas kini"
+  },
+  "blockera.localized.ru.9d324aac5b84": {
+    "message": "KATALOG KONTENT"
+  },
+  "blockera.localized.ru.bf8bf381035a": {
+    "message": "KECIL"
+  },
+  "blockera.localized.ru.6c5d6bd2db49": {
+    "message": "KONTENT"
+  },
+  "blockera.localized.ru.f3fff0693663": {
+    "message": "PERHATIAN BAHASA"
+  },
+  "blockera.localized.ru.e645409265ed": {
+    "message": "TLS tidak tersedia di luar talian. Periksa sambungan internet Anda dan coba lagi."
+  },
+  "blockera.localized.ru.03ced8ccad1b": {
+    "message": "Klasik"
+  },
+  "blockera.localized.ru.a0dfe61bf1c4": {
+    "message": "Klien dengan mod native"
+  },
+  "blockera.localized.ru.f0d9bace6b5e": {
+    "message": "Kode kode FILE"
+  },
+  "blockera.localized.ru.7dbc65b651ab": {
+    "message": "Jumlah hasil"
+  },
+  "blockera.localized.ru.03722da2ccca": {
+    "message": "Perintah pra-launch"
+  },
+  "blockera.localized.ru.c7dd8e8604cd": {
+    "message": "Perintah Post-exit"
+  },
+  "blockera.localized.ru.ffaa74ac61d9": {
+    "message": "Perintah lilitan lilitan"
+  },
+  "blockera.localized.ru.c2fb2767e22c": {
+    "message": "Konten untuk contoh ini"
+  },
+  "blockera.localized.ru.51129c3ece33": {
+    "message": "Konten Ukur"
+  },
+  "blockera.localized.ru.b28cbd3062bf": {
+    "message": "Konten Ukur"
+  },
+  "blockera.localized.ru.4a05d8619ded": {
+    "message": "Salin"
+  },
+  "blockera.localized.ru.b838a7f56822": {
+    "message": "Laporan salinan"
+  },
+  "blockera.localized.ru.8a5b6a5addb1": {
+    "message": "Path Salinan"
+  },
+  "blockera.localized.ru.2c7c18336b5a": {
+    "message": "Salin link"
+  },
+  "blockera.localized.ru.69d7d7248a02": {
+    "message": "pautan Salin"
+  },
+  "blockera.localized.ru.e88e170219d4": {
+    "message": "Cache Archive"
+  },
+  "blockera.localized.ru.0ac92c361878": {
+    "message": "Katalog cache"
+  },
+  "blockera.localized.ru.2722c3b31f9d": {
+    "message": "Cache Disk"
+  },
+  "blockera.localized.ru.5bccb563109e": {
+    "message": "PELANCAR"
+  },
+  "blockera.localized.ru.f0c7bfb6b306": {
+    "message": "Kulit profil luring folder yang luar biasa"
+  },
+  "blockera.localized.ru.8550cc90992d": {
+    "message": "JANJAN DAN PENYIAR"
+  },
+  "blockera.localized.ru.98344fe5665a": {
+    "message": "MODS YANG DICERANG"
+  },
+  "blockera.localized.ru.2c4d0af7fa51": {
+    "message": "Maximum RAM untuk kejadian berjalan."
+  },
+  "blockera.localized.ru.6cfa120f224c": {
+    "message": "Peluncuran pertama penyihir"
+  },
+  "blockera.localized.ru.01a828e0a0e5": {
+    "message": "Ubah kulit dan jubahmu, simpan wajah kesukaanmu dan tukar di antara mereka dalam satu klik."
+  },
+  "blockera.localized.ru.f86379c49188": {
+    "message": "Ruang disk"
+  },
+  "blockera.localized.ru.3b89777e5abd": {
+    "message": "Tidak ada dunia belum"
+  },
+  "blockera.localized.ru.2c45284f60f0": {
+    "message": "Mode pribumi memerlukan pembangunan kembali klien."
+  },
+  "blockera.localized.ru.8748b8170d49": {
+    "message": "Model Arm Armed"
+  },
+  "blockera.localized.ru.7bbb9509b498": {
+    "message": "Mode Horizon"
+  },
+  "blockera.localized.ru.28a66f203069": {
+    "message": "Pasangan dan pengayaan Modus"
+  },
+  "blockera.localized.ru.1aee0272efa1": {
+    "message": "Tidak ada mod yang ditemukan."
+  },
+  "blockera.localized.ru.df3449d99775": {
+    "message": "Mods-Mods yang disebutkan di dekat kecelakaan:"
+  },
+  "blockera.localized.ru.e8003aff40e6": {
+    "message": "Skip langkah apapun dan kembali ke wizard dari About BlockEra."
+  },
+  "blockera.localized.ru.07a0c439f469": {
+    "message": "Apa kesimpulan ini didasarkan pada"
+  },
+  "blockera.localized.ru.f350a84a65d4": {
+    "message": "2004 Kembali ke Pemilihan"
+  },
+  "blockera.localized.ru.61bd0a903a91": {
+    "message": "Nama berkas atau kejadian"
+  },
+  "blockera.localized.ru.ddf4ba7f27ee": {
+    "message": "Nama, versi atau tag permainan"
+  },
+  "blockera.localized.ru.92394600ad23": {
+    "message": "Cari contoh"
+  },
+  "blockera.localized.ru.064bc8a5e5dc": {
+    "message": "Misalnya, Steve"
+  },
+  "blockera.localized.ru.a4108805102c": {
+    "message": "Misalnya, bertahan hidup"
+  },
+  "blockera.localized.ru.66a472cc3f56": {
+    "message": "Contoh: -XX:+UseG1GC"
+  },
+  "blockera.localized.ru.a6d87e5205b3": {
+    "message": "Kerudung kustomisasi"
+  },
+  "blockera.localized.ru.ee3715be923e": {
+    "message": "· Rust"
+  },
+  "blockera.localized.ru.91894964085c": {
+    "message": "Mode pribumi adalah kode Rust dengan akses ke komputer Anda. Tinjau kode sumber mereka. Horizon mengunduh Rust dan membangun alat secara terpisah; pembangunan pertama memakan waktu 20 ⁇ 30 menit dan beberapa GB ruang disk."
+  },
+  "blockera.localized.ru.92250813ceb7": {
+    "message": "Tak dipilih"
+  },
+  "blockera.localized.ru.590459701c01": {
+    "message": "Tak dapat membuka katalog"
+  },
+  "blockera.localized.ru.25dc101484db": {
+    "message": "Tidak dapat memuatkan senarai"
+  },
+  "blockera.localized.ru.408392cd4401": {
+    "message": "Tidak dapat meluncurkan dunia"
+  },
+  "blockera.localized.ru.92062c644b70": {
+    "message": "Tidak dipasang dengan aplikasi"
+  },
+  "blockera.localized.ru.091634c58348": {
+    "message": "Versi baru Minecraft"
+  },
+  "blockera.localized.ru.39dba5c0f609": {
+    "message": "Kulit Baru"
+  },
+  "blockera.localized.ru.95ca3e68b73f": {
+    "message": "Ulasan diperlukan"
+  },
+  "blockera.localized.ru.941475ecca2a": {
+    "message": "KATALAHLAH PROYEK"
+  },
+  "blockera.localized.ru.9e574acbbb6f": {
+    "message": "PALIK TENTANG KEBUDAYAAN"
+  },
+  "blockera.localized.ru.90f804da8f0f": {
+    "message": "UPDATES"
+  },
+  "blockera.localized.ru.968715868efd": {
+    "message": "XEXIN: Segarkan ukuran untuk mendapatkan daftar terbaru."
+  },
+  "blockera.localized.ru.81b48d2ccb6b": {
+    "message": "Kemas kini semua"
+  },
+  "blockera.localized.ru.1ca9a181f0aa": {
+    "message": "Kemas kini pilihan"
+  },
+  "blockera.localized.ru.914a2947940d": {
+    "message": "Kemas kini pelancar"
+  },
+  "blockera.localized.ru.f0244f9f2ec5": {
+    "message": "Tak dapat membuka projek."
+  },
+  "blockera.localized.ru.9d9122f89fbc": {
+    "message": "*** Besarkan ukuran"
+  },
+  "blockera.localized.ru.8d72d2d1db85": {
+    "message": "Kejadian Update"
+  },
+  "blockera.localized.ru.c496773d7120": {
+    "message": "Kemas kini pelancar"
+  },
+  "blockera.localized.ru.e882b86458df": {
+    "message": "Mengemaskini..."
+  },
+  "blockera.localized.ru.b4130e6abd98": {
+    "message": "Permainan jendela"
+  },
+  "blockera.localized.ru.5b8b7248908b": {
+    "message": "Memory (RAM)"
+  },
+  "blockera.localized.ru.97d8a7543067": {
+    "message": "Navigasi utama"
+  },
+  "blockera.localized.ru.ebe8bb6c8ccf": {
+    "message": "teknologi kore dan add-on"
+  },
+  "blockera.localized.ru.a17a6bccb168": {
+    "message": "Dia menghentikan permainan untuk mengubah mod atau membangun klien."
+  },
+  "blockera.localized.ru.e4aa015edb0f": {
+    "message": "wizard Terbuka"
+  },
+  "blockera.localized.ru.e3f8fee00ae5": {
+    "message": "Buka halaman"
+  },
+  "blockera.localized.ru.d45b892c55db": {
+    "message": "Membatalkan..."
+  },
+  "blockera.localized.ru.4cbdc4d6d28e": {
+    "message": "K_iri..."
+  },
+  "blockera.localized.ru.aba1153e3374": {
+    "message": "Luar biasa luring"
+  },
+  "blockera.localized.ru.98b2073ed181": {
+    "message": "Pembersihan"
+  },
+  "blockera.localized.ru.88309a1f3614": {
+    "message": "Cache Clear?"
+  },
+  "blockera.localized.ru.a736131fb81e": {
+    "message": "Keledai pencarian"
+  },
+  "blockera.localized.ru.df2f322b05b5": {
+    "message": "PERTAMA PERTAMA"
+  },
+  "blockera.localized.ru.bf0097f03384": {
+    "message": "PENDUDUK KASIH"
+  },
+  "blockera.localized.ru.d07d75bcd696": {
+    "message": "TERTENTUKAN MODRINTH"
+  },
+  "blockera.localized.ru.3064cf1904f4": {
+    "message": "LAUNCH AWAST"
+  },
+  "blockera.localized.ru.bc1fa27b0c3b": {
+    "message": "PRIVASI"
+  },
+  "blockera.localized.ru.27b23b52f5a5": {
+    "message": "PROFIL MINECRAFT"
+  },
+  "blockera.localized.ru.bc5431b599ff": {
+    "message": "XEVergen"
+  },
+  "blockera.localized.ru.eb9aa30d161f": {
+    "message": "Folder BlockEra Launcher"
+  },
+  "blockera.localized.ru.2d6c13741d5f": {
+    "message": "Folder data, cache, penggunaan jaringan dan disk."
+  },
+  "blockera.localized.ru.d83a476f63ff": {
+    "message": "Tag dan tag folder XE dan XEVE"
+  },
+  "blockera.localized.ru.edc9d383b6cb": {
+    "message": "Folder - folder mengatur perpustakaan. Tag juga tersedia dalam pengaturan kejadian."
+  },
+  "blockera.localized.ru.d4ea7cc1db62": {
+    "message": "Penulisan cakram parallel versi"
+  },
+  "blockera.localized.ru.8a65f0c3467c": {
+    "message": "Pengunduhan selari"
+  },
+  "blockera.localized.ru.6247393db07d": {
+    "message": "Pengaturan ini berlaku untuk semua kejadian baru secara default."
+  },
+  "blockera.localized.ru.b094fa972444": {
+    "message": "Kata sandi Ely.by"
+  },
+  "blockera.localized.ru.f9b93304e1c6": {
+    "message": "Di sini atau klik untuk memilih file ini"
+  },
+  "blockera.localized.ru.9a01c5ee43f4": {
+    "message": "Pasang ulang komponen rusak"
+  },
+  "blockera.localized.ru.9f620251272c": {
+    "message": "Pasang Ulang setelah pembuangan"
+  },
+  "blockera.localized.ru.2b222cf61e78": {
+    "message": "Biklanan Diselularisasi"
+  },
+  "blockera.localized.ru.63f532629139": {
+    "message": "Jubah"
+  },
+  "blockera.localized.ru.604954fce867": {
+    "message": "Tidak ada berkas yang ditemukan atas permintaan ini."
+  },
+  "blockera.localized.ru.a96202dff46a": {
+    "message": "Pasang-ulang Fiksi"
+  },
+  "blockera.localized.ru.f026196ef0df": {
+    "message": "Cari konten kompatibel untuk membangun Anda"
+  },
+  "blockera.localized.ru.c841575ba66f": {
+    "message": "Sodium Support BlockEra"
+  },
+  "blockera.localized.ru.d02934afbbc6": {
+    "message": "Kongsi log"
+  },
+  "blockera.localized.ru.5855818fc05b": {
+    "message": "Suspek tersangka belum diidentifikasi."
+  },
+  "blockera.localized.ru.a63ffdab59cc": {
+    "message": "Penghitungan UMUM..."
+  },
+  "blockera.localized.ru.e0971a72b3a5": {
+    "message": "Konfirmasi penghapusan"
+  },
+  "blockera.localized.ru.e3aecff036f3": {
+    "message": "Kepastian pembersihan"
+  },
+  "blockera.localized.ru.acae13ba51b8": {
+    "message": "Tidak ada instalasi Java yang cocok telah ditemukan."
+  },
+  "blockera.localized.ru.e0ebddce3acb": {
+    "message": "Tidak ada file yang cocok untuk membersihkan belum."
+  },
+  "blockera.localized.ru.856794666b46": {
+    "message": "Cari dunia dan server..."
+  },
+  "blockera.localized.ru.27acd26e38ab": {
+    "message": "Pencarian untuk mod Horizon"
+  },
+  "blockera.localized.ru.a6cb19b2ba77": {
+    "message": "Teks log pencarian lingois..."
+  },
+  "blockera.localized.ru.f16bfc1e05f5": {
+    "message": "Contoh pencarian"
+  },
+  "blockera.localized.ru.52bbbff9bdad": {
+    "message": "Berkas pencarian untuk dibersihkan"
+  },
+  "blockera.localized.ru.1d5c0954b00d": {
+    "message": "Tak ada modul yang terpasang. Pilih mereka di katalog."
+  },
+  "blockera.localized.ru.b53ec8fb330b": {
+    "message": "Lebih banyak pertunjukan"
+  },
+  "blockera.localized.ru.d2b1227be46c": {
+    "message": "Tunjukkan log Horizon"
+  },
+  "blockera.localized.ru.b88b7d744fd8": {
+    "message": "Cokelatkan berkas"
+  },
+  "blockera.localized.ru.9e79628928e4": {
+    "message": "Tunjukkan bahwa anda menggunakan BlockEra Launcher pada profil Discord anda. Memerlukan start ulang."
+  },
+  "blockera.localized.ru.1780b893477b": {
+    "message": "Show:"
+  },
+  "blockera.localized.ru.41c7fabdcbf8": {
+    "message": "Pengembangan pelancar dukungan Appelody — semua fitur akan tetap bebas."
+  },
+  "blockera.localized.ru.d5cdbcfbac88": {
+    "message": "Kepopuleran pada Modrinth"
+  },
+  "blockera.localized.ru.e9a211c3c8fa": {
+    "message": "Tanda tangan untuk melihat kulit, jubah dan koleksi Minecraft default."
+  },
+  "blockera.localized.ru.f451d8bea034": {
+    "message": "Setelah tutup"
+  },
+  "blockera.localized.ru.37ab03a9442d": {
+    "message": "Laporan View View"
+  },
+  "blockera.localized.ru.671101fc538d": {
+    "message": "Tinjauan sebelum memadam"
+  },
+  "blockera.localized.ru.0a2e75c83c7d": {
+    "message": "Peringatan Keserasian Keserasian"
+  },
+  "blockera.localized.ru.4205b1307e1c": {
+    "message": "Jeda"
+  },
+  "blockera.localized.ru.ae658e4c59dc": {
+    "message": "Masalah tidak ditemukan"
+  },
+  "blockera.localized.ru.e7bb546bfa72": {
+    "message": "Diverifikasi paket untuk dunia baru"
+  },
+  "blockera.localized.ru.52dec92eda08": {
+    "message": "Periksa"
+  },
+  "blockera.localized.ru.f5a9c44898fc": {
+    "message": "Periksa lagi"
+  },
+  "blockera.localized.ru.a63f5fa40a82": {
+    "message": "Memeriksa modul terpasang, tekstur dan shader."
+  },
+  "blockera.localized.ru.350473a96835": {
+    "message": "Memeriksa..."
+  },
+  "blockera.localized.ru.16605c0e337c": {
+    "message": "Projek ini tidak menyatakan keserasian dengan kejadian yang dipilih. Lanjutkan tanpa memasang dependensi secara otomatis?"
+  },
+  "blockera.localized.ru.790dd71e7912": {
+    "message": "Langkah skip king"
+  },
+  "blockera.localized.ru.1b46c650da43": {
+    "message": "Path"
+  },
+  "blockera.localized.ru.09cba5f36740": {
+    "message": "ORANG KEMBAS"
+  },
+  "blockera.localized.ru.e6156da328e3": {
+    "message": "Would Running"
+  },
+  "blockera.localized.ru.6a6d426fc216": {
+    "message": "Memaksimumkan atau memulihkan jendela"
+  },
+  "blockera.localized.ru.b447cba79aa4": {
+    "message": "Instans instans inspects"
+  },
+  "blockera.localized.ru.7ed54d394316": {
+    "message": "Bagian tengah terbarui Font"
+  },
+  "blockera.localized.ru.8886bedde752": {
+    "message": "Ukuran dan mode jendela setelah peluncuran."
+  },
+  "blockera.localized.ru.a020ac9867c6": {
+    "message": "Instans dan ukuran backup"
+  },
+  "blockera.localized.ru.d4ef4c8b135f": {
+    "message": "Ukuran dari file instance, backup dan cache peluncur."
+  },
+  "blockera.localized.ru.72f931bda23f": {
+    "message": "Sandar"
+  },
+  "blockera.localized.ru.2598e27f78c3": {
+    "message": "Belum ada bantuan."
+  },
+  "blockera.localized.ru.222260f54c43": {
+    "message": "[ Gambar di hlm."
+  },
+  "blockera.localized.ru.67a58d4dddc6": {
+    "message": "STATUS"
+  },
+  "blockera.localized.ru.d3a5a8006ffa": {
+    "message": "STATUS INSTALASI"
+  },
+  "blockera.localized.ru.9379dda01352": {
+    "message": "PERUBAHAN LAUNCH"
+  },
+  "blockera.localized.ru.48828ab6b063": {
+    "message": "Koleksi analisis dilumpuhkan oleh kebijakan BlockEra."
+  },
+  "blockera.localized.ru.a0185d1cef06": {
+    "message": "Klien Build dengan mod pribumi"
+  },
+  "blockera.localized.ru.3722cfc4c1ca": {
+    "message": "Instans Instans Instans terpasang, Java dipilih, tidak ada kesalahan kritis."
+  },
+  "blockera.localized.ru.1c94fb0290aa": {
+    "message": "Tidak ada contoh yang ditemukan."
+  },
+  "blockera.localized.ru.be0fe13def6f": {
+    "message": "Tidak ada kejadian belum"
+  },
+  "blockera.localized.ru.03ead01c5b2d": {
+    "message": "Frekuensikan kembali filter"
+  },
+  "blockera.localized.ru.cfa6569a0f70": {
+    "message": "Buat cadangan"
+  },
+  "blockera.localized.ru.efbcd31fd2ff": {
+    "message": "Tak ada unduhan aktif sekarang. Tugas baru akan muncul di sini secara otomatis."
+  },
+  "blockera.localized.ru.c461f270e27c": {
+    "message": "Arsip terunduh oleh madya 'WADT'"
+  },
+  "blockera.localized.ru.d7ff8f8e316b": {
+    "message": "Kulit akan dikeluarkan tanpa kemungkinan pemulihan."
+  },
+  "blockera.localized.ru.59261acbc235": {
+    "message": "Kulit (beta)"
+  },
+  "blockera.localized.ru.8922542f90c1": {
+    "message": "Disalin"
+  },
+  "blockera.localized.ru.ca32fd6b1136": {
+    "message": "Hide Log Horizon"
+  },
+  "blockera.localized.ru.08a45422783e": {
+    "message": "Sembunyi penciptaan"
+  },
+  "blockera.localized.ru.5f698f378c27": {
+    "message": "Gidid dipasang"
+  },
+  "blockera.localized.ru.0b4e2c1674bc": {
+    "message": "Kurangi nilai ini jika Anda mengalami kesalahan I/O atau memiliki HDD yang lambat."
+  },
+  "blockera.localized.ru.cb6e4e2c24e5": {
+    "message": "Klien Build"
+  },
+  "blockera.localized.ru.ad3a8ed4c9b3": {
+    "message": "Aisex membuat dunia dalam Minecraft atau tambah server untuk sambungan cepat."
+  },
+  "blockera.localized.ru.fd7171b97c1c": {
+    "message": "Anda membuat instansi pertama atau memasang sebuah paket dari katalog."
+  },
+  "blockera.localized.ru.0d03f8249803": {
+    "message": "Ini membuka BlockEra Launcher dan segera meluncurkan kejadian ini."
+  },
+  "blockera.localized.ru.69b360922918": {
+    "message": "Cipta suatu kejadian baru"
+  },
+  "blockera.localized.ru.94e766e04212": {
+    "message": "Mencipta backup..."
+  },
+  "blockera.localized.ru.021b993d546c": {
+    "message": "Mencipta salinan..."
+  },
+  "blockera.localized.ru.78c3c6df1b1a": {
+    "message": "Menciptakan jalan pintas..."
+  },
+  "blockera.localized.ru.61987329f63d": {
+    "message": "komunitas BlockEra"
+  },
+  "blockera.localized.ru.0a11e83f559e": {
+    "message": "Simpan kulit"
+  },
+  "blockera.localized.ru.5503671994fb": {
+    "message": "Kulit - kulit yang disimpan"
+  },
+  "blockera.localized.ru.66dc2b160b84": {
+    "message": "Versi lebih tua Minecraft"
+  },
+  "blockera.localized.ru.81a9999680eb": {
+    "message": "Statistik Pustaka Liar"
+  },
+  "blockera.localized.ru.3a65c7dd26a8": {
+    "message": "Status di Discord"
+  },
+  "blockera.localized.ru.fb8928175e7e": {
+    "message": "Naskah pra-launch, pembungkus proses, dan perintah pasca-penutup."
+  },
+  "blockera.localized.ru.e650b16396b5": {
+    "message": "LOOK CURRENT"
+  },
+  "blockera.localized.ru.d8203fae6b31": {
+    "message": "Tag dipisahkan oleh koma-koma"
+  },
+  "blockera.localized.ru.17df060bfba4": {
+    "message": "Tekstur"
+  },
+  "blockera.localized.ru.68008c13dda5": {
+    "message": "Jenis mod"
+  },
+  "blockera.localized.ru.06dc79211ef0": {
+    "message": "Jenis Fail untuk dibersihkan"
+  },
+  "blockera.localized.ru.e97970bff1e1": {
+    "message": "Token umum, jalur pengguna dan alamat tersembunyi."
+  },
+  "blockera.localized.ru.c4b550ad5abe": {
+    "message": "Hanya .mrpack terverifikasi"
+  },
+  "blockera.localized.ru.cf7b338323db": {
+    "message": "♪ Niin ♪"
+  },
+  "blockera.localized.ru.926eefca4d1c": {
+    "message": "Diperlukan tanda-masuk"
+  },
+  "blockera.localized.ru.6c5732660a75": {
+    "message": "Tiga Langkah ke Dunia Pertama"
+  },
+  "blockera.localized.ru.d9f48a75fd7a": {
+    "message": "Dibuang dari favorit"
+  },
+  "blockera.localized.ru.0e42e93d21a2": {
+    "message": "Padam akaun"
+  },
+  "blockera.localized.ru.fc9ed1b45c9a": {
+    "message": "Mengeluarkan mod"
+  },
+  "blockera.localized.ru.55c3f75c8b9d": {
+    "message": "Tak dapat membuka projek."
+  },
+  "blockera.localized.ru.12efd8f63da2": {
+    "message": "¡Keluarkan kulit"
+  },
+  "blockera.localized.ru.0588d9045299": {
+    "message": "Apa kau mau mengeluarkan kulit ini?"
+  },
+  "blockera.localized.ru.67e06490d593": {
+    "message": "Memadam..."
+  },
+  "blockera.localized.ru.10861680f99f": {
+    "message": "Pemadaman data projek sementara dan memaksa peluncur untuk mengambilnya kembali."
+  },
+  "blockera.localized.ru.ad4a914392e7": {
+    "message": "Sejumlah ukuran berkas diberikan oleh . Hard link, kompresi, dan perpustakaan terbagi dapat mempengaruhi ruang sebenarnya yang ditempati."
+  },
+  "blockera.localized.ru.464debdd80ea": {
+    "message": "Berbagai Perbaikan"
+  },
+  "blockera.localized.ru.4a3fa3c2750f": {
+    "message": "Kurangkan nilai ketika Internet tidak stabil. Ini akan berlaku setelah restart."
+  },
+  "blockera.localized.ru.854f1beee13a": {
+    "message": "Diagnosis mengelola analitik dan layanan eksternal."
+  },
+  "blockera.localized.ru.5d302687439d": {
+    "message": "Memasang..."
+  },
+  "blockera.localized.ru.fb95ae68da38": {
+    "message": "Pasang dan aktifkan mod native, lalu bangun kliennya."
+  },
+  "blockera.localized.ru.a34661f3918e": {
+    "message": "Projek Pasang Projek in instans"
+  },
+  "blockera.localized.ru.50afc48c2a43": {
+    "message": "Aiddosudodosudodododododododododododododocndo modpack"
+  },
+  "blockera.localized.ru.ade5b80ceae5": {
+    "message": "\\\"Prodompet Peminstalan\\\""
+  },
+  "blockera.localized.ru.03f45328172a": {
+    "message": "Versi pemasangan fancy"
+  },
+  "blockera.localized.ru.9f1f2269ddd0": {
+    "message": "Memasang dan memulai ulang..."
+  },
+  "blockera.localized.ru.3408cff17da4": {
+    "message": "Misalnya, instal konten"
+  },
+  "blockera.localized.ru.b3c5598da6d5": {
+    "message": "Terpasang"
+  },
+  "blockera.localized.ru.753ad3cd0b24": {
+    "message": "Fail-fail untuk dibersihkan"
+  },
+  "blockera.localized.ru.9cd70a644ce0": {
+    "message": "Berkas Instans Instans"
+  },
+  "blockera.localized.ru.d2d81d01d8af": {
+    "message": "Berkas Instans Instans"
+  },
+  "blockera.localized.ru.7bee9adac8cc": {
+    "message": "Penapisi Sebagai Folder"
+  },
+  "blockera.localized.ru.5213ee2316e4": {
+    "message": "Tapis dengan tag"
+  },
+  "blockera.localized.ru.67e16da29928": {
+    "message": "TapisanName"
+  },
+  "blockera.localized.ru.b3aac50a6543": {
+    "message": "Latar Belakang Instansi"
+  },
+  "blockera.localized.ru.b2b26ada5a8e": {
+    "message": "KISAH"
+  },
+  "blockera.localized.ru.9fdf51a18062": {
+    "message": "Pusat Kontrol BlockEra"
+  },
+  "blockera.localized.ru.8d1f71c47017": {
+    "message": "Contoh besar mungkin akan memakan waktu lebih lama."
+  },
+  "blockera.localized.ru.7b55599e7af5": {
+    "message": "Apa yang baru"
+  },
+  "blockera.localized.ru.21ca4aa4a9e7": {
+    "message": "ECOSSTEM HORIZON"
+  },
+  "blockera.localized.ru.dd5016c82982": {
+    "message": "Ekspor"
+  },
+  "blockera.localized.ru.8cf224d58d1d": {
+    "message": "Apa ini sudah terpasang. Pasang lagi?"
+  },
+  "blockera.localized.ru.10f82283eb0f": {
+    "message": "Mereka calon yang harus diperiksa, bukan pelakunya."
+  },
+  "blockera.localized.ru.47f90a49482d": {
+    "message": "Aku percaya kode dari modul yang terdaftar"
+  },
+  "blockera.localized.ru.c252c5fec556": {
+    "message": "Pintasan dibuat"
+  },
+  "blockera.localized.ru.6184d3b85c17": {
+    "message": "Versi sekarang"
+  },
+  "blockera.localized.ru.25c9d610c895": {
+    "message": "total"
+  },
+  "blockera.localized.ru.4d28d24d7f16": {
+    "message": "Buatan siap"
+  },
+  "blockera.localized.ru.53cecb3daf63": {
+    "message": "unduhan"
+  },
+  "blockera.localized.ru.cc7eb8d30517": {
+    "message": "Dari Modrinth"
+  },
+  "blockera.localized.ru.fe5810c451f4": {
+    "message": "dibangun klien kayak"
+  },
+  "blockera.localized.ru.bcaef02bd082": {
+    "message": "Konten"
+  },
+  "blockera.localized.ru.784fa80747c4": {
+    "message": "pelancar"
+  },
+  "blockera.localized.ru.055ae5b2c43d": {
+    "message": "mode"
+  },
+  "blockera.localized.ru.cc9aef21a85a": {
+    "message": "Tidak teruji"
+  },
+  "blockera.localized.ru.38d81022e56b": {
+    "message": "versi baru"
+  },
+  "blockera.localized.ru.1d5d88db8273": {
+    "message": "Perlu dibangun klien untuk para pelanggan"
+  },
+  "blockera.localized.ru.853490aba07a": {
+    "message": "pengikut"
+  },
+  "blockera.localized.ru.66ee3d95e47c": {
+    "message": "Dilewati oleh orang-orang"
+  },
+  "blockera.localized.ru.d73347ff6605": {
+    "message": "owner"
+  },
+  "blockera.localized.ru.ba7cbe9dcf25": {
+    "message": "⁇ Favorit"
+  },
+  "blockera.background.frozen-citadel.label": {
+    "message": "Akal Beku"
+  },
+  "blockera.background.frozen-citadel.description": {
+    "message": "Teluk kutub di bawah cahaya utara"
+  },
+  "blockera.background.autumn-village.label": {
+    "message": "Desa Autumn"
+  },
+  "blockera.background.autumn-village.description": {
+    "message": "Pemukiman ringan dan nyaman yang hangat"
+  },
+  "blockera.background.sky-islands.label": {
+    "message": "Pulau-pulau Sky"
+  },
+  "blockera.background.sky-islands.description": {
+    "message": "Pulau-pulau terapung di atas awan"
+  },
+  "blockera.background.jungle-ruins.label": {
+    "message": "Reruntuhan hutan"
+  },
+  "blockera.background.jungle-ruins.description": {
+    "message": "Hilang kuil di hijau subur"
+  },
+  "blockera.background.blockera.label": {
+    "message": "Dunia BlockEra"
+  },
+  "blockera.background.blockera.description": {
+    "message": "Panorama khas pelancar"
+  },
+  "blockera.backup.last": {
+    "message": "Terakhir: {time}"
+  },
+  "blockera.download.extract-overrides": {
+    "message": "Mengekstrak berkas modul pengemas {detail}"
+  },
+  "blockera.download.forge-processor": {
+    "message": "Mengeluarkan Forge {detail}"
+  },
+  "blockera.download.mod": {
+    "message": "Memuat turun mod {detail}"
+  },
+  "blockera.download.mod-complete": {
+    "message": "Mod termuat turun {detail}"
+  },
+  "blockera.download.downloading": {
+    "message": "Memuat turun {detail}"
+  },
+  "blockera.download.fetching": {
+    "message": "Kutip {detail}"
+  },
+  "blockera.download.extracting": {
+    "message": "Mengekstrak {detail}"
+  },
+  "blockera.error.dialog-unavailable": {
+    "message": "Tidak dapat menutup dialog karena tidak tersedia lagi. Buka bagian yang sesuai lagi dan coba lagi."
+  },
+  "blockera.error.skin-component": {
+    "message": "Tak dapat mengunduh komponen kulit: tak ada salinan lokal dan sumber jauh tak tersedia. Periksa sambungan Anda dan coba lagi."
+  },
+  "blockera.error.minecraft-profile": {
+    "message": "Tak dapat mengambil profil Minecraft selama sign-in Microsoft. Cuba tandatangan lagi; lihat kesalahan asli untuk rincian."
+  },
+  "blockera.error.minecraft-launch": {
+    "message": "Tak dapat meluncurkan Minecraft: {detail}"
+  },
+  "blockera.error.minecraft-auth": {
+    "message": "Kesalahan pengesahan Minecraft: {detail}"
+  },
+  "blockera.error.no-account": {
+    "message": "Pilih akun untuk meluncurkan permainan."
+  },
+  "project.settings.environment.notice.missing-env.description": {
+    "message": "Projek anda tidak mempunyai metadata persekitaran, sila pilih pilihan yang sesuai di bawah."
+  },
+  "project.environment.client-or-server.description": {
+    "message": "Mempunyai beberapa fungsi pada kedua-dua pelanggan dan pelayan, walaupun hanya sebahagiannya."
+  },
+  "project.settings.environment.verification.verify-button": {
+    "message": "Sahkan"
+  },
+  "project.environment.client-and-server.description": {
+    "message": "Mempunyai beberapa fungsi pada kedua-dua pelanggan dan pelayan, walaupun hanya sebahagiannya."
+  },
+  "project.settings.environment.notice.multiple-environments.title": {
+    "message": "Projek anda mempunyai berbilang persekitaran"
+  },
+  "project.settings.environment.notice.multiple-environments.description": {
+    "message": "Versi-versi yang berbeza untuk projek anda mempunyai persekitaran berbeza yang dipilih, jadi anda tidak boleh menyuntingnya secara global pada masa ini."
+  },
+  "servers.backups.item.auto": {
+    "message": "Auto"
+  },
+  "servers.backups.item.queued-for-backup": {
+    "message": "Penyandaran dibariskan"
+  },
+  "project.settings.environment.verification.verify-text": {
+    "message": "Sahkan bahawa persekitaran projek ini ditetapkan dengan betul."
+  },
+  "project-type.project.lowercase": {
+    "message": "{count, plural, other {projek}}"
+  },
+  "project.settings.environment.notice.wrong-project-type.description": {
+    "message": "Hanya projek mod atau pek mod boleh mempunyai metadata persekitaran."
+  },
+  "project-type.server.capital": {
+    "message": "{count, plural, other {Pelayan}}"
+  },
+  "servers.backups.item.rename": {
+    "message": "Namakan semula"
+  },
+  "project.environment.dedicated-server-only.description": {
+    "message": "Semua fungsi dilakukan pada bahagian pelayan dan serasi dengan pelanggan vanila."
+  },
+  "servers.backups.item.failed-to-restore-backup": {
+    "message": "Gagal memulihkan daripada sandaran"
+  },
+  "servers.backups.item.backup-schedule": {
+    "message": "Jadual penyandaran"
+  },
+  "project.environment.client-or-server-prefers-both.description": {
+    "message": "Mempunyai beberapa fungsi pada kedua-dua pelanggan dan pelayan, walaupun hanya sebahagiannya."
+  },
+  "project.settings.environment.notice.wrong-project-type.title": {
+    "message": "Jenis projek ini tidak menyokong metadata persekitaran"
+  },
+  "project.environment.unknown.title": {
+    "message": "Persekitaran yang tidak diketahui"
+  },
+  "servers.backups.item.restore": {
+    "message": "Pulihkan"
+  },
+  "servers.backups.item.restoring-backup": {
+    "message": "Sedang memulihkan daripada sandaran..."
+  },
+  "project.environment.client-only-server-optional.description": {
+    "message": "Mempunyai beberapa fungsi pada kedua-dua pelanggan dan pelayan, walaupun hanya sebahagiannya."
+  },
+  "project.settings.environment.notice.review-options.title": {
+    "message": "Sila semak pilihan di bawah"
+  },
+  "project.environment.server-only-client-optional.description": {
+    "message": "Mempunyai beberapa fungsi pada kedua-dua pelanggan dan pelayan, walaupun hanya sebahagiannya."
+  },
+  "settings.language.categories.default": {
+    "message": "Bahasa standard"
+  },
+  "project.environment.client-only.title": {
+    "message": "Bahagian pelanggan sahaja"
+  },
+  "servers.backups.item.failed-to-create-backup": {
+    "message": "Gagal mencipta sandaran"
+  },
+  "servers.backups.item.creating-backup": {
+    "message": "Sedang mencipta sandaran..."
+  },
+  "project.environment.singleplayer-only.description": {
+    "message": "Hanya berfungsi dalam Ekapemain atau apabila tidak bersambung ke pelayan Multipemain."
+  },
+  "project.environment.unknown.description": {
+    "message": "Persekitaran untuk versi ini tidak boleh ditentukan."
+  },
+  "project.environment.client-only.description": {
+    "message": "Semua fungsi dilakukan pada bahagian pelanggan dan serasi dengan pelayan vanila."
+  },
+  "project-type.server.lowercase": {
+    "message": "{count, plural, other {pelayan}}"
+  },
+  "project.environment.singleplayer-only.title": {
+    "message": "Ekapemain sahaja"
+  },
+  "project.environment.dedicated-server-only.title": {
+    "message": "Bahagian pelayan sahaja"
+  },
+  "project.settings.environment.notice.missing-env.title": {
+    "message": "Sila pilih persekitaran untuk projek anda"
+  },
+  "project.settings.environment.notice.review-options.description": {
+    "message": "Kami baru sahaja merombak sistem Persekitaran pada Modrinth dan pilihan baharu kini tersedia. Sila pastikan pilihan yang betul dipilih di bawah dan kemudian klik 'Sahkan' apabila anda selesai!"
+  },
+  "project.environment.server-only.description": {
+    "message": "Semua fungsi dilakukan pada bahagian pelayan dan serasi dengan pelanggan vanila."
+  },
+  "blockera.dynamic.11aae776fa31": {
+    "message": "Sedang memasang"
+  },
+  "blockera.dynamic.7b84ec2fed83": {
+    "message": "Sederhana"
+  },
+  "blockera.dynamic.4c5c517fb3fd": {
+    "message": "Persekitaran"
+  },
+  "blockera.dynamic.89ef1be5d8e4": {
+    "message": "Persekitaran"
+  },
+  "blockera.dynamic.7f1ef7b94b88": {
+    "message": "Lesen"
+  },
+  "blockera.dynamic.d52a472ebd3d": {
+    "message": "Sumber terbuka"
+  },
+  "blockera.dynamic.045bef7d2677": {
+    "message": "Laman Sesawang"
+  },
+  "search.filter.option.show_more": {
+    "message": "Lebih banyak pertunjukan"
+  },
+  "project.about.compatibility.environments.singleplayer": {
+    "message": "Ekapemain"
+  },
+  "search.filter.option.search.placeholder": {
+    "message": "Cari..."
+  },
+  "project.about.compatibility.environments.client-and-server": {
+    "message": "Pelanggan dan pelayan"
+  },
+  "project.about.compatibility.environments.singleplayer-only": {
+    "message": "Ekapemain sahaja"
+  },
+  "project.environment.tag.unknown": {
+    "message": "Tidak diketahui"
+  },
+  "blockera.dynamic.292b47d37091": {
+    "message": "Tunjukkan semua versi"
+  },
+  "blockera.dynamic.88cea0c1841b": {
+    "message": "Pek Mod"
+  },
+  "blockera.dynamic.29623c0fa988": {
+    "message": "Dinyahdayakan"
+  },
+  "blockera.dynamic.f3a0ab651eb1": {
+    "message": "Mod dipasang"
+  },
+  "blockera.dynamic.1e07adeda5c9": {
+    "message": "Mod luar talian"
+  },
+  "blockera.dynamic.a8235901ebe1": {
+    "message": "Tak dapat menambah akun"
+  },
+  "blockera.dynamic.8548a2422391": {
+    "message": "Sign in dengan Microsoft atau Ely.by, atau membuat offline profile."
+  },
+  "blockera.dynamic.987ff0ebf0a9": {
+    "message": "rekening terbuka"
+  },
+  "blockera.dynamic.a534ff745758": {
+    "message": "Gosip Pilih contoh pertama Anda"
+  },
+  "blockera.dynamic.69a1ea95a441": {
+    "message": "Anda sendiri, impor .mrpack, atau pilih sebuah modulpack dari katalog."
+  },
+  "blockera.dynamic.5d142dbd0780": {
+    "message": "Cipta atau import project"
+  },
+  "blockera.dynamic.95258fa8f681": {
+    "message": "Periksa Java dan luncurkan permainan"
+  },
+  "blockera.dynamic.401715d221d6": {
+    "message": "Secara otomatis BlockEra memilih Java dan menunjukkan diagnostik sebelum peluncuran pertama Anda."
+  },
+  "blockera.dynamic.7da0d48bef08": {
+    "message": "Tetapan Open Java"
+  },
+  "blockera.dynamic.985c01c178b4": {
+    "message": "Tugas aktif: {count}"
+  },
+  "blockera.dynamic.6a088346ae47": {
+    "message": "153 Batal {name}"
+  },
+  "blockera.dynamic.15b0935523d9": {
+    "message": "Versi terpasang: {version}"
+  },
+  "blockera.dynamic.e20a8e16de7a": {
+    "message": "Anda sudah terbaru: {version}"
+  },
+  "blockera.dynamic.2394ed15b0a6": {
+    "message": "Semakan kemas kini pelancar: {error}"
+  },
+  "blockera.dynamic.d8a1776b4e0e": {
+    "message": "Unduhan dan pemutakhiran: {count}"
+  },
+  "blockera.dynamic.9e66344f9090": {
+    "message": "rata-rata kemajuan {progress}%"
+  },
+  "blockera.dynamic.69eb0cfc8a56": {
+    "message": "Menyediakan fail"
+  },
+  "blockera.dynamic.267743b10299": {
+    "message": "Tak dapat mengambil status muat turun. Buka pusat muat turun lagi."
+  },
+  "blockera.dynamic.44569b55fce5": {
+    "message": "Tak dapat menyambung ke muat turun."
+  },
+  "blockera.dynamic.5857201d02b1": {
+    "message": "Buka Projek {name}"
+  },
+  "blockera.dynamic.db223857e076": {
+    "message": "{name}"
+  },
+  "blockera.dynamic.64d709fdec9a": {
+    "message": "Pemasangan confirm confirm"
+  },
+  "blockera.dynamic.82886f569a3e": {
+    "message": "Sebagai contoh"
+  },
+  "blockera.dynamic.19767a4a6090": {
+    "message": "Bagian belakang tidak mengkonfirmasi pemasangan."
+  },
+  "blockera.dynamic.78e3c76b3266": {
+    "message": "Memuat turun · {progress}%"
+  },
+  "blockera.dynamic.a726dfeb897e": {
+    "message": "Kulit Depan {name}"
+  },
+  "blockera.dynamic.d560bd62d838": {
+    "message": "MODPACK CREATOR · {author}"
+  },
+  "blockera.dynamic.900bd39f4d7f": {
+    "message": "MB {size}"
+  },
+  "blockera.dynamic.bba0cb7bfaca": {
+    "message": "muaturun {count}"
+  },
+  "blockera.dynamic.a3babe06fa57": {
+    "message": "Kerosongan"
+  },
+  "blockera.dynamic.fd732ed5ffbd": {
+    "message": "Apa ini dan semua berkas lokalnya?"
+  },
+  "blockera.dynamic.d5e74fff60fb": {
+    "message": "Muaturun"
+  },
+  "blockera.dynamic.9d825e28c3c0": {
+    "message": "Kebiasaan"
+  },
+  "blockera.dynamic.d0f767202a79": {
+    "message": "Saran"
+  },
+  "blockera.dynamic.846aff7071bb": {
+    "message": "Konfirmasi Kepastian"
+  },
+  "blockera.dynamic.6bbb05573b20": {
+    "message": "Konfirmasi tindakan ini."
+  },
+  "blockera.dynamic.0e0e0292ac83": {
+    "message": "Keyakinan: {level}"
+  },
+  "blockera.dynamic.803e38ef9354": {
+    "message": "Kode Keluar: {code}"
+  },
+  "blockera.dynamic.ca4a689318e2": {
+    "message": "Pilih teks laporan di bawah ini."
+  },
+  "blockera.dynamic.3670a3f8df74": {
+    "message": "SMA"
+  },
+  "blockera.dynamic.26d28f1fd0eb": {
+    "message": "⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇"
+  },
+  "blockera.dynamic.e6a1caac5f4d": {
+    "message": "Permainan ini berakhir dengan kesalahan"
+  },
+  "blockera.dynamic.31c74360d21f": {
+    "message": "Login tidak berisi cukup informasi untuk menentukan penyebabnya."
+  },
+  "blockera.dynamic.22b4f3bb9b22": {
+    "message": "Buka lognya atau salin laporan untuk mencari masalah."
+  },
+  "blockera.dynamic.473de0903ef2": {
+    "message": "Kehabisan memori"
+  },
+  "blockera.dynamic.60b17218e58b": {
+    "message": "Java melaporkan kesalahan alokasi memori."
+  },
+  "blockera.dynamic.d84c8bfe9fda": {
+    "message": "Periksa batas memori instance dan memori sistem yang tersedia. Menetapkan batas terlalu tinggi juga dapat mencegah peluncuran."
+  },
+  "blockera.dynamic.6afab6020fdb": {
+    "message": "Versi Java tidak kompatibel"
+  },
+  "blockera.dynamic.7ddd0ca02814": {
+    "message": "Game atau salah satu modulnya membutuhkan versi Java yang lebih baru."
+  },
+  "blockera.dynamic.fd5da4927e78": {
+    "message": "Memilih versi Java yang kompatibel dengan Minecraft dan loader dalam pengaturan instance."
+  },
+  "blockera.dynamic.93412ae23025": {
+    "message": "Masalah ketergantungan Moda LUAR"
+  },
+  "blockera.dynamic.427b71356de2": {
+    "message": "loader loader mendeteksi versi yang tidak kompatibel atau dependensi yang hilang."
+  },
+  "blockera.dynamic.d4112f1010f2": {
+    "message": "ACAbandingkan persyaratan dalam log dengan versi-versi mod yang telah terpasang."
+  },
+  "blockera.dynamic.0d5ae7f7f8e7": {
+    "message": "Kesalahan pemuatan moduler"
+  },
+  "blockera.dynamic.dd4d1101c5f8": {
+    "message": "Kecelakaan terjadi ketika menerapkan perubahan mod atau mengeksekusi kodenya. Mod ganda mungkin juga berinteraksi."
+  },
+  "blockera.dynamic.b1108812d161": {
+    "message": "Periksa versi modul dan loader yang terdaftar."
+  },
+  "blockera.dynamic.092f6404fc16": {
+    "message": "Tak dapat menginisiasi grafik"
+  },
+  "blockera.dynamic.abe6a0f32c01": {
+    "message": "Log log mengandung kesalahan inisialisasi konteks grafis."
+  },
+  "blockera.dynamic.3893c8e5de51": {
+    "message": "Periksa driver grafis Anda dan adaptor grafis terpilih."
+  },
+  "blockera.dynamic.8c13a6f039b6": {
+    "message": "Petualangan"
+  },
+  "blockera.dynamic.942710b352b5": {
+    "message": "AudioAudio"
+  },
+  "blockera.dynamic.4f2dfacaa34b": {
+    "message": "Blocks"
+  },
+  "blockera.dynamic.c35abb302a3b": {
+    "message": "Kartun"
+  },
+  "blockera.dynamic.572021248cb0": {
+    "message": "Kekhalifahan"
+  },
+  "blockera.dynamic.f02b24584dab": {
+    "message": "♪ Combat ♪"
+  },
+  "blockera.dynamic.518564ae8b39": {
+    "message": "Pelorek teras"
+  },
+  "blockera.dynamic.8d3fefa68310": {
+    "message": "Kursor"
+  },
+  "blockera.dynamic.beaf8326818c": {
+    "message": "Hiasan Adonan"
+  },
+  "blockera.dynamic.221597307553": {
+    "message": "Ekonomi Ekonomi"
+  },
+  "blockera.dynamic.c3e5054ebd7c": {
+    "message": "Entitas"
+  },
+  "blockera.dynamic.a619c80a6855": {
+    "message": "Peralatan"
+  },
+  "blockera.dynamic.87338cca41ac": {
+    "message": "Eksplorasi"
+  },
+  "blockera.dynamic.362a19b1529f": {
+    "message": "Fantasi"
+  },
+  "blockera.dynamic.2af9ea590327": {
+    "message": "Amerika Serikat"
+  },
+  "blockera.dynamic.7f850ce1b890": {
+    "message": "Fonta"
+  },
+  "blockera.dynamic.e6d08c2daee1": {
+    "message": "Mekanika permainan"
+  },
+  "blockera.dynamic.a794b2be8fc8": {
+    "message": "Item"
+  },
+  "blockera.dynamic.385a606a4b9c": {
+    "message": "Wastafel Dapur"
+  },
+  "blockera.dynamic.17608c3182e1": {
+    "message": "Pustaka"
+  },
+  "blockera.dynamic.96dbf8150a87": {
+    "message": "Ringan ringan"
+  },
+  "blockera.dynamic.73dcc01e47ee": {
+    "message": "Otogaisasi"
+  },
+  "blockera.dynamic.86796661aaeb": {
+    "message": "Sihir"
+  },
+  "blockera.dynamic.81edf08c5b84": {
+    "message": "Manajemen"
+  },
+  "blockera.dynamic.6f4f13895975": {
+    "message": "Bandar namaCity in Malaysia"
+  },
+  "blockera.dynamic.8db2ff8ba6f4": {
+    "message": "Fijimobs. kgm"
+  },
+  "blockera.dynamic.97c695a164d8": {
+    "message": "Andika Modd"
+  },
+  "blockera.dynamic.51170ea8c1ae": {
+    "message": "Model"
+  },
+  "blockera.dynamic.edc9dfb27633": {
+    "message": "Pemain Multi"
+  },
+  "blockera.dynamic.04bd464156cc": {
+    "message": "Pengoptimuman"
+  },
+  "blockera.dynamic.a11acfa0699a": {
+    "message": "Quests"
+  },
+  "blockera.dynamic.573ecd16f98c": {
+    "message": "realistis"
+  },
+  "blockera.dynamic.9919034cae31": {
+    "message": "Semi-realistik"
+  },
+  "blockera.dynamic.1c79c27782f3": {
+    "message": "Simplestik"
+  },
+  "blockera.dynamic.001a65ab98b3": {
+    "message": "Sosial"
+  },
+  "blockera.dynamic.6eb80400ba46": {
+    "message": "Penyimpanan"
+  },
+  "blockera.dynamic.8f318d2e49b3": {
+    "message": "Teknologi Tak Ternilai"
+  },
+  "blockera.dynamic.65c468257eca": {
+    "message": "♪ Themed ♪"
+  },
+  "blockera.dynamic.e25d2d0eed35": {
+    "message": "Transportasi"
+  },
+  "blockera.dynamic.464debdd80ea": {
+    "message": "Kelemahan"
+  },
+  "blockera.dynamic.7747b7276846": {
+    "message": "Utilitas Walley"
+  },
+  "blockera.dynamic.376036ef1d6c": {
+    "message": "Vanilla-like"
+  },
+  "blockera.dynamic.aac0c181e375": {
+    "message": "Generasi dunia"
+  },
+  "blockera.dynamic.4cfaa12a9e81": {
+    "message": "Kategori"
+  },
+  "blockera.dynamic.ad57058c1223": {
+    "message": "Fitur Keupayaan"
+  },
+  "blockera.dynamic.b70e31877010": {
+    "message": "Resolusi"
+  },
+  "blockera.dynamic.352216d05217": {
+    "message": "Dampak Kinerja Kinerja"
+  },
+  "blockera.dynamic.f5406bbb7601": {
+    "message": "Hubungan"
+  },
+  "blockera.dynamic.9f52d47392aa": {
+    "message": "Pengikut"
+  },
+  "blockera.dynamic.8ad0765b3c02": {
+    "message": "Tarikh diterbitkan"
+  },
+  "blockera.dynamic.62dbf0f44311": {
+    "message": "Tarikh DiperbaruiNew"
+  },
+  "blockera.dynamic.db9d03da2151": {
+    "message": "Newest"
+  },
+  "blockera.dynamic.3ff4384146cf": {
+    "message": "Dikemaskini:"
+  },
+  "blockera.dynamic.e98d5f891353": {
+    "message": "COUR CLEAR cache"
+  },
+  "blockera.dynamic.0acf9ba20998": {
+    "message": "Takicity Pilih folder baru BlockEra Launcher"
+  },
+  "blockera.dynamic.9a6b2e3350fd": {
+    "message": "Pilih folder yang ada dalam dialog sistem."
+  },
+  "blockera.dynamic.38947d9cfca8": {
+    "message": "Berita · Telegram"
+  },
+  "blockera.dynamic.6f1508f8a3ca": {
+    "message": "Version {version} · Peluncur bebas untuk dunia dan kejadian Anda."
+  },
+  "blockera.dynamic.6c789ef79223": {
+    "message": "Berkas {count} yang telah dibuang · total ukuran {size}."
+  },
+  "blockera.dynamic.73f2ae7215e2": {
+    "message": "Beberapa berkas yang dilewati · {count}"
+  },
+  "blockera.dynamic.af459aa3be99": {
+    "message": "Berkas {count} ({size}) akan dipadam secara permanen. Backup yang dipadamkan tidak dapat dipulihkan."
+  },
+  "search.filter.option.search.clear.aria_label": {
+    "message": "Pencarian Clear Kekhalikan"
+  },
+  "project.environment.client-and-server.title": {
+    "message": "Klien dan server, dibutuhkan untuk kedua"
+  },
+  "project.environment.client-or-server.title": {
+    "message": "Klien dan server, opsional pada keduanya"
+  },
+  "hosting.specs.burst.tooltip": {
+    "message": "Pemecatan CPU liburan memungkinkan server Anda untuk sementara menggunakan thread tambahan untuk membantu mitigasi spike TPS. Klik untuk informasi lebih lanjut."
+  },
+  "project.environment.client-or-server-prefers-both.title": {
+    "message": "Klien dan server, terbaik ketika diinstal pada keduanya"
+  },
+  "project.about.compatibility.environments.dedicated-servers-only": {
+    "message": "Hanya server dedicated yang bisa diturunkan."
+  },
+  "hosting.specs.gb-storage": {
+    "message": "Penyimpanan GB {storage}"
+  },
+  "hosting.specs.shared-cpus": {
+    "message": "CPU terkongsi {cpus} Elips"
+  },
+  "project.about.compatibility.environments.server-side": {
+    "message": "Sisi-Pelayan"
+  },
+  "project.environment.server-only.title": {
+    "message": "Hanya sisi-server, bekerja di pemain tunggal juga"
+  },
+  "project.environment.client-only-server-optional.title": {
+    "message": "Klien dan server, opsional di server"
+  },
+  "project.about.compatibility.environments.client-side": {
+    "message": "Klien-side"
+  },
+  "hosting.specs.burst": {
+    "message": "Bursts hingga CPU {cpus}"
+  },
+  "project.environment.tag.not-applicable": {
+    "message": "N/A"
+  },
+  "search.filter.option.exclusion.add.tooltip": {
+    "message": "Dikecualikan"
+  },
+  "search.filter.option.show_fewer": {
+    "message": "Lebih sedikit pertunjukan"
+  },
+  "project.environment.server-only-client-optional.title": {
+    "message": "Klien dan server, opsional pada klien"
+  },
+  "blockera.dynamic.b5b3937f12a7": {
+    "message": "Kemasan Sumber Daya Resource"
+  },
+  "blockera.dynamic.89823305cf7c": {
+    "message": "Paket data"
+  },
+  "blockera.dynamic.3ad850e4382c": {
+    "message": "Cari..."
+  },
+  "blockera.dynamic.23459218ed1e": {
+    "message": "Proyek {count}"
+  },
+  "blockera.dynamic.7244e6ff5740": {
+    "message": "Modrinth mengembalikan kesalahan {status}."
+  },
+  "blockera.dynamic.1e877d923461": {
+    "message": "Mengesankan..."
+  },
+  "blockera.dynamic.2defd8b9294a": {
+    "message": "Setelah dunia tutup, hingga 5 backup"
+  },
+  "blockera.dynamic.50c716086a5d": {
+    "message": "Backup otomatis dinonaktifkan"
+  },
+  "blockera.dynamic.71b40c659880": {
+    "message": "Dunia Tertutup, paling lama sekali per jam"
+  },
+  "blockera.dynamic.657510d2533e": {
+    "message": "Tidak dikesan"
+  },
+  "blockera.dynamic.839a4285eee1": {
+    "message": "Tak bisa membuat cadangan dunia. / Terus perbaiki tanpa mereka?"
+  },
+  "blockera.dynamic.c8aa65a23c42": {
+    "message": "Tak dapat membuat backup"
+  },
+  "blockera.dynamic.4ee4c0367c24": {
+    "message": "Punca instansi"
+  },
+  "blockera.dynamic.f047b4cc2297": {
+    "message": "Semua fail profil gThifyn profile"
+  },
+  "blockera.dynamic.7af9340a0294": {
+    "message": "Mod pribumi"
+  },
+  "blockera.dynamic.91c1f6e5759c": {
+    "message": "Plugin Horizon yang ditulis dalam Rust"
+  },
+  "blockera.dynamic.43fa7326636a": {
+    "message": "_Ubah Kandungan"
+  },
+  "blockera.dynamic.689ff3d9f2b8": {
+    "message": "Blok, item, dan data"
+  },
+  "blockera.dynamic.2f111014c8a8": {
+    "message": "Kemasan Sumber Daya Resource"
+  },
+  "blockera.dynamic.ab967732485c": {
+    "message": "Kemasan Grafik-grafik berlanggam"
+  },
+  "blockera.dynamic.2a8a795c822b": {
+    "message": "Minecraft simpan"
+  },
+  "blockera.dynamic.71b087cb4f92": {
+    "message": "Arsip Dunia Archive"
+  },
+  "blockera.dynamic.c8a8c8adee5c": {
+    "message": "Memerlukan perbaikan proparasi"
+  },
+  "blockera.dynamic.5c033c4c2a00": {
+    "message": "TLS tidak Ada"
+  },
+  "blockera.dynamic.5ce4599d598e": {
+    "message": "Versi baru tersedia"
+  },
+  "blockera.dynamic.ff2697675abc": {
+    "message": "Hingga saat ini"
+  },
+  "blockera.dynamic.92fd2bf32039": {
+    "message": "Dibatalkan sebelum peluncuran permainan"
+  },
+  "blockera.dynamic.4a63adcdbd3b": {
+    "message": "Tidak dapat membuat cadangan {count}. Terus diperbaiki tanpanya?"
+  },
+  "blockera.dynamic.064e1beb0706": {
+    "message": "Dibuat: {count}, error: {errors}"
+  },
+  "blockera.dynamic.e9af3f813adf": {
+    "message": "2011: {count} · {size} MB"
+  },
+  "blockera.dynamic.b78970f138df": {
+    "message": "Finished · MB {size}"
+  },
+  "blockera.dynamic.5ca42acfeac3": {
+    "message": "Dunia \\\"{name}\\\" terbuka: backup setelah penutupan"
+  },
+  "blockera.ui.b6a5b59cb7ba": {
+    "message": "BlockEra Launcher cuba menyambung kepada perkhidmatan Microsoft / Xbox / Minecraft, tetapi pelayan jauh menolak sambungan. Ini mungkin menunjukkan perkhidmatan tersebut disekat oleh fail hosts. Sila lawati"
+  },
+  "blockera.ui.471d0f52b386": {
+    "message": "BlockEra Launcher tidak dapat berpindah ke direktori baharu yang anda pilih. Sila hubungi sokongan untuk mendapatkan bantuan atau batalkan pertukaran direktori."
+  },
+  "blockera.ui.efb4051db259": {
+    "message": "BlockEra Launcher gagal dimuatkan dengan betul. Ini mungkin disebabkan oleh fail yang rosak atau ketiadaan fail penting aplikasi."
+  },
+  "blockera.wizard.horizon-description": {
+    "message": "Horizon menyokong akaun tempatan. Internet diperlukan untuk memuat turun klien dan sumber; profil yang telah dipasang boleh dijalankan di luar talian. Java hanya digunakan untuk menyediakan sumber. Mod Fabric, Forge, NeoForge, Quilt dan BlockEra Client tidak disokong."
+  },
+  "blockera.dynamic.acdeb5d0af8a": {
+    "message": "{progress}% selesai"
+  },
+  "blockera.dynamic.8791544c848b": {
+    "message": "Versi {version}"
+  },
+  "blockera.dynamic.69f61f6366b5": {
+    "message": "Dipilih {count} · {size}"
+  },
+  "hosting.specs.gb-ram": {
+    "message": "{ram} GB RAM"
+  },
+  "blockera.ui.final.e30261a72daf": {
+    "message": "Kemasan Sumber Daya Resource"
+  },
+  "blockera.ui.final.70fc4a7f5853": {
+    "message": "Paket data"
+  },
+  "blockera.ui.final.8c68c71bccbf": {
+    "message": "Kemas kini tersedia"
+  },
+  "blockera.ui.final.0cba4b49124d": {
+    "message": "Dinyahdayakan"
+  },
+  "blockera.ui.final.ce1dd248f8c2": {
+    "message": "Cipta sandaran"
+  },
+  "blockera.ui.final.06be04d5698f": {
+    "message": "Pemasangan sedang dijalankan"
+  },
+  "blockera.ui.final.2214e1e16f17": {
+    "message": "Memerlukan perbaikan proparasi"
+  },
+  "blockera.ui.final.e2a01094ae60": {
+    "message": "Maklumat"
+  },
+  "blockera.ui.final.7c705f49ac3c": {
+    "message": "Tak dapat menyegarkan daftar: {error}"
+  },
+  "blockera.ui.final.b19ad5fe9185": {
+    "message": "Gawat dipasang {version}"
+  },
+  "blockera.ui.final.03709d079120": {
+    "message": "Proyek {count} Search..."
+  },
+  "blockera.ui.final.d1209ddf7ab1": {
+    "message": "Batalkan kemas kini {name}"
+  },
+  "blockera.ui.final.59d800ceac62": {
+    "message": "Kongsi isi modulpack"
+  },
+  "blockera.ui.final.f78b5c2c6807": {
+    "message": "Lihat proyek yang kugunakan di tasku!"
+  },
+  "blockera.ui.final.076f5dfde102": {
+    "message": "Analisis berkas Instansi Instans tidak selesai dalam 15 detik."
+  },
+  "blockera.ui.final.407101aeec57": {
+    "message": "Membatalkan kemas kini…"
+  },
+  "blockera.ui.final.667828322d91": {
+    "message": "Menunggu kemas kini"
+  },
+  "blockera.ui.final.6729fa914e57": {
+    "message": "Memasang projek"
+  },
+  "blockera.ui.final.1f5eae23721c": {
+    "message": "Mengesahkan kemas kini"
+  },
+  "blockera.ui.final.f1cc1543f5b3": {
+    "message": "Mengemas kini projek…"
+  },
+  "blockera.ui.final.205ecc91fb39": {
+    "message": "Mengemas kini: {progress}%"
+  },
+  "blockera.ui.final.d79a8ad0761e": {
+    "message": "Alih keluar pelayan {name}?"
+  },
+  "blockera.ui.final.ca42a0478119": {
+    "message": "Pelayan akan dialih keluar daripada senarai instans ini."
+  },
+  "blockera.ui.final.d158fbb79da1": {
+    "message": "Padam dunia ini secara kekal?"
+  },
+  "blockera.ui.final.cc5740bc12d4": {
+    "message": "Dunia “{name}” akan dipadam secara kekal. Sebaiknya buat sandaran sebelum memadamkannya."
+  },
+  "blockera.ui.final.4709b93439d0": {
+    "message": "Selesai Selesai: {count}/{total}"
+  },
+  "blockera.ui.final.501bfd3697e9": {
+    "message": "Tersalin: {count}"
+  },
+  "blockera.ui.final.fa61928cbcb9": {
+    "message": "Sandar dibuat: {count}"
+  },
+  "blockera.ui.final.ec762c555368": {
+    "message": "KB {size}"
+  },
+  "blockera.ui.final.ee3d4afd74c4": {
+    "message": "Pulihkan dunia “{name}” daripada sandaran ini? Keadaan semasanya akan disimpan secara berasingan."
+  },
+  "blockera.ui.final.92d90617c10a": {
+    "message": "Dunia “{name}” telah dipulihkan."
+  },
+  "blockera.ui.final.c48a1dce3f77": {
+    "message": "Sandaran “{name}” telah dibuat."
+  },
+  "blockera.ui.final.efe7a6a2294b": {
+    "message": "Dunia \\\"{name}\\\" terbuka: backup otomatis ditunda sampai ditutup."
+  },
+  "blockera.ui.final.ef3b628f6460": {
+    "message": "Tidak ada dunia untuk mendukung"
+  },
+  "blockera.ui.final.efaebd6c8d67": {
+    "message": "Sandar dihapus."
+  },
+  "blockera.ui.final.17c6f6303903": {
+    "message": "Backup otomatis akan dibatalkan sebelum meluncurkan permainan."
+  },
+  "blockera.ui.final.05bdd1b20227": {
+    "message": "Tak bisa membuat backup."
+  },
+  "blockera.ui.final.77c62e4e0868": {
+    "message": "Pemilihan otomatis Automatik"
+  },
+  "blockera.ui.final.1f2137119c6f": {
+    "message": "Pemasangan pemasangan mesti selesai"
+  },
+  "blockera.ui.final.cd7275f9df74": {
+    "message": "Pemasangan Instansi Instans tidak lengkap."
+  },
+  "blockera.ui.final.22fa37035d09": {
+    "message": "Tak ada versi Minecraft yang dipilih."
+  },
+  "blockera.ui.final.f510fa9a3d23": {
+    "message": "Java akan diperiksa saat peluncuran."
+  },
+  "blockera.ui.final.355298825954": {
+    "message": "Berkas {count}"
+  },
+  "blockera.ui.final.12acff431893": {
+    "message": "Alih keluar akaun {name} daripada BlockEra Launcher?"
+  },
+  "blockera.ui.final.2c4c936789ed": {
+    "message": "Nama pemain atau email."
+  },
+  "blockera.ui.final.43e4723f9e37": {
+    "message": "Periksa format alamat email."
+  },
+  "blockera.ui.final.558e73fab38a": {
+    "message": "Masukkan kata sandi Ely.by Anda."
+  },
+  "blockera.ui.final.6b825b6a99df": {
+    "message": "Kode kode kode harus berisi 6 digit."
+  },
+  "blockera.ui.final.f07da0efcaaf": {
+    "message": "Periksa kode verifikasimu dan coba lagi."
+  },
+  "blockera.ui.final.bda1936b192c": {
+    "message": "Ely.by menolak kode verifikasi."
+  },
+  "blockera.ui.final.772802c8077f": {
+    "message": "Ely.by menolak nama pengguna atau kata sandi."
+  },
+  "blockera.ui.final.3e7de22aed3c": {
+    "message": "Tak bisa masuk dengan Ely.by."
+  },
+  "blockera.ui.final.da5600822e2f": {
+    "message": "Log peluncuran BlockEra"
+  },
+  "blockera.ui.final.d73b93b57847": {
+    "message": "Instans Peluncuran log di BlockEra Launcher"
+  },
+  "blockera.ui.final.4fa98a3bfc28": {
+    "message": "Tiada permainan yang sedang berjalan dikesan."
+  },
+  "blockera.ui.final.8a664ef9a5da": {
+    "message": "Mulakan permainan untuk meneruskan."
+  },
+  "blockera.ui.final.baf28d53c609": {
+    "message": "Log semasa"
+  },
+  "blockera.ui.final.829038c9ec94": {
+    "message": "Komentar"
+  },
+  "blockera.ui.final.e48b13edc15f": {
+    "message": "Memperingatkan"
+  },
+  "blockera.ui.final.8669d1109dc7": {
+    "message": "MASUK"
+  },
+  "blockera.ui.final.3b6543f61554": {
+    "message": "Surihan"
+  },
+  "blockera.ui.final.5b908a9701aa": {
+    "message": "Log ({count, number} aksara) akan dihantar ke perkhidmatan luaran mclo.gs."
+  },
+  "blockera.ui.final.19b5e790d8d7": {
+    "message": "Token yang dikesan, laluan pengguna dan alamat IP telah disembunyikan."
+  },
+  "blockera.ui.final.9e5f2c1fd1d2": {
+    "message": "Teruskan?"
+  },
+  "blockera.ui.final.f7cb694de479": {
+    "message": "laklon.gs tidak mengembalikan link ke log."
+  },
+  "blockera.ui.final.826312712b31": {
+    "message": "Tak dapat memuat log. Pilih lagi untuk mencoba."
+  },
+  "blockera.ui.final.d096f6958ae8": {
+    "message": "Padam log terdahulu “{name}”?"
+  },
+  "blockera.ui.final.8f37d6f7e113": {
+    "message": "Berjaya: {success} · Gagal: {error} · Dilangkau: {skipped} · Baki: {remaining}"
+  },
+  "blockera.ui.final.4a296af0411a": {
+    "message": "{status} · Klik untuk membatalkan"
+  },
+  "blockera.ui.final.7354a0ebb664": {
+    "message": "Sandaran dunia “{name}” telah dibuat."
+  },
+  "blockera.ui.final.91913ae05549": {
+    "message": "Padam sandaran dunia “{name}”?"
   }
 }

@@ -96,21 +96,18 @@ onMounted(async () => {
 <template>
 	<section class="recommended-catalog">
 		<header class="catalog-heading">
-			<p><SparklesIcon /> ВЫБОР BLOCKERA</p>
-			<h2>Проверенные сборки для нового мира</h2>
-			<span
-				>Авторские публикации отделены от проектов Modrinth, а автор и официальный канал всегда
-				указаны явно.</span
-			>
+			<p><SparklesIcon /> {{ $t('blockera.localized.ru.6b58b992d535') }}</p>
+			<h2>{{ $t('blockera.localized.ru.e7bb546bfa72') }}</h2>
+			<span>{{ $t('blockera.localized.ru.fc3e0213f6d6') }}</span>
 		</header>
 
 		<section class="catalog-group">
 			<div class="group-heading">
 				<div>
-					<p class="eyebrow">СБОРКИ АВТОРОВ</p>
-					<h3>Готовые авторские сборки</h3>
+					<p class="eyebrow">{{ $t('blockera.localized.ru.222260f54c43') }}</p>
+					<h3>{{ $t('blockera.localized.ru.a673e34ea28f') }}</h3>
 				</div>
-				<span>Только проверенные .mrpack</span>
+				<span>{{ $t('blockera.localized.ru.c4b550ad5abe') }}</span>
 			</div>
 			<div class="pack-grid creator-grid">
 				<button
@@ -132,7 +129,9 @@ onMounted(async () => {
 							<span>{{ formatBytes(pack.size) }} МБ</span>
 							<span>{{ $t('blockera.ui.b8634f87eb93') }}</span>
 							<span class="status">{{
-								installedProfile(pack.id) ? 'Установлена' : 'Не установлена'
+								installedProfile(pack.id)
+									? $t('blockera.localized.ru.b3c5598da6d5')
+									: $t('blockera.localized.ru.92062c644b70')
 							}}</span>
 						</span>
 						<em
@@ -149,7 +148,7 @@ onMounted(async () => {
 			<div class="group-heading">
 				<div>
 					<p class="eyebrow">MODRINTH</p>
-					<h3>Популярное с Modrinth</h3>
+					<h3>{{ $t('blockera.localized.ru.d5cdbcfbac88') }}</h3>
 				</div>
 			</div>
 			<div class="pack-grid">

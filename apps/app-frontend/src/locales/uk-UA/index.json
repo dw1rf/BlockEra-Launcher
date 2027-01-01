@@ -297,7 +297,7 @@
     "message": "Змінити версію"
   },
   "instance.settings.tabs.installation.change-version.button.install": {
-    "message": "Установити"
+    "message": "Встановити"
   },
   "instance.settings.tabs.installation.change-version.button.installing": {
     "message": "Установлення"
@@ -321,7 +321,7 @@
     "message": "Версія гри"
   },
   "instance.settings.tabs.installation.install": {
-    "message": "Установити"
+    "message": "Встановити"
   },
   "instance.settings.tabs.installation.install.in-progress": {
     "message": "Установлення триває"
@@ -532,5 +532,3656 @@
   },
   "search.filter.locked.instance.sync": {
     "message": "Синхронізувати з профілем"
+  },
+  "blockera.ui.dc1649a16c14": {
+    "message": "Вийти"
+  },
+  "blockera.ui.34c808d0a63f": {
+    "message": "Новини"
+  },
+  "blockera.ui.77966641b7a9": {
+    "message": "Переглянути всі новини"
+  },
+  "blockera.ui.fd6c3ebf7bef": {
+    "message": "Встановити"
+  },
+  "blockera.ui.77dfd2135f4d": {
+    "message": "Скасувати"
+  },
+  "blockera.ui.bbfa773e5a63": {
+    "message": "Закрити"
+  },
+  "blockera.ui.4c806c855ac8": {
+    "message": "Інформація налагодження:"
+  },
+  "blockera.ui.55f8ebc805e6": {
+    "message": "Опис"
+  },
+  "blockera.ui.bb54db510a92": {
+    "message": "Прийняти"
+  },
+  "blockera.ui.ada2e9e96fa9": {
+    "message": "Увійти"
+  },
+  "blockera.ui.709a23220f2c": {
+    "message": "Назва"
+  },
+  "blockera.ui.e01fa717bacc": {
+    "message": "Поза мережею"
+  },
+  "blockera.ui.4438cd21edb7": {
+    "message": "Переглянути профіль"
+  },
+  "blockera.ui.b04ba49f8486": {
+    "message": "Завантаження…"
+  },
+  "blockera.ui.5d12bd53552c": {
+    "message": "Грати"
+  },
+  "blockera.ui.9e253470c876": {
+    "message": "Зупинити"
+  },
+  "blockera.ui.5301648dcf6b": {
+    "message": "Редагувати"
+  },
+  "blockera.ui.f963014162aa": {
+    "message": "Відкрити теку"
+  },
+  "blockera.ui.66587a7a62a9": {
+    "message": "Відстежувати"
+  },
+  "blockera.ui.efc007a393f6": {
+    "message": "Зберегти"
+  },
+  "blockera.ui.ee45c30326b7": {
+    "message": "Поскаржитися"
+  },
+  "blockera.ui.164b3d4809f9": {
+    "message": "Журнал змін"
+  },
+  "blockera.ui.a9a96ec01949": {
+    "message": "Основний"
+  },
+  "blockera.ui.bce06414177f": {
+    "message": "Пошук"
+  },
+  "blockera.ui.f6fdbe48dc54": {
+    "message": "Видалити"
+  },
+  "blockera.ui.86c0a35ec883": {
+    "message": "Більше"
+  },
+  "blockera.ui.91a5327cbb34": {
+    "message": "Версія гри"
+  },
+  "blockera.ui.98a5e115c36d": {
+    "message": "Виникла помилка"
+  },
+  "blockera.ui.d77989c1e3c0": {
+    "message": "Чому?"
+  },
+  "blockera.ui.9407e9ca65ce": {
+    "message": "Мова інтерфейсу"
+  },
+  "blockera.ui.ce810d5657ec": {
+    "message": "Виберіть мову меню, сповіщень і діалогових вікон."
+  },
+  "blockera.ui.89b86ab0e66f": {
+    "message": "Мова"
+  },
+  "blockera.ui.9370d4df1eae": {
+    "message": "Ваш вибір зберігається автоматично. Деякі переклади спільноти можуть бути неповними."
+  },
+  "blockera.ui.ae7e887517b0": {
+    "message": "Збереження…"
+  },
+  "blockera.ui.ec6f9069daa8": {
+    "message": "Завантажувач"
+  },
+  "blockera.ui.c7f73bb54d92": {
+    "message": "Налаштування"
+  },
+  "blockera.ui.70f8bb9a8a53": {
+    "message": "Головна"
+  },
+  "blockera.ui.b8100f5ba8bd": {
+    "message": "Бібліотека"
+  },
+  "blockera.ui.448e244903a8": {
+    "message": "Створити збірку"
+  },
+  "blockera.ui.95f5e3fa9d62": {
+    "message": "Нова збірка"
+  },
+  "blockera.ui.e963907dac5c": {
+    "message": "Видалити"
+  },
+  "blockera.ui.3ba372ed53e9": {
+    "message": "Пошук модів"
+  },
+  "blockera.ui.56e3badc4e6c": {
+    "message": "Оновити"
+  },
+  "blockera.ui.cf01481f626d": {
+    "message": "Конфіденційність"
+  },
+  "blockera.ui.ed98902aa712": {
+    "message": "Файли та завантаження"
+  },
+  "blockera.ui.11c5a1b8fd12": {
+    "message": "Готова до запуску"
+  },
+  "blockera.ui.2e02623966f9": {
+    "message": "Продовжити"
+  },
+  "blockera.ui.b52b36b7269f": {
+    "message": "Назад"
+  },
+  "blockera.ui.92973587e76f": {
+    "message": "Шейдери"
+  },
+  "blockera.ui.cc459f63a7ae": {
+    "message": "Моди"
+  },
+  "blockera.skin-studio.cancel": {
+    "message": "Скасувати"
+  },
+  "blockera.localized.1ee2ea7931b0": {
+    "message": "Створіть свою першу збірку"
+  },
+  "blockera.localized.6e1b9ec39079": {
+    "message": "Нова збірка BlockEra"
+  },
+  "blockera.localized.fc77ac72f676": {
+    "message": "Відкрити папку збірки"
+  },
+  "blockera.localized.2e0b67fa0538": {
+    "message": "Завершити встановлення"
+  },
+  "blockera.localized.d63259e5a0a9": {
+    "message": "Потрібне встановлення"
+  },
+  "blockera.localized.04de58123a77": {
+    "message": "Змінити тло головної сторінки"
+  },
+  "blockera.localized.c7c207c250ab": {
+    "message": "Ще не запускалася"
+  },
+  "blockera.localized.331f1a6c3d2e": {
+    "message": "Встановлені моди"
+  },
+  "blockera.localized.11c5a1b8fd12": {
+    "message": "Готова до запуску"
+  },
+  "blockera.localized.29178a29ccf9": {
+    "message": "Налаштування збірки"
+  },
+  "blockera.localized.f47cee2e23f5": {
+    "message": "Завантажувач модів"
+  },
+  "blockera.localized.bb48de1ef2e1": {
+    "message": "Налаштувати скін"
+  },
+  "blockera.localized.bbe716c14000": {
+    "message": "ПОТОЧНА ЗБІРКА"
+  },
+  "blockera.localized.20e97c984450": {
+    "message": "Вибрати папку"
+  },
+  "blockera.localized.84245fe17d7b": {
+    "message": "МАЙСТЕР ЗБІРКИ"
+  },
+  "blockera.localized.39a1dfe2911f": {
+    "message": "ВАШ ПЕРСОНАЖ"
+  },
+  "blockera.localized.0ed7e603e8c1": {
+    "message": "Готовий до гри"
+  },
+  "blockera.localized.311a31b32817": {
+    "message": "Виберіть тло"
+  },
+  "blockera.localized.d3a274f90fa3": {
+    "message": "Усі збірки"
+  },
+  "blockera.localized.ffbcc7485f2a": {
+    "message": "МОЇ ЗБІРКИ"
+  },
+  "blockera.localized.9f5cd8a2e880": {
+    "message": "Повторіть спробу"
+  },
+  "blockera.localized.9b4592f9ae45": {
+    "message": "Завантаження"
+  },
+  "blockera.localized.a733b809d2f1": {
+    "message": "Активний"
+  },
+  "blockera.localized.42a8f651d79f": {
+    "message": "Успіх"
+  },
+  "blockera.localized.7f2f6a15cf8d": {
+    "message": "Помилка"
+  },
+  "blockera.localized.6403f2b7eb2a": {
+    "message": "Новинка"
+  },
+  "blockera.localized.64dd60fe1a04": {
+    "message": "Тло"
+  },
+  "blockera.home.last-launch": {
+    "message": "Останній запуск: {time}"
+  },
+  "blockera.settings.tabs.language": {
+    "message": "Мова"
+  },
+  "blockera.settings.tabs.privacy": {
+    "message": "Конфіденційність"
+  },
+  "blockera.settings.tabs.storage": {
+    "message": "Файли та завантаження"
+  },
+  "blockera.localized.ru.5b16fcdd971f": {
+    "message": "Рахунок"
+  },
+  "blockera.localized.ru.667904ef22a4": {
+    "message": "Активний"
+  },
+  "blockera.localized.ru.97c248cbe048": {
+    "message": "Версія"
+  },
+  "blockera.localized.ru.29f3b29df0d0": {
+    "message": "Відновлення"
+  },
+  "blockera.localized.ru.c9a3458cb504": {
+    "message": "Клонувати"
+  },
+  "blockera.localized.ru.179acde72207": {
+    "message": "Завантаження й оновлення"
+  },
+  "blockera.localized.ru.190a9bec3866": {
+    "message": "Клієнт"
+  },
+  "blockera.localized.ru.ce35c96d391e": {
+    "message": "Клієнт і сервер"
+  },
+  "blockera.localized.ru.604651e8ae84": {
+    "message": "Клієнт чи сервер"
+  },
+  "blockera.localized.ru.62d0080315db": {
+    "message": "Мої збірки"
+  },
+  "blockera.localized.ru.ed6e1d0308c4": {
+    "message": "Пошук"
+  },
+  "blockera.localized.ru.8167a52f1a3c": {
+    "message": "Не підтримується"
+  },
+  "blockera.localized.ru.413a24839e55": {
+    "message": "Новинка"
+  },
+  "blockera.localized.ru.555ad1c0c33d": {
+    "message": "Скасувати"
+  },
+  "blockera.localized.ru.14f7c63cc128": {
+    "message": "Пароль"
+  },
+  "blockera.localized.ru.858794aaacd7": {
+    "message": "Змінні середовища"
+  },
+  "blockera.localized.ru.99ce26e80688": {
+    "message": "Поділитися"
+  },
+  "blockera.localized.ru.b53ec8fb330b": {
+    "message": "Показати більше"
+  },
+  "blockera.localized.ru.e793d7d895c5": {
+    "message": "Застосувати папку"
+  },
+  "blockera.localized.ru.22df14bc9141": {
+    "message": "Полагодити"
+  },
+  "blockera.localized.ru.930d472538c7": {
+    "message": "Збірка"
+  },
+  "blockera.localized.ru.67976486f09c": {
+    "message": "проєкту"
+  },
+  "blockera.auth.xbox-device-unreachable": {
+    "message": "Послуга автентифікації пристроїв Xbox не може бути досягнута. обліковий запис Microsoft використовує послуги Xbox для авторизації ліцензійних Minecraft Java Edition; немає необхідності самостійно консолі Xbox. Перевірте підключення, система Windows проксі, брандмауер і автоматичну дату / час, після чого птиця. Постійні профілі офлайну роздільні і не автентифікувати на онлайн-режим серверах."
+  },
+  "blockera.ui.a02107c35fb1": {
+    "message": "Зареєструватися"
+  },
+  "blockera.ui.5fd415e25ac4": {
+    "message": "Привіт там Modrinth користувач!"
+  },
+  "blockera.ui.b82e18096718": {
+    "message": "Грати як"
+  },
+  "blockera.ui.9bb640e5a014": {
+    "message": "Сортувати за:"
+  },
+  "blockera.ui.e357306c9e50": {
+    "message": "Група:"
+  },
+  "blockera.ui.f16fceebe8ec": {
+    "message": "Відкрити в Modrinth"
+  },
+  "blockera.ui.2f84eea5d45d": {
+    "message": "Статус на сервери"
+  },
+  "blockera.ui.4616cb5e5445": {
+    "message": "Помилки, що виникли під час входу в систему."
+  },
+  "blockera.ui.042c862e4467": {
+    "message": "Зареєструватися"
+  },
+  "blockera.ui.abf3397267cb": {
+    "message": "Помилки, що виникли при додаванні облікового запису Ely.by. Будь ласка, дотримуйтесь інструкцій нижче."
+  },
+  "blockera.ui.1ff7356d08d9": {
+    "message": "Перевірте, що ви вводили назву гравця або електронну пошту."
+  },
+  "blockera.ui.b452f5d3d23b": {
+    "message": "Перевірте, що ви вводили правильний пароль."
+  },
+  "blockera.ui.4df2b5c61229": {
+    "message": "Помилки, що виникли при додаванні офлайн-акаунта. Будь ласка, заповніть інструкції нижче."
+  },
+  "blockera.ui.785abfa6f8b4": {
+    "message": "Перевірити, що ви вводили назву гравця."
+  },
+  "blockera.ui.77db5cb326a2": {
+    "message": "Ім'я гравця повинна бути принаймні"
+  },
+  "blockera.ui.b06ed46f727b": {
+    "message": "довго і не більше"
+  },
+  "blockera.ui.a5cec9ea22e0": {
+    "message": "символи."
+  },
+  "blockera.ui.b7831c917e2d": {
+    "message": "Переконайтеся, що Ваше ім’я відповідає вимогам формату `"
+  },
+  "blockera.ui.8de506289d6f": {
+    "message": "Несподівана помилка сталася. Будь ласка, спробуйте знову пізніше."
+  },
+  "blockera.ui.7cfb4ece229d": {
+    "message": "Код профілю"
+  },
+  "blockera.ui.53910b44c66c": {
+    "message": "Інформація про профіль"
+  },
+  "blockera.ui.71dd2eff9b4d": {
+    "message": "Ім'я"
+  },
+  "blockera.ui.2c560c673ce0": {
+    "message": "Мережеві питання"
+  },
+  "blockera.ui.3dee43ecd306": {
+    "message": "Наша стаття підтримки"
+  },
+  "blockera.ui.4f4e49d062f2": {
+    "message": "для усунення несправностей."
+  },
+  "blockera.ui.a0f20ab6097f": {
+    "message": "для кроків, як виправити проблему."
+  },
+  "blockera.ui.a15f2216ac28": {
+    "message": "Спробуйте ще один обліковий запис Microsoft"
+  },
+  "blockera.ui.b7b62f61a300": {
+    "message": "Ви маєте право перевірити, що Ви підписалися в правому кабінеті. Ви можете мати власний Minecraft на іншому обліковому записі Microsoft."
+  },
+  "blockera.ui.1c3eb22a2c17": {
+    "message": "Спробуйте інший обліковий запис"
+  },
+  "blockera.ui.6f614eb6b772": {
+    "message": "Використання PC Game Pass, що надходить з Bedrock, або просто купили гру?"
+  },
+  "blockera.ui.0f0e301d0134": {
+    "message": "Спробуйте підписатися на розсилку"
+  },
+  "blockera.ui.55db19d25943": {
+    "message": "Спочатку. Після того, як ви зробили, поверніть сюди і зареєструйтесь!"
+  },
+  "blockera.ui.a0eab8b25fc6": {
+    "message": "офіційний лаунчер Minecraft"
+  },
+  "blockera.ui.c265097df2f4": {
+    "message": "Зареєструватися"
+  },
+  "blockera.ui.44e6d88dd13f": {
+    "message": "Зміна дозволів каталогів"
+  },
+  "blockera.ui.4785c5c50f00": {
+    "message": "Не достатньо місця"
+  },
+  "blockera.ui.2f95463cdb9d": {
+    "message": "Зміна каталогів"
+  },
+  "blockera.ui.9d2ac8f9d7d8": {
+    "message": "Зміна каталогу"
+  },
+  "blockera.ui.5a69a39cf505": {
+    "message": "Веб-сайт Minecraft"
+  },
+  "blockera.ui.04b27c1aebd9": {
+    "message": "Пристрої до Minecraft"
+  },
+  "blockera.ui.9854df32b631": {
+    "message": "Ви можете зафіксувати його через одну з наступних способів:"
+  },
+  "blockera.ui.e74f49f3d1f5": {
+    "message": "Забезпечити підключення до Інтернету, потім спробувати перезапуск програми."
+  },
+  "blockera.ui.fea9ac65cca0": {
+    "message": "Відвантаження програми."
+  },
+  "blockera.ui.9545b2b662f9": {
+    "message": "BlockEra Launcher не вдалося знайти версію навантажувача для цього екземпляра."
+  },
+  "blockera.ui.fbcbffec1854": {
+    "message": "Щоб вирішити це, потрібно ремонтувати екземпляр. Натисніть кнопку нижче, щоб зробити це."
+  },
+  "blockera.ui.e6619b65c69f": {
+    "message": "Анотація"
+  },
+  "blockera.ui.9ed2d5a98dab": {
+    "message": "Якщо нічого не працює і вам потрібна допомога, відвідайте"
+  },
+  "blockera.ui.8f5b343647fd": {
+    "message": "Наша сторінка"
+  },
+  "blockera.ui.4541e7a202c6": {
+    "message": "Отримати підтримку"
+  },
+  "blockera.ui.b7c3ca0ee379": {
+    "message": "Про нас"
+  },
+  "blockera.ui.c3511494d913": {
+    "message": "Статус на сервери"
+  },
+  "blockera.ui.f98714ca604d": {
+    "message": "Ім'я файла"
+  },
+  "blockera.ui.29156f5ef29f": {
+    "message": "Версія номеру"
+  },
+  "blockera.ui.9bcb6ba81b62": {
+    "message": "Виберіть файли та папки, щоб включити в пакет"
+  },
+  "blockera.ui.f3e4fadb9e37": {
+    "message": "Експорт"
+  },
+  "blockera.ui.f28a76e90b95": {
+    "message": "Ви не маєте запитань про друзів :C"
+  },
+  "blockera.ui.ac72c5eba49e": {
+    "message": "надіслати вам другу запит"
+  },
+  "blockera.ui.d25dee44ac48": {
+    "message": "Ви відправляєте"
+  },
+  "blockera.ui.fb01eb1bad82": {
+    "message": "за бажанням"
+  },
+  "blockera.ui.681f08495e81": {
+    "message": "Друге прохання"
+  },
+  "blockera.ui.98f55db57c8e": {
+    "message": "Ігнор"
+  },
+  "blockera.ui.91d5082c1dc5": {
+    "message": "Зіграно"
+  },
+  "blockera.ui.6e46a0f17494": {
+    "message": "Не грали"
+  },
+  "blockera.ui.4516d56af62f": {
+    "message": "Зареєструватися"
+  },
+  "blockera.ui.4bc72928eb5f": {
+    "message": "Використання за замовчуванням Java"
+  },
+  "blockera.ui.9bc1c91ffdea": {
+    "message": "монтаж:"
+  },
+  "blockera.ui.51656b027e25": {
+    "message": "Не знайдено за замовчуванням Java"
+  },
+  "blockera.ui.4eec0ba33692": {
+    "message": "Встановлюємо нижче:"
+  },
+  "blockera.ui.67f46635a4f8": {
+    "message": "Не можна автоматично визначити установку Java для використання. Будь ласка, встановіть нижче:"
+  },
+  "blockera.ui.2f9dc55094a8": {
+    "message": "Введіть номер мобільного, який Ви вказали при укладаннi договору з банком - для ідентифікації."
+  },
+  "blockera.ui.da0eed8ce4ff": {
+    "message": "Підтримує"
+  },
+  "blockera.ui.8f44dc9b8e8b": {
+    "message": "Немає екземплярів, які працюють"
+  },
+  "blockera.ui.4962177988ce": {
+    "message": "Використання за замовчуванням"
+  },
+  "blockera.ui.4bab2d8fe13f": {
+    "message": "Більше"
+  },
+  "blockera.ui.2ec856f75b29": {
+    "message": "Змінити кришку"
+  },
+  "blockera.ui.6eef6648406c": {
+    "message": "Ніна"
+  },
+  "blockera.ui.8598222918d3": {
+    "message": "Вибрані"
+  },
+  "blockera.ui.3a2af56614b7": {
+    "message": "Не грайте ще"
+  },
+  "blockera.ui.ad79dd395a11": {
+    "message": "Завантаження модпа ..."
+  },
+  "blockera.ui.1d9181b4dde7": {
+    "message": "Перейти до вмісту"
+  },
+  "blockera.ui.684d9903aa1c": {
+    "message": "Несумісна версія"
+  },
+  "blockera.ui.2dbc2fd2358e": {
+    "message": "Інтернет"
+  },
+  "blockera.ui.b53526456e1c": {
+    "message": "Додати вміст"
+  },
+  "blockera.ui.9804556fd4b8": {
+    "message": "Статус на сервери"
+  },
+  "blockera.ui.8e2bdc99ce2a": {
+    "message": "Копіювати імена"
+  },
+  "blockera.ui.8e3b3f51939e": {
+    "message": "Копіювати шлами"
+  },
+  "blockera.ui.d2de5d61f95f": {
+    "message": "Вибрано"
+  },
+  "blockera.ui.bdc16fe15871": {
+    "message": "Вимкнено вибране"
+  },
+  "blockera.ui.745d209fc42c": {
+    "message": "Увімкнути вибраний"
+  },
+  "blockera.ui.521977540f00": {
+    "message": "Показати/Приховати невибірний"
+  },
+  "blockera.ui.b4b2734a2398": {
+    "message": "Виберіть Updatable"
+  },
+  "blockera.ui.eeab067e8c95": {
+    "message": "Назва проекту"
+  },
+  "blockera.ui.c4bb047317cb": {
+    "message": "Ім'я файла"
+  },
+  "blockera.ui.c11652f1708d": {
+    "message": "Контакти проекту"
+  },
+  "blockera.ui.4a71c8d824be": {
+    "message": "Відобразити посилання"
+  },
+  "blockera.ui.b8634f87eb93": {
+    "message": "GitHub Реліз · .mrpack"
+  },
+  "blockera.ui.052269b2c823": {
+    "message": "Відкрито веб-переглядач"
+  },
+  "blockera.ui.5726f65625c8": {
+    "message": "Дані проекту не можуть бути завантажені."
+  },
+  "blockera.ui.93dbf84cf287": {
+    "message": "Веб-сайт Modrinth"
+  },
+  "blockera.ui.6ce6c512ea43": {
+    "message": "Файли"
+  },
+  "blockera.ui.0562f32dc56f": {
+    "message": "Залежність"
+  },
+  "blockera.ui.251edc0eb5a8": {
+    "message": "Метадані"
+  },
+  "blockera.ui.ddb05bbae80d": {
+    "message": "Канал виходу"
+  },
+  "blockera.ui.d94ba951992b": {
+    "message": "Номер версії"
+  },
+  "blockera.ui.4f514b04ed6b": {
+    "message": "Навантажувач"
+  },
+  "blockera.ui.5c0639a491b7": {
+    "message": "Версія для ігор"
+  },
+  "blockera.ui.a862c2b21b5e": {
+    "message": "Завантаження"
+  },
+  "blockera.ui.0e510417e930": {
+    "message": "Дата публікації"
+  },
+  "blockera.ui.5fda23d62015": {
+    "message": "Авторизація"
+  },
+  "blockera.ui.a5534656b0ca": {
+    "message": "Версія ID"
+  },
+  "blockera.ui.78d738be87fe": {
+    "message": "Додати в інший екземпляр"
+  },
+  "blockera.ui.8e4d9728828a": {
+    "message": "Світи"
+  },
+  "blockera.ui.b92e64f8b332": {
+    "message": "Вибрані"
+  },
+  "blockera.ui.ce48c5ce17ea": {
+    "message": "Ви впевнені, що ви хочете видалити цей екземпляр?"
+  },
+  "blockera.ui.5d501fa5d0c8": {
+    "message": "Якщо ви приступите, всі дані для вашого екземпляра будуть видалені. Ви не зможете відновити його."
+  },
+  "blockera.ui.157052a2028b": {
+    "message": "Якщо ви приступите, всі дані для вашого екземпляра будуть остаточно видалені, включаючи ваші світи. Ви не зможете відновити його."
+  },
+  "blockera.ui.eacd1a78acf7": {
+    "message": "Помилка при автентифікації з Ely.by"
+  },
+  "blockera.ui.88644fc91d5a": {
+    "message": "Помилка при переході вхідного заходу з Ely.by"
+  },
+  "blockera.ui.e985fea7bf7e": {
+    "message": "Помилка при переході на вхідний захід з автономним обліковим записом"
+  },
+  "blockera.ui.ae312bc773a3": {
+    "message": "Несподівано помилку"
+  },
+  "blockera.ui.78582309ac7e": {
+    "message": "Введіть код профілю CurseForge"
+  },
+  "blockera.ui.565c7f6f9c1a": {
+    "message": "Експорт модпа"
+  },
+  "blockera.ui.d7144817e844": {
+    "message": "Ім'я файла"
+  },
+  "blockera.ui.c5e2d4de6596": {
+    "message": "Вкажіть опис модпа ..."
+  },
+  "blockera.ui.1dacc0980553": {
+    "message": "Виберіть версію"
+  },
+  "blockera.ui.7abe09135358": {
+    "message": "Спеціальна установка Java"
+  },
+  "blockera.ui.fef0cbd756b5": {
+    "message": "Переглянути запити друзів"
+  },
+  "blockera.ui.f4cb180ae6e3": {
+    "message": "Стоп-апарат"
+  },
+  "blockera.ui.4c3958dd9176": {
+    "message": "Перегляд журналів"
+  },
+  "blockera.ui.7201a863cb15": {
+    "message": "Останні ігри"
+  },
+  "blockera.ui.621b5f951daa": {
+    "message": "Дата створення"
+  },
+  "blockera.ui.dcef8297cd84": {
+    "message": "Дата оновлення"
+  },
+  "blockera.ui.7addb39ba68d": {
+    "message": "Сортувати Згорнути"
+  },
+  "blockera.ui.ae0632ca0be8": {
+    "message": "Груповий скидання"
+  },
+  "blockera.ui.86d67413e7f1": {
+    "message": "Інстанції"
+  },
+  "blockera.ui.4999efb1e67a": {
+    "message": "Вимкнено для входу в Minecraft"
+  },
+  "blockera.ui.2df83aeed195": {
+    "message": "Чи не змінюйте каталог додатків"
+  },
+  "blockera.ui.d81fae20b27e": {
+    "message": "Немає навантажувача"
+  },
+  "blockera.ui.d42058570989": {
+    "message": "Помилка ініціалізації BlockEra Launcher"
+  },
+  "blockera.ui.f3c7e2b8a976": {
+    "message": "Немає повідомлення про помилку."
+  },
+  "blockera.ui.781961bc81c2": {
+    "message": "Призупинити"
+  },
+  "blockera.ui.b3bd0b5a7049": {
+    "message": "Продовжити"
+  },
+  "blockera.ui.67bb11d08df2": {
+    "message": "Скасувати завантаження"
+  },
+  "blockera.ui.c7dfb6f1d9c5": {
+    "message": "Запобігання"
+  },
+  "blockera.ui.cb8f0ceaaa3a": {
+    "message": "Завантаження модпа"
+  },
+  "blockera.ui.4ed1bfa63e63": {
+    "message": "Завантажити Minecraft"
+  },
+  "blockera.ui.d54b189bb66c": {
+    "message": "Завантажити файл пакета"
+  },
+  "blockera.ui.d332d0d13372": {
+    "message": "Версія для друку"
+  },
+  "blockera.ui.80240685779d": {
+    "message": "Облік метаданих проекту"
+  },
+  "blockera.ui.addef936e914": {
+    "message": "Ікона ретривування"
+  },
+  "blockera.ui.b2d4d8a76932": {
+    "message": "Завантажити java версію"
+  },
+  "blockera.ui.cec7d751bb19": {
+    "message": "Версія java"
+  },
+  "blockera.ui.05626368f432": {
+    "message": "Вилучення накладок"
+  },
+  "blockera.ui.385ef31dc145": {
+    "message": "Запуск процесорів forge"
+  },
+  "blockera.ui.49a7083645de": {
+    "message": "Вилучення файлів"
+  },
+  "blockera.ui.1798b3ba42ee": {
+    "message": "Заповнений"
+  },
+  "blockera.ui.0951c9cfadf4": {
+    "message": "Як виглядає, як було питання з BlockEra Launcher, що з'єднуються з серверами Microsoft. Це часто результат поганого з'єднання, тому ми рекомендуємо знову побачити, якщо це працює. Якщо питання продовжують наполегливо, слідуйте за кроками в"
+  },
+  "blockera.ui.b6a5b59cb7ba": {
+    "message": "BlockEra Launcher спробував підключитися до Microsoft / Xbox / Minecraft, але віддалений сервер відхилено з'єднання. Це може вказати, що ці послуги заблоковані файлами хостів. Будь ласка, відвідайте"
+  },
+  "blockera.ui.94f7df82f77c": {
+    "message": "Як виглядає BlockEra Launcher не може писати в каталог, який ви вибрали. Будь ласка, налаштуйте дозволи каталогу і спробуйте знову або скасувати зміну каталогу."
+  },
+  "blockera.ui.e8609c4f76c6": {
+    "message": "Як виглядає не достатньо місця на диску, що містить каталог, який ви вибрали. Будь ласка, запустіть деякі місця і спробуйте знову або скасувати зміну каталогу."
+  },
+  "blockera.ui.471d0f52b386": {
+    "message": "BlockEra Launcher не може переходити до нового каталогу, який ви вибрали. Будь ласка, зв'яжіться з support for help or скасувати зміну каталогу."
+  },
+  "blockera.ui.81d29ff5cd35": {
+    "message": "Щоб грати в цей екземпляр, ви повинні зареєструватися через Microsoft нижче. Якщо у вас немає облікового запису Minecraft, ви можете придбати гру на сайті Microsoft нижче."
+  },
+  "blockera.ui.efb4051db259": {
+    "message": "BlockEra Launcher не вдалося завантажити правильно. Це може бути через пошкоджений файл, або тому що додаток відсутні важливі файли."
+  },
+  "blockera.ui.3a75e1310eef": {
+    "message": "і запустіть чат за допомогою віджету в правому нижньому правому праві, і ми будемо більше, ніж щасливі допомогти! Переконайтеся, що надати такі дебюгові дані агенту:"
+  },
+  "blockera.ui.cf1ac793741a": {
+    "message": "浜у 涓 蹇"
+  },
+  "blockera.ui.b931cddd4a11": {
+    "message": "Ми виявили проблему з системою міграції баз даних, спричиненою невідповідними вимогами між операційними системами (Windows vs. macOS/Linux). Це може вплинути на стабільність додатків."
+  },
+  "blockera.ui.617696c8133e": {
+    "message": "Що відбувається?"
+  },
+  "blockera.ui.206a57f9baad": {
+    "message": "Ми можемо самі зателефонувати одержувачу і узгодити зручний час і місце вручення квітів, а якщо необхідно, то збережемо сюрприз."
+  },
+  "blockera.ui.cea1024f4105": {
+    "message": "Автоматичні перетворення Git і відмінності OS можуть викликати ці невідповідності під час збирання."
+  },
+  "blockera.ui.bca70bf7a9fa": {
+    "message": "Що далі?"
+  },
+  "blockera.ui.b0afbfcb925b": {
+    "message": "Ми працюємо на постійній фіксації. У той же час можна застосувати одну з швидкостей закріплень нижче в залежності від вашої системи."
+  },
+  "blockera.ui.8a49d2b769ee": {
+    "message": "Чи потрібно наносити фіксацію зараз?"
+  },
+  "blockera.ui.590a977f879d": {
+    "message": "Якщо ви зіткнулися з похибкою при застосуванні міграції, такі як \"Оберіг при подачі міграції: міграція XXXXXXX була попередньо застосована, але була модифікована\", або аналогічна проблема з міграції, такі дії можуть допомогти:"
+  },
+  "blockera.ui.af199f0f220c": {
+    "message": "Якщо жодна з вищевказаних кроків ви можете спробувати зберегти копію файлу"
+  },
+  "blockera.ui.34847c4c35c4": {
+    "message": "в безпечне розташування, такі як"
+  },
+  "blockera.ui.31d066ed215e": {
+    "message": "на Windows або"
+  },
+  "blockera.ui.7c829d26d870": {
+    "message": "на macOS, після чого видалення оригінального файлу і відпускання програми відтворити файл бази даних. Зверніть увагу, що це може призвести до втрати даних всередині програми, тому переконайтеся, що резервні копії даних запуску перед застосуванням цієї фіксації."
+  },
+  "blockera.ui.4a0880ea8254": {
+    "message": "Застосувати виправлення для Unix як системи (Debian, Ubuntu, macOS та інших)"
+  },
+  "blockera.ui.66d05094e407": {
+    "message": "Застосувати виправити для Windows"
+  },
+  "blockera.ui.964071606403": {
+    "message": "⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇ ⁇"
+  },
+  "blockera.ui.cf24c9e25b78": {
+    "message": "Якщо проблема зберігається, будь ласка, спробуйте іншу фіксацію."
+  },
+  "blockera.ui.bab90054367c": {
+    "message": "⁇ ⁇ ⁇ ⁇ ⁇ ⁇"
+  },
+  "blockera.ui.19a24d79867c": {
+    "message": "Зміна версії модпа"
+  },
+  "blockera.ui.7d759c79c980": {
+    "message": "Настроювання пам'яті користувача"
+  },
+  "blockera.ui.383561111117": {
+    "message": "Користувальницькі аргументи java"
+  },
+  "blockera.ui.030ab422ea7e": {
+    "message": "Введіть аргументи java ..."
+  },
+  "blockera.ui.260f3b6bd8ee": {
+    "message": "Призначені для користувача змінні середовища"
+  },
+  "blockera.ui.81b0e8164c11": {
+    "message": "Введіть змінні середовища ..."
+  },
+  "blockera.ui.2eb4ac18a602": {
+    "message": "Конвертувати всі закінчення рядків у файлах міграції до LF (Unix-style: \\n)"
+  },
+  "blockera.ui.80f02196acd1": {
+    "message": "Перетворення всіх закінчень рядків у файлах міграції до CRLF (Windows-style: \\r\\n)"
+  },
+  "blockera.ui.e30d3bd53b9b": {
+    "message": "浜у 涓 蹇"
+  },
+  "blockera.ui.44db19896dea": {
+    "message": "Зомбі, Мінімакс, FPS ..."
+  },
+  "blockera.ui.171a0606f7c7": {
+    "message": "Група компаній"
+  },
+  "blockera.ui.27e90dfa57c3": {
+    "message": "на"
+  },
+  "blockera.ui.4a88d27bbae1": {
+    "message": "Список"
+  },
+  "blockera.ui.44651c97a627": {
+    "message": "Мій екземпляр"
+  },
+  "blockera.ui.3e03229d39e4": {
+    "message": "Скіни"
+  },
+  "blockera.ui.0efc2e6be4c2": {
+    "message": "Проксимус"
+  },
+  "blockera.ui.4f9be057f0ea": {
+    "message": "Зміст"
+  },
+  "blockera.ui.126dd3b70a5c": {
+    "message": "Логін"
+  },
+  "blockera.ui.e98a2eb26d10": {
+    "message": "Ім'я користувача"
+  },
+  "blockera.ui.49af9b931cd8": {
+    "message": "Версія та навантажувач"
+  },
+  "blockera.ui.fb91e24fa52d": {
+    "message": "Оновити"
+  },
+  "blockera.ui.20063ad90532": {
+    "message": "Увімкнути"
+  },
+  "blockera.ui.9a7d4e0687b1": {
+    "message": "Вимкнено"
+  },
+  "blockera.ui.7bb4405cdfc9": {
+    "message": "Встановити"
+  },
+  "blockera.ui.7b4db7ef1fa2": {
+    "message": "Інтерфейс"
+  },
+  "blockera.ui.f5e068a05331": {
+    "message": "Запуск гри"
+  },
+  "blockera.ui.df76cafe14c1": {
+    "message": "Про BlockEra"
+  },
+  "blockera.ui.f360b84e2ce2": {
+    "message": "Управління обліковими записами"
+  },
+  "blockera.ui.c4e348afa8f2": {
+    "message": "Параметри входу"
+  },
+  "blockera.ui.9cb46625360a": {
+    "message": "Назва гравця"
+  },
+  "blockera.ui.f1abbaf60748": {
+    "message": "Microsoft рахунок"
+  },
+  "blockera.ui.61cc55aa0453": {
+    "message": "Додати"
+  },
+  "blockera.ui.78b7c9f6d6d7": {
+    "message": "Вибрані"
+  },
+  "blockera.ui.04a212215ef9": {
+    "message": "Підтвердити"
+  },
+  "blockera.ui.4fe284aa847a": {
+    "message": "Перевірити файли"
+  },
+  "blockera.ui.530cc25bdc7d": {
+    "message": "Резервуари"
+  },
+  "blockera.ui.8a772f3c6b5f": {
+    "message": "Автоматичні резервні копії"
+  },
+  "blockera.ui.75aad268487b": {
+    "message": "Відкритий контент"
+  },
+  "blockera.ui.1c5b768c8e72": {
+    "message": "Мінімізації"
+  },
+  "blockera.ui.e3896a930398": {
+    "message": "Закрите вікно"
+  },
+  "blockera.ui.72115aba2cad": {
+    "message": "Мінімізувати вікно"
+  },
+  "blockera.ui.1855c75e374a": {
+    "message": "Збільшити або відновити"
+  },
+  "blockera.ui.5aa8824d5c30": {
+    "message": "Текстура"
+  },
+  "blockera.ui.ea50217c903c": {
+    "message": "Немає облікових записів"
+  },
+  "blockera.ui.e5f58095ac29": {
+    "message": "Почати..."
+  },
+  "blockera.ui.0c43c38d9ef0": {
+    "message": "Ремонт ..."
+  },
+  "blockera.ui.7ccd783ad2ed": {
+    "message": "Завантажити профіль ZIP ..."
+  },
+  "blockera.ui.df237503973c": {
+    "message": "Завантаження мод ..."
+  },
+  "blockera.ui.c781b18cdad8": {
+    "message": "Витяг java"
+  },
+  "blockera.ui.09601a94e3c3": {
+    "message": "Витяг он-лайн java"
+  },
+  "blockera.horizon.what-it-adds": {
+    "message": "Що це мода додає"
+  },
+  "blockera.horizon.no-description": {
+    "message": "Автор ще не додано опис."
+  },
+  "blockera.skin-studio.title": {
+    "message": "Редактор шкіри"
+  },
+  "blockera.skin-studio.wardrobe": {
+    "message": "Сонце"
+  },
+  "blockera.skin-studio.import": {
+    "message": "Відкрити PNG"
+  },
+  "blockera.skin-studio.export": {
+    "message": "Завантажити PNG"
+  },
+  "blockera.skin-studio.apply": {
+    "message": "Економія та оснащення"
+  },
+  "blockera.skin-studio.save": {
+    "message": "Зареєструватися"
+  },
+  "blockera.skin-studio.save-options-title": {
+    "message": "Як ви хочете зберегти?"
+  },
+  "blockera.skin-studio.save-copy-hint": {
+    "message": "Оригінальна шкіра залишається незмінною. Ваші редагування зберігаються в якості нової копії."
+  },
+  "blockera.skin-studio.save-to-wardrobe": {
+    "message": "Заощаджувати шафу"
+  },
+  "blockera.skin-studio.save-to-wardrobe-hint": {
+    "message": "Додати копію без зміни обладнаної шкіри"
+  },
+  "blockera.skin-studio.save-and-apply-hint": {
+    "message": "Додати копію та облаштувати його для цього облікового запису"
+  },
+  "blockera.skin-studio.saving": {
+    "message": "Збереження..."
+  },
+  "blockera.skin-studio.tools": {
+    "message": "Інструменти"
+  },
+  "blockera.skin-studio.brush": {
+    "message": "трафарет"
+  },
+  "blockera.skin-studio.fill": {
+    "message": "Зареєструватися"
+  },
+  "blockera.skin-studio.erase": {
+    "message": "Еразмус"
+  },
+  "blockera.skin-studio.sample": {
+    "message": "Огірок"
+  },
+  "blockera.skin-studio.rotate": {
+    "message": "Обертання"
+  },
+  "blockera.skin-studio.brush-size": {
+    "message": "Розмір щітки"
+  },
+  "blockera.skin-studio.undo": {
+    "message": "Недо"
+  },
+  "blockera.skin-studio.redo": {
+    "message": "Ретро"
+  },
+  "blockera.skin-studio.workspace": {
+    "message": "Шкіра робочого простору"
+  },
+  "blockera.skin-studio.split": {
+    "message": "3D + 2D"
+  },
+  "blockera.skin-studio.model": {
+    "message": "Модель:"
+  },
+  "blockera.skin-studio.texture": {
+    "message": "Текстура"
+  },
+  "blockera.skin-studio.rotate-hint": {
+    "message": "Право перетягувати, колесо для збільшування"
+  },
+  "blockera.skin-studio.atlas-label": {
+    "message": "фактура шкіри. Використовуйте стрілки для переміщення і введення в фарбу."
+  },
+  "blockera.skin-studio.model-view": {
+    "message": "Пофарбована модель 3D шкіри"
+  },
+  "blockera.skin-studio.parameters": {
+    "message": "Параметри шкіри"
+  },
+  "blockera.skin-studio.classic": {
+    "message": "Класика"
+  },
+  "blockera.skin-studio.slim": {
+    "message": "Тендітна зброя"
+  },
+  "blockera.skin-studio.layer": {
+    "message": "Фарба шар"
+  },
+  "blockera.skin-studio.base": {
+    "message": "Підприємства"
+  },
+  "blockera.skin-studio.outer": {
+    "message": "Зовнішній шар"
+  },
+  "blockera.skin-studio.show-outer": {
+    "message": "Показати зовнішній шар"
+  },
+  "blockera.skin-studio.grid": {
+    "message": "Письма піксельна"
+  },
+  "blockera.skin-studio.templates": {
+    "message": "Шаблони"
+  },
+  "blockera.skin-studio.steve": {
+    "message": "Стів"
+  },
+  "blockera.skin-studio.blank": {
+    "message": "Плеймейт"
+  },
+  "blockera.skin-studio.original": {
+    "message": "Оригінальна шкіра"
+  },
+  "blockera.skin-studio.standard": {
+    "message": "За замовчуванням шкури"
+  },
+  "blockera.skin-studio.choose": {
+    "message": "Виберіть шаблон..."
+  },
+  "blockera.skin-studio.sign-in": {
+    "message": "Зареєструйтеся, щоб облаштувати шкіру. Ви все ще можете завантажити PNG."
+  },
+  "blockera.skin-studio.account-changed": {
+    "message": "Змінено активний рахунок. Відновити редактор з шафи для призначеного рахунку."
+  },
+  "blockera.skin-studio.png-size": {
+    "message": "Виберіть 64 × 64 або 64 × 32 PNG під 2 Мб."
+  },
+  "blockera.skin-studio.load-error": {
+    "message": "Не завантажуйте шкіру. Спробуйте ще один шаблон або PNG."
+  },
+  "blockera.skin-studio.save-error": {
+    "message": "Чи не можна зберегти шкіру. Ви можете завантажити його як PNG."
+  },
+  "blockera.skin-studio.discard": {
+    "message": "Залиште редактор і відкинути незбережені зміни?"
+  },
+  "blockera.skin-studio.loading": {
+    "message": "Завантаження моделі..."
+  },
+  "blockera.skin-studio.preview-unavailable": {
+    "message": "Модель 3D недоступна. Можна пофарбувати на фактуру."
+  },
+  "blockera.skin-studio.saved": {
+    "message": "Збережені і оснащені шкіри."
+  },
+  "blockera.skin-studio.saved-local": {
+    "message": "Скопіювати збережені в шафі. Обладнана шкіра незмінна."
+  },
+  "blockera.skin-studio.zoom": {
+    "message": "Розмноження тексту"
+  },
+  "blockera.skin-studio.zoom-in": {
+    "message": "Зомбі на фактурі"
+  },
+  "blockera.skin-studio.zoom-out": {
+    "message": "Змащувати на фактурі"
+  },
+  "blockera.skin-studio.focus-part": {
+    "message": "Фарба на"
+  },
+  "blockera.skin-studio.body-parts": {
+    "message": "Частини тіла"
+  },
+  "blockera.skin-studio.head": {
+    "message": "Головна"
+  },
+  "blockera.skin-studio.torso": {
+    "message": "Торсо"
+  },
+  "blockera.skin-studio.right-arm": {
+    "message": "Права рука"
+  },
+  "blockera.skin-studio.left-arm": {
+    "message": "Ліва рука"
+  },
+  "blockera.skin-studio.right-leg": {
+    "message": "Правова нога"
+  },
+  "blockera.skin-studio.left-leg": {
+    "message": "Ліва нога"
+  },
+  "blockera.skin-studio.parts-hint": {
+    "message": "Виберіть частину для фарбування. Коломи показують видимість його основи і зовнішніх шарів."
+  },
+  "blockera.skin-studio.lock-part": {
+    "message": "Фарба тільки на"
+  },
+  "blockera.skin-studio.all-parts": {
+    "message": "Всі видимі частини"
+  },
+  "blockera.skin-studio.show-all-parts": {
+    "message": "Показати всі деталі"
+  },
+  "blockera.horizon.version-mismatch": {
+    "message": "Моди ціль різних версій Horizon"
+  },
+  "blockera.horizon.version-mismatch-body": {
+    "message": "Ця збірна вибрана версія {revision}. Вимкнено перераховані моди або спробуйте зібрати їх разом."
+  },
+  "blockera.horizon.open-installed": {
+    "message": "Відкриті встановлені моди"
+  },
+  "blockera.horizon.try-build": {
+    "message": "Продовжити роботу"
+  },
+  "blockera.horizon.retry-note": {
+    "message": "Horizon спробує новітній пінізований ревізій. Збірка визначить, чи працюють моди разом."
+  },
+  "blockera.horizon.build-failed": {
+    "message": "Не вдалося побудувати клієнт Horizon. Див. журнал над вкладками для деталей."
+  },
+  "blockera.horizon.build-missing-target": {
+    "message": "Для цього потрібен модуль для версії Horizon ({mods}). Знайдіть сумісні версії в каталозі або відключіть уражені моди."
+  },
+  "blockera.horizon.original-description": {
+    "message": "Оригінал"
+  },
+  "blockera.horizon.russian-description": {
+    "message": "Російська"
+  },
+  "blockera.horizon.short-translation": {
+    "message": "Російський підсумок. Повні деталі доступні в оригінальному режимі."
+  },
+  "blockera.localized.ff3b58fb6d63": {
+    "message": "Виберіть версію Minecraft, навантажувач і улюблені моди — BlockEra Launcher робить відпочинок."
+  },
+  "blockera.localized.5c23187986f3": {
+    "message": "Виберіть метод — BlockEra готує файли та показує прогрес монтажу."
+  },
+  "blockera.localized.e064b37e50d7": {
+    "message": "Чи не навантажуйте Horizon збірки. Перевірте підключення та спробуйте знову."
+  },
+  "blockera.localized.e6b28902dba2": {
+    "message": "Ваш особистий екземпляр Minecraft: всі ваші світи, моди та налаштування у ваших пальцях."
+  },
+  "blockera.localized.f4bfccda3372": {
+    "message": "Прозорість і плавні переходи. Вимкнено на низькопотужних графічних картках."
+  },
+  "blockera.localized.a0851be0a0f0": {
+    "message": "BlockEra ввімкнено файл і покаже кожен крок установки в центрі завантаження."
+  },
+  "blockera.localized.805406bc5e49": {
+    "message": "Темна пурпурна тема оптимізована для кожного пускового екрана."
+  },
+  "blockera.localized.bb987651b86e": {
+    "message": "Використовуйте стандартні Windows віконні прикраси. Вимагає перезавантаження."
+  },
+  "blockera.localized.492df435a8c2": {
+    "message": "Повний модпак з синхронізованим вмістом, модами та налаштуваннями запуску."
+  },
+  "blockera.localized.936825cd5530": {
+    "message": "Показник, який відкриває при старті BlockEra Launcher."
+  },
+  "blockera.localized.0c3d0067b407": {
+    "message": "Один з ключових тем, що не містить легких або системних тематичних конфліктів."
+  },
+  "blockera.localized.253dd792e3ac": {
+    "message": "Не підтримується файл. Використовуйте файл .mrpack."
+  },
+  "blockera.localized.a2a232e0b4e1": {
+    "message": "Виберіть Java Edition або рідний Rust-на основі Horizon клієнт."
+  },
+  "blockera.localized.e591ecc29339": {
+    "message": "Дозвольте приховати бічну панель на деталях сторінки."
+  },
+  "blockera.localized.861f84f273f3": {
+    "message": "Приховати тег імен над вашим характером на сторінці шкіри."
+  },
+  "blockera.localized.571e50ae4a61": {
+    "message": "Автоматично приховувати стартера після запуску Minecraft."
+  },
+  "blockera.localized.b5be1781c8d6": {
+    "message": "Налаштування зовнішнього вигляду, віконної поведінки та запуску екрана."
+  },
+  "blockera.localized.2fa0dfb9d7aa": {
+    "message": "Показати ярлики, щоб нещодавно відіграти світи."
+  },
+  "blockera.localized.3aa7a9b3575f": {
+    "message": "Для цієї платформи доступні не Horizon."
+  },
+  "blockera.localized.e0a160cd1ba8": {
+    "message": "^/Ctrl + плюс або мінус, word/Ctrl + 0 для скидання."
+  },
+  "blockera.localized.5f69605326e5": {
+    "message": "Налаштування запуску, Java та ігрових ресурсів"
+  },
+  "blockera.localized.84ef29739aff": {
+    "message": "Виберіть один модпл у форматі .mrpack."
+  },
+  "blockera.localized.1bf9d485e5dd": {
+    "message": "Картка буде використовувати вибраний фон."
+  },
+  "blockera.localized.e12985f69dbc": {
+    "message": "Ця установка зберігається на цьому комп'ютері"
+  },
+  "blockera.localized.6d786490c6e8": {
+    "message": "Натисніть, щоб замінити зображення"
+  },
+  "blockera.localized.086b7eca56fe": {
+    "message": "Виберіть версію Minecraft першим."
+  },
+  "blockera.localized.eba876f076d0": {
+    "message": "Обкладинка буде вибрано автоматично"
+  },
+  "blockera.localized.cef9922cf86a": {
+    "message": "PNG, JPG або WebP з комп'ютера"
+  },
+  "blockera.localized.0108d8dcaa40": {
+    "message": "Режим розробника"
+  },
+  "blockera.localized.1cdab9e6356d": {
+    "message": "Підтримуваний формат: Modrinth"
+  },
+  "blockera.localized.46501c6d59ea": {
+    "message": "Допомога BlockEra рости"
+  },
+  "blockera.localized.5fc15792a3b6": {
+    "message": "Установлено актуальну версію"
+  },
+  "blockera.localized.81e7ac36460f": {
+    "message": "Колапсована бічна панель"
+  },
+  "blockera.localized.96fc0c3812ac": {
+    "message": "BlockEra Launcher оновлення"
+  },
+  "blockera.localized.4f5aa7d14a18": {
+    "message": "Налаштування BlockEra Launcher"
+  },
+  "blockera.localized.f78767bd01df": {
+    "message": "Виберіть екземпляри для імпорту"
+  },
+  "blockera.localized.c19664088d78": {
+    "message": "Запустіть файл модпаку тут"
+  },
+  "blockera.localized.a81df388ab15": {
+    "message": "Приховати теги імен в попередній перегляд шкіри"
+  },
+  "blockera.localized.9dd0bc854741": {
+    "message": "Перевірка і установка ..."
+  },
+  "blockera.localized.04856d96c925": {
+    "message": "Установлюємо оновлення…"
+  },
+  "blockera.localized.5c97ffd8cd4d": {
+    "message": "Налаштування Open екземпляра"
+  },
+  "blockera.localized.1f027852f4b0": {
+    "message": "Останні світи на головній сторінці"
+  },
+  "blockera.localized.8cef3b28e6c7": {
+    "message": "Випадковий варіант завантаження"
+  },
+  "blockera.localized.024d906ba59c": {
+    "message": "Мінімізація запуску"
+  },
+  "blockera.localized.8c694b162815": {
+    "message": "BlockEra тема"
+  },
+  "blockera.localized.52c5be8aa0f2": {
+    "message": "Завантажити й перезапустити"
+  },
+  "blockera.localized.6730863f707a": {
+    "message": "Додати своє зображення"
+  },
+  "blockera.localized.0a3f26c5aaa6": {
+    "message": "Вибрати папку лаунчера"
+  },
+  "blockera.localized.27113a969535": {
+    "message": "Нативний клієнт · Rust"
+  },
+  "blockera.localized.9f7512fca4fe": {
+    "message": "Список екземплярів Refresh"
+  },
+  "blockera.localized.5d5d4b803689": {
+    "message": "Метод створення"
+  },
+  "blockera.localized.979d28d04957": {
+    "message": "Імпорт за профільним кодом"
+  },
+  "blockera.localized.c95c402ea7a3": {
+    "message": "Характеристика та активність"
+  },
+  "blockera.localized.2817459eb07e": {
+    "message": "Перевіряємо оновлення…"
+  },
+  "blockera.localized.658bf9d2fe17": {
+    "message": "Нативне оформлення вікон"
+  },
+  "blockera.localized.ede8ef97ce33": {
+    "message": "Встановити на фоні ..."
+  },
+  "blockera.localized.8b6f5fe95e35": {
+    "message": "З іншого лаунчера"
+  },
+  "blockera.localized.5d74d37f6c46": {
+    "message": "Наприклад, Виживання+"
+  },
+  "blockera.localized.7b6ca4df8548": {
+    "message": "Не вдалося"
+  },
+  "blockera.localized.f8da11d24c77": {
+    "message": "Показати знімки"
+  },
+  "blockera.localized.6389e0e600d0": {
+    "message": "Minecraft працює"
+  },
+  "blockera.localized.10aa295024cf": {
+    "message": "Автоматичний фон"
+  },
+  "blockera.localized.0ee27ccaaf72": {
+    "message": "Інтерфейс лаунчера"
+  },
+  "blockera.localized.0e06dc45b037": {
+    "message": "шкала інтерфейсу"
+  },
+  "blockera.localized.d45f948ef1c5": {
+    "message": "Інтерфейсні ефекти"
+  },
+  "blockera.localized.c324fe2fb604": {
+    "message": "Відкрити оновлення"
+  },
+  "blockera.localized.98322696f315": {
+    "message": "Режим розробника"
+  },
+  "blockera.localized.255673bf7d05": {
+    "message": "Завантажити птицю"
+  },
+  "blockera.localized.a0a0f5bdb9b5": {
+    "message": "ПІДТРИМКА ПРОЕКТУ"
+  },
+  "blockera.localized.35e9ccdc89cb": {
+    "message": "Стартова сторінка"
+  },
+  "blockera.localized.4fc05f2763ba": {
+    "message": "Зомбі в"
+  },
+  "blockera.localized.a4ae4b24a1f5": {
+    "message": "Зомбі"
+  },
+  "blockera.localized.1adf3481f97f": {
+    "message": "Версія навантажувача"
+  },
+  "blockera.localized.4180bfe5a5dc": {
+    "message": "Немає вибраної версії"
+  },
+  "blockera.localized.7ffab7072878": {
+    "message": "Гнучка екосистема"
+  },
+  "blockera.localized.1f110b282573": {
+    "message": "Налаштувати вручну"
+  },
+  "blockera.localized.c6382602ae06": {
+    "message": "Не знайдено екземплярів"
+  },
+  "blockera.localized.3900779b7033": {
+    "message": "Створіть свій світ"
+  },
+  "blockera.localized.1542501c4f85": {
+    "message": "Сучасні Forge"
+  },
+  "blockera.localized.0139615b45a6": {
+    "message": "ВІЗИТ"
+  },
+  "blockera.localized.aa54ccd8a5b1": {
+    "message": "Опис вакансії"
+  },
+  "blockera.localized.898322d1c6d8": {
+    "message": "Версія Minecraft"
+  },
+  "blockera.localized.e76a8d89c777": {
+    "message": "Швидка і легка вага"
+  },
+  "blockera.localized.26bd901bc39c": {
+    "message": "Minecraft плеєр"
+  },
+  "blockera.localized.2262ab1db0c1": {
+    "message": "Великі модпакети"
+  },
+  "blockera.localized.8336b27623ae": {
+    "message": "Відкрити .mrpack"
+  },
+  "blockera.localized.4b656c0fa2ac": {
+    "message": "Шлях до лаунчера"
+  },
+  "blockera.localized.e9ef5179d1be": {
+    "message": "Модуль Modrinth"
+  },
+  "blockera.localized.8d27882331d1": {
+    "message": "Встановити ..."
+  },
+  "blockera.localized.e2a29c6a9e92": {
+    "message": "Результати імпорту"
+  },
+  "blockera.localized.f440b52bcf7a": {
+    "message": "Підготовка..."
+  },
+  "blockera.localized.e6619b65c69f": {
+    "message": "Анотація"
+  },
+  "blockera.localized.f0201c096b2f": {
+    "message": "Користувальницьке зображення"
+  },
+  "blockera.localized.63f72dce8563": {
+    "message": "Виберіть файл"
+  },
+  "blockera.localized.820599da89a1": {
+    "message": "Імпорт"
+  },
+  "blockera.localized.50e19fda0d5b": {
+    "message": "ЗАМОВИТИ"
+  },
+  "blockera.localized.13636008cc19": {
+    "message": "ЗАСТОСУВАННЯ"
+  },
+  "blockera.localized.d177b60d4207": {
+    "message": "Vanilla гра"
+  },
+  "blockera.localized.d96e5b2dd07c": {
+    "message": "Стійкі"
+  },
+  "blockera.localized.33ce417454bf": {
+    "message": "Завантаження…"
+  },
+  "blockera.localized.5a000ad7bd1b": {
+    "message": "Пробити"
+  },
+  "blockera.localized.decd7ca80010": {
+    "message": "Останні новини"
+  },
+  "blockera.localized.cd38869a9340": {
+    "message": "Від файлу"
+  },
+  "blockera.localized.94d7d8ee473f": {
+    "message": "Створення..."
+  },
+  "blockera.localized.6e157c5da441": {
+    "message": "Список"
+  },
+  "blockera.localized.cbb4cc49824b": {
+    "message": "Перекази"
+  },
+  "blockera.localized.e9b450d14bc2": {
+    "message": "Дівчинка"
+  },
+  "blockera.localized.8e4d9728828a": {
+    "message": "Світи"
+  },
+  "blockera.home.running": {
+    "message": "{name} працює"
+  },
+  "blockera.update.available-version": {
+    "message": "Доступна версія {version}"
+  },
+  "blockera.update.current-version": {
+    "message": "Поточна версія: {version}"
+  },
+  "blockera.wizard.horizon-description": {
+    "message": "Horizon підтримує локальні облікові записи. Інтернет необхідний для завантаження клієнтів і ресурсів; встановлених екземплярів збігаються в автономному режимі. Java використовується тільки для підготовки ресурсів. Fabric, Forge, NeoForge, Quilt і BlockEra Client мод не підтримуються."
+  },
+  "blockera.wizard.horizon-build": {
+    "message": "Horizon будівництво"
+  },
+  "blockera.wizard.loader-error": {
+    "message": "Чи не навантажуйте {loader} версії."
+  },
+  "blockera.wizard.import-results": {
+    "message": "Зроблено: {success}, не вдалося: {error}, пропущено: {skipped}"
+  },
+  "blockera.wizard.folder": {
+    "message": "{name} папка"
+  },
+  "blockera.wizard.import-count": {
+    "message": "Імпорт: {count}"
+  },
+  "blockera.settings.tabs.interface": {
+    "message": "Інтерфейс"
+  },
+  "blockera.settings.tabs.game-launch": {
+    "message": "Запуск гри"
+  },
+  "blockera.settings.tabs.about": {
+    "message": "Про BlockEra"
+  },
+  "blockera.localized.ru.b2ca44758370": {
+    "message": "BlockEra Launcher автоматично вибирає відповідну версію Java для кожної версії Minecraft."
+  },
+  "blockera.localized.ru.98c597f472e0": {
+    "message": "BlockEra не використовує персоналізовану рекламу."
+  },
+  "blockera.localized.ru.a92f337a6fed": {
+    "message": "Horizon є рідним клієнтом Rust. Створіть новий профіль Horizon для вибору іншої збірки. Відновлення перевстановлює клієнта і готує ресурси без видалення ваших світів."
+  },
+  "blockera.localized.ru.092702a8247e": {
+    "message": "PNG зберігається тільки на цьому комп'ютері і з'єднує без Ely.by. Ви завжди побачите його у вашій грі; інші гравці потребують сумісного сервера або підтримки клієнтів."
+  },
+  "blockera.localized.ru.c855e88a5aa8": {
+    "message": "ГАМЕ АККУУНТ"
+  },
+  "blockera.localized.ru.c794175df4b1": {
+    "message": "Автор: Модпак"
+  },
+  "blockera.localized.ru.fc3e0213f6d6": {
+    "message": "В рамках проекту Modrinth, з автором та офіційним каналом, чітко зазначено."
+  },
+  "blockera.localized.ru.4a95fe4e1468": {
+    "message": "Ely.by рахунок"
+  },
+  "blockera.localized.ru.30c2f62aaea7": {
+    "message": "Minecraft рахунок"
+  },
+  "blockera.localized.ru.6f54e4358374": {
+    "message": "Рахунок, перший екземпляр і перевірка Java."
+  },
+  "blockera.localized.ru.5bb53759d7e2": {
+    "message": "BlockEra акаунти"
+  },
+  "blockera.localized.ru.5d4d3bfb3e2f": {
+    "message": "Активні завдання"
+  },
+  "blockera.localized.ru.a8081c159f19": {
+    "message": "Запущений активний рахунок в найближчий час гри."
+  },
+  "blockera.localized.ru.1b00018a5d95": {
+    "message": "Анонімна аналітика"
+  },
+  "blockera.localized.ru.d33d9fa47f14": {
+    "message": "Архіви кешу"
+  },
+  "blockera.localized.ru.0026af54ba36": {
+    "message": "ДЕФАУЛЬТ СКІНИ"
+  },
+  "blockera.localized.ru.db97270d12e9": {
+    "message": "ЛІБАРІЯ"
+  },
+  "blockera.localized.ru.46e6b35b8316": {
+    "message": "СТРАХУВАННЯ СТРАХУВАННЯ"
+  },
+  "blockera.localized.ru.ddba3e9529a3": {
+    "message": "АКСЕСУАРИ"
+  },
+  "blockera.localized.ru.9425088ecdd9": {
+    "message": "ПАКУ"
+  },
+  "blockera.localized.ru.599445ea12a4": {
+    "message": "Швидкий перемикач"
+  },
+  "blockera.localized.ru.916a4f3e402b": {
+    "message": "Швидкий запуск"
+  },
+  "blockera.localized.ru.fa5b3aeac4a1": {
+    "message": "Резервуари"
+  },
+  "blockera.localized.ru.edf8b8ec5817": {
+    "message": "Світові резервні копії"
+  },
+  "blockera.localized.ru.3460cdb083fa": {
+    "message": "ВАША КОЛІКЦІЯ"
+  },
+  "blockera.localized.ru.27fff72abca9": {
+    "message": "ВЕРСІЯ"
+  },
+  "blockera.localized.ru.6b58b992d535": {
+    "message": "BLOCKERA ПІККИ"
+  },
+  "blockera.localized.ru.e05769221f0d": {
+    "message": "Введіть код підтвердження"
+  },
+  "blockera.localized.ru.d155365ca527": {
+    "message": "Повернутися назад"
+  },
+  "blockera.localized.ru.a4700a367d60": {
+    "message": "Вкладки секцій"
+  },
+  "blockera.localized.ru.77c754815662": {
+    "message": "Пристрої до Minecraft"
+  },
+  "blockera.localized.ru.1d7fb04548b9": {
+    "message": "Увійти в обліковий запис"
+  },
+  "blockera.localized.ru.c6df0cca87b5": {
+    "message": "Реставрація"
+  },
+  "blockera.localized.ru.5729ed0a497e": {
+    "message": "Навігація"
+  },
+  "blockera.localized.ru.ee147a207e54": {
+    "message": "Прибрати дані про тимчасові проекти. Наступний завантаження каталогу може зайняти довше."
+  },
+  "blockera.localized.ru.abd79efb8cf9": {
+    "message": "Всі ваші світи, модпаки та профілі запуску в одному місці."
+  },
+  "blockera.localized.ru.abdf99ec181c": {
+    "message": "Всі моди"
+  },
+  "blockera.localized.ru.0949fe70a990": {
+    "message": "Усі світи одного гри в цьому екземплярі"
+  },
+  "blockera.localized.ru.d6f0a59388a5": {
+    "message": "Всі папки"
+  },
+  "blockera.localized.ru.c66db688c639": {
+    "message": "Всі рекомендації"
+  },
+  "blockera.localized.ru.4c3689f4bd55": {
+    "message": "Всі теги"
+  },
+  "blockera.localized.ru.03940f356026": {
+    "message": "Всі файли"
+  },
+  "blockera.localized.ru.046d65652a65": {
+    "message": "Завжди запустіть Minecraft на повністю екрані."
+  },
+  "blockera.localized.ru.50410ff26702": {
+    "message": "Відправити"
+  },
+  "blockera.localized.ru.fea2fc419f84": {
+    "message": "Пристрої з Ely.by"
+  },
+  "blockera.localized.ru.8b257e2d2776": {
+    "message": "Виберіть Java"
+  },
+  "blockera.localized.ru.90403312201b": {
+    "message": "Виберіть файл PNG"
+  },
+  "blockera.localized.ru.241642b30c55": {
+    "message": "Виберіть резервні копії та завантажені архіви модпаків. Заплановані архіви мають право на очищення протягом 24 годин після їх збереження. Horizon фони, іконки та інструменти, що підраховують до розміру кешу, але не можна очищати тут."
+  },
+  "blockera.localized.ru.7418296d31f5": {
+    "message": "Вибрані"
+  },
+  "blockera.localized.ru.841a32a48a7b": {
+    "message": "Вибране зображення використовується на головній сторінці та навісних картках."
+  },
+  "blockera.localized.ru.47a31a6fe82c": {
+    "message": "Оберіть обліковий запис"
+  },
+  "blockera.localized.ru.210695157dfe": {
+    "message": "Виберіть обліковий запис Minecraft"
+  },
+  "blockera.localized.ru.1ad1397fa97d": {
+    "message": "Виберіть фоновий фон"
+  },
+  "blockera.localized.ru.6eb7540d7c53": {
+    "message": "Відправлення"
+  },
+  "blockera.localized.ru.a673e34ea28f": {
+    "message": "Готові творці модпаки"
+  },
+  "blockera.localized.ru.4dd0afc81bab": {
+    "message": "Дані та інтеграції"
+  },
+  "blockera.localized.ru.2ab7669bfcf6": {
+    "message": "Дата запуску"
+  },
+  "blockera.localized.ru.b896ce99fd03": {
+    "message": "Ely.by двофакторної автентифікації"
+  },
+  "blockera.localized.ru.4fe9c0675c39": {
+    "message": "Дія"
+  },
+  "blockera.localized.ru.0b90c7381ff5": {
+    "message": "Діагностика виходу гри"
+  },
+  "blockera.localized.ru.501cf5fe4170": {
+    "message": "Для досвідчених користувачів і нестандартних конфігурацій"
+  },
+  "blockera.localized.ru.5be9cc339bae": {
+    "message": "Для цієї шкіри вже вибрала окремий клоак."
+  },
+  "blockera.localized.ru.e6794c0df674": {
+    "message": "Додати до обраного"
+  },
+  "blockera.localized.ru.c18dc1af5d40": {
+    "message": "Додати з файлу"
+  },
+  "blockera.localized.ru.e596d64570ba": {
+    "message": "Додати у робочий стіл"
+  },
+  "blockera.localized.ru.85c44f2c15b4": {
+    "message": "Додати обліковий запис в автономному режимі"
+  },
+  "blockera.localized.ru.451828ad8edc": {
+    "message": "Додати шкіру"
+  },
+  "blockera.localized.ru.5a0328b3389a": {
+    "message": "Додавання шкіри"
+  },
+  "blockera.localized.ru.f94c2ea866df": {
+    "message": "Додати Microsoft, Ely.by або офлайн-профіль."
+  },
+  "blockera.localized.ru.176f39be7543": {
+    "message": "Додати моди, текстури, шейкери або пакети даних з каталогу BlockEra."
+  },
+  "blockera.localized.ru.1be5b7d2f7a6": {
+    "message": "Ласкаво просимо до BlockEra"
+  },
+  "blockera.localized.ru.8bf03fb567f6": {
+    "message": "Я довіряю код — будувати клієнт"
+  },
+  "blockera.localized.ru.2ce7dd334dc2": {
+    "message": "Додаткові параметри"
+  },
+  "blockera.localized.ru.307061f145e2": {
+    "message": "Покращуйте гру з перевіреними модами, шейдерами та ресурсними пакетами."
+  },
+  "blockera.localized.ru.3e3844ac77b4": {
+    "message": "Друзі, Технології"
+  },
+  "blockera.localized.ru.05e6bdf962da": {
+    "message": "ЛІДЕР"
+  },
+  "blockera.localized.ru.5b1713041f7b": {
+    "message": "Оздоблення"
+  },
+  "blockera.localized.ru.c5805825aa40": {
+    "message": "Каталог навантажувачів"
+  },
+  "blockera.localized.ru.ed951c20fc56": {
+    "message": "Завантаження каталогу Horizon ..."
+  },
+  "blockera.localized.ru.d4ffe437d63c": {
+    "message": "Зміст екземпляра завантаження"
+  },
+  "blockera.localized.ru.0694e4db54e3": {
+    "message": "Навантаження секція ..."
+  },
+  "blockera.localized.ru.c15b97007396": {
+    "message": "Завантаження світів"
+  },
+  "blockera.localized.ru.7ee9dd10e2c2": {
+    "message": "Завантаження оновлення..."
+  },
+  "blockera.localized.ru.5e2709e0a12a": {
+    "message": "Навантаження розділу"
+  },
+  "blockera.localized.ru.d15f483c4df7": {
+    "message": "Навантаження шкіри"
+  },
+  "blockera.localized.ru.dbf2a0e234cb": {
+    "message": "Завантаження"
+  },
+  "blockera.localized.ru.9b08665732ed": {
+    "message": "Замініть текстуру"
+  },
+  "blockera.localized.ru.aa76d6f58121": {
+    "message": "Запуск Minecraft"
+  },
+  "blockera.localized.ru.7ffd0ae62c2a": {
+    "message": "Немає вмісту тут"
+  },
+  "blockera.localized.ru.bbc05a3586db": {
+    "message": "Увімкнення, бібліотеки та файли служби зберігаються тут. Зміни приймають ефект після перезавантаження."
+  },
+  "blockera.localized.ru.7e7f3f471102": {
+    "message": "ЛАУНЧЕР ГРИ"
+  },
+  "blockera.localized.ru.ebcad44514ac": {
+    "message": "ГАМЕПЛАЙ"
+  },
+  "blockera.localized.ru.3c03709189c1": {
+    "message": "Ігровий біг"
+  },
+  "blockera.localized.ru.de666642d765": {
+    "message": "Програвачі"
+  },
+  "blockera.localized.ru.d268b37b5a66": {
+    "message": "Редагування шкіри"
+  },
+  "blockera.localized.ru.81eb05bb4b08": {
+    "message": "Зміна шкіри"
+  },
+  "blockera.localized.ru.a321a0b4d357": {
+    "message": "Ім'я гравця"
+  },
+  "blockera.localized.ru.cc6837c94e6a": {
+    "message": "Ім'я користувача або електронна пошта"
+  },
+  "blockera.localized.ru.67077ece715a": {
+    "message": "Ім'я або електронна пошта"
+  },
+  "blockera.localized.ru.cadfcb033ff5": {
+    "message": "В даний час в експлуатації"
+  },
+  "blockera.localized.ru.313fe3d30a98": {
+    "message": "Фіксатори"
+  },
+  "blockera.localized.ru.c36e8e0b2251": {
+    "message": "Код джерела"
+  },
+  "blockera.localized.ru.46536a2e1ef9": {
+    "message": "Результати оновлення"
+  },
+  "blockera.localized.ru.9d324aac5b84": {
+    "message": "КОНТАКТИ КАТАЛОГ"
+  },
+  "blockera.localized.ru.bf8bf381035a": {
+    "message": "КЛІЄНТ"
+  },
+  "blockera.localized.ru.6c5d6bd2db49": {
+    "message": "КОНТАКТИ"
+  },
+  "blockera.localized.ru.f3fff0693663": {
+    "message": "КОНТАКТИ СТРАХУВАННЯ"
+  },
+  "blockera.localized.ru.e645409265ed": {
+    "message": "Каталог товарів не доступний в автономному режимі. Перевірити підключення до Інтернету і спробувати ще раз."
+  },
+  "blockera.localized.ru.03ced8ccad1b": {
+    "message": "Класика"
+  },
+  "blockera.localized.ru.a0dfe61bf1c4": {
+    "message": "Клієнт з носіями"
+  },
+  "blockera.localized.ru.f0d9bace6b5e": {
+    "message": "2ФА код"
+  },
+  "blockera.localized.ru.7dbc65b651ab": {
+    "message": "Кількість результатів"
+  },
+  "blockera.localized.ru.03722da2ccca": {
+    "message": "Команда Pre-launch"
+  },
+  "blockera.localized.ru.c7dd8e8604cd": {
+    "message": "Пост-вихід команди"
+  },
+  "blockera.localized.ru.ffaa74ac61d9": {
+    "message": "Команди обгортки"
+  },
+  "blockera.localized.ru.c2fb2767e22c": {
+    "message": "Контент для екземпляра"
+  },
+  "blockera.localized.ru.51129c3ece33": {
+    "message": "Зміст"
+  },
+  "blockera.localized.ru.b28cbd3062bf": {
+    "message": "Зміст"
+  },
+  "blockera.localized.ru.4a05d8619ded": {
+    "message": "Симфонія"
+  },
+  "blockera.localized.ru.b838a7f56822": {
+    "message": "Копіювати звіт"
+  },
+  "blockera.localized.ru.8a5b6a5addb1": {
+    "message": "Статус на сервери"
+  },
+  "blockera.localized.ru.2c7c18336b5a": {
+    "message": "Копіювати посилання"
+  },
+  "blockera.localized.ru.69d7d7248a02": {
+    "message": "Статус на сервери"
+  },
+  "blockera.localized.ru.e88e170219d4": {
+    "message": "Архівний кеш"
+  },
+  "blockera.localized.ru.0ac92c361878": {
+    "message": "Каталог кешу"
+  },
+  "blockera.localized.ru.2722c3b31f9d": {
+    "message": "Дисковий кеш"
+  },
+  "blockera.localized.ru.5bccb563109e": {
+    "message": "ЛАУНЧЕР"
+  },
+  "blockera.localized.ru.f0c7bfb6b306": {
+    "message": "Місцева офлайн-профільна шкіра"
+  },
+  "blockera.localized.ru.8550cc90992d": {
+    "message": "СВІТИ ТА ПОСЛУГИ"
+  },
+  "blockera.localized.ru.98344fe5665a": {
+    "message": "ІНСТАЛЕРНІ МОДИ"
+  },
+  "blockera.localized.ru.2c4d0af7fa51": {
+    "message": "Максимальний RAM для ходової екземпляра."
+  },
+  "blockera.localized.ru.6cfa120f224c": {
+    "message": "Перший запуск майстра"
+  },
+  "blockera.localized.ru.01a828e0a0e5": {
+    "message": "Змініть шкіру і зачіска, заощаджуйте ваші улюблені погляди і переключіть між ними в одному кліку."
+  },
+  "blockera.localized.ru.f86379c49188": {
+    "message": "Дисковий простір"
+  },
+  "blockera.localized.ru.3b89777e5abd": {
+    "message": "Немає світів"
+  },
+  "blockera.localized.ru.2c45284f60f0": {
+    "message": "Збереження параметрів світів та екземплярів. Відносні моди вимагають перебудування клієнта."
+  },
+  "blockera.localized.ru.8748b8170d49": {
+    "message": "Arm модель"
+  },
+  "blockera.localized.ru.7bbb9509b498": {
+    "message": "Horizon мод"
+  },
+  "blockera.localized.ru.28a66f203069": {
+    "message": "Моди та плагіни"
+  },
+  "blockera.localized.ru.1aee0272efa1": {
+    "message": "Не знайдено мод. Зміна запиту або оновлення каталогу."
+  },
+  "blockera.localized.ru.df3449d99775": {
+    "message": "Моди, зазначені біля аварії:"
+  },
+  "blockera.localized.ru.e8003aff40e6": {
+    "message": "Пропустити будь-який крок і повернутися до майстра від Про BlockEra."
+  },
+  "blockera.localized.ru.07a0c439f469": {
+    "message": "Що таке висновок ґрунтується на"
+  },
+  "blockera.localized.ru.f350a84a65d4": {
+    "message": "Повернутися до вибору"
+  },
+  "blockera.localized.ru.61bd0a903a91": {
+    "message": "Ім'я файлу або екземпляра"
+  },
+  "blockera.localized.ru.ddf4ba7f27ee": {
+    "message": "Ім'я, версія гри або тег"
+  },
+  "blockera.localized.ru.92394600ad23": {
+    "message": "Знайти екземпляр"
+  },
+  "blockera.localized.ru.064bc8a5e5dc": {
+    "message": "Наприклад, Стів"
+  },
+  "blockera.localized.ru.a4108805102c": {
+    "message": "Наприклад, Виживання"
+  },
+  "blockera.localized.ru.66a472cc3f56": {
+    "message": "Наприклад: -ХХХ:+УсеГ1ГК"
+  },
+  "blockera.localized.ru.a6d87e5205b3": {
+    "message": "Налаштуйте кришку"
+  },
+  "blockera.localized.ru.ee3715be923e": {
+    "message": "Native · Rust"
+  },
+  "blockera.localized.ru.92250813ceb7": {
+    "message": "Не вибрано"
+  },
+  "blockera.localized.ru.590459701c01": {
+    "message": "Чи не навантажувати каталог"
+  },
+  "blockera.localized.ru.25dc101484db": {
+    "message": "Чи не перевантажити список"
+  },
+  "blockera.localized.ru.408392cd4401": {
+    "message": "Не запускати світ"
+  },
+  "blockera.localized.ru.92062c644b70": {
+    "message": "Не встановлена"
+  },
+  "blockera.localized.ru.091634c58348": {
+    "message": "Нові версії Minecraft"
+  },
+  "blockera.localized.ru.39dba5c0f609": {
+    "message": "Нова шкіра"
+  },
+  "blockera.localized.ru.95ca3e68b73f": {
+    "message": "Огляд обов'язково"
+  },
+  "blockera.localized.ru.941475ecca2a": {
+    "message": "Про проект"
+  },
+  "blockera.localized.ru.9e574acbbb6f": {
+    "message": "ПРО СТРАХУВАННЯ"
+  },
+  "blockera.localized.ru.90f804da8f0f": {
+    "message": "ОНОВЛЕННЯ"
+  },
+  "blockera.localized.ru.968715868efd": {
+    "message": "Відновити розміри, щоб отримати оновлений список."
+  },
+  "blockera.localized.ru.81b48d2ccb6b": {
+    "message": "Оновити все"
+  },
+  "blockera.localized.ru.1ca9a181f0aa": {
+    "message": "Оновити вибране"
+  },
+  "blockera.localized.ru.914a2947940d": {
+    "message": "Оновити лаунчер"
+  },
+  "blockera.localized.ru.f0244f9f2ec5": {
+    "message": "Оновлення проекту"
+  },
+  "blockera.localized.ru.9d9122f89fbc": {
+    "message": "Розміри Refresh"
+  },
+  "blockera.localized.ru.8d72d2d1db85": {
+    "message": "Оновити екземпляр"
+  },
+  "blockera.localized.ru.c496773d7120": {
+    "message": "Оновлення лаунчера"
+  },
+  "blockera.localized.ru.e882b86458df": {
+    "message": "Вгору..."
+  },
+  "blockera.localized.ru.b4130e6abd98": {
+    "message": "Ігрове вікно"
+  },
+  "blockera.localized.ru.5b8b7248908b": {
+    "message": "Пам'ять (RAM)"
+  },
+  "blockera.localized.ru.97d8a7543067": {
+    "message": "Головна сторінка"
+  },
+  "blockera.localized.ru.ebe8bb6c8ccf": {
+    "message": "Основні технології та доповнення"
+  },
+  "blockera.localized.ru.a17a6bccb168": {
+    "message": "Стопити гру для зміни мод або побудови клієнта."
+  },
+  "blockera.localized.ru.e4aa015edb0f": {
+    "message": "Відкрити майстер"
+  },
+  "blockera.localized.ru.e3f8fee00ae5": {
+    "message": "Відкрити сторінку"
+  },
+  "blockera.localized.ru.d45b892c55db": {
+    "message": "Скасування ..."
+  },
+  "blockera.localized.ru.4cbdc4d6d28e": {
+    "message": "Відправлення"
+  },
+  "blockera.localized.ru.aba1153e3374": {
+    "message": "в автономному режимі"
+  },
+  "blockera.localized.ru.98b2073ed181": {
+    "message": "Чистий"
+  },
+  "blockera.localized.ru.88309a1f3614": {
+    "message": "Чистий кеш?"
+  },
+  "blockera.localized.ru.a736131fb81e": {
+    "message": "Очистити пошук"
+  },
+  "blockera.localized.ru.df2f322b05b5": {
+    "message": "ПЕРША РАДА"
+  },
+  "blockera.localized.ru.bf0097f03384": {
+    "message": "ПЕРСОНАЛІЗАЦІЯ"
+  },
+  "blockera.localized.ru.3064cf1904f4": {
+    "message": "ПРАВА ПРАВА"
+  },
+  "blockera.localized.ru.bc1fa27b0c3b": {
+    "message": "ПІВАКТИВНІСТЬ"
+  },
+  "blockera.localized.ru.27b23b52f5a5": {
+    "message": "MINECRAFT ПРОФІЛЕМИ"
+  },
+  "blockera.localized.ru.bc5431b599ff": {
+    "message": "Склад"
+  },
+  "blockera.localized.ru.eb9aa30d161f": {
+    "message": "BlockEra Launcher папка"
+  },
+  "blockera.localized.ru.2d6c13741d5f": {
+    "message": "Тека даних, кеш, мережеве та дискове використання."
+  },
+  "blockera.localized.ru.d83a476f63ff": {
+    "message": "Складні та теги"
+  },
+  "blockera.localized.ru.edc9d383b6cb": {
+    "message": "У налаштуваннях екземпляра також доступні вкладники."
+  },
+  "blockera.localized.ru.d4ea7cc1db62": {
+    "message": "Паралельний диск пише"
+  },
+  "blockera.localized.ru.8a65f0c3467c": {
+    "message": "Parallel Завантаження"
+  },
+  "blockera.localized.ru.6247393db07d": {
+    "message": "Ці налаштування застосовуються до всіх нових екземплярів за замовчуванням."
+  },
+  "blockera.localized.ru.b094fa972444": {
+    "message": "Ely.by пароля"
+  },
+  "blockera.localized.ru.f9b93304e1c6": {
+    "message": "Перетягніть файл тут або натисніть, щоб вибрати"
+  },
+  "blockera.localized.ru.9a01c5ee43f4": {
+    "message": "Видалення пошкоджених компонентів"
+  },
+  "blockera.localized.ru.9f620251272c": {
+    "message": "Видалення після видалення"
+  },
+  "blockera.localized.ru.2b222cf61e78": {
+    "message": "Персоналізована реклама"
+  },
+  "blockera.localized.ru.63f532629139": {
+    "message": "Клоак"
+  },
+  "blockera.localized.ru.604954fce867": {
+    "message": "Не знайдено файли на цьому запиті."
+  },
+  "blockera.localized.ru.a96202dff46a": {
+    "message": "Реінсталяція"
+  },
+  "blockera.localized.ru.f026196ef0df": {
+    "message": "Знайти сумісний контент для вашого будинку"
+  },
+  "blockera.localized.ru.c841575ba66f": {
+    "message": "Підтримка BlockEra"
+  },
+  "blockera.localized.ru.d02934afbbc6": {
+    "message": "Поділитися з журналом"
+  },
+  "blockera.localized.ru.5855818fc05b": {
+    "message": "Не визначилися моди."
+  },
+  "blockera.localized.ru.a63ffdab59cc": {
+    "message": "Розрахунок..."
+  },
+  "blockera.localized.ru.e0971a72b3a5": {
+    "message": "Підтвердити видалення"
+  },
+  "blockera.localized.ru.e3aecff036f3": {
+    "message": "Підтвердження очищення"
+  },
+  "blockera.localized.ru.acae13ba51b8": {
+    "message": "Не знайдено відповідні установки Java."
+  },
+  "blockera.localized.ru.e0ebddce3acb": {
+    "message": "Для очищення ще не підходять файли."
+  },
+  "blockera.localized.ru.856794666b46": {
+    "message": "Пошук по світам і серверах ..."
+  },
+  "blockera.localized.ru.27acd26e38ab": {
+    "message": "Пошук мод Horizon"
+  },
+  "blockera.localized.ru.a6cb19b2ba77": {
+    "message": "Шукаємо текст..."
+  },
+  "blockera.localized.ru.f16bfc1e05f5": {
+    "message": "Пошук екземплярів"
+  },
+  "blockera.localized.ru.52bbbff9bdad": {
+    "message": "Пошук файлів для очищення"
+  },
+  "blockera.localized.ru.1d5c0954b00d": {
+    "message": "Немає мод, встановлених ще. Виберіть їх у каталозі."
+  },
+  "blockera.localized.ru.d2b1227be46c": {
+    "message": "Показати Horizon журнал"
+  },
+  "blockera.localized.ru.b88b7d744fd8": {
+    "message": "Показати файл"
+  },
+  "blockera.localized.ru.9e79628928e4": {
+    "message": "Покажіть, що ви використовуєте BlockEra Launcher на профілі Discord. Вимагає перезапустити."
+  },
+  "blockera.localized.ru.1780b893477b": {
+    "message": "Показати:"
+  },
+  "blockera.localized.ru.41c7fabdcbf8": {
+    "message": "Підтримка розробки пусконалагоджувача — всі функції залишаються безкоштовно."
+  },
+  "blockera.localized.ru.d5cdbcfbac88": {
+    "message": "Популярні на Modrinth"
+  },
+  "blockera.localized.ru.e9a211c3c8fa": {
+    "message": "Зареєструйтеся, щоб побачити ваші шкіри, ковпачки та за замовчуванням Minecraft."
+  },
+  "blockera.localized.ru.f451d8bea034": {
+    "message": "Після закриття"
+  },
+  "blockera.localized.ru.37ab03a9442d": {
+    "message": "Перегляд звіту"
+  },
+  "blockera.localized.ru.671101fc538d": {
+    "message": "Огляд перед видаленням"
+  },
+  "blockera.localized.ru.0a2e75c83c7d": {
+    "message": "Попередження про сумісність"
+  },
+  "blockera.localized.ru.4205b1307e1c": {
+    "message": "Призупинити"
+  },
+  "blockera.localized.ru.ae658e4c59dc": {
+    "message": "Не знайдено проблем"
+  },
+  "blockera.localized.ru.e7bb546bfa72": {
+    "message": "Перевірені модпакети для нового світу"
+  },
+  "blockera.localized.ru.52dec92eda08": {
+    "message": "Про нас"
+  },
+  "blockera.localized.ru.f5a9c44898fc": {
+    "message": "Зареєструватися"
+  },
+  "blockera.localized.ru.a63f5fa40a82": {
+    "message": "Перевірка встановлених мод, фактур і тіней."
+  },
+  "blockera.localized.ru.350473a96835": {
+    "message": "Перевірити..."
+  },
+  "blockera.localized.ru.16605c0e337c": {
+    "message": "Продовжити без автоматичного встановлення залежностей?"
+  },
+  "blockera.localized.ru.790dd71e7912": {
+    "message": "Крок заїзду"
+  },
+  "blockera.localized.ru.1b46c650da43": {
+    "message": "Доля"
+  },
+  "blockera.localized.ru.09cba5f36740": {
+    "message": "ПАКУ"
+  },
+  "blockera.localized.ru.e6156da328e3": {
+    "message": "Зареєструватися"
+  },
+  "blockera.localized.ru.6a6d426fc216": {
+    "message": "Максимальне оновлення або відновлення вікна"
+  },
+  "blockera.localized.ru.b447cba79aa4": {
+    "message": "Зрізи"
+  },
+  "blockera.localized.ru.7ed54d394316": {
+    "message": "Секціяи оновленого центру"
+  },
+  "blockera.localized.ru.8886bedde752": {
+    "message": "Розмір вікна і режим після запуску."
+  },
+  "blockera.localized.ru.a020ac9867c6": {
+    "message": "Параметри та розміри резервних копій"
+  },
+  "blockera.localized.ru.d4ef4c8b135f": {
+    "message": "Розміри файлів екземпляра, резервних копій та кешу запуску."
+  },
+  "blockera.localized.ru.72f931bda23f": {
+    "message": "Зареєструватися"
+  },
+  "blockera.localized.ru.2598e27f78c3": {
+    "message": "Немає резервних копій ще."
+  },
+  "blockera.localized.ru.222260f54c43": {
+    "message": "КРЕАТОРНІ МОДИНИ"
+  },
+  "blockera.localized.ru.67a58d4dddc6": {
+    "message": "СТУП"
+  },
+  "blockera.localized.ru.d3a5a8006ffa": {
+    "message": "СТАТУС ІНСТАЛАЦІЇ"
+  },
+  "blockera.localized.ru.9379dda01352": {
+    "message": "ПРАВА ПРАВА"
+  },
+  "blockera.localized.ru.48828ab6b063": {
+    "message": "Збірник Аналітика відключається з політикою BlockEra."
+  },
+  "blockera.localized.ru.a0185d1cef06": {
+    "message": "Побудувати клієнта з рідними модами"
+  },
+  "blockera.localized.ru.3722cfc4c1ca": {
+    "message": "Встановлюється параметр Java, не критичні помилки."
+  },
+  "blockera.localized.ru.1c94fb0290aa": {
+    "message": "Не знайдено екземплярів. Змініть пошук або фільтри."
+  },
+  "blockera.localized.ru.be0fe13def6f": {
+    "message": "Немає екземплярів"
+  },
+  "blockera.localized.ru.03ead01c5b2d": {
+    "message": "Зменшення фільтрів"
+  },
+  "blockera.localized.ru.cfa6569a0f70": {
+    "message": "Створення резервного копіювання"
+  },
+  "blockera.localized.ru.efbcd31fd2ff": {
+    "message": "Зараз немає активних завантажень. Нові завдання з'являться тут автоматично."
+  },
+  "blockera.localized.ru.c461f270e27c": {
+    "message": "Завантажений архів"
+  },
+  "blockera.localized.ru.d7ff8f8e316b": {
+    "message": "Шкіра буде видалена без можливості відновлення."
+  },
+  "blockera.localized.ru.59261acbc235": {
+    "message": "Шкіра (бета)"
+  },
+  "blockera.localized.ru.8922542f90c1": {
+    "message": "Панчохи"
+  },
+  "blockera.localized.ru.ca32fd6b1136": {
+    "message": "Приховати Horizon журнал"
+  },
+  "blockera.localized.ru.08a45422783e": {
+    "message": "Приховати створення"
+  },
+  "blockera.localized.ru.5f698f378c27": {
+    "message": "Приховати установку"
+  },
+  "blockera.localized.ru.0b4e2c1674bc": {
+    "message": "Знижуйте це значення, якщо ви відчуваєте помилки I / O або маєте повільний HDD."
+  },
+  "blockera.localized.ru.cb6e4e2c24e5": {
+    "message": "Побудувати клієнта"
+  },
+  "blockera.localized.ru.ad3a8ed4c9b3": {
+    "message": "Створіть світ в Minecraft або додайте сервер для швидкого підключення."
+  },
+  "blockera.localized.ru.fd7171b97c1c": {
+    "message": "Створіть свій перший екземпляр або встановіть модпак з каталогу."
+  },
+  "blockera.localized.ru.0d03f8249803": {
+    "message": "Створіть настільний ярлик. Він відкриває BlockEra Launcher і відразу запускає цей екземпляр."
+  },
+  "blockera.localized.ru.69b360922918": {
+    "message": "Створення нового екземпляра"
+  },
+  "blockera.localized.ru.94e766e04212": {
+    "message": "Створення резервного копіювання"
+  },
+  "blockera.localized.ru.021b993d546c": {
+    "message": "Створення копій..."
+  },
+  "blockera.localized.ru.78c3c6df1b1a": {
+    "message": "Створення ярлика ..."
+  },
+  "blockera.localized.ru.61987329f63d": {
+    "message": "BlockEra громада"
+  },
+  "blockera.localized.ru.0a11e83f559e": {
+    "message": "Заощаджувати шкіру"
+  },
+  "blockera.localized.ru.5503671994fb": {
+    "message": "Збережені шкіри"
+  },
+  "blockera.localized.ru.66dc2b160b84": {
+    "message": "Старші версії Minecraft"
+  },
+  "blockera.localized.ru.81a9999680eb": {
+    "message": "Статистика бібліотеки"
+  },
+  "blockera.localized.ru.fb8928175e7e": {
+    "message": "Попередньо проголошені сценарії, обгортання процесу та командування після закриття."
+  },
+  "blockera.localized.ru.e650b16396b5": {
+    "message": "КУРЕНТСЬКОГО КУРРЕНТА"
+  },
+  "blockera.localized.ru.d8203fae6b31": {
+    "message": "Товарно-розділені теги"
+  },
+  "blockera.localized.ru.17df060bfba4": {
+    "message": "Текстура"
+  },
+  "blockera.localized.ru.68008c13dda5": {
+    "message": "Тип мода"
+  },
+  "blockera.localized.ru.06dc79211ef0": {
+    "message": "Тип файлу для очищення"
+  },
+  "blockera.localized.ru.e97970bff1e1": {
+    "message": "Загальні токени, користувацькі шляхи та адреси приховані. Огляд звіту перед відправленням."
+  },
+  "blockera.localized.ru.c4b550ad5abe": {
+    "message": "Тільки перевірені .mrpack"
+  },
+  "blockera.localized.ru.cf7b338323db": {
+    "message": "Панчохи"
+  },
+  "blockera.localized.ru.926eefca4d1c": {
+    "message": "Зареєструватися"
+  },
+  "blockera.localized.ru.6c5732660a75": {
+    "message": "Три кроки до Першого світу"
+  },
+  "blockera.localized.ru.d9f48a75fd7a": {
+    "message": "Зняти з улюбленців"
+  },
+  "blockera.localized.ru.0e42e93d21a2": {
+    "message": "Видалення облікового запису"
+  },
+  "blockera.localized.ru.fc9ed1b45c9a": {
+    "message": "Видалити моду"
+  },
+  "blockera.localized.ru.55c3f75c8b9d": {
+    "message": "Видалити проект"
+  },
+  "blockera.localized.ru.12efd8f63da2": {
+    "message": "Видалення шкіри"
+  },
+  "blockera.localized.ru.0588d9045299": {
+    "message": "Зняти цю шкіру?"
+  },
+  "blockera.localized.ru.67e06490d593": {
+    "message": "Видаляє..."
+  },
+  "blockera.localized.ru.10861680f99f": {
+    "message": "Видаляє тимчасові дані про проект і змушує пускача, щоб отримати їх."
+  },
+  "blockera.localized.ru.ad4a914392e7": {
+    "message": "Наведено кількість розмірів файлів. Важкі посилання, стиснення та спільні бібліотеки можуть вплинути на фактичний простір, зайнятий."
+  },
+  "blockera.localized.ru.464debdd80ea": {
+    "message": "Удосконалення"
+  },
+  "blockera.localized.ru.4a3fa3c2750f": {
+    "message": "Визначте значення, коли Інтернет нестійке. Він буде застосовуватися після перезавантаження."
+  },
+  "blockera.localized.ru.854f1beee13a": {
+    "message": "Управління аналітикою та зовнішніми послугами."
+  },
+  "blockera.localized.ru.5d302687439d": {
+    "message": "Встановити ..."
+  },
+  "blockera.localized.ru.fb95ae68da38": {
+    "message": "Встановіть і ввімкніть рідні моди, потім зробіть клієнт."
+  },
+  "blockera.localized.ru.a34661f3918e": {
+    "message": "Встановити проект в екземплярі"
+  },
+  "blockera.localized.ru.50afc48c2a43": {
+    "message": "Встановити рекомендований модпак"
+  },
+  "blockera.localized.ru.ade5b80ceae5": {
+    "message": "Встановити модпа"
+  },
+  "blockera.localized.ru.03f45328172a": {
+    "message": "Встановлення версії"
+  },
+  "blockera.localized.ru.9f1f2269ddd0": {
+    "message": "Встановлення та перезавантаження..."
+  },
+  "blockera.localized.ru.3408cff17da4": {
+    "message": "Встановлення вмісту в екземплярі"
+  },
+  "blockera.localized.ru.b3c5598da6d5": {
+    "message": "Встановити"
+  },
+  "blockera.localized.ru.753ad3cd0b24": {
+    "message": "Файли для очищення"
+  },
+  "blockera.localized.ru.9cd70a644ce0": {
+    "message": "Файли інсталяції"
+  },
+  "blockera.localized.ru.d2d81d01d8af": {
+    "message": "Файли інсталяції"
+  },
+  "blockera.localized.ru.7bee9adac8cc": {
+    "message": "Фільтрувати папку"
+  },
+  "blockera.localized.ru.5213ee2316e4": {
+    "message": "Фільтрувати тег"
+  },
+  "blockera.localized.ru.67e16da29928": {
+    "message": "Фільтри"
+  },
+  "blockera.localized.ru.b3aac50a6543": {
+    "message": "Інструкції фону"
+  },
+  "blockera.localized.ru.b2b26ada5a8e": {
+    "message": "СТОРІНГ"
+  },
+  "blockera.localized.ru.9fdf51a18062": {
+    "message": "BlockEra Центр управління"
+  },
+  "blockera.localized.ru.8d1f71c47017": {
+    "message": "Читання розмірів файлів. Великі екземпляри можуть зайняти довше."
+  },
+  "blockera.localized.ru.7b55599e7af5": {
+    "message": "Що нового"
+  },
+  "blockera.localized.ru.dd5016c82982": {
+    "message": "Експорт"
+  },
+  "blockera.localized.ru.8cf224d58d1d": {
+    "message": "Цей модпак вже встановлений. Встановити його знову?"
+  },
+  "blockera.localized.ru.10f82283eb0f": {
+    "message": "Це кандидати, які підлягають оксамиту, не довели кульпритів."
+  },
+  "blockera.localized.ru.47f90a49482d": {
+    "message": "Я довіряю код мод, перерахованих"
+  },
+  "blockera.localized.ru.c252c5fec556": {
+    "message": "Короткий дизайн"
+  },
+  "blockera.localized.ru.6184d3b85c17": {
+    "message": "поточна версія"
+  },
+  "blockera.localized.ru.25c9d610c895": {
+    "message": "Сума"
+  },
+  "blockera.localized.ru.4d28d24d7f16": {
+    "message": "готовий"
+  },
+  "blockera.localized.ru.53cecb3daf63": {
+    "message": "Завантаження"
+  },
+  "blockera.localized.ru.cc7eb8d30517": {
+    "message": "від Modrinth"
+  },
+  "blockera.localized.ru.fe5810c451f4": {
+    "message": "клієнту"
+  },
+  "blockera.localized.ru.bcaef02bd082": {
+    "message": "Зміст"
+  },
+  "blockera.localized.ru.784fa80747c4": {
+    "message": "лаунчер"
+  },
+  "blockera.localized.ru.055ae5b2c43d": {
+    "message": "Список"
+  },
+  "blockera.localized.ru.cc9aef21a85a": {
+    "message": "неперевершений"
+  },
+  "blockera.localized.ru.38d81022e56b": {
+    "message": "Нова версія"
+  },
+  "blockera.localized.ru.1d5d88db8273": {
+    "message": "Замовнику необхідно побудувати необхідний"
+  },
+  "blockera.localized.ru.853490aba07a": {
+    "message": "керма"
+  },
+  "blockera.localized.ru.66ee3d95e47c": {
+    "message": "зрілий"
+  },
+  "blockera.localized.ru.d73347ff6605": {
+    "message": "власна"
+  },
+  "blockera.localized.ru.ba7cbe9dcf25": {
+    "message": "★ Вибрані"
+  },
+  "blockera.background.frozen-citadel.label": {
+    "message": "Заморожені цитадель"
+  },
+  "blockera.background.frozen-citadel.description": {
+    "message": "Полярна сильвая під північними світильниками"
+  },
+  "blockera.background.autumn-village.label": {
+    "message": "Осінь село"
+  },
+  "blockera.background.autumn-village.description": {
+    "message": "Тепле світло і затишне поселення"
+  },
+  "blockera.background.sky-islands.label": {
+    "message": "Sky острови"
+  },
+  "blockera.background.sky-islands.description": {
+    "message": "Плавні острови над хмарами"
+  },
+  "blockera.background.jungle-ruins.label": {
+    "message": "Джунглі руїни"
+  },
+  "blockera.background.jungle-ruins.description": {
+    "message": "Загублений храм в пишній зелені"
+  },
+  "blockera.background.blockera.label": {
+    "message": "BlockEra світу"
+  },
+  "blockera.background.blockera.description": {
+    "message": "Фірмова панорама лаунчера"
+  },
+  "blockera.backup.last": {
+    "message": "Останнє: {time}"
+  },
+  "blockera.download.extract-overrides": {
+    "message": "Вилучення модпакс файлів {detail}"
+  },
+  "blockera.download.forge-processor": {
+    "message": "Підготовка Forge {detail}"
+  },
+  "blockera.download.mod": {
+    "message": "Завантажити мод {detail}"
+  },
+  "blockera.download.mod-complete": {
+    "message": "Завантажити мод {detail}"
+  },
+  "blockera.download.downloading": {
+    "message": "Завантажити {detail}"
+  },
+  "blockera.download.fetching": {
+    "message": "Виброхвост {detail}"
+  },
+  "blockera.download.extracting": {
+    "message": "Витяг {detail}"
+  },
+  "blockera.error.dialog-unavailable": {
+    "message": "Не можна закрити діалог, оскільки він не доступний. Відкрийте відповідні розділ знову і знову."
+  },
+  "blockera.error.skin-component": {
+    "message": "Чи не можна завантажити компонент шкіри: немає локальної копії, і віддалене джерело недоступне. Перевірте підключення і спробуйте знову."
+  },
+  "blockera.error.minecraft-profile": {
+    "message": "Не можна копати профіль Minecraft під час входу Microsoft. Спробуйте знову ввімкнути, див. оригінальну помилку для деталей."
+  },
+  "blockera.error.minecraft-launch": {
+    "message": "Не запустіть Minecraft: {detail}"
+  },
+  "blockera.error.minecraft-auth": {
+    "message": "Minecraft помилка автентифікації: {detail}"
+  },
+  "blockera.error.no-account": {
+    "message": "Виберіть обліковий запис для запуску гри."
+  },
+  "search.filter.option.search.clear.aria_label": {
+    "message": "Очистити пошук"
+  },
+  "project.settings.environment.notice.missing-env.description": {
+    "message": "У вашого проєкту відсутні метадані середовища, будь ласка, виберіть необхідний варіант нижче."
+  },
+  "project.environment.client-and-server.title": {
+    "message": "Сервер та клієнт, потрібно обидва"
+  },
+  "project.environment.client-or-server.description": {
+    "message": "Має трохи функціоналу на клієнті та сервері, навіть якщо лише частково."
+  },
+  "project.settings.environment.verification.verify-button": {
+    "message": "Підтвердити"
+  },
+  "project.environment.client-and-server.description": {
+    "message": "Має певну функціональність як на клієнті, так і на сервері, навіть якщо лише частково."
+  },
+  "project.settings.environment.notice.multiple-environments.title": {
+    "message": "Ваш проєкт має кілька середовищ"
+  },
+  "project.settings.environment.notice.multiple-environments.description": {
+    "message": "Різні версії вашого проєкту мають різні середовища, тож тепер ви не можете редагувати їх глобально."
+  },
+  "servers.backups.item.auto": {
+    "message": "Автоматично"
+  },
+  "project.environment.client-or-server.title": {
+    "message": "Сервер та клієнт, обидва необов’язкові"
+  },
+  "servers.backups.item.queued-for-backup": {
+    "message": "Резервне копіювання в черзі"
+  },
+  "project.settings.environment.verification.verify-text": {
+    "message": "Підтвердіть, що середовище проєкту вибрано вірно."
+  },
+  "project-type.project.lowercase": {
+    "message": "{count, plural, one {проєкт} few {проєкти} many {проєктів} other {проєктів}}"
+  },
+  "project.settings.environment.notice.wrong-project-type.description": {
+    "message": "Лише моди чи збірки можуть мати метадані середовища."
+  },
+  "project.environment.client-or-server-prefers-both.title": {
+    "message": "Сервер та клієнт, краще коли встановлено на обидва"
+  },
+  "project-type.server.capital": {
+    "message": "{count, plural, one {Сервер} few {Сервери} many {Серверів} other {Серверів}}"
+  },
+  "servers.backups.item.rename": {
+    "message": "Перейменувати"
+  },
+  "project.environment.dedicated-server-only.description": {
+    "message": "Уся функціональність виконана на клієнтському боці, та сумісна зі стандартними серверами."
+  },
+  "search.filter.option.show_more": {
+    "message": "Показати більше"
+  },
+  "project.about.compatibility.environments.dedicated-servers-only": {
+    "message": "Лише виділені сервери"
+  },
+  "servers.backups.item.failed-to-restore-backup": {
+    "message": "Не вдалося відновити з резервної копії"
+  },
+  "servers.backups.item.backup-schedule": {
+    "message": "Розклад резервного копіювання"
+  },
+  "project.environment.client-or-server-prefers-both.description": {
+    "message": "Має трохи функціоналу на клієнті та сервері, навіть якщо лише частково."
+  },
+  "project.settings.environment.notice.wrong-project-type.title": {
+    "message": "Цей тип проєкту не підтримує метадані середовища"
+  },
+  "project.about.compatibility.environments.server-side": {
+    "message": "Сервер"
+  },
+  "project.environment.server-only.title": {
+    "message": "Лише серверний, також для гри наодинці"
+  },
+  "project.environment.unknown.title": {
+    "message": "Невідоме середовище"
+  },
+  "project.environment.client-only-server-optional.title": {
+    "message": "Сервер та клієнт, необов’язково на сервері"
+  },
+  "project.about.compatibility.environments.client-side": {
+    "message": "Клієнт"
+  },
+  "servers.backups.item.restore": {
+    "message": "Відновлення"
+  },
+  "project.environment.tag.not-applicable": {
+    "message": "Н/Д"
+  },
+  "servers.backups.item.restoring-backup": {
+    "message": "Відновлення з резервної копії…"
+  },
+  "project.about.compatibility.environments.singleplayer": {
+    "message": "Гра наодинці"
+  },
+  "project.environment.client-only-server-optional.description": {
+    "message": "Має трохи функціоналу на клієнті та сервері, навіть якщо лише частково."
+  },
+  "project.settings.environment.notice.review-options.title": {
+    "message": "Будь ласка, перегляньте налаштування нижче"
+  },
+  "project.environment.server-only-client-optional.description": {
+    "message": "Має певну функціональність як на клієнті, так і на сервері, навіть якщо лише частково."
+  },
+  "search.filter.option.exclusion.add.tooltip": {
+    "message": "Виключити"
+  },
+  "settings.language.categories.default": {
+    "message": "Стандартні мови"
+  },
+  "search.filter.option.search.placeholder": {
+    "message": "Пошук…"
+  },
+  "project.environment.client-only.title": {
+    "message": "Лише клієнтська сторона"
+  },
+  "servers.backups.item.failed-to-create-backup": {
+    "message": "Не вдалося створити резервну копію"
+  },
+  "search.filter.option.show_fewer": {
+    "message": "Показати менше"
+  },
+  "project.environment.server-only-client-optional.title": {
+    "message": "Сервер та клієнт, необов’язково на клієнті"
+  },
+  "servers.backups.item.creating-backup": {
+    "message": "Створення резервної копії…"
+  },
+  "project.environment.singleplayer-only.description": {
+    "message": "Працює лише у грі наодинці або коли не приєднано до сервера."
+  },
+  "project.environment.unknown.description": {
+    "message": "Середовище для цієї версії не було вказано."
+  },
+  "project.environment.client-only.description": {
+    "message": "Уся функціональність виконана на клієнтському боці, та сумісна зі стандартними серверами."
+  },
+  "project-type.server.lowercase": {
+    "message": "{count, plural, one {сервер} few {сервери} many {серверів} other {серверів}}"
+  },
+  "project.about.compatibility.environments.client-and-server": {
+    "message": "Клієнт та сервер"
+  },
+  "project.environment.singleplayer-only.title": {
+    "message": "Лише гра наодинці"
+  },
+  "project.environment.dedicated-server-only.title": {
+    "message": "Лише серверна сторона"
+  },
+  "project.settings.environment.notice.missing-env.title": {
+    "message": "Будь ласка, виберіть середовище для вашого проєкту"
+  },
+  "project.about.compatibility.environments.singleplayer-only": {
+    "message": "Лише гра наодинці"
+  },
+  "project.settings.environment.notice.review-options.description": {
+    "message": "Нещодавно ми оновили систему середовищ у Modrinth і вам тепер доступні нові налаштування. Будь ласка, переконайтесь, що обрано правильні налаштування та натисніть «Підтвердити» коли закінчите!"
+  },
+  "project.environment.tag.unknown": {
+    "message": "Невідомо"
+  },
+  "project.environment.server-only.description": {
+    "message": "Уся функціональність знаходиться на стороні сервера та сумісна зі стандартними серверами."
+  },
+  "blockera.dynamic.11aae776fa31": {
+    "message": "Установлення"
+  },
+  "blockera.dynamic.7b84ec2fed83": {
+    "message": "Середній"
+  },
+  "blockera.dynamic.4c5c517fb3fd": {
+    "message": "Середовище"
+  },
+  "blockera.dynamic.89ef1be5d8e4": {
+    "message": "Середовище"
+  },
+  "blockera.dynamic.7f1ef7b94b88": {
+    "message": "Ліцензія"
+  },
+  "blockera.dynamic.d52a472ebd3d": {
+    "message": "Відкритий код"
+  },
+  "blockera.dynamic.045bef7d2677": {
+    "message": "Вебсайт"
+  },
+  "blockera.dynamic.292b47d37091": {
+    "message": "Показати всі версії"
+  },
+  "blockera.dynamic.88cea0c1841b": {
+    "message": "Збірки"
+  },
+  "blockera.dynamic.29623c0fa988": {
+    "message": "Вимкнено"
+  },
+  "blockera.dynamic.f3a0ab651eb1": {
+    "message": "Встановлені моди"
+  },
+  "blockera.dynamic.1e07adeda5c9": {
+    "message": "Працює без мережі"
+  },
+  "blockera.dynamic.a8235901ebe1": {
+    "message": "Додати обліковий запис"
+  },
+  "blockera.dynamic.8548a2422391": {
+    "message": "Зареєструйтеся на Microsoft або Ely.by, або створіть офлайн-профіль."
+  },
+  "blockera.dynamic.987ff0ebf0a9": {
+    "message": "Відкриті рахунки"
+  },
+  "blockera.dynamic.a534ff745758": {
+    "message": "Виберіть свій перший екземпляр"
+  },
+  "blockera.dynamic.69a1ea95a441": {
+    "message": "Створіть свій власний, імпортуйте .mrpack або оберіть модпак з каталогу."
+  },
+  "blockera.dynamic.5d142dbd0780": {
+    "message": "Створити або імпортувати"
+  },
+  "blockera.dynamic.95258fa8f681": {
+    "message": "Перевірте Java і запустіть гру"
+  },
+  "blockera.dynamic.401715d221d6": {
+    "message": "BlockEra автоматично вибирає Java і показує діагностику до першого запуску."
+  },
+  "blockera.dynamic.7da0d48bef08": {
+    "message": "Налаштування Java"
+  },
+  "blockera.dynamic.acdeb5d0af8a": {
+    "message": "{progress}% комплект"
+  },
+  "blockera.dynamic.985c01c178b4": {
+    "message": "Активні завдання: {count}"
+  },
+  "blockera.dynamic.6a088346ae47": {
+    "message": "Скасування {name}"
+  },
+  "blockera.dynamic.15b0935523d9": {
+    "message": "Встановлена версія: {version}"
+  },
+  "blockera.dynamic.e20a8e16de7a": {
+    "message": "Ви доданий: {version}"
+  },
+  "blockera.dynamic.2394ed15b0a6": {
+    "message": "Перевірка оновлень лаунчера: {error}"
+  },
+  "blockera.dynamic.d8a1776b4e0e": {
+    "message": "Завантаження та оновлення: {count}"
+  },
+  "blockera.dynamic.9e66344f9090": {
+    "message": "середній прогрес {progress}%"
+  },
+  "blockera.dynamic.69eb0cfc8a56": {
+    "message": "Підготовка файлів"
+  },
+  "blockera.dynamic.267743b10299": {
+    "message": "Не вдалося отримати статус завантаження. Відкрийте центр завантаження знову."
+  },
+  "blockera.dynamic.44569b55fce5": {
+    "message": "Не можна підключитися до завантаження."
+  },
+  "blockera.dynamic.5857201d02b1": {
+    "message": "Відкритий проект {name}"
+  },
+  "blockera.dynamic.db223857e076": {
+    "message": "від {name}"
+  },
+  "blockera.dynamic.64d709fdec9a": {
+    "message": "Підтвердити монтаж"
+  },
+  "blockera.dynamic.82886f569a3e": {
+    "message": "Додати до екземпляра"
+  },
+  "blockera.dynamic.19767a4a6090": {
+    "message": "Задня не підтвердила монтаж."
+  },
+  "blockera.dynamic.78e3c76b3266": {
+    "message": "Завантаження · {progress}%"
+  },
+  "blockera.dynamic.a726dfeb897e": {
+    "message": "Чохол {name}"
+  },
+  "blockera.dynamic.8791544c848b": {
+    "message": "Версія {version}"
+  },
+  "blockera.dynamic.bba0cb7bfaca": {
+    "message": "{count} скачати"
+  },
+  "blockera.dynamic.a3babe06fa57": {
+    "message": "Корупція"
+  },
+  "blockera.dynamic.fd732ed5ffbd": {
+    "message": "Видаліть цей екземпляр і всі його локальні файли?"
+  },
+  "blockera.dynamic.d5e74fff60fb": {
+    "message": "Завантажити"
+  },
+  "blockera.dynamic.9d825e28c3c0": {
+    "message": "Настроювання"
+  },
+  "blockera.dynamic.d0f767202a79": {
+    "message": "Рекомендовані"
+  },
+  "blockera.dynamic.846aff7071bb": {
+    "message": "Підтвердження"
+  },
+  "blockera.dynamic.6bbb05573b20": {
+    "message": "Підтвердити цю дію."
+  },
+  "blockera.dynamic.0e0e0292ac83": {
+    "message": "Конфіденція: {level}"
+  },
+  "blockera.dynamic.803e38ef9354": {
+    "message": "Код виходу: {code}"
+  },
+  "blockera.dynamic.ca4a689318e2": {
+    "message": "Чи не скопіювати. Виберіть текст звіту нижче."
+  },
+  "blockera.dynamic.3670a3f8df74": {
+    "message": "Високи"
+  },
+  "blockera.dynamic.26d28f1fd0eb": {
+    "message": "Низькі"
+  },
+  "blockera.dynamic.e6a1caac5f4d": {
+    "message": "Гра, що виходив з помилкою"
+  },
+  "blockera.dynamic.31c74360d21f": {
+    "message": "Журнал не містить достатньо інформації для визначення причини."
+  },
+  "blockera.dynamic.22b4f3bb9b22": {
+    "message": "Відкрийте журнал або скопіюйте звіт щодо усунення несправностей."
+  },
+  "blockera.dynamic.473de0903ef2": {
+    "message": "З пам'яті"
+  },
+  "blockera.dynamic.60b17218e58b": {
+    "message": "Java повідомила про помилку розподілу пам'яті."
+  },
+  "blockera.dynamic.d84c8bfe9fda": {
+    "message": "Перевірити обмеження пам'яті екземпляра і доступну пам'ять системи. Встановлення ліміту занадто високий може також запобігти запуску."
+  },
+  "blockera.dynamic.6afab6020fdb": {
+    "message": "Несумісна версія Java"
+  },
+  "blockera.dynamic.7ddd0ca02814": {
+    "message": "Гра або один з його мод вимагає нового версії Java."
+  },
+  "blockera.dynamic.fd5da4927e78": {
+    "message": "Виберіть версію Java сумісний з Minecraft і навантажувачем в налаштуваннях екземпляра."
+  },
+  "blockera.dynamic.93412ae23025": {
+    "message": "Модна задача залежності"
+  },
+  "blockera.dynamic.427b71356de2": {
+    "message": "Перевантажувач виявлений несумісними версіями або відсутністю залежностей."
+  },
+  "blockera.dynamic.d4112f1010f2": {
+    "message": "Порівняти вимоги в журналі з встановленими модними версіями."
+  },
+  "blockera.dynamic.0d5ae7f7f8e7": {
+    "message": "Модна помилка завантаження"
+  },
+  "blockera.dynamic.dd4d1101c5f8": {
+    "message": "У разі внесення змін до моду або виконання його коду може також взаємодіяти декілька мод."
+  },
+  "blockera.dynamic.b1108812d161": {
+    "message": "Перевірити вказану версію модуля та навантажувача. Тестувати зміни на копію екземпляра."
+  },
+  "blockera.dynamic.092f6404fc16": {
+    "message": "Не ініціалізувати графіку"
+  },
+  "blockera.dynamic.abe6a0f32c01": {
+    "message": "У журналі зібрано графічний контекст ініціалізації."
+  },
+  "blockera.dynamic.3893c8e5de51": {
+    "message": "Перевірити драйвера графіки та вибраний графічний адаптер."
+  },
+  "blockera.dynamic.8c13a6f039b6": {
+    "message": "Пригоди"
+  },
+  "blockera.dynamic.942710b352b5": {
+    "message": "Аудіо"
+  },
+  "blockera.dynamic.4f2dfacaa34b": {
+    "message": "Блоки"
+  },
+  "blockera.dynamic.c35abb302a3b": {
+    "message": "мультфільми"
+  },
+  "blockera.dynamic.572021248cb0": {
+    "message": "Шахрайство"
+  },
+  "blockera.dynamic.f02b24584dab": {
+    "message": "Бордо"
+  },
+  "blockera.dynamic.518564ae8b39": {
+    "message": "Штани Core"
+  },
+  "blockera.dynamic.8d3fefa68310": {
+    "message": "Прихильники"
+  },
+  "blockera.dynamic.beaf8326818c": {
+    "message": "Декорація"
+  },
+  "blockera.dynamic.221597307553": {
+    "message": "Економ"
+  },
+  "blockera.dynamic.c3e5054ebd7c": {
+    "message": "Контакти"
+  },
+  "blockera.dynamic.a619c80a6855": {
+    "message": "КОМПЛЕКС"
+  },
+  "blockera.dynamic.87338cca41ac": {
+    "message": "Розвідка"
+  },
+  "blockera.dynamic.362a19b1529f": {
+    "message": "Фантазії"
+  },
+  "blockera.dynamic.2af9ea590327": {
+    "message": "Харчування"
+  },
+  "blockera.dynamic.7f850ce1b890": {
+    "message": "Фонтани"
+  },
+  "blockera.dynamic.e6d08c2daee1": {
+    "message": "Ігрові механіки"
+  },
+  "blockera.dynamic.a794b2be8fc8": {
+    "message": "Пункти"
+  },
+  "blockera.dynamic.385a606a4b9c": {
+    "message": "Кухонна мийка"
+  },
+  "blockera.dynamic.17608c3182e1": {
+    "message": "Лібраї"
+  },
+  "blockera.dynamic.96dbf8150a87": {
+    "message": "Легкий"
+  },
+  "blockera.dynamic.73dcc01e47ee": {
+    "message": "Локалізація"
+  },
+  "blockera.dynamic.86796661aaeb": {
+    "message": "Мапа"
+  },
+  "blockera.dynamic.81edf08c5b84": {
+    "message": "Менеджмент"
+  },
+  "blockera.dynamic.6f4f13895975": {
+    "message": "Мінігри"
+  },
+  "blockera.dynamic.8db2ff8ba6f4": {
+    "message": "КОМПЛЕКС"
+  },
+  "blockera.dynamic.97c695a164d8": {
+    "message": "Моддінг"
+  },
+  "blockera.dynamic.51170ea8c1ae": {
+    "message": "Моделі"
+  },
+  "blockera.dynamic.edc9dfb27633": {
+    "message": "Мультиплеер"
+  },
+  "blockera.dynamic.04bd464156cc": {
+    "message": "Оптимізація"
+  },
+  "blockera.dynamic.a11acfa0699a": {
+    "message": "Квести"
+  },
+  "blockera.dynamic.573ecd16f98c": {
+    "message": "Реалістика"
+  },
+  "blockera.dynamic.9919034cae31": {
+    "message": "Напівреалістичний"
+  },
+  "blockera.dynamic.1c79c27782f3": {
+    "message": "Симфонічний"
+  },
+  "blockera.dynamic.001a65ab98b3": {
+    "message": "Соціальні"
+  },
+  "blockera.dynamic.6eb80400ba46": {
+    "message": "Зручності"
+  },
+  "blockera.dynamic.8f318d2e49b3": {
+    "message": "Технології"
+  },
+  "blockera.dynamic.65c468257eca": {
+    "message": "Головна"
+  },
+  "blockera.dynamic.e25d2d0eed35": {
+    "message": "Транспортування"
+  },
+  "blockera.dynamic.464debdd80ea": {
+    "message": "Твітки"
+  },
+  "blockera.dynamic.7747b7276846": {
+    "message": "Зручності"
+  },
+  "blockera.dynamic.376036ef1d6c": {
+    "message": "Ванілла-подібна"
+  },
+  "blockera.dynamic.aac0c181e375": {
+    "message": "Світове покоління"
+  },
+  "blockera.dynamic.4cfaa12a9e81": {
+    "message": "Поповнення"
+  },
+  "blockera.dynamic.ad57058c1223": {
+    "message": "Зручності"
+  },
+  "blockera.dynamic.b70e31877010": {
+    "message": "Редакція"
+  },
+  "blockera.dynamic.352216d05217": {
+    "message": "Вплив продуктивності"
+  },
+  "blockera.dynamic.f5406bbb7601": {
+    "message": "Релевантність"
+  },
+  "blockera.dynamic.9f52d47392aa": {
+    "message": "Підписка"
+  },
+  "blockera.dynamic.8ad0765b3c02": {
+    "message": "Дата публікації"
+  },
+  "blockera.dynamic.62dbf0f44311": {
+    "message": "Дата оновлення"
+  },
+  "blockera.dynamic.db9d03da2151": {
+    "message": "Найпопулярніші"
+  },
+  "blockera.dynamic.3ff4384146cf": {
+    "message": "Ажурирано"
+  },
+  "blockera.dynamic.e98d5f891353": {
+    "message": "Очистити кеш"
+  },
+  "blockera.dynamic.0acf9ba20998": {
+    "message": "Виберіть нову папку BlockEra Launcher"
+  },
+  "blockera.dynamic.9a6b2e3350fd": {
+    "message": "Виберіть існуючу папку в діалоговому вікні системи."
+  },
+  "blockera.dynamic.38947d9cfca8": {
+    "message": "Telegram · Новини"
+  },
+  "blockera.dynamic.6f1508f8a3ca": {
+    "message": "Версія {version} · Безкоштовна пробка для ваших світів та екземплярів."
+  },
+  "blockera.dynamic.6c789ef79223": {
+    "message": "Видалити {count} файли · загальний розмір {size}."
+  },
+  "blockera.dynamic.73f2ae7215e2": {
+    "message": "Деякі файли були пропущені · {count}"
+  },
+  "blockera.dynamic.69f61f6366b5": {
+    "message": "Вибрані {count} · {size}"
+  },
+  "blockera.dynamic.af459aa3be99": {
+    "message": "{count} файли ({size}) будуть остаточно видалені. Видалення резервних копій не можна відновити."
+  },
+  "hosting.specs.gb-ram": {
+    "message": "{ram} GB RAM"
+  },
+  "hosting.specs.burst.tooltip": {
+    "message": "CPU дозволяє тимчасово використовувати додаткові нитки, щоб допомогти пом'якшувати паски TPS. Натисніть для отримання додаткової інформації."
+  },
+  "hosting.specs.gb-storage": {
+    "message": "{storage} GB Зберігання"
+  },
+  "hosting.specs.shared-cpus": {
+    "message": "{cpus} розподілені процесори"
+  },
+  "hosting.specs.burst": {
+    "message": "Закупівлі до {cpus} ЦП"
+  },
+  "blockera.dynamic.b5b3937f12a7": {
+    "message": "Ресурсні пакети"
+  },
+  "blockera.dynamic.89823305cf7c": {
+    "message": "Пакети даних"
+  },
+  "blockera.dynamic.3ad850e4382c": {
+    "message": "Шукаємо"
+  },
+  "blockera.dynamic.23459218ed1e": {
+    "message": "{count} проекти"
+  },
+  "blockera.dynamic.7244e6ff5740": {
+    "message": "Modrinth повернулася помилка {status}."
+  },
+  "blockera.dynamic.1e877d923461": {
+    "message": "Виявлення ..."
+  },
+  "blockera.dynamic.2defd8b9294a": {
+    "message": "Після того, як світ закриває, до 5 резервних копій"
+  },
+  "blockera.dynamic.50c716086a5d": {
+    "message": "Автоматичні резервні копії вимкнено"
+  },
+  "blockera.dynamic.71b40c659880": {
+    "message": "Закрийте світи, в більшості разів на годину"
+  },
+  "blockera.dynamic.657510d2533e": {
+    "message": "Не виявлено"
+  },
+  "blockera.dynamic.839a4285eee1": {
+    "message": "Чи не можна створювати резервні копії світу. Продовжити ремонт без них?"
+  },
+  "blockera.dynamic.c8aa65a23c42": {
+    "message": "Чи не створювати резервні копії"
+  },
+  "blockera.dynamic.4ee4c0367c24": {
+    "message": "Корінь запліднення"
+  },
+  "blockera.dynamic.f047b4cc2297": {
+    "message": "Всі файли профілю"
+  },
+  "blockera.dynamic.7af9340a0294": {
+    "message": "Відносні моди"
+  },
+  "blockera.dynamic.91c1f6e5759c": {
+    "message": "Horizon плагіни, написані в Rust"
+  },
+  "blockera.dynamic.43fa7326636a": {
+    "message": "Моди контенту"
+  },
+  "blockera.dynamic.689ff3d9f2b8": {
+    "message": "Блоки, елементи та дані"
+  },
+  "blockera.dynamic.2f111014c8a8": {
+    "message": "Ресурсні пакети"
+  },
+  "blockera.dynamic.ab967732485c": {
+    "message": "Пакети графіки"
+  },
+  "blockera.dynamic.2a8a795c822b": {
+    "message": "Minecraft економить"
+  },
+  "blockera.dynamic.71b087cb4f92": {
+    "message": "Архіви"
+  },
+  "blockera.dynamic.c8a8c8adee5c": {
+    "message": "Ремонт необхідно"
+  },
+  "blockera.dynamic.5c033c4c2a00": {
+    "message": "Перевірити 0"
+  },
+  "blockera.dynamic.5ce4599d598e": {
+    "message": "Нова версія доступна"
+  },
+  "blockera.dynamic.ff2697675abc": {
+    "message": "До дати"
+  },
+  "blockera.dynamic.92fd2bf32039": {
+    "message": "Скасований до запуску гри"
+  },
+  "blockera.dynamic.4a63adcdbd3b": {
+    "message": "Чи не вдалося створити резервні копії {count}. Продовжити ремонт без них?"
+  },
+  "blockera.dynamic.064e1beb0706": {
+    "message": "Створено: {count}, помилки: {errors}"
+  },
+  "blockera.dynamic.e9af3f813adf": {
+    "message": "Створено: {count} · {size} MB"
+  },
+  "blockera.dynamic.b78970f138df": {
+    "message": "Done · {size} Мб"
+  },
+  "blockera.dynamic.5ca42acfeac3": {
+    "message": "Відкрито Всесвітню «{name}»: резервне копіювання після закриття"
+  },
+  "blockera.auth.xbox-status": {
+    "message": "Стан служби Xbox"
+  },
+  "blockera.horizon.build-dependency-failed": {
+    "message": "Збірку Horizon зупинено на залежності {dependency}. Докладніше дивіться в журналі над вкладками."
+  },
+  "blockera.localized.4729cafdd060": {
+    "message": "Виберіть збірку Horizon"
+  },
+  "blockera.settings.tabs.java": {
+    "message": "Java"
+  },
+  "blockera.localized.ru.880b1e700356": {
+    "message": "Discord автора"
+  },
+  "blockera.localized.ru.91894964085c": {
+    "message": "Нативні моди – це код Rust із доступом до вашого комп’ютера. Перевіряйте їхній вихідний код. Horizon завантажує Rust та інструменти збірки окремо; перша збірка займає 20–30 хвилин і потребує кількох ГБ дискового простору."
+  },
+  "blockera.localized.ru.d07d75bcd696": {
+    "message": "ПОПУЛЯРНЕ НА MODRINTH"
+  },
+  "blockera.localized.ru.3a65c7dd26a8": {
+    "message": "Статус у Discord"
+  },
+  "blockera.localized.ru.21ca4aa4a9e7": {
+    "message": "ЕКОСИСТЕМА HORIZON"
+  },
+  "blockera.dynamic.d560bd62d838": {
+    "message": "ЗБІРКА АВТОРА · {author}"
+  },
+  "blockera.dynamic.900bd39f4d7f": {
+    "message": "{size} МБ"
+  },
+  "blockera.ui.final.e30261a72daf": {
+    "message": "Ресурсні пакети"
+  },
+  "blockera.ui.final.70fc4a7f5853": {
+    "message": "Пакети даних"
+  },
+  "blockera.ui.final.8c68c71bccbf": {
+    "message": "Оновлення доступні"
+  },
+  "blockera.ui.final.0cba4b49124d": {
+    "message": "Вимкнено"
+  },
+  "blockera.ui.final.ce1dd248f8c2": {
+    "message": "Створити резервну копію"
+  },
+  "blockera.ui.final.06be04d5698f": {
+    "message": "Установлення триває"
+  },
+  "blockera.ui.final.2214e1e16f17": {
+    "message": "Ремонт необхідно"
+  },
+  "blockera.ui.final.e2a01094ae60": {
+    "message": "Інформація"
+  },
+  "blockera.ui.final.7c705f49ac3c": {
+    "message": "Чи не освіжає список: {error}"
+  },
+  "blockera.ui.final.b19ad5fe9185": {
+    "message": "встановлена {version}"
+  },
+  "blockera.ui.final.03709d079120": {
+    "message": "Пошук проектів {count} ..."
+  },
+  "blockera.ui.final.d1209ddf7ab1": {
+    "message": "Скасувати оновлення {name}"
+  },
+  "blockera.ui.final.4a296af0411a": {
+    "message": "{status} · Натисніть, щоб скасувати"
+  },
+  "blockera.ui.final.59d800ceac62": {
+    "message": "Обміняти вміст модпаку"
+  },
+  "blockera.ui.final.f78b5c2c6807": {
+    "message": "Ознайомтеся з проектами, які я використовую у своєму модпакі!"
+  },
+  "blockera.ui.final.076f5dfde102": {
+    "message": "Аналіз файлів не закінчувався в 15 секундах."
+  },
+  "blockera.ui.final.407101aeec57": {
+    "message": "Скасовуємо оновлення…"
+  },
+  "blockera.ui.final.667828322d91": {
+    "message": "Очікування оновлення"
+  },
+  "blockera.ui.final.6729fa914e57": {
+    "message": "Встановлення проєкту"
+  },
+  "blockera.ui.final.1f5eae23721c": {
+    "message": "Перевірка оновлення"
+  },
+  "blockera.ui.final.f1cc1543f5b3": {
+    "message": "Оновлення проєкту…"
+  },
+  "blockera.ui.final.205ecc91fb39": {
+    "message": "Оновлення: {progress}%"
+  },
+  "blockera.ui.final.d79a8ad0761e": {
+    "message": "Видалити сервер {name}?"
+  },
+  "blockera.ui.final.ca42a0478119": {
+    "message": "Сервер буде видалено зі списку цієї збірки."
+  },
+  "blockera.ui.final.d158fbb79da1": {
+    "message": "Видалити цей світ назавжди?"
+  },
+  "blockera.ui.final.cc5740bc12d4": {
+    "message": "Світ «{name}» буде видалено назавжди. Перед видаленням рекомендовано створити резервну копію."
+  },
+  "blockera.ui.final.4709b93439d0": {
+    "message": "Done: {count} / {total}"
+  },
+  "blockera.ui.final.501bfd3697e9": {
+    "message": "Копірування: {count}"
+  },
+  "blockera.ui.final.fa61928cbcb9": {
+    "message": "Резервне копіювання: {count}"
+  },
+  "blockera.ui.final.7354a0ebb664": {
+    "message": "Резервну копію світу «{name}» створено."
+  },
+  "blockera.ui.final.ee3d4afd74c4": {
+    "message": "Відновити світ «{name}» із цієї копії? Поточний стан буде збережено окремо."
+  },
+  "blockera.ui.final.92d90617c10a": {
+    "message": "Світ «{name}» відновлено."
+  },
+  "blockera.ui.final.91913ae05549": {
+    "message": "Видалити резервну копію світу «{name}»?"
+  },
+  "blockera.ui.final.c48a1dce3f77": {
+    "message": "Резервну копію «{name}» створено."
+  },
+  "blockera.ui.final.efe7a6a2294b": {
+    "message": "Відкрито Всесвітню «{name}»: автоматичне резервне копіювання, що переноситься до тих пір, поки воно не закривається."
+  },
+  "blockera.ui.final.ef3b628f6460": {
+    "message": "Немає світів, щоб повернутися"
+  },
+  "blockera.ui.final.efaebd6c8d67": {
+    "message": "Видалення резервних копій."
+  },
+  "blockera.ui.final.17c6f6303903": {
+    "message": "Автоматичне резервне копіювання, анулюється перед запуском гри."
+  },
+  "blockera.ui.final.05bdd1b20227": {
+    "message": "Не вдалося створити резервну копію."
+  },
+  "blockera.ui.final.77c62e4e0868": {
+    "message": "Автоматичний вибір"
+  },
+  "blockera.ui.final.1f2137119c6f": {
+    "message": "Установка повинна бути завершена"
+  },
+  "blockera.ui.final.cd7275f9df74": {
+    "message": "Незакінченна установка неповна."
+  },
+  "blockera.ui.final.22fa37035d09": {
+    "message": "No Minecraft вибрано версію."
+  },
+  "blockera.ui.final.f510fa9a3d23": {
+    "message": "Java буде перевірятись на запуску."
+  },
+  "blockera.ui.final.355298825954": {
+    "message": "{count} файлів"
+  },
+  "blockera.ui.final.12acff431893": {
+    "message": "Видалити обліковий запис {name} із BlockEra Launcher?"
+  },
+  "blockera.ui.final.2c4c936789ed": {
+    "message": "Введіть ім'я гравця або електронну пошту."
+  },
+  "blockera.ui.final.43e4723f9e37": {
+    "message": "Перевірити формат електронної пошти."
+  },
+  "blockera.ui.final.558e73fab38a": {
+    "message": "Введіть пароль Ely.by."
+  },
+  "blockera.ui.final.6b825b6a99df": {
+    "message": "Код повинен містити 6 цифр."
+  },
+  "blockera.ui.final.f07da0efcaaf": {
+    "message": "Перевірити свій код перевірки і спробувати знову."
+  },
+  "blockera.ui.final.bda1936b192c": {
+    "message": "Ely.by відхилив код перевірки."
+  },
+  "blockera.ui.final.772802c8077f": {
+    "message": "Ely.by відхилив ім'я користувача або пароль."
+  },
+  "blockera.ui.final.3e7de22aed3c": {
+    "message": "Чи не вивісити з Ely.by."
+  },
+  "blockera.ui.final.da5600822e2f": {
+    "message": "BlockEra запускає журнал"
+  },
+  "blockera.ui.final.d73b93b57847": {
+    "message": "Запускний вхід в BlockEra Launcher"
+  },
+  "blockera.ui.final.4fa98a3bfc28": {
+    "message": "Запущену гру не виявлено."
+  },
+  "blockera.ui.final.8a664ef9a5da": {
+    "message": "Запустіть гру, щоб продовжити."
+  },
+  "blockera.ui.final.baf28d53c609": {
+    "message": "Поточний журнал"
+  },
+  "blockera.ui.final.829038c9ec94": {
+    "message": "Просування"
+  },
+  "blockera.ui.final.e48b13edc15f": {
+    "message": "Війна"
+  },
+  "blockera.ui.final.8669d1109dc7": {
+    "message": "Дебюг"
+  },
+  "blockera.ui.final.3b6543f61554": {
+    "message": "Траси"
+  },
+  "blockera.ui.final.5b908a9701aa": {
+    "message": "Журнал ({count, number} символів) буде надіслано зовнішньому сервісу mclo.gs."
+  },
+  "blockera.ui.final.19b5e790d8d7": {
+    "message": "Виявлені токени, користувацькі шляхи та IP-адреси приховано."
+  },
+  "blockera.ui.final.9e5f2c1fd1d2": {
+    "message": "Продовжити?"
+  },
+  "blockera.ui.final.f7cb694de479": {
+    "message": "mclo.gs не вдалося повернути посилання на журнал."
+  },
+  "blockera.ui.final.826312712b31": {
+    "message": "Не завантажуйте журнал. Виберіть його знову, щоб птиця."
+  },
+  "blockera.ui.final.d096f6958ae8": {
+    "message": "Видалити архівний журнал «{name}»?"
+  },
+  "blockera.ui.final.8f37d6f7e113": {
+    "message": "Успішно: {success} · Помилки: {error} · Пропущено: {skipped} · Залишилося: {remaining}"
+  },
+  "blockera.ui.final.ec762c555368": {
+    "message": "{size} КБ"
   }
 }

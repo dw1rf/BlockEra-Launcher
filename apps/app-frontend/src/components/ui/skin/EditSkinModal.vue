@@ -3,7 +3,11 @@
 	<ModalWrapper ref="modal" @on-hide="resetState">
 		<template #title>
 			<span class="text-lg font-extrabold text-contrast">
-				{{ mode === 'edit' ? 'Изменение скина' : 'Добавление скина' }}
+				{{
+					mode === 'edit'
+						? $t('blockera.localized.ru.d268b37b5a66')
+						: $t('blockera.localized.ru.5a0328b3389a')
+				}}
 			</span>
 		</template>
 
@@ -24,21 +28,33 @@
 
 			<div class="flex flex-col gap-4 w-full min-h-[20rem]">
 				<section>
-					<h2 class="text-base font-semibold mb-2">Текстура</h2>
-					<Button @click="openUploadSkinModal"> <UploadIcon /> Заменить текстуру </Button>
+					<h2 class="text-base font-semibold mb-2">
+						{{ $t('blockera.localized.ru.17df060bfba4') }}
+					</h2>
+					<Button @click="openUploadSkinModal">
+						<UploadIcon /> {{ $t('blockera.localized.ru.9b08665732ed') }}
+					</Button>
 				</section>
 
 				<section>
-					<h2 class="text-base font-semibold mb-2">Модель рук</h2>
+					<h2 class="text-base font-semibold mb-2">
+						{{ $t('blockera.localized.ru.8748b8170d49') }}
+					</h2>
 					<RadioButtons v-model="variant" :items="['CLASSIC', 'SLIM']">
 						<template #default="{ item }">
-							{{ item === 'CLASSIC' ? 'Классические' : 'Тонкие' }}
+							{{
+								item === 'CLASSIC'
+									? $t('blockera.localized.ru.03ced8ccad1b')
+									: $t('blockera.localized.ru.cf7b338323db')
+							}}
 						</template>
 					</RadioButtons>
 				</section>
 
 				<section v-if="!offline">
-					<h2 class="text-base font-semibold mb-2">Плащ</h2>
+					<h2 class="text-base font-semibold mb-2">
+						{{ $t('blockera.localized.ru.63f532629139') }}
+					</h2>
 					<div class="flex gap-2">
 						<CapeButton
 							v-if="defaultCape"
@@ -84,7 +100,11 @@
 					<SpinnerIcon v-if="isSaving" class="animate-spin" />
 					<CheckIcon v-else-if="mode === 'new'" />
 					<SaveIcon v-else />
-					{{ mode === 'new' ? 'Добавить скин' : 'Сохранить скин' }}
+					{{
+						mode === 'new'
+							? $t('blockera.localized.ru.451828ad8edc')
+							: $t('blockera.localized.ru.0a11e83f559e')
+					}}
 				</button>
 			</ButtonStyled>
 			<Button :disabled="isSaving" @click="hide"

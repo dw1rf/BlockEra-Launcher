@@ -77,15 +77,22 @@ async function install() {
 </script>
 
 <template>
-	<ModalWrapper ref="confirmModal" header="Повторная установка" :on-hide="handleHide">
+	<ModalWrapper
+		ref="confirmModal"
+		:header="$t('blockera.localized.ru.a96202dff46a')"
+		:on-hide="handleHide"
+	>
 		<div class="modal-body">
-			<p>Эта сборка уже установлена. Установить её ещё раз?</p>
+			<p>{{ $t('blockera.localized.ru.8cf224d58d1d') }}</p>
 			<div class="input-group push-right">
 				<Button @click="() => $refs.confirmModal.hide()"
 					><XIcon />{{ $t('blockera.ui.77dfd2135f4d') }}</Button
 				>
 				<Button color="primary" :disabled="installing" @click="install()"
-					><DownloadIcon /> {{ installing ? 'Устанавливаем…' : 'Установить' }}</Button
+					><DownloadIcon />
+					{{
+						installing ? $t('blockera.localized.8d27882331d1') : $t('blockera.ui.fd6c3ebf7bef')
+					}}</Button
 				>
 			</div>
 		</div>

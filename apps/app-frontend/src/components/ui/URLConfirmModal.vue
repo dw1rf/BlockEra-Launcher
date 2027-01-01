@@ -65,7 +65,10 @@ async function install() {
 </script>
 
 <template>
-	<ModalWrapper ref="confirmModal" :header="`Установить ${project?.title ?? 'проект'}`">
+	<ModalWrapper
+		ref="confirmModal"
+		:header="`Установить ${project?.title ?? $t('blockera.localized.ru.67976486f09c')}`"
+	>
 		<div class="modal-body">
 			<SearchCard
 				:project="project"
@@ -76,12 +79,13 @@ async function install() {
 			<div class="button-row">
 				<div class="markdown-body">
 					<p>
-						Установка версии <code>{{ version?.id }}</code> из Modrinth
+						{{ $t('blockera.localized.ru.03f45328172a') }} <code>{{ version?.id }}</code>
+						{{ $t('blockera.localized.ru.cc7eb8d30517') }}
 					</p>
 				</div>
 				<div class="button-group">
 					<Button :loading="installing" color="primary" @click="install">{{
-						installing ? 'Устанавливаем…' : 'Установить'
+						installing ? $t('blockera.localized.8d27882331d1') : $t('blockera.ui.fd6c3ebf7bef')
 					}}</Button>
 				</div>
 			</div>

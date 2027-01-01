@@ -261,14 +261,20 @@ onUnmounted(() => unlisten())
 				<div v-if="libraryMeta" class="library-card-actions">
 					<button
 						type="button"
-						:aria-label="libraryMeta.favorite ? 'Убрать из избранного' : 'Добавить в избранное'"
+						:aria-label="
+							libraryMeta.favorite
+								? $t('blockera.localized.ru.d9f48a75fd7a')
+								: $t('blockera.localized.ru.e6794c0df674')
+						"
 						:aria-pressed="!!libraryMeta.favorite"
 						:class="{ favorite: libraryMeta.favorite }"
 						@click.stop="$emit('favorite')"
 					>
 						{{ libraryMeta.favorite ? '★' : '☆' }}
 					</button>
-					<button type="button" @click.stop="$emit('organize')">Папка и теги</button>
+					<button type="button" @click.stop="$emit('organize')">
+						{{ $t('blockera.localized.ru.d83a476f63ff') }}
+					</button>
 				</div>
 				<p class="m-0 text-md font-bold text-contrast leading-tight line-clamp-1">
 					{{ instance.name }}

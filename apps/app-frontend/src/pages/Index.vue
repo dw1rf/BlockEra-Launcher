@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	BlockEraLogo,
 	ChangeSkinIcon,
@@ -19,8 +20,7 @@ import {
 	WorldIcon,
 	WrenchIcon,
 } from '@modrinth/assets'
-import { injectNotificationManager, SkinPreviewRenderer } from '@modrinth/ui'
-import dayjs from 'dayjs'
+import { injectNotificationManager, SkinPreviewRenderer, useRelativeTime } from '@modrinth/ui'
 import { computed, inject, onMounted, onUnmounted, type Ref, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -29,6 +29,7 @@ import BackgroundPicker from '@/components/ui/BackgroundPicker.vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import { trackEvent } from '@/helpers/analytics'
 import { get_default_user, users } from '@/helpers/auth'
+import { scrollCarouselWithWheel } from '@/helpers/carousel-wheel.js'
 import { loading_listener, process_listener, profile_listener } from '@/helpers/events'
 import {
 	BACKGROUND_CHANGED_EVENT,
@@ -79,7 +80,7 @@ const loadingBars = ref<LoadingBar[]>([])
 const instanceFolderMenu = ref<InstanceType<typeof ContextMenu> | null>(null)
 const activeSkin = ref<Skin | null>(null)
 const skinTexture = ref(steveSkin)
-const playerName = ref('Minecraft игрок')
+const playerName = ref('')
 const backgroundRevision = ref(0)
 
 const selectedInstance = computed(() => {
@@ -97,11 +98,11 @@ const installing = computed(() =>
 )
 
 const primaryActionLabel = computed(() => {
-	if (actionPending.value) return 'Подготовка...'
-	if (installing.value) return 'Установка в фоне...'
-	if (playing.value) return 'Остановить'
-	if (!installed.value) return 'Завершить установку'
-	return 'Играть'
+	if (actionPending.value) return launcherMessage('blockera.localized.f440b52bcf7a')
+	if (installing.value) return launcherMessage('blockera.localized.ede8ef97ce33')
+	if (playing.value) return launcherMessage('blockera.ui.9e253470c876')
+	if (!installed.value) return launcherMessage('blockera.localized.2e0b67fa0538')
+	return launcherMessage('blockera.ui.5d12bd53552c')
 })
 
 const loaderLabel = computed(() => {
@@ -113,9 +114,9 @@ const loaderLabel = computed(() => {
 const selectedDescription = computed(() => {
 	if (!selectedInstance.value) return ''
 	if (selectedInstance.value.linked_data) {
-		return 'Готовая сборка с синхронизацией контента, модов и настроек запуска.'
+		return launcherMessage('blockera.localized.492df435a8c2')
 	}
-	return 'Ваш личный профиль Minecraft — все миры, моды и настройки всегда под рукой.'
+	return launcherMessage('blockera.localized.e6b28902dba2')
 })
 
 const activeDownloads = computed(() =>
@@ -123,18 +124,21 @@ const activeDownloads = computed(() =>
 		const total = Number(bar.total ?? 0)
 		const current = Number(bar.current ?? 0)
 		const progress = total > 0 ? Math.min(100, Math.max(0, Math.round((current / total) * 100))) : 0
-		let title = bar.title || bar.bar_type?.pack_name || bar.bar_type?.profile_path || 'Загрузка'
+		let title =
+			bar.title ||
+			bar.bar_type?.pack_name ||
+			bar.bar_type?.profile_path ||
+			launcherMessage('blockera.localized.9b4592f9ae45')
 		if (bar.bar_type?.type === 'java_download') title = `Java ${bar.bar_type.version ?? ''}`.trim()
 		return { ...bar, title, progress }
 	}),
 )
 
+const formatRelativeTime = useRelativeTime()
 const lastPlayedText = computed(() => {
-	if (!selectedInstance.value?.last_played) return 'Ещё не запускалась'
-	return (
-		dayjs(selectedInstance.value.last_played).fromNow?.() ??
-		dayjs(selectedInstance.value.last_played).format('DD.MM.YYYY')
-	)
+	if (!selectedInstance.value?.last_played)
+		return launcherMessage('blockera.localized.c7c207c250ab')
+	return formatRelativeTime(selectedInstance.value.last_played)
 })
 
 watch(
@@ -183,7 +187,7 @@ async function refreshPlayerLook() {
 	try {
 		const [defaultUserId, availableUsers] = await Promise.all([get_default_user(), users()])
 		const currentUser = availableUsers.find((user) => user.profile.id === defaultUserId)
-		playerName.value = currentUser?.profile?.name ?? 'Minecraft игрок'
+		playerName.value = currentUser?.profile?.name ?? ''
 	} catch (error) {
 		console.warn('Не удалось загрузить имя игрока для главной страницы.', error)
 	}
@@ -351,11 +355,11 @@ onUnmounted(() => {
 
 		<section v-if="selectedInstance" class="hero-content" aria-labelledby="selected-instance-title">
 			<div class="hero-copy">
-				<p class="eyebrow">ТЕКУЩАЯ СБОРКА</p>
+				<p class="eyebrow">{{ $t('blockera.localized.bbe716c14000') }}</p>
 				<div class="title-row">
 					<h1 id="selected-instance-title">{{ selectedInstance.name }}</h1>
 					<button
-						v-tooltip="'Открыть настройки сборки'"
+						v-tooltip="$t('blockera.localized.5c97ffd8cd4d')"
 						class="icon-action"
 						@click="openSelectedInstance"
 					>
@@ -363,13 +367,17 @@ onUnmounted(() => {
 					</button>
 				</div>
 				<p class="hero-description">{{ selectedDescription }}</p>
-				<div class="instance-meta" aria-label="Параметры сборки">
+				<div class="instance-meta" :aria-label="$t('blockera.localized.aa54ccd8a5b1')">
 					<span><GameIcon /> {{ selectedInstance.game_version }}</span>
 					<span><WrenchIcon /> {{ loaderLabel }}</span>
 					<span :class="{ installed }">
 						<CheckCircleIcon v-if="installed" />
 						<DownloadIcon v-else />
-						{{ installed ? 'Готова к запуску' : 'Требуется установка' }}
+						{{
+							installed
+								? $t('blockera.localized.11c5a1b8fd12')
+								: $t('blockera.localized.d63259e5a0a9')
+						}}
 					</span>
 				</div>
 				<button
@@ -396,20 +404,20 @@ onUnmounted(() => {
 				>
 					<BlockEraLogo aria-hidden="true" />
 					<span>
-						<small>ПОДДЕРЖАТЬ ПРОЕКТ</small>
-						<strong>Помогите BlockEra развиваться</strong>
+						<small>{{ $t('blockera.localized.a0a0f5bdb9b5') }}</small>
+						<strong>{{ $t('blockera.localized.46501c6d59ea') }}</strong>
 					</span>
 					<b>Boosty</b>
 				</a>
-				<aside class="character-hud" aria-label="Персонаж и активность">
+				<aside class="character-hud" :aria-label="$t('blockera.localized.c95c402ea7a3')">
 					<div class="character-hud-top">
 						<div>
-							<span>ВАШ ПЕРСОНАЖ</span>
-							<strong>{{ playerName }}</strong>
+							<span>{{ $t('blockera.localized.39a1dfe2911f') }}</span>
+							<strong>{{ playerName || $t('blockera.localized.26bd901bc39c') }}</strong>
 						</div>
 						<button
-							v-tooltip="'Настроить скин'"
-							aria-label="Настроить скин"
+							v-tooltip="$t('blockera.localized.bb48de1ef2e1')"
+							:aria-label="$t('blockera.localized.bb48de1ef2e1')"
 							@click="router.push('/skins')"
 						>
 							<ChangeSkinIcon />
@@ -439,10 +447,14 @@ onUnmounted(() => {
 							<span class="status-dot" :class="{ active: playing }"></span>
 							<div>
 								<strong>{{
-									playing ? `${selectedInstance.name} запущена` : 'Готов к игре'
+									playing
+										? $t('blockera.home.running', { name: selectedInstance.name })
+										: $t('blockera.localized.0ed7e603e8c1')
 								}}</strong>
 								<small>{{
-									playing ? 'Minecraft работает' : `Последний запуск: ${lastPlayedText}`
+									playing
+										? $t('blockera.localized.6389e0e600d0')
+										: $t('blockera.home.last-launch', { time: lastPlayedText })
 								}}</small>
 							</div>
 						</template>
@@ -452,23 +464,25 @@ onUnmounted(() => {
 		</section>
 
 		<section v-else class="empty-home">
-			<p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p>
-			<h1>Создайте первую сборку</h1>
+			<p class="eyebrow">{{ $t('blockera.localized.0139615b45a6') }}</p>
+			<h1>{{ $t('blockera.localized.1ee2ea7931b0') }}</h1>
 			<p>
-				Выберите версию Minecraft, загрузчик и любимые моды — остальное сделает BlockEra Launcher.
+				{{ $t('blockera.localized.ff3b58fb6d63') }}
 			</p>
 			<button class="play-button" @click="openInstanceCreationModal?.()">
-				<span>Создать сборку</span>
+				<span>{{ $t('blockera.ui.448e244903a8') }}</span>
 				<ChevronRightIcon />
 			</button>
 		</section>
 
 		<section class="instance-dock" aria-labelledby="instance-dock-title">
 			<div class="dock-heading">
-				<h2 id="instance-dock-title">МОИ СБОРКИ</h2>
-				<button @click="router.push('/library')">Все сборки <ChevronRightIcon /></button>
+				<h2 id="instance-dock-title">{{ $t('blockera.localized.ffbcc7485f2a') }}</h2>
+				<button @click="router.push('/library')">
+					{{ $t('blockera.localized.d3a274f90fa3') }} <ChevronRightIcon />
+				</button>
 			</div>
-			<div class="instance-carousel">
+			<div class="instance-carousel" @wheel="scrollCarouselWithWheel">
 				<button
 					v-for="instance in instances"
 					:key="instance.path"
@@ -492,25 +506,25 @@ onUnmounted(() => {
 				</button>
 				<button
 					class="instance-create-card"
-					aria-label="Создать сборку"
+					:aria-label="$t('blockera.ui.448e244903a8')"
 					@click="openInstanceCreationModal?.()"
 				>
 					<PlusIcon aria-hidden="true" />
-					<span>Создать</span>
+					<span>{{ $t('blockera.localized.6e157c5da441') }}</span>
 				</button>
 			</div>
 		</section>
 
 		<ContextMenu ref="instanceFolderMenu" @option-clicked="handleFolderMenu">
-			<template #settings><SettingsIcon /> Настройки сборки</template>
-			<template #content><PackageIcon /> Установленные моды</template>
+			<template #settings><SettingsIcon /> {{ $t('blockera.localized.29178a29ccf9') }}</template>
+			<template #content><PackageIcon /> {{ $t('blockera.localized.331f1a6c3d2e') }}</template>
 			<template #export><PackageIcon /> {{ $t('blockera.ui.565c7f6f9c1a') }}</template>
-			<template #repair><WrenchIcon /> Ремонт сборки</template>
-			<template #root><FolderOpenIcon /> Открыть папку сборки</template>
+			<template #repair><WrenchIcon /> {{ $t('blockera.localized.e6619b65c69f') }}</template>
+			<template #root><FolderOpenIcon /> {{ $t('blockera.localized.fc77ac72f676') }}</template>
 			<template #mods><PackageIcon /> {{ $t('blockera.ui.cc459f63a7ae') }}</template>
 			<template #resource_packs><ImageIcon /> {{ $t('blockera.ui.5aa8824d5c30') }}</template>
 			<template #shader_packs><PaletteIcon /> {{ $t('blockera.ui.92973587e76f') }}</template>
-			<template #saves><WorldIcon /> Карты</template>
+			<template #saves><WorldIcon /> {{ $t('blockera.localized.8e4d9728828a') }}</template>
 		</ContextMenu>
 	</main>
 </template>
@@ -549,6 +563,8 @@ onUnmounted(() => {
 	z-index: 8;
 	top: 1.25rem;
 	left: clamp(2.25rem, 3.1vw, 3.75rem);
+	right: clamp(2.25rem, 3.1vw, 3.75rem);
+	bottom: 1rem;
 }
 
 .cinematic-scene {
@@ -1307,6 +1323,7 @@ onUnmounted(() => {
 	.home-background-picker {
 		top: 0.65rem;
 		left: 1.5rem;
+		right: 1.5rem;
 	}
 }
 

@@ -25,7 +25,7 @@ for (const [path, module] of Object.entries(sharedModules)) {
 const i18n = createI18n({
 	legacy: false,
 	locale: 'ru-RU',
-	fallbackLocale: 'ru-RU',
+	fallbackLocale: 'en-US',
 	messageCompiler: createMessageCompiler(),
 	missingWarn: false,
 	fallbackWarn: false,

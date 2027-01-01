@@ -532,5 +532,3656 @@
   },
   "search.filter.locked.instance.sync": {
     "message": "Sincronizza con l''istanza"
+  },
+  "blockera.ui.dc1649a16c14": {
+    "message": "Esci"
+  },
+  "blockera.ui.34c808d0a63f": {
+    "message": "Novità"
+  },
+  "blockera.ui.77966641b7a9": {
+    "message": "Leggi tutte le novità"
+  },
+  "blockera.ui.fd6c3ebf7bef": {
+    "message": "Installa"
+  },
+  "blockera.ui.77dfd2135f4d": {
+    "message": "Annulla"
+  },
+  "blockera.ui.bbfa773e5a63": {
+    "message": "Chiudi"
+  },
+  "blockera.ui.4c806c855ac8": {
+    "message": "Informazioni per il debug:"
+  },
+  "blockera.ui.55f8ebc805e6": {
+    "message": "Descrizione"
+  },
+  "blockera.ui.bb54db510a92": {
+    "message": "Accetta"
+  },
+  "blockera.ui.ada2e9e96fa9": {
+    "message": "Accedi"
+  },
+  "blockera.ui.709a23220f2c": {
+    "message": "Nome"
+  },
+  "blockera.ui.4438cd21edb7": {
+    "message": "Mostra istanza"
+  },
+  "blockera.ui.b04ba49f8486": {
+    "message": "Caricamento..."
+  },
+  "blockera.ui.5d12bd53552c": {
+    "message": "Gioca"
+  },
+  "blockera.ui.9e253470c876": {
+    "message": "Arresta"
+  },
+  "blockera.ui.5301648dcf6b": {
+    "message": "Modifica"
+  },
+  "blockera.ui.f963014162aa": {
+    "message": "Apri cartella"
+  },
+  "blockera.ui.66587a7a62a9": {
+    "message": "Segui"
+  },
+  "blockera.ui.efc007a393f6": {
+    "message": "Salva"
+  },
+  "blockera.ui.ee45c30326b7": {
+    "message": "Segnala"
+  },
+  "blockera.ui.164b3d4809f9": {
+    "message": "Novità"
+  },
+  "blockera.ui.a9a96ec01949": {
+    "message": "Primario"
+  },
+  "blockera.ui.bce06414177f": {
+    "message": "Cerca"
+  },
+  "blockera.ui.f6fdbe48dc54": {
+    "message": "Elimina"
+  },
+  "blockera.ui.86c0a35ec883": {
+    "message": "Altre opzioni"
+  },
+  "blockera.ui.91a5327cbb34": {
+    "message": "Versione del gioco"
+  },
+  "blockera.ui.98a5e115c36d": {
+    "message": "Si è verificato un errore"
+  },
+  "blockera.ui.d77989c1e3c0": {
+    "message": "Perché?"
+  },
+  "blockera.ui.89b86ab0e66f": {
+    "message": "Lingua"
+  },
+  "blockera.ui.ae7e887517b0": {
+    "message": "Salvataggio…"
+  },
+  "blockera.ui.c7f73bb54d92": {
+    "message": "Impostazioni"
+  },
+  "blockera.ui.e963907dac5c": {
+    "message": "Rimuovi"
+  },
+  "blockera.ui.3ba372ed53e9": {
+    "message": "Cerca mod"
+  },
+  "blockera.ui.56e3badc4e6c": {
+    "message": "Ricarica"
+  },
+  "blockera.ui.2e02623966f9": {
+    "message": "Continua"
+  },
+  "blockera.ui.b52b36b7269f": {
+    "message": "Indietro"
+  },
+  "blockera.ui.92973587e76f": {
+    "message": "Shader"
+  },
+  "blockera.ui.cc459f63a7ae": {
+    "message": "Mod"
+  },
+  "blockera.skin-studio.cancel": {
+    "message": "Annulla"
+  },
+  "blockera.localized.331f1a6c3d2e": {
+    "message": "Mod installate"
+  },
+  "blockera.localized.9f5cd8a2e880": {
+    "message": "Riprova"
+  },
+  "blockera.localized.9b4592f9ae45": {
+    "message": "Scaricando"
+  },
+  "blockera.localized.a733b809d2f1": {
+    "message": "Presente"
+  },
+  "blockera.localized.42a8f651d79f": {
+    "message": "Successo"
+  },
+  "blockera.localized.7f2f6a15cf8d": {
+    "message": "Errore"
+  },
+  "blockera.localized.6403f2b7eb2a": {
+    "message": "Novità"
+  },
+  "blockera.settings.tabs.language": {
+    "message": "Lingua"
+  },
+  "blockera.localized.ru.667904ef22a4": {
+    "message": "Presente"
+  },
+  "blockera.localized.ru.97c248cbe048": {
+    "message": "Versione"
+  },
+  "blockera.localized.ru.29f3b29df0d0": {
+    "message": "Ripristina"
+  },
+  "blockera.localized.ru.c9a3458cb504": {
+    "message": "Duplica"
+  },
+  "blockera.localized.ru.ce35c96d391e": {
+    "message": "Client e server"
+  },
+  "blockera.localized.ru.604651e8ae84": {
+    "message": "Client o server"
+  },
+  "blockera.localized.ru.ed6e1d0308c4": {
+    "message": "Cerca"
+  },
+  "blockera.localized.ru.8167a52f1a3c": {
+    "message": "Non supportato"
+  },
+  "blockera.localized.ru.413a24839e55": {
+    "message": "Novità"
+  },
+  "blockera.localized.ru.555ad1c0c33d": {
+    "message": "Annulla"
+  },
+  "blockera.localized.ru.858794aaacd7": {
+    "message": "Variabili d''ambiente"
+  },
+  "blockera.localized.ru.99ce26e80688": {
+    "message": "Condividi"
+  },
+  "blockera.localized.ru.b53ec8fb330b": {
+    "message": "Mostra altro"
+  },
+  "blockera.localized.ru.22df14bc9141": {
+    "message": "Ripara"
+  },
+  "blockera.localized.ru.67976486f09c": {
+    "message": "progetto"
+  },
+  "blockera.auth.xbox-status": {
+    "message": "stato di servizio Xbox"
+  },
+  "blockera.ui.a02107c35fb1": {
+    "message": "Firmato"
+  },
+  "blockera.ui.5fd415e25ac4": {
+    "message": "Ehilà utente Modrinth!"
+  },
+  "blockera.ui.b82e18096718": {
+    "message": "Giocare come"
+  },
+  "blockera.ui.9bb640e5a014": {
+    "message": "Ordina per:"
+  },
+  "blockera.ui.e357306c9e50": {
+    "message": "Gruppo di:"
+  },
+  "blockera.ui.f16fceebe8ec": {
+    "message": "Aperto in Modrinth"
+  },
+  "blockera.ui.2f84eea5d45d": {
+    "message": "Copia il link"
+  },
+  "blockera.ui.4616cb5e5445": {
+    "message": "Si è verificato un errore durante l'accesso."
+  },
+  "blockera.ui.042c862e4467": {
+    "message": "Riprovazione"
+  },
+  "blockera.ui.abf3397267cb": {
+    "message": "Si è verificato un errore durante l'aggiunta dell'account Ely.by. Seguire le istruzioni qui sotto."
+  },
+  "blockera.ui.1ff7356d08d9": {
+    "message": "Controlla che hai inserito il nome corretto del giocatore o l'e-mail."
+  },
+  "blockera.ui.b452f5d3d23b": {
+    "message": "Controllare che hai inserito la password corretta."
+  },
+  "blockera.ui.4df2b5c61229": {
+    "message": "Si è verificato un errore durante l'aggiunta dell'account offline. Seguire le istruzioni qui sotto."
+  },
+  "blockera.ui.785abfa6f8b4": {
+    "message": "Controlla che hai inserito il nome corretto del giocatore."
+  },
+  "blockera.ui.77db5cb326a2": {
+    "message": "Il nome del giocatore deve essere almeno"
+  },
+  "blockera.ui.b06ed46f727b": {
+    "message": "caratteri lunghi e non più"
+  },
+  "blockera.ui.a5cec9ea22e0": {
+    "message": "caratteri."
+  },
+  "blockera.ui.b7831c917e2d": {
+    "message": "Assicurarsi che il nome soddisfi il requisito del formato `"
+  },
+  "blockera.ui.8de506289d6f": {
+    "message": "Si è verificato un errore inaspettato. Si prega di riprovare più tardi."
+  },
+  "blockera.ui.7cfb4ece229d": {
+    "message": "Codice del profilo"
+  },
+  "blockera.ui.53910b44c66c": {
+    "message": "Informazioni sul profilo"
+  },
+  "blockera.ui.71dd2eff9b4d": {
+    "message": "Nome:"
+  },
+  "blockera.ui.2c560c673ce0": {
+    "message": "Problemi di rete"
+  },
+  "blockera.ui.3dee43ecd306": {
+    "message": "il nostro articolo di supporto"
+  },
+  "blockera.ui.4f4e49d062f2": {
+    "message": "per risolvere i problemi."
+  },
+  "blockera.ui.a0f20ab6097f": {
+    "message": "per i passaggi su come risolvere il problema."
+  },
+  "blockera.ui.a15f2216ac28": {
+    "message": "Prova un altro account Microsoft"
+  },
+  "blockera.ui.b7b62f61a300": {
+    "message": "Puoi avere Minecraft su un account Microsoft diverso."
+  },
+  "blockera.ui.1c3eb22a2c17": {
+    "message": "Prova un altro account"
+  },
+  "blockera.ui.6f614eb6b772": {
+    "message": "Usando PC Game Pass, proveniente da Bedrock, o appena comprato il gioco?"
+  },
+  "blockera.ui.0f0e301d0134": {
+    "message": "Prova a firmare con il"
+  },
+  "blockera.ui.55db19d25943": {
+    "message": "Prima, una volta finito, torna qui e firma!"
+  },
+  "blockera.ui.a0eab8b25fc6": {
+    "message": "launcher ufficiale di Minecraft"
+  },
+  "blockera.ui.c265097df2f4": {
+    "message": "Prova a firmare di nuovo"
+  },
+  "blockera.ui.44e6d88dd13f": {
+    "message": "Cambiare le autorizzazioni di directory"
+  },
+  "blockera.ui.4785c5c50f00": {
+    "message": "Non abbastanza spazio"
+  },
+  "blockera.ui.2f95463cdb9d": {
+    "message": "Retry directory change"
+  },
+  "blockera.ui.9d2ac8f9d7d8": {
+    "message": "Annullare la modifica della directory"
+  },
+  "blockera.ui.5a69a39cf505": {
+    "message": "Sito web Minecraft"
+  },
+  "blockera.ui.04b27c1aebd9": {
+    "message": "Accedi a Minecraft"
+  },
+  "blockera.ui.9854df32b631": {
+    "message": "Si può essere in grado di risolvere attraverso uno dei seguenti modi:"
+  },
+  "blockera.ui.e74f49f3d1f5": {
+    "message": "Assicurarsi di essere connessi a Internet, quindi provare a riavviare l'applicazione."
+  },
+  "blockera.ui.fea9ac65cca0": {
+    "message": "Ricaricare l'app."
+  },
+  "blockera.ui.9545b2b662f9": {
+    "message": "BlockEra Launcher non è riuscito a trovare la versione di loader per questo caso."
+  },
+  "blockera.ui.fbcbffec1854": {
+    "message": "Per risolvere questo problema, è necessario riparare l'istanza. Fare clic sul pulsante qui sotto per farlo."
+  },
+  "blockera.ui.e6619b65c69f": {
+    "message": "Esempio di riparazione"
+  },
+  "blockera.ui.9ed2d5a98dab": {
+    "message": "Se nulla funziona e hai bisogno di aiuto, visita"
+  },
+  "blockera.ui.8f5b343647fd": {
+    "message": "la nostra pagina di supporto"
+  },
+  "blockera.ui.4541e7a202c6": {
+    "message": "Ottieni supporto"
+  },
+  "blockera.ui.b7c3ca0ee379": {
+    "message": "Affrontato!"
+  },
+  "blockera.ui.c3511494d913": {
+    "message": "Copiare le informazioni di debug"
+  },
+  "blockera.ui.f98714ca604d": {
+    "message": "Nome del pacchetto"
+  },
+  "blockera.ui.29156f5ef29f": {
+    "message": "Numero di versione"
+  },
+  "blockera.ui.9bcb6ba81b62": {
+    "message": "Selezionare i file e le cartelle da includere nel pacchetto"
+  },
+  "blockera.ui.f3e4fadb9e37": {
+    "message": "Esportazione"
+  },
+  "blockera.ui.f28a76e90b95": {
+    "message": "Non avete richieste di amici in sospeso: C"
+  },
+  "blockera.ui.ac72c5eba49e": {
+    "message": "ti ha inviato una richiesta di amico"
+  },
+  "blockera.ui.d25dee44ac48": {
+    "message": "Tu hai mandato"
+  },
+  "blockera.ui.fb01eb1bad82": {
+    "message": "Richiesta amico а"
+  },
+  "blockera.ui.681f08495e81": {
+    "message": "richiesta di un amico"
+  },
+  "blockera.ui.98f55db57c8e": {
+    "message": "Ignora"
+  },
+  "blockera.ui.91d5082c1dc5": {
+    "message": "Giocato"
+  },
+  "blockera.ui.6e46a0f17494": {
+    "message": "Mai giocato"
+  },
+  "blockera.ui.4516d56af62f": {
+    "message": "Torna all'istanza"
+  },
+  "blockera.ui.4bc72928eb5f": {
+    "message": "Utilizzo di default Java"
+  },
+  "blockera.ui.9bc1c91ffdea": {
+    "message": "installazione:"
+  },
+  "blockera.ui.51656b027e25": {
+    "message": "Non è possibile trovare un default Java"
+  },
+  "blockera.ui.4eec0ba33692": {
+    "message": "installazione. Impostare uno qui sotto:"
+  },
+  "blockera.ui.67f46635a4f8": {
+    "message": "Non è possibile determinare automaticamente un'installazione Java da utilizzare."
+  },
+  "blockera.ui.2f9dc55094a8": {
+    "message": "Si prega di accedere alla finestra del browser che appena aperto per continuare."
+  },
+  "blockera.ui.da0eed8ce4ff": {
+    "message": "Supporti"
+  },
+  "blockera.ui.e01fa717bacc": {
+    "message": "Offline"
+  },
+  "blockera.ui.8f44dc9b8e8b": {
+    "message": "Nessuna istanza in esecuzione"
+  },
+  "blockera.ui.4962177988ce": {
+    "message": "Utilizzare il capezzolo predefinito"
+  },
+  "blockera.ui.4bab2d8fe13f": {
+    "message": "Altro"
+  },
+  "blockera.ui.2ec856f75b29": {
+    "message": "Cambia il mantello"
+  },
+  "blockera.ui.6eef6648406c": {
+    "message": "Nessuno"
+  },
+  "blockera.ui.8598222918d3": {
+    "message": "Seleziona"
+  },
+  "blockera.ui.3a2af56614b7": {
+    "message": "Non ancora suonato"
+  },
+  "blockera.ui.ad79dd395a11": {
+    "message": "Caricamento modpack..."
+  },
+  "blockera.ui.1d9181b4dde7": {
+    "message": "Torna indietro"
+  },
+  "blockera.ui.684d9903aa1c": {
+    "message": "Versione incompatibile"
+  },
+  "blockera.ui.2dbc2fd2358e": {
+    "message": "online"
+  },
+  "blockera.ui.b53526456e1c": {
+    "message": "Aggiungi contenuti"
+  },
+  "blockera.ui.9804556fd4b8": {
+    "message": "Copia il percorso"
+  },
+  "blockera.ui.8e2bdc99ce2a": {
+    "message": "Copia i nomi"
+  },
+  "blockera.ui.8e3b3f51939e": {
+    "message": "Copiare le lumache"
+  },
+  "blockera.ui.d2de5d61f95f": {
+    "message": "Toggle selezionato"
+  },
+  "blockera.ui.bdc16fe15871": {
+    "message": "Disattivare selezionato"
+  },
+  "blockera.ui.745d209fc42c": {
+    "message": "Abilita selezionato"
+  },
+  "blockera.ui.521977540f00": {
+    "message": "Mostra/Manifesta non selezionato"
+  },
+  "blockera.ui.b4b2734a2398": {
+    "message": "Selezionare Updatable"
+  },
+  "blockera.ui.eeab067e8c95": {
+    "message": "Nomi di progetto"
+  },
+  "blockera.ui.c4bb047317cb": {
+    "message": "Nomi file"
+  },
+  "blockera.ui.c11652f1708d": {
+    "message": "Collegamenti di progetto"
+  },
+  "blockera.ui.4a71c8d824be": {
+    "message": "Collegamenti di Markdown"
+  },
+  "blockera.ui.b8634f87eb93": {
+    "message": "GitHub Rilasciare · .mrpack"
+  },
+  "blockera.ui.052269b2c823": {
+    "message": "Aprire nel browser"
+  },
+  "blockera.ui.5726f65625c8": {
+    "message": "I dati del progetto non potrebbero essere caricati."
+  },
+  "blockera.ui.93dbf84cf287": {
+    "message": "Sito web Modrinth"
+  },
+  "blockera.ui.6ce6c512ea43": {
+    "message": "File"
+  },
+  "blockera.ui.0562f32dc56f": {
+    "message": "Dipendenze"
+  },
+  "blockera.ui.251edc0eb5a8": {
+    "message": "Metadati"
+  },
+  "blockera.ui.ddb05bbae80d": {
+    "message": "Canale di uscita"
+  },
+  "blockera.ui.d94ba951992b": {
+    "message": "Numero di versione"
+  },
+  "blockera.ui.4f514b04ed6b": {
+    "message": "Abitanti"
+  },
+  "blockera.ui.5c0639a491b7": {
+    "message": "Versioni di gioco"
+  },
+  "blockera.ui.a862c2b21b5e": {
+    "message": "Downloads"
+  },
+  "blockera.ui.0e510417e930": {
+    "message": "Data di pubblicazione"
+  },
+  "blockera.ui.5fda23d62015": {
+    "message": "Autore"
+  },
+  "blockera.ui.a5534656b0ca": {
+    "message": "ID versione"
+  },
+  "blockera.ui.78d738be87fe": {
+    "message": "Aggiungi a un'altra istanza"
+  },
+  "blockera.ui.8e4d9728828a": {
+    "message": "Mondi"
+  },
+  "blockera.ui.b92e64f8b332": {
+    "message": "Seleziona..."
+  },
+  "blockera.ui.ce48c5ce17ea": {
+    "message": "Sei sicuro di voler eliminare questa istanza?"
+  },
+  "blockera.ui.5d501fa5d0c8": {
+    "message": "Se si procede, tutti i dati per la vostra istanza saranno rimossi. Non sarete in grado di recuperarlo."
+  },
+  "blockera.ui.157052a2028b": {
+    "message": "Se si procede, tutti i dati per la vostra istanza saranno cancellati in modo permanente, compresi i vostri mondi."
+  },
+  "blockera.ui.eacd1a78acf7": {
+    "message": "Errore durante il processo di autenticazione con Ely.by"
+  },
+  "blockera.ui.88644fc91d5a": {
+    "message": "Errore durante l'evento di ingresso di procedere con Ely.by"
+  },
+  "blockera.ui.e985fea7bf7e": {
+    "message": "Errore durante l'evento di ingresso di procedere con account offline"
+  },
+  "blockera.ui.ae312bc773a3": {
+    "message": "Errore inaspettato si è verificato"
+  },
+  "blockera.ui.78582309ac7e": {
+    "message": "Inserisci il codice del profilo CurseForge"
+  },
+  "blockera.ui.565c7f6f9c1a": {
+    "message": "Esporta modpack"
+  },
+  "blockera.ui.d7144817e844": {
+    "message": "Nome del file Modpack"
+  },
+  "blockera.ui.c5e2d4de6596": {
+    "message": "Inserire la descrizione modpack..."
+  },
+  "blockera.ui.1dacc0980553": {
+    "message": "Selezionare la versione"
+  },
+  "blockera.ui.7abe09135358": {
+    "message": "Installazione personalizzata Java"
+  },
+  "blockera.ui.fef0cbd756b5": {
+    "message": "Visualizzare le richieste di amici"
+  },
+  "blockera.ui.f4cb180ae6e3": {
+    "message": "Arrestare l'istanza"
+  },
+  "blockera.ui.4c3958dd9176": {
+    "message": "Visualizza i log"
+  },
+  "blockera.ui.7201a863cb15": {
+    "message": "Ultimo gioco"
+  },
+  "blockera.ui.621b5f951daa": {
+    "message": "Data creata"
+  },
+  "blockera.ui.dcef8297cd84": {
+    "message": "Data di modifica"
+  },
+  "blockera.ui.7addb39ba68d": {
+    "message": "Ordinare Dropdown"
+  },
+  "blockera.ui.ae0632ca0be8": {
+    "message": "Goccia di gruppo"
+  },
+  "blockera.ui.86d67413e7f1": {
+    "message": "Casi"
+  },
+  "blockera.ui.4999efb1e67a": {
+    "message": "Non è possibile accedere a Minecraft"
+  },
+  "blockera.ui.2df83aeed195": {
+    "message": "Non è possibile modificare l'app directory"
+  },
+  "blockera.ui.d81fae20b27e": {
+    "message": "Nessun caricatore selezionato"
+  },
+  "blockera.ui.d42058570989": {
+    "message": "Errore durante l'inizializzazione di BlockEra Launcher"
+  },
+  "blockera.ui.f3c7e2b8a976": {
+    "message": "Nessun messaggio di errore."
+  },
+  "blockera.ui.781961bc81c2": {
+    "message": "Metti in pausa"
+  },
+  "blockera.ui.b3bd0b5a7049": {
+    "message": "Riprendi"
+  },
+  "blockera.ui.67bb11d08df2": {
+    "message": "Annulla download"
+  },
+  "blockera.ui.c7dfb6f1d9c5": {
+    "message": "Paused"
+  },
+  "blockera.ui.cb8f0ceaaa3a": {
+    "message": "Scarica modpack"
+  },
+  "blockera.ui.4ed1bfa63e63": {
+    "message": "Scarica Minecraft"
+  },
+  "blockera.ui.d54b189bb66c": {
+    "message": "Scarica il file pack"
+  },
+  "blockera.ui.d332d0d13372": {
+    "message": "Versione di chiusura"
+  },
+  "blockera.ui.80240685779d": {
+    "message": "Metodati di progetto di riduzione"
+  },
+  "blockera.ui.addef936e914": {
+    "message": "Recuperare icona"
+  },
+  "blockera.ui.b2d4d8a76932": {
+    "message": "Scarica la versione java"
+  },
+  "blockera.ui.cec7d751bb19": {
+    "message": "Attaccamento versione java"
+  },
+  "blockera.ui.05626368f432": {
+    "message": "Estrazione di overrides"
+  },
+  "blockera.ui.385ef31dc145": {
+    "message": "Eseguire processori forge"
+  },
+  "blockera.ui.49a7083645de": {
+    "message": "Estrazione di file"
+  },
+  "blockera.ui.1798b3ba42ee": {
+    "message": "Completo"
+  },
+  "blockera.ui.0951c9cfadf4": {
+    "message": "Sembra che ci siano stati problemi con BlockEra Launcher che si collegano ai server Microsoft. Questo è spesso il risultato di una connessione scarsa, quindi consigliamo di provare di nuovo a vedere se funziona."
+  },
+  "blockera.ui.b6a5b59cb7ba": {
+    "message": "BlockEra Launcher ha cercato di connettersi ai servizi Microsoft / Xbox / Minecraft, ma il server remoto ha respinto la connessione."
+  },
+  "blockera.ui.94f7df82f77c": {
+    "message": "Sembra che BlockEra Launcher non sia in grado di scrivere nella directory selezionata. Si prega di regolare le autorizzazioni della directory e riprovare o annullare la modifica della directory."
+  },
+  "blockera.ui.e8609c4f76c6": {
+    "message": "Sembra che non ci sia abbastanza spazio sul disco contenente la directory selezionata. Si prega di liberare un po 'di spazio e riprovare o annullare la modifica della directory."
+  },
+  "blockera.ui.471d0f52b386": {
+    "message": "BlockEra Launcher non è in grado di migrare alla nuova directory selezionata. Contatta il supporto per l'aiuto o cancella la modifica della directory."
+  },
+  "blockera.ui.81d29ff5cd35": {
+    "message": "Per giocare a questa istanza, è necessario accedere tramite Microsoft di seguito. Se non si dispone di un account Minecraft, è possibile acquistare il gioco sul"
+  },
+  "blockera.ui.efb4051db259": {
+    "message": "BlockEra Launcher non è riuscito a caricare correttamente. Questo può essere a causa di un file danneggiato, o perché l'applicazione manca di file cruciali."
+  },
+  "blockera.ui.3a75e1310eef": {
+    "message": "e avviare una chat utilizzando il widget in basso a destra e saremo più che felici di assistere! Assicurarsi di fornire le seguenti informazioni di debug all'agente:"
+  },
+  "blockera.ui.cf1ac793741a": {
+    "message": "⁇  Problema di migrazione • Avviso importante"
+  },
+  "blockera.ui.b931cddd4a11": {
+    "message": "Abbiamo riscontrato un problema con il nostro sistema di migrazione del database causato da terminazioni di linea inconsistenti tra i sistemi operativi (Windows vs. macOS/Linux)."
+  },
+  "blockera.ui.617696c8133e": {
+    "message": "Che sta succedendo?"
+  },
+  "blockera.ui.206a57f9baad": {
+    "message": "Il nostro validatore di migrazione non legge le migrazioni modificate quando le terminazioni di linea differiscono (CRLF ↔ LF), che può rendere l'applicazione inutilizzabile."
+  },
+  "blockera.ui.cea1024f4105": {
+    "message": "Le conversioni automatiche di linea e le differenze del sistema operativo possono causare queste incongruenze durante le costruzioni."
+  },
+  "blockera.ui.bca70bf7a9fa": {
+    "message": "Cosa c'è dopo?"
+  },
+  "blockera.ui.b0afbfcb925b": {
+    "message": "Nel frattempo, è possibile applicare una delle correzioni rapide di seguito a seconda del sistema."
+  },
+  "blockera.ui.8a49d2b769ee": {
+    "message": "Devo applicare una correzione ora?"
+  },
+  "blockera.ui.590a977f879d": {
+    "message": "Se stai riscontrando un errore durante l'applicazione delle migrazioni, come ad esempio \"Errore durante l'applicazione delle migrazioni: migrazione XXXXXXXXXXXXXXXXXXX è stato precedentemente applicato ma è stato modificato\", o un problema simile con la migrazione, le seguenti azioni potrebbero aiutare:"
+  },
+  "blockera.ui.af199f0f220c": {
+    "message": "Se nessuno dei passaggi sopra aiutano, è possibile provare a salvare una copia del file"
+  },
+  "blockera.ui.34847c4c35c4": {
+    "message": "in una posizione sicura, come ad esempio"
+  },
+  "blockera.ui.31d066ed215e": {
+    "message": "su Windows o"
+  },
+  "blockera.ui.7c829d26d870": {
+    "message": "su macOS, quindi la cancellazione del file originale e la ri-creazione dell'applicazione del file di database. Nota che questo può causare la perdita di dati all'interno dell'app, quindi assicurarsi di eseguire il backup dei dati del launcher prima di applicare queste correzioni."
+  },
+  "blockera.ui.4a0880ea8254": {
+    "message": "Applicare la correzione per Unix come sistemi (Debian, Ubuntu, macOS e altri)"
+  },
+  "blockera.ui.66d05094e407": {
+    "message": "Applicare la correzione per Windows"
+  },
+  "blockera.ui.964071606403": {
+    "message": "✅ La correzione di migrazione è stata applicata con successo. Si prega di riavviare il lanciatore e cercare di accedere al gioco:)"
+  },
+  "blockera.ui.cf24c9e25b78": {
+    "message": "Se il problema persiste, si prega di provare l'altra correzione."
+  },
+  "blockera.ui.bab90054367c": {
+    "message": "La correzione di migrazione fallita o non ha avuto effetto."
+  },
+  "blockera.ui.9407e9ca65ce": {
+    "message": "Lingua dell'interfaccia"
+  },
+  "blockera.ui.ce810d5657ec": {
+    "message": "Scegli la lingua di menu, notifiche e finestre di dialogo."
+  },
+  "blockera.ui.9370d4df1eae": {
+    "message": "La scelta viene salvata automaticamente. Alcune traduzioni della community potrebbero essere incomplete."
+  },
+  "blockera.ui.19a24d79867c": {
+    "message": "Cambiare la versione modpack"
+  },
+  "blockera.ui.7d759c79c980": {
+    "message": "Attribuzione della memoria personalizzata"
+  },
+  "blockera.ui.383561111117": {
+    "message": "Argomenti personalizzati java"
+  },
+  "blockera.ui.030ab422ea7e": {
+    "message": "Inserisci argomenti java..."
+  },
+  "blockera.ui.260f3b6bd8ee": {
+    "message": "Variazioni di ambiente personalizzate"
+  },
+  "blockera.ui.81b0e8164c11": {
+    "message": "Inserire variabili ambientali..."
+  },
+  "blockera.ui.2eb4ac18a602": {
+    "message": "Converti tutte le terminazioni di riga in file di migrazione a LF (Unix-style: \\n)"
+  },
+  "blockera.ui.80f02196acd1": {
+    "message": "Converti tutte le terminazioni di riga in file di migrazione a CRLF (Windows-style: \\r\\n)"
+  },
+  "blockera.ui.e30d3bd53b9b": {
+    "message": "⁇  Rapporto di correzione della migrazione"
+  },
+  "blockera.ui.44db19896dea": {
+    "message": "Zoom, Minimap, FPS..."
+  },
+  "blockera.ui.171a0606f7c7": {
+    "message": "Gruppo"
+  },
+  "blockera.ui.ec6f9069daa8": {
+    "message": "Loader"
+  },
+  "blockera.ui.27e90dfa57c3": {
+    "message": "a)"
+  },
+  "blockera.ui.70f8bb9a8a53": {
+    "message": "Home"
+  },
+  "blockera.ui.4a88d27bbae1": {
+    "message": "Catalogo"
+  },
+  "blockera.ui.b8100f5ba8bd": {
+    "message": "Libreria"
+  },
+  "blockera.ui.44651c97a627": {
+    "message": "Il mio caso"
+  },
+  "blockera.ui.3e03229d39e4": {
+    "message": "Pelle"
+  },
+  "blockera.ui.0efc2e6be4c2": {
+    "message": "Panoramica"
+  },
+  "blockera.ui.4f9be057f0ea": {
+    "message": "Contenuto"
+  },
+  "blockera.ui.126dd3b70a5c": {
+    "message": "Logs"
+  },
+  "blockera.ui.448e244903a8": {
+    "message": "Crea istanza"
+  },
+  "blockera.ui.95f5e3fa9d62": {
+    "message": "Nuova istanza"
+  },
+  "blockera.ui.e98a2eb26d10": {
+    "message": "Nome del procedimento"
+  },
+  "blockera.ui.49af9b931cd8": {
+    "message": "Versione e caricatore"
+  },
+  "blockera.ui.fb91e24fa52d": {
+    "message": "Aggiornamento"
+  },
+  "blockera.ui.20063ad90532": {
+    "message": "Abilita'"
+  },
+  "blockera.ui.9a7d4e0687b1": {
+    "message": "Disattivare"
+  },
+  "blockera.ui.7bb4405cdfc9": {
+    "message": "Installato"
+  },
+  "blockera.ui.7b4db7ef1fa2": {
+    "message": "Interfaccia"
+  },
+  "blockera.ui.cf01481f626d": {
+    "message": "Privacy"
+  },
+  "blockera.ui.f5e068a05331": {
+    "message": "Avvio del gioco"
+  },
+  "blockera.ui.ed98902aa712": {
+    "message": "File e download"
+  },
+  "blockera.ui.df76cafe14c1": {
+    "message": "A proposito di BlockEra"
+  },
+  "blockera.ui.11c5a1b8fd12": {
+    "message": "Pronta per l'avvio"
+  },
+  "blockera.ui.f360b84e2ce2": {
+    "message": "Gestione dei conti"
+  },
+  "blockera.ui.c4e348afa8f2": {
+    "message": "Opzioni di accesso"
+  },
+  "blockera.ui.9cb46625360a": {
+    "message": "Nome del giocatore locale"
+  },
+  "blockera.ui.f1abbaf60748": {
+    "message": "account Microsoft"
+  },
+  "blockera.ui.61cc55aa0453": {
+    "message": "Aggiungi"
+  },
+  "blockera.ui.78b7c9f6d6d7": {
+    "message": "Scegli"
+  },
+  "blockera.ui.04a212215ef9": {
+    "message": "Conferma"
+  },
+  "blockera.ui.4fe284aa847a": {
+    "message": "Controllare i file"
+  },
+  "blockera.ui.530cc25bdc7d": {
+    "message": "Backup"
+  },
+  "blockera.ui.8a772f3c6b5f": {
+    "message": "Backup automatici"
+  },
+  "blockera.ui.75aad268487b": {
+    "message": "Contenuto aperto"
+  },
+  "blockera.ui.1c5b768c8e72": {
+    "message": "Minimizzare"
+  },
+  "blockera.ui.e3896a930398": {
+    "message": "Chiudi finestra"
+  },
+  "blockera.ui.72115aba2cad": {
+    "message": "Minimizza la finestra"
+  },
+  "blockera.ui.1855c75e374a": {
+    "message": "Massimizzare o ripristinare"
+  },
+  "blockera.ui.5aa8824d5c30": {
+    "message": "Textures"
+  },
+  "blockera.ui.ea50217c903c": {
+    "message": "Nessun account aggiunto"
+  },
+  "blockera.ui.e5f58095ac29": {
+    "message": "Cominciare..."
+  },
+  "blockera.ui.0c43c38d9ef0": {
+    "message": "Riparare..."
+  },
+  "blockera.ui.7ccd783ad2ed": {
+    "message": "Scarica il profilo ZIP..."
+  },
+  "blockera.ui.df237503973c": {
+    "message": "Scarica le modifiche..."
+  },
+  "blockera.ui.c781b18cdad8": {
+    "message": "Estrazione di java"
+  },
+  "blockera.ui.09601a94e3c3": {
+    "message": "Fatto estraendo java"
+  },
+  "blockera.horizon.what-it-adds": {
+    "message": "Che cosa aggiunge questo mod"
+  },
+  "blockera.horizon.no-description": {
+    "message": "L'autore non ha ancora aggiunto una descrizione."
+  },
+  "blockera.skin-studio.title": {
+    "message": "Editor della pelle"
+  },
+  "blockera.skin-studio.wardrobe": {
+    "message": "Armadio"
+  },
+  "blockera.skin-studio.import": {
+    "message": "Aprire PNG"
+  },
+  "blockera.skin-studio.export": {
+    "message": "Scarica PNG"
+  },
+  "blockera.skin-studio.apply": {
+    "message": "Salvare e attrezzare"
+  },
+  "blockera.skin-studio.save": {
+    "message": "Salva..."
+  },
+  "blockera.skin-studio.save-options-title": {
+    "message": "Come vorresti salvare?"
+  },
+  "blockera.skin-studio.save-copy-hint": {
+    "message": "La pelle originale rimane invariata. Le tue modifiche vengono salvate come nuova copia."
+  },
+  "blockera.skin-studio.save-to-wardrobe": {
+    "message": "Salva nel guardaroba"
+  },
+  "blockera.skin-studio.save-to-wardrobe-hint": {
+    "message": "Aggiungere una copia senza cambiare la pelle attrezzata"
+  },
+  "blockera.skin-studio.save-and-apply-hint": {
+    "message": "Aggiungi una copia e equipaggiala per questo account"
+  },
+  "blockera.skin-studio.saving": {
+    "message": "Salvare..."
+  },
+  "blockera.skin-studio.tools": {
+    "message": "Strumenti"
+  },
+  "blockera.skin-studio.brush": {
+    "message": "Matita"
+  },
+  "blockera.skin-studio.fill": {
+    "message": "Riempimento"
+  },
+  "blockera.skin-studio.erase": {
+    "message": "Cancellazione"
+  },
+  "blockera.skin-studio.sample": {
+    "message": "Goccia per occhi"
+  },
+  "blockera.skin-studio.rotate": {
+    "message": "Ruotare"
+  },
+  "blockera.skin-studio.brush-size": {
+    "message": "Dimensione del pennello"
+  },
+  "blockera.skin-studio.undo": {
+    "message": "Undo"
+  },
+  "blockera.skin-studio.redo": {
+    "message": "Redo"
+  },
+  "blockera.skin-studio.workspace": {
+    "message": "Spazio di lavoro della pelle"
+  },
+  "blockera.skin-studio.split": {
+    "message": "3D + 2D"
+  },
+  "blockera.skin-studio.model": {
+    "message": "Modello"
+  },
+  "blockera.skin-studio.texture": {
+    "message": "Texture"
+  },
+  "blockera.skin-studio.rotate-hint": {
+    "message": "trascinamento destro per ruotare, ruota per ingrandire"
+  },
+  "blockera.skin-studio.atlas-label": {
+    "message": "Texture cutanea. Utilizzare le frecce per muoversi e entrare a dipingere."
+  },
+  "blockera.skin-studio.model-view": {
+    "message": "Modello di pelle 3D dipinto"
+  },
+  "blockera.skin-studio.parameters": {
+    "message": "Impostazioni della pelle"
+  },
+  "blockera.skin-studio.classic": {
+    "message": "Classico"
+  },
+  "blockera.skin-studio.slim": {
+    "message": "Bracci sottili"
+  },
+  "blockera.skin-studio.layer": {
+    "message": "Strato di vernice"
+  },
+  "blockera.skin-studio.base": {
+    "message": "Base"
+  },
+  "blockera.skin-studio.outer": {
+    "message": "Strato esterno"
+  },
+  "blockera.skin-studio.show-outer": {
+    "message": "Mostra lo strato esterno"
+  },
+  "blockera.skin-studio.grid": {
+    "message": "Griglia di pixel"
+  },
+  "blockera.skin-studio.templates": {
+    "message": "Modelli"
+  },
+  "blockera.skin-studio.steve": {
+    "message": "Steve."
+  },
+  "blockera.skin-studio.blank": {
+    "message": "Blank"
+  },
+  "blockera.skin-studio.original": {
+    "message": "Pelle originale"
+  },
+  "blockera.skin-studio.standard": {
+    "message": "Sfere predefinite"
+  },
+  "blockera.skin-studio.choose": {
+    "message": "Scegli un modello..."
+  },
+  "blockera.skin-studio.sign-in": {
+    "message": "Accedi per dotare la pelle. Puoi ancora scaricare la PNG."
+  },
+  "blockera.skin-studio.account-changed": {
+    "message": "Il conto attivo è cambiato. Riaprire l'editor dal guardaroba per l'account previsto."
+  },
+  "blockera.skin-studio.png-size": {
+    "message": "Scegliere un 64 × 64 o 64 × 32 PNG sotto 2 MB."
+  },
+  "blockera.skin-studio.load-error": {
+    "message": "Non è possibile caricare la pelle. Prova un altro modello o PNG."
+  },
+  "blockera.skin-studio.save-error": {
+    "message": "Non è possibile salvare la pelle. È possibile scaricarlo come PNG."
+  },
+  "blockera.skin-studio.discard": {
+    "message": "Lasciare l'editor e scartare i cambiamenti non salvati?"
+  },
+  "blockera.skin-studio.loading": {
+    "message": "Caricamento del modello..."
+  },
+  "blockera.skin-studio.preview-unavailable": {
+    "message": "Il modello 3D non è disponibile. È possibile dipingere sulla texture."
+  },
+  "blockera.skin-studio.saved": {
+    "message": "Pelle salvata e attrezzata."
+  },
+  "blockera.skin-studio.saved-local": {
+    "message": "Copia salvata al tuo guardaroba. La pelle attrezzata è invariata."
+  },
+  "blockera.skin-studio.zoom": {
+    "message": "Zoom di texture"
+  },
+  "blockera.skin-studio.zoom-in": {
+    "message": "Zoom sulla texture"
+  },
+  "blockera.skin-studio.zoom-out": {
+    "message": "Zoom su texture"
+  },
+  "blockera.skin-studio.focus-part": {
+    "message": "Vernice su"
+  },
+  "blockera.skin-studio.body-parts": {
+    "message": "Ricambi per il corpo"
+  },
+  "blockera.skin-studio.head": {
+    "message": "Capo"
+  },
+  "blockera.skin-studio.torso": {
+    "message": "Torso"
+  },
+  "blockera.skin-studio.right-arm": {
+    "message": "Braccio destro"
+  },
+  "blockera.skin-studio.left-arm": {
+    "message": "Braccio sinistro"
+  },
+  "blockera.skin-studio.right-leg": {
+    "message": "Gamba destra"
+  },
+  "blockera.skin-studio.left-leg": {
+    "message": "Gamba sinistra"
+  },
+  "blockera.skin-studio.parts-hint": {
+    "message": "Selezionare una parte per dipingere su. I cerchi mostrano visibilità della sua base e strati esterni."
+  },
+  "blockera.skin-studio.lock-part": {
+    "message": "Vernice solo su"
+  },
+  "blockera.skin-studio.all-parts": {
+    "message": "Tutte le parti visibili"
+  },
+  "blockera.skin-studio.show-all-parts": {
+    "message": "Mostra tutte le parti"
+  },
+  "blockera.horizon.version-mismatch": {
+    "message": "Mods target diverse versioni Horizon"
+  },
+  "blockera.horizon.version-mismatch-body": {
+    "message": "Questa configurazione di revisione selezionata {revision}. Disattiva le mod elencate o prova a costruirle insieme."
+  },
+  "blockera.horizon.open-installed": {
+    "message": "mod installate aperte"
+  },
+  "blockera.horizon.try-build": {
+    "message": "Provate a costruire insieme"
+  },
+  "blockera.horizon.retry-note": {
+    "message": "Horizon proverà la nuova revisione pinned. Compilation determinerà se le modifiche funzionano insieme."
+  },
+  "blockera.horizon.build-failed": {
+    "message": "Non è possibile costruire il client Horizon. Vedi il registro sopra le schede per i dettagli."
+  },
+  "blockera.horizon.build-dependency-failed": {
+    "message": "La costruzione Horizon si è fermata alla dipendenza {dependency}. Per maggiori dettagli, vedere il registro sopra le schede."
+  },
+  "blockera.horizon.build-missing-target": {
+    "message": "Le seguenti modifiche richiedono funzioni di cui manca la revisione Horizon ({mods})."
+  },
+  "blockera.horizon.original-description": {
+    "message": "Originale"
+  },
+  "blockera.horizon.russian-description": {
+    "message": "Russo"
+  },
+  "blockera.horizon.short-translation": {
+    "message": "Riepilogo russo. I dettagli completi sono disponibili nell'originale."
+  },
+  "blockera.localized.ff3b58fb6d63": {
+    "message": "Scegli la tua versione Minecraft, loader e mod preferiti — BlockEra Launcher fa il resto."
+  },
+  "blockera.localized.5c23187986f3": {
+    "message": "Scegliere un metodo — BlockEra prepara i file e mostra il progresso dell'installazione."
+  },
+  "blockera.localized.e064b37e50d7": {
+    "message": "Non è possibile caricare le build Horizon. Controllare la connessione e riprovare."
+  },
+  "blockera.localized.e6b28902dba2": {
+    "message": "La tua istanza personale Minecraft: tutti i tuoi mondi, mod e impostazioni a portata di mano."
+  },
+  "blockera.localized.f4bfccda3372": {
+    "message": "Blur, trasparenza e transizioni lisce. Disabilitare su schede grafiche a bassa potenza."
+  },
+  "blockera.localized.a0851be0a0f0": {
+    "message": "BlockEra convalida il file e mostra ogni fase di installazione nel centro di download."
+  },
+  "blockera.localized.805406bc5e49": {
+    "message": "Il tema viola scuro è ottimizzato per ogni schermata di lancio."
+  },
+  "blockera.localized.bb987651b86e": {
+    "message": "Utilizzare le decorazioni standard della finestra Windows. Richiede riavvio."
+  },
+  "blockera.localized.492df435a8c2": {
+    "message": "Un modpack completo con contenuti sincronizzati, mod e impostazioni di lancio."
+  },
+  "blockera.localized.936825cd5530": {
+    "message": "Lo schermo che si apre quando BlockEra Launcher inizia."
+  },
+  "blockera.localized.0c3d0067b407": {
+    "message": "Un unico tema ad alto contrasto senza conflitti a tema di luce o di sistema."
+  },
+  "blockera.localized.253dd792e3ac": {
+    "message": "Utilizza un file .mrpack."
+  },
+  "blockera.localized.a2a232e0b4e1": {
+    "message": "Scegliere Java Edition o il client Rust basato su Horizon."
+  },
+  "blockera.localized.e591ecc29339": {
+    "message": "Lasciare nascondere la barra laterale sulle pagine dei dettagli."
+  },
+  "blockera.localized.861f84f273f3": {
+    "message": "Nascondi il tag del nome sopra il tuo personaggio nella pagina delle pelli."
+  },
+  "blockera.localized.571e50ae4a61": {
+    "message": "Nascondere automaticamente il lanciatore dopo aver avviato Minecraft."
+  },
+  "blockera.localized.b5be1781c8d6": {
+    "message": "Personalizza l'aspetto, il comportamento della finestra e la schermata di avvio."
+  },
+  "blockera.localized.2fa0dfb9d7aa": {
+    "message": "Mostra scorciatoie a mondi recentemente giocati."
+  },
+  "blockera.localized.3aa7a9b3575f": {
+    "message": "No Horizon è disponibile per questa piattaforma."
+  },
+  "blockera.localized.e0a160cd1ba8": {
+    "message": "⌘/Ctrl + plus o meno, ⌘/Ctrl + 0 da resettare."
+  },
+  "blockera.localized.5f69605326e5": {
+    "message": "Personalizza il lancio, Java e risorse di gioco"
+  },
+  "blockera.localized.84ef29739aff": {
+    "message": "Scegliere un modpack in formato .mrpack."
+  },
+  "blockera.localized.1bf9d485e5dd": {
+    "message": "La carta utilizzerà lo sfondo selezionato."
+  },
+  "blockera.localized.e12985f69dbc": {
+    "message": "Questa impostazione viene salvata su questo computer"
+  },
+  "blockera.localized.6d786490c6e8": {
+    "message": "Fare clic per sostituire l'immagine"
+  },
+  "blockera.localized.086b7eca56fe": {
+    "message": "Selezionare prima una versione Minecraft."
+  },
+  "blockera.localized.eba876f076d0": {
+    "message": "Una copertura verrà selezionata automaticamente"
+  },
+  "blockera.localized.cef9922cf86a": {
+    "message": "PNG, JPG o WebP dal computer"
+  },
+  "blockera.localized.0108d8dcaa40": {
+    "message": "Attivare la modalità di sviluppo"
+  },
+  "blockera.localized.1cdab9e6356d": {
+    "message": "Formato supportato: Modrinth"
+  },
+  "blockera.localized.46501c6d59ea": {
+    "message": "Aiuto BlockEra crescere"
+  },
+  "blockera.localized.5fc15792a3b6": {
+    "message": "La versione è aggiornata"
+  },
+  "blockera.localized.81e7ac36460f": {
+    "message": "Barra laterale pieghevole"
+  },
+  "blockera.localized.96fc0c3812ac": {
+    "message": "Aggiornamento BlockEra Launcher"
+  },
+  "blockera.localized.4f5aa7d14a18": {
+    "message": "Impostazioni BlockEra Launcher"
+  },
+  "blockera.localized.f78767bd01df": {
+    "message": "Selezionare le istanze per importare"
+  },
+  "blockera.localized.c19664088d78": {
+    "message": "Gettare un file modpack qui"
+  },
+  "blockera.localized.a81df388ab15": {
+    "message": "Nascondi il tag del nome in anteprima della pelle"
+  },
+  "blockera.localized.9dd0bc854741": {
+    "message": "Controllo e installazione..."
+  },
+  "blockera.localized.04856d96c925": {
+    "message": "Installazione aggiornamento…"
+  },
+  "blockera.localized.5c97ffd8cd4d": {
+    "message": "Impostazioni delle istanze aperte"
+  },
+  "blockera.localized.1f027852f4b0": {
+    "message": "Mondi recenti in home page"
+  },
+  "blockera.localized.8cef3b28e6c7": {
+    "message": "Versione di carico esatto"
+  },
+  "blockera.localized.024d906ba59c": {
+    "message": "Minimizzare sul lancio"
+  },
+  "blockera.localized.8c694b162815": {
+    "message": "Tema BlockEra"
+  },
+  "blockera.localized.52c5be8aa0f2": {
+    "message": "Scarica e riavvia"
+  },
+  "blockera.localized.4729cafdd060": {
+    "message": "Scegliere una costruzione Horizon"
+  },
+  "blockera.localized.1ee2ea7931b0": {
+    "message": "Crea la tua prima istanza"
+  },
+  "blockera.localized.6730863f707a": {
+    "message": "Aggiungi la tua immagine"
+  },
+  "blockera.localized.0a3f26c5aaa6": {
+    "message": "Seleziona la cartella del launcher"
+  },
+  "blockera.localized.27113a969535": {
+    "message": "Client nativo · Rust"
+  },
+  "blockera.localized.9f7512fca4fe": {
+    "message": "Elenco delle istanze Refresh"
+  },
+  "blockera.localized.5d5d4b803689": {
+    "message": "Metodo di creazione del sistema"
+  },
+  "blockera.localized.979d28d04957": {
+    "message": "Importazione per codice profilo"
+  },
+  "blockera.localized.c95c402ea7a3": {
+    "message": "Carattere e attività"
+  },
+  "blockera.localized.2817459eb07e": {
+    "message": "Controllo aggiornamenti…"
+  },
+  "blockera.localized.6e1b9ec39079": {
+    "message": "Nuova istanza BlockEra"
+  },
+  "blockera.localized.fc77ac72f676": {
+    "message": "Apri cartella dell'istanza"
+  },
+  "blockera.localized.658bf9d2fe17": {
+    "message": "Decorazioni per finestre native"
+  },
+  "blockera.localized.2e0b67fa0538": {
+    "message": "Completa installazione"
+  },
+  "blockera.localized.d63259e5a0a9": {
+    "message": "Installazione necessaria"
+  },
+  "blockera.localized.ede8ef97ce33": {
+    "message": "Installazione in background..."
+  },
+  "blockera.localized.04de58123a77": {
+    "message": "Cambia sfondo della schermata iniziale"
+  },
+  "blockera.localized.8b6f5fe95e35": {
+    "message": "Da un altro launcher"
+  },
+  "blockera.localized.5d74d37f6c46": {
+    "message": "Ad esempio, Survival+"
+  },
+  "blockera.localized.7b6ca4df8548": {
+    "message": "Retry fallito"
+  },
+  "blockera.localized.f8da11d24c77": {
+    "message": "Mostra le snapshot"
+  },
+  "blockera.localized.6389e0e600d0": {
+    "message": "Minecraft è in esecuzione"
+  },
+  "blockera.localized.c7c207c250ab": {
+    "message": "Mai avviata"
+  },
+  "blockera.localized.10aa295024cf": {
+    "message": "Sfondo automatico"
+  },
+  "blockera.localized.0ee27ccaaf72": {
+    "message": "Interfaccia del launcher"
+  },
+  "blockera.localized.0e06dc45b037": {
+    "message": "Scala dell'interfaccia"
+  },
+  "blockera.localized.d45f948ef1c5": {
+    "message": "Effetti dell'interfaccia"
+  },
+  "blockera.localized.c324fe2fb604": {
+    "message": "Apri aggiornamento"
+  },
+  "blockera.localized.98322696f315": {
+    "message": "Modalità di sviluppo"
+  },
+  "blockera.localized.255673bf7d05": {
+    "message": "Scarica la cartella"
+  },
+  "blockera.localized.a0a0f5bdb9b5": {
+    "message": "SOSTEGNO DEL PROGETTO"
+  },
+  "blockera.localized.35e9ccdc89cb": {
+    "message": "Pagina iniziale"
+  },
+  "blockera.localized.4fc05f2763ba": {
+    "message": "Zoom in"
+  },
+  "blockera.localized.a4ae4b24a1f5": {
+    "message": "Zoom fuori"
+  },
+  "blockera.localized.1adf3481f97f": {
+    "message": "Versione Loader"
+  },
+  "blockera.localized.4180bfe5a5dc": {
+    "message": "Nessuna versione selezionata"
+  },
+  "blockera.localized.7ffab7072878": {
+    "message": "Ecosistema flessibile"
+  },
+  "blockera.localized.1f110b282573": {
+    "message": "Configurare manualmente"
+  },
+  "blockera.localized.c6382602ae06": {
+    "message": "Nessun caso trovato"
+  },
+  "blockera.localized.3900779b7033": {
+    "message": "Crea il tuo mondo"
+  },
+  "blockera.localized.1542501c4f85": {
+    "message": "Moderno Forge"
+  },
+  "blockera.localized.11c5a1b8fd12": {
+    "message": "Pronta per l'avvio"
+  },
+  "blockera.localized.0139615b45a6": {
+    "message": "BENVENUTO"
+  },
+  "blockera.localized.29178a29ccf9": {
+    "message": "Impostazioni dell'istanza"
+  },
+  "blockera.localized.aa54ccd8a5b1": {
+    "message": "Dettagli del procedimento"
+  },
+  "blockera.localized.898322d1c6d8": {
+    "message": "Versione Minecraft"
+  },
+  "blockera.localized.e76a8d89c777": {
+    "message": "Veloce e leggero"
+  },
+  "blockera.localized.26bd901bc39c": {
+    "message": "Giocatore Minecraft"
+  },
+  "blockera.localized.2262ab1db0c1": {
+    "message": "Grandi modpack"
+  },
+  "blockera.localized.f47cee2e23f5": {
+    "message": "Loader mod"
+  },
+  "blockera.localized.8336b27623ae": {
+    "message": "Aprire .mrpack"
+  },
+  "blockera.localized.4b656c0fa2ac": {
+    "message": "Percorso del launcher"
+  },
+  "blockera.localized.e9ef5179d1be": {
+    "message": "Modrinth modpack"
+  },
+  "blockera.localized.bb48de1ef2e1": {
+    "message": "Personalizza skin"
+  },
+  "blockera.localized.bbe716c14000": {
+    "message": "ISTANZA CORRENTE"
+  },
+  "blockera.localized.8d27882331d1": {
+    "message": "Installazione..."
+  },
+  "blockera.localized.e2a29c6a9e92": {
+    "message": "Risultati dell'importazione"
+  },
+  "blockera.localized.f440b52bcf7a": {
+    "message": "Preparare..."
+  },
+  "blockera.localized.e6619b65c69f": {
+    "message": "Esempio di riparazione"
+  },
+  "blockera.localized.f0201c096b2f": {
+    "message": "Immagine personalizzata"
+  },
+  "blockera.localized.20e97c984450": {
+    "message": "Seleziona cartella"
+  },
+  "blockera.localized.84245fe17d7b": {
+    "message": "CREAZIONE ISTANZA"
+  },
+  "blockera.localized.39a1dfe2911f": {
+    "message": "IL TUO PERSONAGGIO"
+  },
+  "blockera.localized.0ed7e603e8c1": {
+    "message": "Pronto a giocare"
+  },
+  "blockera.localized.311a31b32817": {
+    "message": "Scegli sfondo"
+  },
+  "blockera.localized.63f72dce8563": {
+    "message": "Selezionare il file"
+  },
+  "blockera.localized.820599da89a1": {
+    "message": "Importare..."
+  },
+  "blockera.localized.50e19fda0d5b": {
+    "message": "Immagine"
+  },
+  "blockera.localized.13636008cc19": {
+    "message": "ASPETTO"
+  },
+  "blockera.localized.d177b60d4207": {
+    "message": "Gioco di Vanilla"
+  },
+  "blockera.localized.d3a274f90fa3": {
+    "message": "Tutte le istanze"
+  },
+  "blockera.localized.ffbcc7485f2a": {
+    "message": "LE MIE ISTANZE"
+  },
+  "blockera.localized.d96e5b2dd07c": {
+    "message": "Stabile"
+  },
+  "blockera.localized.33ce417454bf": {
+    "message": "Caricamento…"
+  },
+  "blockera.localized.5a000ad7bd1b": {
+    "message": "Asciugata"
+  },
+  "blockera.localized.decd7ca80010": {
+    "message": "Più recenti"
+  },
+  "blockera.localized.cd38869a9340": {
+    "message": "Dal file"
+  },
+  "blockera.localized.94d7d8ee473f": {
+    "message": "Creare..."
+  },
+  "blockera.localized.6e157c5da441": {
+    "message": "Creare"
+  },
+  "blockera.localized.cbb4cc49824b": {
+    "message": "Trasferimento"
+  },
+  "blockera.localized.e9b450d14bc2": {
+    "message": "Fatto"
+  },
+  "blockera.localized.8e4d9728828a": {
+    "message": "Mondi"
+  },
+  "blockera.localized.64dd60fe1a04": {
+    "message": "Sfondo"
+  },
+  "blockera.home.running": {
+    "message": "{name} è in esecuzione"
+  },
+  "blockera.home.last-launch": {
+    "message": "Ultimo avvio: {time}"
+  },
+  "blockera.update.available-version": {
+    "message": "Versione {version} disponibile"
+  },
+  "blockera.update.current-version": {
+    "message": "Versione attuale: {version}"
+  },
+  "blockera.wizard.horizon-build": {
+    "message": "Horizon costruire"
+  },
+  "blockera.wizard.loader-error": {
+    "message": "Non poteva caricare le versioni {loader}."
+  },
+  "blockera.wizard.import-results": {
+    "message": "Successo: {success}, fallito: {error}, saltato: {skipped}"
+  },
+  "blockera.wizard.folder": {
+    "message": "cartella {name}"
+  },
+  "blockera.wizard.import-count": {
+    "message": "Importazione: {count}"
+  },
+  "blockera.settings.tabs.interface": {
+    "message": "Interfaccia"
+  },
+  "blockera.settings.tabs.privacy": {
+    "message": "Privacy"
+  },
+  "blockera.settings.tabs.java": {
+    "message": "Java"
+  },
+  "blockera.settings.tabs.game-launch": {
+    "message": "Avvio del gioco"
+  },
+  "blockera.settings.tabs.storage": {
+    "message": "File e download"
+  },
+  "blockera.settings.tabs.about": {
+    "message": "A proposito di BlockEra"
+  },
+  "blockera.localized.ru.b2ca44758370": {
+    "message": "BlockEra Launcher seleziona automaticamente la versione Java appropriata per ogni versione Minecraft."
+  },
+  "blockera.localized.ru.98c597f472e0": {
+    "message": "BlockEra non utilizza pubblicità personalizzata."
+  },
+  "blockera.localized.ru.880b1e700356": {
+    "message": "Discord del Creatore"
+  },
+  "blockera.localized.ru.a92f337a6fed": {
+    "message": "Horizon è un client Rust nativo. Creare un nuovo profilo Horizon per scegliere un'altra build. Ripristinare reinstalla il client e prepara le risorse senza cancellare i tuoi mondi."
+  },
+  "blockera.localized.ru.092702a8247e": {
+    "message": "PNG è memorizzato solo su questo computer e si connette senza Ely.by. Lo vedrai sempre nel tuo gioco; altri giocatori hanno bisogno di server compatibili o supporto client."
+  },
+  "blockera.localized.ru.c855e88a5aa8": {
+    "message": "CONTO GIOCONTI"
+  },
+  "blockera.localized.ru.c794175df4b1": {
+    "message": "Autore di Modpack"
+  },
+  "blockera.localized.ru.fc3e0213f6d6": {
+    "message": "Le pubblicazioni del Creatore sono separate dai progetti Modrinth, con l'autore e il canale ufficiale chiaramente elencati."
+  },
+  "blockera.localized.ru.5b16fcdd971f": {
+    "message": "Conto"
+  },
+  "blockera.localized.ru.4a95fe4e1468": {
+    "message": "account Ely.by"
+  },
+  "blockera.localized.ru.30c2f62aaea7": {
+    "message": "account Minecraft"
+  },
+  "blockera.localized.ru.6f54e4358374": {
+    "message": "Account, prima istanza e controllo Java."
+  },
+  "blockera.localized.ru.5bb53759d7e2": {
+    "message": "Conti BlockEra"
+  },
+  "blockera.localized.ru.5d4d3bfb3e2f": {
+    "message": "Attività in corso"
+  },
+  "blockera.localized.ru.a8081c159f19": {
+    "message": "Il conto attivo verrà utilizzato la prossima volta che il gioco viene lanciato."
+  },
+  "blockera.localized.ru.1b00018a5d95": {
+    "message": "Anonimo di Anonimo"
+  },
+  "blockera.localized.ru.d33d9fa47f14": {
+    "message": "Archivio Cache"
+  },
+  "blockera.localized.ru.0026af54ba36": {
+    "message": "PROGETTI DI DEFAULT"
+  },
+  "blockera.localized.ru.db97270d12e9": {
+    "message": "LIBRERIA"
+  },
+  "blockera.localized.ru.46e6b35b8316": {
+    "message": "PRESIDENZA DEL VICEPRESIDENTE"
+  },
+  "blockera.localized.ru.ddba3e9529a3": {
+    "message": "QUICK ACCESS"
+  },
+  "blockera.localized.ru.9425088ecdd9": {
+    "message": "BACKUPS"
+  },
+  "blockera.localized.ru.599445ea12a4": {
+    "message": "Interruttore rapido"
+  },
+  "blockera.localized.ru.916a4f3e402b": {
+    "message": "Avvio rapido"
+  },
+  "blockera.localized.ru.fa5b3aeac4a1": {
+    "message": "Backup"
+  },
+  "blockera.localized.ru.edf8b8ec5817": {
+    "message": "Backup del mondo"
+  },
+  "blockera.localized.ru.3460cdb083fa": {
+    "message": "LA TUA COLLETTIVA"
+  },
+  "blockera.localized.ru.27fff72abca9": {
+    "message": "VERSIONE"
+  },
+  "blockera.localized.ru.6b58b992d535": {
+    "message": "BLOCKERA PICKS"
+  },
+  "blockera.localized.ru.e05769221f0d": {
+    "message": "Inserisci il codice di conferma"
+  },
+  "blockera.localized.ru.d155365ca527": {
+    "message": "Torna indietro."
+  },
+  "blockera.localized.ru.a4700a367d60": {
+    "message": "Schede di sezione"
+  },
+  "blockera.localized.ru.77c754815662": {
+    "message": "Accedi a Minecraft"
+  },
+  "blockera.localized.ru.1d7fb04548b9": {
+    "message": "Accedi all'account"
+  },
+  "blockera.localized.ru.c6df0cca87b5": {
+    "message": "Ripristino..."
+  },
+  "blockera.localized.ru.5729ed0a497e": {
+    "message": "Avanti"
+  },
+  "blockera.localized.ru.ee147a207e54": {
+    "message": "I dati relativi al progetto saranno rimossi e il prossimo carico del catalogo potrebbe richiedere più tempo."
+  },
+  "blockera.localized.ru.abd79efb8cf9": {
+    "message": "Tutti i vostri mondi, modpack e profili di lancio in un unico luogo."
+  },
+  "blockera.localized.ru.abdf99ec181c": {
+    "message": "Tutte le modifiche"
+  },
+  "blockera.localized.ru.0949fe70a990": {
+    "message": "Tutti i mondi singleplayer in questo caso"
+  },
+  "blockera.localized.ru.d6f0a59388a5": {
+    "message": "Tutte le cartelle"
+  },
+  "blockera.localized.ru.c66db688c639": {
+    "message": "Tutte le raccomandazioni"
+  },
+  "blockera.localized.ru.4c3689f4bd55": {
+    "message": "Tutti i tag"
+  },
+  "blockera.localized.ru.03940f356026": {
+    "message": "Tutti i file"
+  },
+  "blockera.localized.ru.046d65652a65": {
+    "message": "Eseguire sempre Minecraft sullo schermo intero."
+  },
+  "blockera.localized.ru.50410ff26702": {
+    "message": "Sempre fuori."
+  },
+  "blockera.localized.ru.fea2fc419f84": {
+    "message": "Accedi con Ely.by"
+  },
+  "blockera.localized.ru.8b257e2d2776": {
+    "message": "Selezionare Java"
+  },
+  "blockera.localized.ru.90403312201b": {
+    "message": "Selezionare il file cutaneo PNG"
+  },
+  "blockera.localized.ru.241642b30c55": {
+    "message": "Gli archivi di cache sono idonei per la pulizia 24 ore dopo che sono salvati. Sfondi, icone e strumenti Horizon contano per la dimensione della cache ma non possono essere ripuliti qui."
+  },
+  "blockera.localized.ru.7418296d31f5": {
+    "message": "Selezionato"
+  },
+  "blockera.localized.ru.841a32a48a7b": {
+    "message": "L'immagine selezionata viene utilizzata nella home page e nelle schede di istanza."
+  },
+  "blockera.localized.ru.47a31a6fe82c": {
+    "message": "Selezionare un account"
+  },
+  "blockera.localized.ru.210695157dfe": {
+    "message": "Selezionare un account Minecraft"
+  },
+  "blockera.localized.ru.1ad1397fa97d": {
+    "message": "Scegli lo sfondo delle istanze"
+  },
+  "blockera.localized.ru.6eb7540d7c53": {
+    "message": "Fuori!"
+  },
+  "blockera.localized.ru.a673e34ea28f": {
+    "message": "Pronti modpack creatori"
+  },
+  "blockera.localized.ru.4dd0afc81bab": {
+    "message": "Dati e integrazioni"
+  },
+  "blockera.localized.ru.2ab7669bfcf6": {
+    "message": "Data di lancio"
+  },
+  "blockera.localized.ru.b896ce99fd03": {
+    "message": "autenticazione a due fattori Ely.by"
+  },
+  "blockera.localized.ru.4fe9c0675c39": {
+    "message": "Azione"
+  },
+  "blockera.localized.ru.0b90c7381ff5": {
+    "message": "Diagnostica dell'uscita del gioco"
+  },
+  "blockera.localized.ru.501cf5fe4170": {
+    "message": "Per utenti esperti e configurazioni non standard"
+  },
+  "blockera.localized.ru.5be9cc339bae": {
+    "message": "Per questa pelle ha già scelto un mantello separato."
+  },
+  "blockera.localized.ru.e6794c0df674": {
+    "message": "Aggiungi ai preferiti"
+  },
+  "blockera.localized.ru.c18dc1af5d40": {
+    "message": "Aggiungere dal file"
+  },
+  "blockera.localized.ru.e596d64570ba": {
+    "message": "Aggiungi al desktop"
+  },
+  "blockera.localized.ru.85c44f2c15b4": {
+    "message": "Aggiungi un account offline"
+  },
+  "blockera.localized.ru.451828ad8edc": {
+    "message": "Aggiungere una pelle"
+  },
+  "blockera.localized.ru.5a0328b3389a": {
+    "message": "Aggiungere una pelle"
+  },
+  "blockera.localized.ru.f94c2ea866df": {
+    "message": "Aggiungi Microsoft, Ely.by o un profilo offline."
+  },
+  "blockera.localized.ru.176f39be7543": {
+    "message": "Aggiungi mod, texture, shader o datapack dal catalogo BlockEra."
+  },
+  "blockera.localized.ru.1be5b7d2f7a6": {
+    "message": "Benvenuti a BlockEra"
+  },
+  "blockera.localized.ru.8bf03fb567f6": {
+    "message": "Mi fido del codice — costruire il cliente"
+  },
+  "blockera.localized.ru.2ce7dd334dc2": {
+    "message": "Parametri aggiuntivi"
+  },
+  "blockera.localized.ru.307061f145e2": {
+    "message": "Migliora il tuo gioco con mod verificati, shader e pacchetti di risorse."
+  },
+  "blockera.localized.ru.3e3844ac77b4": {
+    "message": "Amici, Tecnologia"
+  },
+  "blockera.localized.ru.05e6bdf962da": {
+    "message": "LOADER"
+  },
+  "blockera.localized.ru.5b1713041f7b": {
+    "message": "Finitura"
+  },
+  "blockera.localized.ru.c5805825aa40": {
+    "message": "Catalogo di caricamento"
+  },
+  "blockera.localized.ru.ed951c20fc56": {
+    "message": "Caricamento catalogo Horizon..."
+  },
+  "blockera.localized.ru.d4ffe437d63c": {
+    "message": "Contenuto delle istanze di caricamento"
+  },
+  "blockera.localized.ru.0694e4db54e3": {
+    "message": "Sezione di carico..."
+  },
+  "blockera.localized.ru.c15b97007396": {
+    "message": "Carico mondi"
+  },
+  "blockera.localized.ru.7ee9dd10e2c2": {
+    "message": "Scarica l'aggiornamento..."
+  },
+  "blockera.localized.ru.5e2709e0a12a": {
+    "message": "Sezione di carico"
+  },
+  "blockera.localized.ru.d15f483c4df7": {
+    "message": "Carico della pelle"
+  },
+  "blockera.localized.ru.dbf2a0e234cb": {
+    "message": "Downloads"
+  },
+  "blockera.localized.ru.179acde72207": {
+    "message": "Download e aggiornamenti"
+  },
+  "blockera.localized.ru.9b08665732ed": {
+    "message": "Sostituire la texture"
+  },
+  "blockera.localized.ru.aa76d6f58121": {
+    "message": "lancio Minecraft"
+  },
+  "blockera.localized.ru.7ffd0ae62c2a": {
+    "message": "Non c'è ancora contenuto qui"
+  },
+  "blockera.localized.ru.bbc05a3586db": {
+    "message": "Le modifiche hanno effetto dopo il riavvio."
+  },
+  "blockera.localized.ru.7e7f3f471102": {
+    "message": "LAUNCHER DI GIOCO"
+  },
+  "blockera.localized.ru.ebcad44514ac": {
+    "message": "GAMEPLAY"
+  },
+  "blockera.localized.ru.3c03709189c1": {
+    "message": "Gioco in esecuzione"
+  },
+  "blockera.localized.ru.de666642d765": {
+    "message": "Giocatore"
+  },
+  "blockera.localized.ru.d268b37b5a66": {
+    "message": "Modifica della pelle"
+  },
+  "blockera.localized.ru.81eb05bb4b08": {
+    "message": "Cambia la pelle"
+  },
+  "blockera.localized.ru.a321a0b4d357": {
+    "message": "Nome del giocatore"
+  },
+  "blockera.localized.ru.cc6837c94e6a": {
+    "message": "Nome del giocatore o e-mail"
+  },
+  "blockera.localized.ru.67077ece715a": {
+    "message": "Nome o email"
+  },
+  "blockera.localized.ru.cadfcb033ff5": {
+    "message": "Attualmente in uso"
+  },
+  "blockera.localized.ru.313fe3d30a98": {
+    "message": "Fissazioni"
+  },
+  "blockera.localized.ru.c36e8e0b2251": {
+    "message": "Codice sorgente"
+  },
+  "blockera.localized.ru.46536a2e1ef9": {
+    "message": "Risultati dell'aggiornamento"
+  },
+  "blockera.localized.ru.9d324aac5b84": {
+    "message": "CATALOG CONTRO"
+  },
+  "blockera.localized.ru.bf8bf381035a": {
+    "message": "CLIENTE"
+  },
+  "blockera.localized.ru.6c5d6bd2db49": {
+    "message": "CONTROLLO"
+  },
+  "blockera.localized.ru.f3fff0693663": {
+    "message": "CONTROLLO INSTANZIALE"
+  },
+  "blockera.localized.ru.e645409265ed": {
+    "message": "Catalogo non disponibile offline. Controlla la tua connessione internet e riprova."
+  },
+  "blockera.localized.ru.03ced8ccad1b": {
+    "message": "Classico"
+  },
+  "blockera.localized.ru.190a9bec3866": {
+    "message": "Cliente"
+  },
+  "blockera.localized.ru.a0dfe61bf1c4": {
+    "message": "Cliente con mods nativi"
+  },
+  "blockera.localized.ru.f0d9bace6b5e": {
+    "message": "Codice 2FA"
+  },
+  "blockera.localized.ru.7dbc65b651ab": {
+    "message": "Numero di risultati"
+  },
+  "blockera.localized.ru.03722da2ccca": {
+    "message": "Comando pre-lancio"
+  },
+  "blockera.localized.ru.c7dd8e8604cd": {
+    "message": "Comando post-uscita"
+  },
+  "blockera.localized.ru.ffaa74ac61d9": {
+    "message": "comando Wrapper"
+  },
+  "blockera.localized.ru.c2fb2767e22c": {
+    "message": "Contenuto per l'istanza"
+  },
+  "blockera.localized.ru.51129c3ece33": {
+    "message": "Contenuto"
+  },
+  "blockera.localized.ru.b28cbd3062bf": {
+    "message": "Contenuto"
+  },
+  "blockera.localized.ru.4a05d8619ded": {
+    "message": "Copia"
+  },
+  "blockera.localized.ru.b838a7f56822": {
+    "message": "Rapporto di copia"
+  },
+  "blockera.localized.ru.8a5b6a5addb1": {
+    "message": "Copia il percorso"
+  },
+  "blockera.localized.ru.2c7c18336b5a": {
+    "message": "Copiare i link"
+  },
+  "blockera.localized.ru.69d7d7248a02": {
+    "message": "Copia il link"
+  },
+  "blockera.localized.ru.e88e170219d4": {
+    "message": "Archivio della cache"
+  },
+  "blockera.localized.ru.0ac92c361878": {
+    "message": "cache del catalogo"
+  },
+  "blockera.localized.ru.2722c3b31f9d": {
+    "message": "cache del disco"
+  },
+  "blockera.localized.ru.5bccb563109e": {
+    "message": "LAUNCHER"
+  },
+  "blockera.localized.ru.f0c7bfb6b306": {
+    "message": "Pelle di profilo offline locale"
+  },
+  "blockera.localized.ru.8550cc90992d": {
+    "message": "MONDI e SERVERS"
+  },
+  "blockera.localized.ru.98344fe5665a": {
+    "message": "MODI INSTALATI"
+  },
+  "blockera.localized.ru.2c4d0af7fa51": {
+    "message": "Massimo RAM per un'istanza in esecuzione."
+  },
+  "blockera.localized.ru.6cfa120f224c": {
+    "message": "Primo lancio guidata"
+  },
+  "blockera.localized.ru.01a828e0a0e5": {
+    "message": "Cambia la tua pelle e il mantello, salva i tuoi sguardi preferiti e passa tra loro in un clic."
+  },
+  "blockera.localized.ru.f86379c49188": {
+    "message": "Spazio del disco"
+  },
+  "blockera.localized.ru.3b89777e5abd": {
+    "message": "Nessun mondo ancora"
+  },
+  "blockera.localized.ru.2c45284f60f0": {
+    "message": "I mondi e le impostazioni delle istanze saranno preservati. I mod nativi richiedono la ricostruzione del client."
+  },
+  "blockera.localized.ru.8748b8170d49": {
+    "message": "Modello braccio"
+  },
+  "blockera.localized.ru.7bbb9509b498": {
+    "message": "mod Horizon"
+  },
+  "blockera.localized.ru.28a66f203069": {
+    "message": "Mods e plugin"
+  },
+  "blockera.localized.ru.1aee0272efa1": {
+    "message": "Nessuna modifica trovata. Modifica la query o aggiorna il catalogo."
+  },
+  "blockera.localized.ru.df3449d99775": {
+    "message": "Mods menzionati vicino all'incidente:"
+  },
+  "blockera.localized.ru.e8003aff40e6": {
+    "message": "Salta qualsiasi passo e torna alla procedura guidata da About BlockEra."
+  },
+  "blockera.localized.ru.62d0080315db": {
+    "message": "Le mie istanze"
+  },
+  "blockera.localized.ru.07a0c439f469": {
+    "message": "Ciò che questa conclusione si basa su"
+  },
+  "blockera.localized.ru.f350a84a65d4": {
+    "message": "Torna alla selezione"
+  },
+  "blockera.localized.ru.61bd0a903a91": {
+    "message": "Nome di file o di istanza"
+  },
+  "blockera.localized.ru.ddf4ba7f27ee": {
+    "message": "Nome, versione del gioco o tag"
+  },
+  "blockera.localized.ru.92394600ad23": {
+    "message": "Trova un'istanza"
+  },
+  "blockera.localized.ru.064bc8a5e5dc": {
+    "message": "Per esempio, Steve"
+  },
+  "blockera.localized.ru.a4108805102c": {
+    "message": "Ad esempio, Sopravvivenza"
+  },
+  "blockera.localized.ru.66a472cc3f56": {
+    "message": "Per esempio: -XX:+UseG1GC"
+  },
+  "blockera.localized.ru.a6d87e5205b3": {
+    "message": "Personalizza il mantello"
+  },
+  "blockera.localized.ru.ee3715be923e": {
+    "message": "Nativo · Rust"
+  },
+  "blockera.localized.ru.91894964085c": {
+    "message": "Le mod native sono il codice Rust con accesso al computer. Rivedere il loro codice sorgente. Horizon scarica Rust e costruisci gli strumenti separatamente; la prima costruzione richiede 20-30 minuti e diversi GB di spazio su disco."
+  },
+  "blockera.localized.ru.92250813ceb7": {
+    "message": "Non selezionato"
+  },
+  "blockera.localized.ru.590459701c01": {
+    "message": "Non poteva caricare il catalogo"
+  },
+  "blockera.localized.ru.25dc101484db": {
+    "message": "Non poteva caricare la lista"
+  },
+  "blockera.localized.ru.408392cd4401": {
+    "message": "Non poteva lanciare il mondo"
+  },
+  "blockera.localized.ru.92062c644b70": {
+    "message": "Non installato"
+  },
+  "blockera.localized.ru.091634c58348": {
+    "message": "Nuove versioni di Minecraft"
+  },
+  "blockera.localized.ru.39dba5c0f609": {
+    "message": "Nuova pelle"
+  },
+  "blockera.localized.ru.95ca3e68b73f": {
+    "message": "Recensione richiesta"
+  },
+  "blockera.localized.ru.941475ecca2a": {
+    "message": "A proposito del PROGETTO"
+  },
+  "blockera.localized.ru.9e574acbbb6f": {
+    "message": "Riguardo all'inSTANZA"
+  },
+  "blockera.localized.ru.90f804da8f0f": {
+    "message": "ATTIVITÀ"
+  },
+  "blockera.localized.ru.968715868efd": {
+    "message": "Rifiuti le dimensioni per ottenere un elenco aggiornato."
+  },
+  "blockera.localized.ru.81b48d2ccb6b": {
+    "message": "Aggiorna tutto"
+  },
+  "blockera.localized.ru.1ca9a181f0aa": {
+    "message": "Aggiorna selezione"
+  },
+  "blockera.localized.ru.914a2947940d": {
+    "message": "Aggiorna il launcher"
+  },
+  "blockera.localized.ru.f0244f9f2ec5": {
+    "message": "Aggiornare il progetto"
+  },
+  "blockera.localized.ru.9d9122f89fbc": {
+    "message": "Dimensioni del prodotto"
+  },
+  "blockera.localized.ru.8d72d2d1db85": {
+    "message": "Esempio di aggiornamento"
+  },
+  "blockera.localized.ru.c496773d7120": {
+    "message": "Aggiornamento del launcher"
+  },
+  "blockera.localized.ru.e882b86458df": {
+    "message": "Aggiornamento..."
+  },
+  "blockera.localized.ru.b4130e6abd98": {
+    "message": "Fine del gioco"
+  },
+  "blockera.localized.ru.5b8b7248908b": {
+    "message": "Memoria (RAM)"
+  },
+  "blockera.localized.ru.97d8a7543067": {
+    "message": "Navigazione principale"
+  },
+  "blockera.localized.ru.ebe8bb6c8ccf": {
+    "message": "Tecnologie e componenti fondamentali"
+  },
+  "blockera.localized.ru.a17a6bccb168": {
+    "message": "Smettere il gioco per cambiare mod o costruire il client."
+  },
+  "blockera.localized.ru.e4aa015edb0f": {
+    "message": "Aprire la procedura"
+  },
+  "blockera.localized.ru.e3f8fee00ae5": {
+    "message": "Aprire la pagina"
+  },
+  "blockera.localized.ru.d45b892c55db": {
+    "message": "Cancelleria..."
+  },
+  "blockera.localized.ru.4cbdc4d6d28e": {
+    "message": "Invio..."
+  },
+  "blockera.localized.ru.aba1153e3374": {
+    "message": "offline"
+  },
+  "blockera.localized.ru.98b2073ed181": {
+    "message": "Pulisci."
+  },
+  "blockera.localized.ru.88309a1f3614": {
+    "message": "Cancella la cache?"
+  },
+  "blockera.localized.ru.a736131fb81e": {
+    "message": "Cancella la ricerca"
+  },
+  "blockera.localized.ru.df2f322b05b5": {
+    "message": "PRIMA PORTA"
+  },
+  "blockera.localized.ru.bf0097f03384": {
+    "message": "PERSONALIZZAZIONE"
+  },
+  "blockera.localized.ru.d07d75bcd696": {
+    "message": "POPOLARE SU MODRINTH"
+  },
+  "blockera.localized.ru.3064cf1904f4": {
+    "message": "ULTIMA LAUNCIA"
+  },
+  "blockera.localized.ru.bc1fa27b0c3b": {
+    "message": "PRIVACY"
+  },
+  "blockera.localized.ru.27b23b52f5a5": {
+    "message": "PROFILI MINECRAFT"
+  },
+  "blockera.localized.ru.bc5431b599ff": {
+    "message": "Cartella"
+  },
+  "blockera.localized.ru.eb9aa30d161f": {
+    "message": "cartella BlockEra Launcher"
+  },
+  "blockera.localized.ru.2d6c13741d5f": {
+    "message": "Cartella dei dati, cache, rete e utilizzo del disco."
+  },
+  "blockera.localized.ru.d83a476f63ff": {
+    "message": "Cartella e tag"
+  },
+  "blockera.localized.ru.edc9d383b6cb": {
+    "message": "Le cartelle organizzano la libreria. Le modifiche sono disponibili anche nelle impostazioni di istanza."
+  },
+  "blockera.localized.ru.d4ea7cc1db62": {
+    "message": "Scritzioni di disco parallele"
+  },
+  "blockera.localized.ru.8a65f0c3467c": {
+    "message": "Download paralleli"
+  },
+  "blockera.localized.ru.6247393db07d": {
+    "message": "Queste impostazioni si applicano a tutte le nuove istanze per impostazione predefinita."
+  },
+  "blockera.localized.ru.14f7c63cc128": {
+    "message": "Password"
+  },
+  "blockera.localized.ru.b094fa972444": {
+    "message": "password Ely.by"
+  },
+  "blockera.localized.ru.f9b93304e1c6": {
+    "message": "Trascinare il file qui o fare clic per selezionare"
+  },
+  "blockera.localized.ru.9a01c5ee43f4": {
+    "message": "Reinstallare componenti danneggiati"
+  },
+  "blockera.localized.ru.9f620251272c": {
+    "message": "Reinstallare dopo la rimozione"
+  },
+  "blockera.localized.ru.2b222cf61e78": {
+    "message": "Pubblicità personalizzata"
+  },
+  "blockera.localized.ru.63f532629139": {
+    "message": "Chiusura"
+  },
+  "blockera.localized.ru.604954fce867": {
+    "message": "Non sono stati trovati file su questa richiesta."
+  },
+  "blockera.localized.ru.a96202dff46a": {
+    "message": "Reinstallazione"
+  },
+  "blockera.localized.ru.f026196ef0df": {
+    "message": "Trova contenuti compatibili per la tua costruzione"
+  },
+  "blockera.localized.ru.c841575ba66f": {
+    "message": "Supporto BlockEra"
+  },
+  "blockera.localized.ru.d02934afbbc6": {
+    "message": "Condividi il registro"
+  },
+  "blockera.localized.ru.5855818fc05b": {
+    "message": "Le modifiche sospette non sono state identificate."
+  },
+  "blockera.localized.ru.a63ffdab59cc": {
+    "message": "Calcolo..."
+  },
+  "blockera.localized.ru.e0971a72b3a5": {
+    "message": "Confermare la rimozione"
+  },
+  "blockera.localized.ru.e3aecff036f3": {
+    "message": "Conferma della pulizia"
+  },
+  "blockera.localized.ru.acae13ba51b8": {
+    "message": "Non sono state trovate installazioni Java adatte."
+  },
+  "blockera.localized.ru.e0ebddce3acb": {
+    "message": "Non ci sono file adatti per la pulizia ancora."
+  },
+  "blockera.localized.ru.856794666b46": {
+    "message": "Ricerca di mondi e server..."
+  },
+  "blockera.localized.ru.27acd26e38ab": {
+    "message": "Ricerca di mod Horizon"
+  },
+  "blockera.localized.ru.a6cb19b2ba77": {
+    "message": "Cerca il testo del registro..."
+  },
+  "blockera.localized.ru.f16bfc1e05f5": {
+    "message": "Esempi di ricerca"
+  },
+  "blockera.localized.ru.52bbbff9bdad": {
+    "message": "Ricerca di file per pulire"
+  },
+  "blockera.localized.ru.1d5c0954b00d": {
+    "message": "Non sono ancora installati mod. Sceglili nel catalogo."
+  },
+  "blockera.localized.ru.d2b1227be46c": {
+    "message": "Mostra il registro Horizon"
+  },
+  "blockera.localized.ru.b88b7d744fd8": {
+    "message": "Mostra il file"
+  },
+  "blockera.localized.ru.9e79628928e4": {
+    "message": "Mostra che stai usando BlockEra Launcher sul tuo profilo Discord."
+  },
+  "blockera.localized.ru.1780b893477b": {
+    "message": "Mostra:"
+  },
+  "blockera.localized.ru.41c7fabdcbf8": {
+    "message": "Sviluppo del lanciatore di sostegno — tutte le caratteristiche resteranno libere."
+  },
+  "blockera.localized.ru.d5cdbcfbac88": {
+    "message": "Popolare in Modrinth"
+  },
+  "blockera.localized.ru.e9a211c3c8fa": {
+    "message": "Accedi per vedere le tue pelli, i tuoi capes e la collezione di default Minecraft."
+  },
+  "blockera.localized.ru.f451d8bea034": {
+    "message": "Dopo la chiusura"
+  },
+  "blockera.localized.ru.37ab03a9442d": {
+    "message": "Visualizza relazione"
+  },
+  "blockera.localized.ru.671101fc538d": {
+    "message": "Recensione prima dell'eliminazione"
+  },
+  "blockera.localized.ru.0a2e75c83c7d": {
+    "message": "Avviso di compatibilità"
+  },
+  "blockera.localized.ru.e793d7d895c5": {
+    "message": "Applica cartella"
+  },
+  "blockera.localized.ru.4205b1307e1c": {
+    "message": "Metti in pausa"
+  },
+  "blockera.localized.ru.ae658e4c59dc": {
+    "message": "Nessun problema trovato"
+  },
+  "blockera.localized.ru.e7bb546bfa72": {
+    "message": "modpacks verificato per un nuovo mondo"
+  },
+  "blockera.localized.ru.52dec92eda08": {
+    "message": "Check"
+  },
+  "blockera.localized.ru.f5a9c44898fc": {
+    "message": "Controlla di nuovo."
+  },
+  "blockera.localized.ru.a63f5fa40a82": {
+    "message": "Controllare mod, texture e shader installati."
+  },
+  "blockera.localized.ru.350473a96835": {
+    "message": "Controllare..."
+  },
+  "blockera.localized.ru.16605c0e337c": {
+    "message": "Il progetto non dichiara la compatibilità con l'istanza selezionata. Continuare senza installare automaticamente le dipendenze?"
+  },
+  "blockera.localized.ru.790dd71e7912": {
+    "message": "Salta il passo"
+  },
+  "blockera.localized.ru.1b46c650da43": {
+    "message": "Sentiero"
+  },
+  "blockera.localized.ru.09cba5f36740": {
+    "message": "BACKUPS"
+  },
+  "blockera.localized.ru.e6156da328e3": {
+    "message": "Esecuzione"
+  },
+  "blockera.localized.ru.6a6d426fc216": {
+    "message": "Ottimizzare o ripristinare la finestra"
+  },
+  "blockera.localized.ru.b447cba79aa4": {
+    "message": "Sezione"
+  },
+  "blockera.localized.ru.7ed54d394316": {
+    "message": "Sezioni del centro di aggiornamento"
+  },
+  "blockera.localized.ru.8886bedde752": {
+    "message": "Dimensioni e modalità finestra dopo il lancio."
+  },
+  "blockera.localized.ru.a020ac9867c6": {
+    "message": "Dimensioni di montaggio e di backup"
+  },
+  "blockera.localized.ru.d4ef4c8b135f": {
+    "message": "Taglie di file di istanza, backup e cache di launcher."
+  },
+  "blockera.localized.ru.72f931bda23f": {
+    "message": "Backup"
+  },
+  "blockera.localized.ru.2598e27f78c3": {
+    "message": "Non ci sono ancora rinforzi."
+  },
+  "blockera.localized.ru.222260f54c43": {
+    "message": "MODALITÀ DI CREATOR"
+  },
+  "blockera.localized.ru.67a58d4dddc6": {
+    "message": "STATUS"
+  },
+  "blockera.localized.ru.d3a5a8006ffa": {
+    "message": "STATUS DI INSTALLAZIONE"
+  },
+  "blockera.localized.ru.9379dda01352": {
+    "message": "AMBIENTE"
+  },
+  "blockera.localized.ru.48828ab6b063": {
+    "message": "La raccolta di analisi è disabilitata dalla politica BlockEra."
+  },
+  "blockera.localized.ru.930d472538c7": {
+    "message": "Istanza"
+  },
+  "blockera.localized.ru.a0185d1cef06": {
+    "message": "Costruire client con mod nativi"
+  },
+  "blockera.localized.ru.3722cfc4c1ca": {
+    "message": "istanza installata, Java selezionato, nessun errore critico."
+  },
+  "blockera.localized.ru.1c94fb0290aa": {
+    "message": "Nessuna istanza trovata. Cambia la ricerca o i filtri."
+  },
+  "blockera.localized.ru.be0fe13def6f": {
+    "message": "Nessun caso ancora"
+  },
+  "blockera.localized.ru.03ead01c5b2d": {
+    "message": "Reimpostare i filtri"
+  },
+  "blockera.localized.ru.cfa6569a0f70": {
+    "message": "Crea backup"
+  },
+  "blockera.localized.ru.efbcd31fd2ff": {
+    "message": "Non ci sono download attivi ora. Nuove attività verranno visualizzate automaticamente qui."
+  },
+  "blockera.localized.ru.c461f270e27c": {
+    "message": "Archivio scaricato"
+  },
+  "blockera.localized.ru.d7ff8f8e316b": {
+    "message": "La pelle sarà rimossa senza la possibilità di recupero."
+  },
+  "blockera.localized.ru.59261acbc235": {
+    "message": "Pelle (beta)"
+  },
+  "blockera.localized.ru.8922542f90c1": {
+    "message": "Attaccato"
+  },
+  "blockera.localized.ru.ca32fd6b1136": {
+    "message": "Nascondi il registro Horizon"
+  },
+  "blockera.localized.ru.08a45422783e": {
+    "message": "Nascondi la creazione"
+  },
+  "blockera.localized.ru.5f698f378c27": {
+    "message": "Nascondi installato"
+  },
+  "blockera.localized.ru.0b4e2c1674bc": {
+    "message": "Ridurre questo valore se si verificano errori I/O o hanno un HDD lento."
+  },
+  "blockera.localized.ru.cb6e4e2c24e5": {
+    "message": "Costruisci client"
+  },
+  "blockera.localized.ru.ad3a8ed4c9b3": {
+    "message": "Creare un mondo in Minecraft o aggiungere un server per una connessione rapida."
+  },
+  "blockera.localized.ru.fd7171b97c1c": {
+    "message": "Crea la tua prima istanza o installa un modpack dal catalogo."
+  },
+  "blockera.localized.ru.0d03f8249803": {
+    "message": "Creare una scorciatoia desktop. Si apre BlockEra Launcher e lancia immediatamente questa istanza."
+  },
+  "blockera.localized.ru.69b360922918": {
+    "message": "Creare una nuova istanza"
+  },
+  "blockera.localized.ru.94e766e04212": {
+    "message": "Creazione di backup..."
+  },
+  "blockera.localized.ru.021b993d546c": {
+    "message": "Creazione di copie..."
+  },
+  "blockera.localized.ru.78c3c6df1b1a": {
+    "message": "Creazione di scorciatoie..."
+  },
+  "blockera.localized.ru.61987329f63d": {
+    "message": "comunità BlockEra"
+  },
+  "blockera.localized.ru.0a11e83f559e": {
+    "message": "Salva la pelle"
+  },
+  "blockera.localized.ru.5503671994fb": {
+    "message": "Pelle salvata"
+  },
+  "blockera.localized.ru.66dc2b160b84": {
+    "message": "Versioni più vecchie di Minecraft"
+  },
+  "blockera.localized.ru.81a9999680eb": {
+    "message": "Statistiche della biblioteca"
+  },
+  "blockera.localized.ru.3a65c7dd26a8": {
+    "message": "Stato in Discord"
+  },
+  "blockera.localized.ru.fb8928175e7e": {
+    "message": "script pre-lancio, wrapper di processo e comando post-closing."
+  },
+  "blockera.localized.ru.e650b16396b5": {
+    "message": "CURRENTE LORO"
+  },
+  "blockera.localized.ru.d8203fae6b31": {
+    "message": "Tag separati da un compagno"
+  },
+  "blockera.localized.ru.17df060bfba4": {
+    "message": "Texture"
+  },
+  "blockera.localized.ru.68008c13dda5": {
+    "message": "Tipo di mod"
+  },
+  "blockera.localized.ru.06dc79211ef0": {
+    "message": "Tipo di file per pulire"
+  },
+  "blockera.localized.ru.e97970bff1e1": {
+    "message": "I token comuni, i percorsi e gli indirizzi degli utenti sono nascosti."
+  },
+  "blockera.localized.ru.c4b550ad5abe": {
+    "message": "Solo verificato .mrpack"
+  },
+  "blockera.localized.ru.cf7b338323db": {
+    "message": "La cosa"
+  },
+  "blockera.localized.ru.926eefca4d1c": {
+    "message": "Registrazione necessaria"
+  },
+  "blockera.localized.ru.6c5732660a75": {
+    "message": "Tre passi per il primo mondo"
+  },
+  "blockera.localized.ru.d9f48a75fd7a": {
+    "message": "Rimuovi dai preferiti"
+  },
+  "blockera.localized.ru.0e42e93d21a2": {
+    "message": "Eliminare l'account"
+  },
+  "blockera.localized.ru.fc9ed1b45c9a": {
+    "message": "Rimuovi mod"
+  },
+  "blockera.localized.ru.55c3f75c8b9d": {
+    "message": "Eliminare il progetto"
+  },
+  "blockera.localized.ru.12efd8f63da2": {
+    "message": "Rimuovere la pelle"
+  },
+  "blockera.localized.ru.0588d9045299": {
+    "message": "Rimuovere questa pelle?"
+  },
+  "blockera.localized.ru.67e06490d593": {
+    "message": "Deleting..."
+  },
+  "blockera.localized.ru.10861680f99f": {
+    "message": "Elimina i dati temporanei del progetto e costringe il lanciatore a recuperarli."
+  },
+  "blockera.localized.ru.ad4a914392e7": {
+    "message": "La somma delle dimensioni dei file è data. I collegamenti duri, la compressione e le librerie condivise possono influenzare lo spazio reale occupato."
+  },
+  "blockera.localized.ru.464debdd80ea": {
+    "message": "Miglioramenti"
+  },
+  "blockera.localized.ru.4a3fa3c2750f": {
+    "message": "Diminuire il valore quando Internet è instabile. Si applicherà dopo il riavvio."
+  },
+  "blockera.localized.ru.854f1beee13a": {
+    "message": "Gestisci servizi di analisi ed esterni."
+  },
+  "blockera.localized.ru.5d302687439d": {
+    "message": "Installazione..."
+  },
+  "blockera.localized.ru.fb95ae68da38": {
+    "message": "Installare e abilitare mods nativi, quindi costruire il client."
+  },
+  "blockera.localized.ru.a34661f3918e": {
+    "message": "Installare il progetto in caso"
+  },
+  "blockera.localized.ru.50afc48c2a43": {
+    "message": "Installare modpack consigliato"
+  },
+  "blockera.localized.ru.ade5b80ceae5": {
+    "message": "Installare modpack"
+  },
+  "blockera.localized.ru.03f45328172a": {
+    "message": "Installazione della versione"
+  },
+  "blockera.localized.ru.9f1f2269ddd0": {
+    "message": "Installazione e riavvio..."
+  },
+  "blockera.localized.ru.3408cff17da4": {
+    "message": "Installazione di contenuti in caso"
+  },
+  "blockera.localized.ru.b3c5598da6d5": {
+    "message": "Installato"
+  },
+  "blockera.localized.ru.753ad3cd0b24": {
+    "message": "File per pulire"
+  },
+  "blockera.localized.ru.9cd70a644ce0": {
+    "message": "File di registro"
+  },
+  "blockera.localized.ru.d2d81d01d8af": {
+    "message": "File di registro"
+  },
+  "blockera.localized.ru.7bee9adac8cc": {
+    "message": "Filtra per cartella"
+  },
+  "blockera.localized.ru.5213ee2316e4": {
+    "message": "Filtra per tag"
+  },
+  "blockera.localized.ru.67e16da29928": {
+    "message": "Filtri"
+  },
+  "blockera.localized.ru.b3aac50a6543": {
+    "message": "Sfondo di"
+  },
+  "blockera.localized.ru.b2b26ada5a8e": {
+    "message": "STORIA"
+  },
+  "blockera.localized.ru.9fdf51a18062": {
+    "message": "Centro di controllo BlockEra"
+  },
+  "blockera.localized.ru.8d1f71c47017": {
+    "message": "Le grandi istanze possono richiedere più tempo."
+  },
+  "blockera.localized.ru.7b55599e7af5": {
+    "message": "Cosa c'è di nuovo"
+  },
+  "blockera.localized.ru.21ca4aa4a9e7": {
+    "message": "ECOSYSTEM HORIZON"
+  },
+  "blockera.localized.ru.dd5016c82982": {
+    "message": "Esportazione"
+  },
+  "blockera.localized.ru.8cf224d58d1d": {
+    "message": "Questo modpack è già installato."
+  },
+  "blockera.localized.ru.10f82283eb0f": {
+    "message": "Questi sono candidati da vetted, non colpevoli provati."
+  },
+  "blockera.localized.ru.47f90a49482d": {
+    "message": "Mi fido del codice delle mod elencate"
+  },
+  "blockera.localized.ru.c252c5fec556": {
+    "message": "Scorciatoia creata"
+  },
+  "blockera.localized.ru.6184d3b85c17": {
+    "message": "versione attuale"
+  },
+  "blockera.localized.ru.25c9d610c895": {
+    "message": "totale totale"
+  },
+  "blockera.localized.ru.4d28d24d7f16": {
+    "message": "ready-made"
+  },
+  "blockera.localized.ru.53cecb3daf63": {
+    "message": "downloads"
+  },
+  "blockera.localized.ru.cc7eb8d30517": {
+    "message": "da Modrinth"
+  },
+  "blockera.localized.ru.fe5810c451f4": {
+    "message": "cliente costruito"
+  },
+  "blockera.localized.ru.bcaef02bd082": {
+    "message": "contenuto"
+  },
+  "blockera.localized.ru.784fa80747c4": {
+    "message": "launcher"
+  },
+  "blockera.localized.ru.055ae5b2c43d": {
+    "message": "mod"
+  },
+  "blockera.localized.ru.cc9aef21a85a": {
+    "message": "non testato"
+  },
+  "blockera.localized.ru.38d81022e56b": {
+    "message": "nuova versione"
+  },
+  "blockera.localized.ru.1d5d88db8273": {
+    "message": "costruzione del cliente richiesto"
+  },
+  "blockera.localized.ru.853490aba07a": {
+    "message": "seguaci"
+  },
+  "blockera.localized.ru.66ee3d95e47c": {
+    "message": "saltato"
+  },
+  "blockera.localized.ru.d73347ff6605": {
+    "message": "proprio"
+  },
+  "blockera.localized.ru.ba7cbe9dcf25": {
+    "message": "★ Preferiti"
+  },
+  "blockera.background.frozen-citadel.label": {
+    "message": "Cittadella congelata"
+  },
+  "blockera.background.frozen-citadel.description": {
+    "message": "Rocca polare sotto le luci settentrionali"
+  },
+  "blockera.background.autumn-village.label": {
+    "message": "Paese d'autunno"
+  },
+  "blockera.background.autumn-village.description": {
+    "message": "Caldo leggero e accogliente insediamento"
+  },
+  "blockera.background.sky-islands.label": {
+    "message": "Isole del cielo"
+  },
+  "blockera.background.sky-islands.description": {
+    "message": "Isole galleggianti sopra le nuvole"
+  },
+  "blockera.background.jungle-ruins.label": {
+    "message": "Le rovine della giungla"
+  },
+  "blockera.background.jungle-ruins.description": {
+    "message": "Tempio perduto nel verde lussureggiante"
+  },
+  "blockera.background.blockera.label": {
+    "message": "BlockEra mondo"
+  },
+  "blockera.background.blockera.description": {
+    "message": "Panorama esclusivo del launcher"
+  },
+  "blockera.backup.last": {
+    "message": "Ultimi: {time}"
+  },
+  "blockera.download.extract-overrides": {
+    "message": "Estrazione di file modpack {detail}"
+  },
+  "blockera.download.forge-processor": {
+    "message": "Preparazione di Forge {detail}"
+  },
+  "blockera.download.mod": {
+    "message": "Download mod {detail}"
+  },
+  "blockera.download.mod-complete": {
+    "message": "Scaricato mod {detail}"
+  },
+  "blockera.download.downloading": {
+    "message": "Scarica {detail}"
+  },
+  "blockera.download.fetching": {
+    "message": "Rimborso {detail}"
+  },
+  "blockera.download.extracting": {
+    "message": "Estrazione di {detail}"
+  },
+  "blockera.error.dialog-unavailable": {
+    "message": "Non potrebbe chiudere la finestra di dialogo perché non è più disponibile. Aprire la sezione appropriata di nuovo e riprovare."
+  },
+  "blockera.error.skin-component": {
+    "message": "Non è possibile scaricare il componente della pelle: non esiste una copia locale e la fonte remota non è disponibile."
+  },
+  "blockera.error.minecraft-profile": {
+    "message": "Non è possibile recuperare il profilo Minecraft durante il login Microsoft. Provare a eseguire nuovamente l'accesso; vedere l'errore originale per i dettagli."
+  },
+  "blockera.error.minecraft-launch": {
+    "message": "Non potrebbe lanciare Minecraft: {detail}"
+  },
+  "blockera.error.minecraft-auth": {
+    "message": "Errore di autenticazione Minecraft: {detail}"
+  },
+  "blockera.error.no-account": {
+    "message": "Selezionare un account per lanciare il gioco."
+  },
+  "blockera.auth.xbox-device-unreachable": {
+    "message": "Impossibile raggiungere il servizio di autenticazione Xbox. Un account Microsoft utilizza i servizi Xbox per autorizzare Minecraft Java Edition con licenza; non è necessario possedere una console Xbox. Controlla la connessione, il proxy di sistema Windows, il firewall, la data e l’ora automatiche, quindi riprova. I profili offline sono separati e non si autenticano sui server in modalità online."
+  },
+  "blockera.wizard.horizon-description": {
+    "message": "Horizon supporta gli account locali. Internet è necessario per scaricare il client e le risorse; le istanze installate funzionano offline. Java viene utilizzato solo per preparare le risorse. Le mod Fabric, Forge, NeoForge, Quilt e BlockEra Client non sono supportate."
+  },
+  "search.filter.option.search.clear.aria_label": {
+    "message": "Elimina ricerca"
+  },
+  "project.settings.environment.notice.missing-env.description": {
+    "message": "Al progetto mancano i metadati d'ambiente seguenti, si prega di scegliere l'opzione appropriata sotto."
+  },
+  "project.environment.client-and-server.title": {
+    "message": "Client e server, necessario su entrambi"
+  },
+  "project.environment.client-or-server.description": {
+    "message": "Ha funzionalità sia sul client sia sul server, anche solo parziali."
+  },
+  "project.settings.environment.verification.verify-button": {
+    "message": "Verifica"
+  },
+  "project.environment.client-and-server.description": {
+    "message": "Ha funzionalità sia sul client sia sul server, anche solo parziali."
+  },
+  "project.settings.environment.notice.multiple-environments.title": {
+    "message": "Il tuo progetto supporta più ambienti"
+  },
+  "project.settings.environment.notice.multiple-environments.description": {
+    "message": "Diverse versioni del progetto supportano ambienti diversi, quindi non puoi modificarli globalmente per ora."
+  },
+  "servers.backups.item.auto": {
+    "message": "Automatico"
+  },
+  "project.environment.client-or-server.title": {
+    "message": "Client e server, opzionale su entrambi"
+  },
+  "servers.backups.item.queued-for-backup": {
+    "message": "Backup messo in coda"
+  },
+  "project.settings.environment.verification.verify-text": {
+    "message": "Verifica che l'ambiente di questo progetto è impostato correttamente."
+  },
+  "project-type.project.lowercase": {
+    "message": "progett{count, plural, one {o} other {i}}"
+  },
+  "project.settings.environment.notice.wrong-project-type.description": {
+    "message": "Solo progetti di mod o di pacchetti di mod possono avere metadati d'ambiente."
+  },
+  "project.environment.client-or-server-prefers-both.title": {
+    "message": "Client e server, meglio se installato su entrambi"
+  },
+  "project-type.server.capital": {
+    "message": "{count, plural, one {Server} other {Server}}"
+  },
+  "servers.backups.item.rename": {
+    "message": "Rinomina"
+  },
+  "project.environment.dedicated-server-only.description": {
+    "message": "Tutte le funzioni sono eseguite lato server e sono quindi compatibili con client vanilla."
+  },
+  "search.filter.option.show_more": {
+    "message": "Mostra altro"
+  },
+  "project.about.compatibility.environments.dedicated-servers-only": {
+    "message": "Solo su server dedicati"
+  },
+  "servers.backups.item.failed-to-restore-backup": {
+    "message": "Errore nel ripristino da backup"
+  },
+  "servers.backups.item.backup-schedule": {
+    "message": "Pianificazione del backup"
+  },
+  "project.environment.client-or-server-prefers-both.description": {
+    "message": "Ha funzionalità sia sul client sia sul server, anche solo parziali."
+  },
+  "project.settings.environment.notice.wrong-project-type.title": {
+    "message": "Questo tipo di progetto non supporta metadati d'ambiente"
+  },
+  "project.about.compatibility.environments.server-side": {
+    "message": "Lato server"
+  },
+  "project.environment.server-only.title": {
+    "message": "Solo lato server e in giocatore singolo"
+  },
+  "project.environment.unknown.title": {
+    "message": "Ambiente sconosciuto"
+  },
+  "project.environment.client-only-server-optional.title": {
+    "message": "Client e server, opzionale sul server"
+  },
+  "project.about.compatibility.environments.client-side": {
+    "message": "Lato client"
+  },
+  "servers.backups.item.restore": {
+    "message": "Ripristina"
+  },
+  "project.environment.tag.not-applicable": {
+    "message": "Irrilevante"
+  },
+  "servers.backups.item.restoring-backup": {
+    "message": "Ripristinando dal backup..."
+  },
+  "project.about.compatibility.environments.singleplayer": {
+    "message": "Giocatore singolo"
+  },
+  "project.environment.client-only-server-optional.description": {
+    "message": "Ha funzionalità sia sul client sia sul server, anche solo parziali."
+  },
+  "project.settings.environment.notice.review-options.title": {
+    "message": "Si prega di rivedere le opzioni sotto"
+  },
+  "project.environment.server-only-client-optional.description": {
+    "message": "Ha funzionalità sia sul client sia sul server, anche solo parziali."
+  },
+  "search.filter.option.exclusion.add.tooltip": {
+    "message": "Escludi"
+  },
+  "settings.language.categories.default": {
+    "message": "Lingue standard"
+  },
+  "search.filter.option.search.placeholder": {
+    "message": "Cerca..."
+  },
+  "project.environment.client-only.title": {
+    "message": "Solo lato client"
+  },
+  "servers.backups.item.failed-to-create-backup": {
+    "message": "Errore nella creazione del backup"
+  },
+  "search.filter.option.show_fewer": {
+    "message": "Mostra meno"
+  },
+  "project.environment.server-only-client-optional.title": {
+    "message": "Client e server, opzionale sul client"
+  },
+  "servers.backups.item.creating-backup": {
+    "message": "Creando il backup..."
+  },
+  "project.environment.singleplayer-only.description": {
+    "message": "Funziona solo in giocatore singolo o se non si è connessi a un server multigiocatore."
+  },
+  "project.environment.unknown.description": {
+    "message": "Impossibile determinare l'ambiente per questa versione."
+  },
+  "project.environment.client-only.description": {
+    "message": "Tutte le funzioni sono eseguite lato client e sono quindi compatibili con server vanilla."
+  },
+  "project-type.server.lowercase": {
+    "message": "{count, plural, one {server} other {server}}"
+  },
+  "project.about.compatibility.environments.client-and-server": {
+    "message": "Client e server"
+  },
+  "project.environment.singleplayer-only.title": {
+    "message": "Solo in giocatore singolo"
+  },
+  "project.environment.dedicated-server-only.title": {
+    "message": "Solo lato server"
+  },
+  "project.settings.environment.notice.missing-env.title": {
+    "message": "Si prega di selezionare un ambiente per il tuo progetto"
+  },
+  "project.about.compatibility.environments.singleplayer-only": {
+    "message": "Solo in giocatore singolo"
+  },
+  "project.settings.environment.notice.review-options.description": {
+    "message": "Abbiamo appena rivisto il sistema di ambienti su Modrinth e ora sono disponibili nuove opzioni. Si prega di assicurarsi che l'opzione corretta sia selezionata qua sotto e poi di cliccare 'Verifica'!"
+  },
+  "project.environment.tag.unknown": {
+    "message": "Sconosciuto"
+  },
+  "project.environment.server-only.description": {
+    "message": "Tutte le funzioni sono eseguite lato server e sono quindi compatibili con client vanilla."
+  },
+  "blockera.dynamic.11aae776fa31": {
+    "message": "Installando"
+  },
+  "blockera.dynamic.7b84ec2fed83": {
+    "message": "Medio"
+  },
+  "blockera.dynamic.4c5c517fb3fd": {
+    "message": "Ambiente"
+  },
+  "blockera.dynamic.89ef1be5d8e4": {
+    "message": "Ambiente"
+  },
+  "blockera.dynamic.7f1ef7b94b88": {
+    "message": "Licenza"
+  },
+  "blockera.dynamic.045bef7d2677": {
+    "message": "Sito web"
+  },
+  "blockera.dynamic.292b47d37091": {
+    "message": "Mostra tutte le versioni"
+  },
+  "blockera.dynamic.88cea0c1841b": {
+    "message": "Pacchetti di mod"
+  },
+  "blockera.dynamic.29623c0fa988": {
+    "message": "No"
+  },
+  "blockera.dynamic.f3a0ab651eb1": {
+    "message": "Mod installate"
+  },
+  "blockera.dynamic.1e07adeda5c9": {
+    "message": "Modalità offline"
+  },
+  "blockera.dynamic.a8235901ebe1": {
+    "message": "Aggiungi un account"
+  },
+  "blockera.dynamic.8548a2422391": {
+    "message": "Accedi con Microsoft o Ely.by o crea un profilo offline."
+  },
+  "blockera.dynamic.987ff0ebf0a9": {
+    "message": "Conti aperti"
+  },
+  "blockera.dynamic.a534ff745758": {
+    "message": "Scegli il tuo primo esempio"
+  },
+  "blockera.dynamic.69a1ea95a441": {
+    "message": "Crea il tuo, importa un .mrpack, o seleziona un modpack dal catalogo."
+  },
+  "blockera.dynamic.5d142dbd0780": {
+    "message": "Crea o importa"
+  },
+  "blockera.dynamic.95258fa8f681": {
+    "message": "Controllare Java e lanciare il gioco"
+  },
+  "blockera.dynamic.401715d221d6": {
+    "message": "BlockEra seleziona automaticamente Java e mostra la diagnostica prima del primo lancio."
+  },
+  "blockera.dynamic.7da0d48bef08": {
+    "message": "Aprire le impostazioni Java"
+  },
+  "blockera.dynamic.acdeb5d0af8a": {
+    "message": "{progress}% completo"
+  },
+  "blockera.dynamic.985c01c178b4": {
+    "message": "Attività attive: {count}"
+  },
+  "blockera.dynamic.6a088346ae47": {
+    "message": "Annullare {name}"
+  },
+  "blockera.dynamic.15b0935523d9": {
+    "message": "Versione installata: {version}"
+  },
+  "blockera.dynamic.e20a8e16de7a": {
+    "message": "Siete aggiornati: {version}"
+  },
+  "blockera.dynamic.2394ed15b0a6": {
+    "message": "Controllo aggiornamenti del launcher: {error}"
+  },
+  "blockera.dynamic.d8a1776b4e0e": {
+    "message": "Download e aggiornamenti: {count}"
+  },
+  "blockera.dynamic.9e66344f9090": {
+    "message": "progresso medio {progress}%"
+  },
+  "blockera.dynamic.69eb0cfc8a56": {
+    "message": "Preparazione dei file"
+  },
+  "blockera.dynamic.267743b10299": {
+    "message": "Non poteva recuperare lo stato di download. Aprire il centro di download di nuovo."
+  },
+  "blockera.dynamic.44569b55fce5": {
+    "message": "Non poteva connettersi a download."
+  },
+  "blockera.dynamic.5857201d02b1": {
+    "message": "Progetto aperto {name}"
+  },
+  "blockera.dynamic.db223857e076": {
+    "message": "di {name}"
+  },
+  "blockera.dynamic.64d709fdec9a": {
+    "message": "Confermare l'installazione"
+  },
+  "blockera.dynamic.82886f569a3e": {
+    "message": "Aggiungi all'istanza"
+  },
+  "blockera.dynamic.19767a4a6090": {
+    "message": "Il backend non ha confermato l'installazione."
+  },
+  "blockera.dynamic.78e3c76b3266": {
+    "message": "Download · {progress}%"
+  },
+  "blockera.dynamic.a726dfeb897e": {
+    "message": "Copertura di {name}"
+  },
+  "blockera.dynamic.d560bd62d838": {
+    "message": "CREATOR MODPACK · {author}"
+  },
+  "blockera.dynamic.8791544c848b": {
+    "message": "Versione {version}"
+  },
+  "blockera.dynamic.900bd39f4d7f": {
+    "message": "MB {size}"
+  },
+  "blockera.dynamic.bba0cb7bfaca": {
+    "message": "Download {count}"
+  },
+  "blockera.dynamic.a3babe06fa57": {
+    "message": "Corrotta"
+  },
+  "blockera.dynamic.fd732ed5ffbd": {
+    "message": "Eliminare questa istanza e tutti i suoi file locali?"
+  },
+  "blockera.dynamic.d5e74fff60fb": {
+    "message": "Scaricato"
+  },
+  "blockera.dynamic.9d825e28c3c0": {
+    "message": "Personale"
+  },
+  "blockera.dynamic.d0f767202a79": {
+    "message": "Raccomandazioni"
+  },
+  "blockera.dynamic.846aff7071bb": {
+    "message": "Conferma"
+  },
+  "blockera.dynamic.6bbb05573b20": {
+    "message": "Confermare questa azione."
+  },
+  "blockera.dynamic.0e0e0292ac83": {
+    "message": "Confidenza: {level}"
+  },
+  "blockera.dynamic.803e38ef9354": {
+    "message": "Codice di uscita: {code}"
+  },
+  "blockera.dynamic.ca4a689318e2": {
+    "message": "Non è possibile copiare. Selezionare il testo del report qui sotto."
+  },
+  "blockera.dynamic.3670a3f8df74": {
+    "message": "Alto"
+  },
+  "blockera.dynamic.26d28f1fd0eb": {
+    "message": "Basso"
+  },
+  "blockera.dynamic.e6a1caac5f4d": {
+    "message": "Gioco uscito con un errore"
+  },
+  "blockera.dynamic.31c74360d21f": {
+    "message": "Il registro non contiene abbastanza informazioni per determinare la causa."
+  },
+  "blockera.dynamic.22b4f3bb9b22": {
+    "message": "Aprire il registro o copiare il rapporto per la risoluzione dei problemi."
+  },
+  "blockera.dynamic.473de0903ef2": {
+    "message": "Fuori memoria"
+  },
+  "blockera.dynamic.60b17218e58b": {
+    "message": "Java ha segnalato un errore di allocazione della memoria."
+  },
+  "blockera.dynamic.d84c8bfe9fda": {
+    "message": "Controllare il limite di memoria dell'istanza e la memoria del sistema disponibile. Impostare il limite troppo alto può anche impedire il lancio."
+  },
+  "blockera.dynamic.6afab6020fdb": {
+    "message": "Versione Java incompatibile"
+  },
+  "blockera.dynamic.7ddd0ca02814": {
+    "message": "Il gioco o uno dei suoi mod richiede una nuova versione Java."
+  },
+  "blockera.dynamic.fd5da4927e78": {
+    "message": "Selezionare una versione Java compatibile con Minecraft e il caricatore nelle impostazioni dell'istanza."
+  },
+  "blockera.dynamic.93412ae23025": {
+    "message": "Problema di dipendenza dalla moda"
+  },
+  "blockera.dynamic.427b71356de2": {
+    "message": "Il caricatore ha rilevato versioni incompatibili o dipendenze mancanti."
+  },
+  "blockera.dynamic.d4112f1010f2": {
+    "message": "Confronta i requisiti del registro con le versioni mod installate."
+  },
+  "blockera.dynamic.0d5ae7f7f8e7": {
+    "message": "Errore di caricamento Mod"
+  },
+  "blockera.dynamic.dd4d1101c5f8": {
+    "message": "L'incidente si è verificato quando si applica un cambiamento mod o si esegue il suo codice."
+  },
+  "blockera.dynamic.b1108812d161": {
+    "message": "Controllare le versioni mod e loader elencate. Verificare le modifiche su una copia dell'istanza."
+  },
+  "blockera.dynamic.092f6404fc16": {
+    "message": "Non potrebbe inizializzare la grafica"
+  },
+  "blockera.dynamic.abe6a0f32c01": {
+    "message": "Il registro contiene un errore di inizializzazione del contesto grafico."
+  },
+  "blockera.dynamic.3893c8e5de51": {
+    "message": "Controlla il driver grafico e l'adattatore grafico selezionato."
+  },
+  "blockera.dynamic.8c13a6f039b6": {
+    "message": "Avventura"
+  },
+  "blockera.dynamic.942710b352b5": {
+    "message": "Audio audio"
+  },
+  "blockera.dynamic.4f2dfacaa34b": {
+    "message": "Blocchi"
+  },
+  "blockera.dynamic.c35abb302a3b": {
+    "message": "Cartoon"
+  },
+  "blockera.dynamic.572021248cb0": {
+    "message": "Sfidare"
+  },
+  "blockera.dynamic.f02b24584dab": {
+    "message": "Lotta contro il terrorismo"
+  },
+  "blockera.dynamic.518564ae8b39": {
+    "message": "Paralume core"
+  },
+  "blockera.dynamic.8d3fefa68310": {
+    "message": "Cursed"
+  },
+  "blockera.dynamic.beaf8326818c": {
+    "message": "Decorazione"
+  },
+  "blockera.dynamic.221597307553": {
+    "message": "Economia"
+  },
+  "blockera.dynamic.c3e5054ebd7c": {
+    "message": "Entità"
+  },
+  "blockera.dynamic.a619c80a6855": {
+    "message": "Attrezzatura"
+  },
+  "blockera.dynamic.87338cca41ac": {
+    "message": "Esplorazione"
+  },
+  "blockera.dynamic.362a19b1529f": {
+    "message": "Fantasia"
+  },
+  "blockera.dynamic.2af9ea590327": {
+    "message": "Cibo"
+  },
+  "blockera.dynamic.7f850ce1b890": {
+    "message": "Fonti"
+  },
+  "blockera.dynamic.e6d08c2daee1": {
+    "message": "Meccanica del gioco"
+  },
+  "blockera.dynamic.a794b2be8fc8": {
+    "message": "Articoli"
+  },
+  "blockera.dynamic.385a606a4b9c": {
+    "message": "Lavello della cucina"
+  },
+  "blockera.dynamic.17608c3182e1": {
+    "message": "Biblioteche"
+  },
+  "blockera.dynamic.96dbf8150a87": {
+    "message": "Leggero"
+  },
+  "blockera.dynamic.73dcc01e47ee": {
+    "message": "Localizzazione"
+  },
+  "blockera.dynamic.86796661aaeb": {
+    "message": "La magia"
+  },
+  "blockera.dynamic.81edf08c5b84": {
+    "message": "Gestione"
+  },
+  "blockera.dynamic.6f4f13895975": {
+    "message": "Minigiochi"
+  },
+  "blockera.dynamic.8db2ff8ba6f4": {
+    "message": "Mob"
+  },
+  "blockera.dynamic.97c695a164d8": {
+    "message": "Modificato"
+  },
+  "blockera.dynamic.51170ea8c1ae": {
+    "message": "Modelli"
+  },
+  "blockera.dynamic.edc9dfb27633": {
+    "message": "Multiplayer"
+  },
+  "blockera.dynamic.04bd464156cc": {
+    "message": "Ottimizzazione"
+  },
+  "blockera.dynamic.a11acfa0699a": {
+    "message": "Ricerche"
+  },
+  "blockera.dynamic.573ecd16f98c": {
+    "message": "Realistico"
+  },
+  "blockera.dynamic.9919034cae31": {
+    "message": "Semi-realistico"
+  },
+  "blockera.dynamic.1c79c27782f3": {
+    "message": "Semplicità"
+  },
+  "blockera.dynamic.001a65ab98b3": {
+    "message": "Sociale"
+  },
+  "blockera.dynamic.6eb80400ba46": {
+    "message": "Stoccaggio"
+  },
+  "blockera.dynamic.8f318d2e49b3": {
+    "message": "Tecnologia"
+  },
+  "blockera.dynamic.65c468257eca": {
+    "message": "Tema"
+  },
+  "blockera.dynamic.e25d2d0eed35": {
+    "message": "Trasporti"
+  },
+  "blockera.dynamic.464debdd80ea": {
+    "message": "Tweaks"
+  },
+  "blockera.dynamic.7747b7276846": {
+    "message": "Utilità"
+  },
+  "blockera.dynamic.376036ef1d6c": {
+    "message": "Vanilla-like"
+  },
+  "blockera.dynamic.aac0c181e375": {
+    "message": "Generazione mondiale"
+  },
+  "blockera.dynamic.4cfaa12a9e81": {
+    "message": "Categorie"
+  },
+  "blockera.dynamic.ad57058c1223": {
+    "message": "Caratteristiche"
+  },
+  "blockera.dynamic.b70e31877010": {
+    "message": "Risoluzione"
+  },
+  "blockera.dynamic.352216d05217": {
+    "message": "Impatto di prestazione"
+  },
+  "blockera.dynamic.d52a472ebd3d": {
+    "message": "Aprire la sorgente"
+  },
+  "blockera.dynamic.f5406bbb7601": {
+    "message": "Rilevamento"
+  },
+  "blockera.dynamic.9f52d47392aa": {
+    "message": "Seguace"
+  },
+  "blockera.dynamic.8ad0765b3c02": {
+    "message": "Data di pubblicazione"
+  },
+  "blockera.dynamic.62dbf0f44311": {
+    "message": "Data aggiornata"
+  },
+  "blockera.dynamic.db9d03da2151": {
+    "message": "Nuovo"
+  },
+  "blockera.dynamic.3ff4384146cf": {
+    "message": "Aggiornato"
+  },
+  "blockera.dynamic.e98d5f891353": {
+    "message": "Cancella la cache"
+  },
+  "blockera.dynamic.0acf9ba20998": {
+    "message": "Scegliere una nuova cartella BlockEra Launcher"
+  },
+  "blockera.dynamic.9a6b2e3350fd": {
+    "message": "Scegliere una cartella esistente nella finestra di dialogo di sistema."
+  },
+  "blockera.dynamic.38947d9cfca8": {
+    "message": "Telegram · Notizie"
+  },
+  "blockera.dynamic.6f1508f8a3ca": {
+    "message": "Versione {version} · Lanciatore gratuito per i vostri mondi e istanze."
+  },
+  "blockera.dynamic.6c789ef79223": {
+    "message": "Rimuovete i file {count} · dimensione totale {size}."
+  },
+  "blockera.dynamic.73f2ae7215e2": {
+    "message": "Alcuni file sono stati saltati · {count}"
+  },
+  "blockera.dynamic.69f61f6366b5": {
+    "message": "Selezionato {count} · {size}"
+  },
+  "blockera.dynamic.af459aa3be99": {
+    "message": "I file {count} ({size}) verranno eliminati in modo permanente."
+  },
+  "hosting.specs.gb-ram": {
+    "message": "{ram} GB RAM"
+  },
+  "hosting.specs.burst.tooltip": {
+    "message": "L'esplosione CPU consente al server di utilizzare temporaneamente i thread aggiuntivi per mitigare i picchi TPS."
+  },
+  "hosting.specs.gb-storage": {
+    "message": "Deposito di {storage} GB"
+  },
+  "hosting.specs.shared-cpus": {
+    "message": "CPU condivisa {cpus}"
+  },
+  "hosting.specs.burst": {
+    "message": "Bursts fino a CPU {cpus}"
+  },
+  "blockera.dynamic.b5b3937f12a7": {
+    "message": "Pacchetti di risorse"
+  },
+  "blockera.dynamic.89823305cf7c": {
+    "message": "Pacchetti dati"
+  },
+  "blockera.dynamic.3ad850e4382c": {
+    "message": "Cerca..."
+  },
+  "blockera.dynamic.23459218ed1e": {
+    "message": "Progetti {count}"
+  },
+  "blockera.dynamic.7244e6ff5740": {
+    "message": "Modrinth ha restituito l'errore {status}."
+  },
+  "blockera.dynamic.1e877d923461": {
+    "message": "Rilevamento..."
+  },
+  "blockera.dynamic.2defd8b9294a": {
+    "message": "Dopo la chiusura del mondo, fino a 5 backup"
+  },
+  "blockera.dynamic.50c716086a5d": {
+    "message": "Backup automatici disabilitati"
+  },
+  "blockera.dynamic.71b40c659880": {
+    "message": "Mondi chiusi, al massimo una volta all'ora"
+  },
+  "blockera.dynamic.657510d2533e": {
+    "message": "Non rilevata"
+  },
+  "blockera.dynamic.839a4285eee1": {
+    "message": "Non è possibile creare backup mondiali. Continuare a riparare senza di loro?"
+  },
+  "blockera.dynamic.c8aa65a23c42": {
+    "message": "Non è possibile creare backup"
+  },
+  "blockera.dynamic.4ee4c0367c24": {
+    "message": "radice di rischio"
+  },
+  "blockera.dynamic.f047b4cc2297": {
+    "message": "Tutti i file del profilo"
+  },
+  "blockera.dynamic.7af9340a0294": {
+    "message": "mods nativi"
+  },
+  "blockera.dynamic.91c1f6e5759c": {
+    "message": "plugin Horizon scritti in Rust"
+  },
+  "blockera.dynamic.43fa7326636a": {
+    "message": "Modifica dei contenuti"
+  },
+  "blockera.dynamic.689ff3d9f2b8": {
+    "message": "Blocchi, elementi e dati"
+  },
+  "blockera.dynamic.2f111014c8a8": {
+    "message": "Pacchetti di risorse"
+  },
+  "blockera.dynamic.ab967732485c": {
+    "message": "Pacchetti grafici"
+  },
+  "blockera.dynamic.2a8a795c822b": {
+    "message": "Risparmi Minecraft"
+  },
+  "blockera.dynamic.71b087cb4f92": {
+    "message": "Archivio del mondo"
+  },
+  "blockera.dynamic.c8a8c8adee5c": {
+    "message": "Riparazione richiesta"
+  },
+  "blockera.dynamic.5c033c4c2a00": {
+    "message": "Controllare non disponibile"
+  },
+  "blockera.dynamic.5ce4599d598e": {
+    "message": "Nuova versione disponibile"
+  },
+  "blockera.dynamic.ff2697675abc": {
+    "message": "Fino ad oggi"
+  },
+  "blockera.dynamic.92fd2bf32039": {
+    "message": "Annullato prima del lancio del gioco"
+  },
+  "blockera.dynamic.4a63adcdbd3b": {
+    "message": "Non è possibile creare backup {count}. Continua a riparare senza di loro?"
+  },
+  "blockera.dynamic.064e1beb0706": {
+    "message": "Creato: {count}, errori: {errors}"
+  },
+  "blockera.dynamic.e9af3f813adf": {
+    "message": "Creato: {count} · {size} MB"
+  },
+  "blockera.dynamic.b78970f138df": {
+    "message": "Fatto · {size} MB"
+  },
+  "blockera.dynamic.5ca42acfeac3": {
+    "message": "Mondo “{name}” è aperto: il backup dopo la chiusura"
+  },
+  "blockera.ui.final.e30261a72daf": {
+    "message": "Pacchetti di risorse"
+  },
+  "blockera.ui.final.70fc4a7f5853": {
+    "message": "Pacchetti dati"
+  },
+  "blockera.ui.final.8c68c71bccbf": {
+    "message": "Aggiornamenti disponibili"
+  },
+  "blockera.ui.final.0cba4b49124d": {
+    "message": "No"
+  },
+  "blockera.ui.final.ce1dd248f8c2": {
+    "message": "Crea backup"
+  },
+  "blockera.ui.final.06be04d5698f": {
+    "message": "Installazione in corso"
+  },
+  "blockera.ui.final.2214e1e16f17": {
+    "message": "Riparazione richiesta"
+  },
+  "blockera.ui.final.7c705f49ac3c": {
+    "message": "Non potrebbe aggiornare la lista: {error}"
+  },
+  "blockera.ui.final.8f37d6f7e113": {
+    "message": "Riusciti: {success} · Falliti: {error} · Ignorati: {skipped} · Rimanenti: {remaining}"
+  },
+  "blockera.ui.final.b19ad5fe9185": {
+    "message": "installato {version}"
+  },
+  "blockera.ui.final.03709d079120": {
+    "message": "Ricerca progetti {count}..."
+  },
+  "blockera.ui.final.d1209ddf7ab1": {
+    "message": "Annulla aggiornamento di {name}"
+  },
+  "blockera.ui.final.4a296af0411a": {
+    "message": "{status} · Fai clic per annullare"
+  },
+  "blockera.ui.final.59d800ceac62": {
+    "message": "Condividi il contenuto di modpack"
+  },
+  "blockera.ui.final.f78b5c2c6807": {
+    "message": "Scopri i progetti che uso nel mio modpack!"
+  },
+  "blockera.ui.final.076f5dfde102": {
+    "message": "L'analisi del file di registro non è terminata in 15 secondi."
+  },
+  "blockera.ui.final.407101aeec57": {
+    "message": "Annullamento aggiornamento…"
+  },
+  "blockera.ui.final.667828322d91": {
+    "message": "In attesa di aggiornamento"
+  },
+  "blockera.ui.final.6729fa914e57": {
+    "message": "Installazione progetto"
+  },
+  "blockera.ui.final.1f5eae23721c": {
+    "message": "Verifica aggiornamento"
+  },
+  "blockera.ui.final.f1cc1543f5b3": {
+    "message": "Aggiornamento progetto…"
+  },
+  "blockera.ui.final.205ecc91fb39": {
+    "message": "Aggiornamento: {progress}%"
+  },
+  "blockera.ui.final.d79a8ad0761e": {
+    "message": "Rimuovere il server {name}?"
+  },
+  "blockera.ui.final.ca42a0478119": {
+    "message": "Il server verrà rimosso dall'elenco di questa istanza."
+  },
+  "blockera.ui.final.d158fbb79da1": {
+    "message": "Eliminare definitivamente questo mondo?"
+  },
+  "blockera.ui.final.cc5740bc12d4": {
+    "message": "Il mondo «{name}» verrà eliminato definitivamente. Si consiglia di creare un backup prima di eliminarlo."
+  },
+  "blockera.ui.final.4709b93439d0": {
+    "message": "Fatto: {count}/{total}"
+  },
+  "blockera.ui.final.501bfd3697e9": {
+    "message": "Copied: {count}"
+  },
+  "blockera.ui.final.fa61928cbcb9": {
+    "message": "Backup creati: {count}"
+  },
+  "blockera.ui.final.7354a0ebb664": {
+    "message": "Backup del mondo «{name}» creato."
+  },
+  "blockera.ui.final.ec762c555368": {
+    "message": "{size} KB"
+  },
+  "blockera.ui.final.ee3d4afd74c4": {
+    "message": "Ripristinare il mondo «{name}» da questo backup? Lo stato attuale verrà salvato separatamente."
+  },
+  "blockera.ui.final.92d90617c10a": {
+    "message": "Mondo «{name}» ripristinato."
+  },
+  "blockera.ui.final.91913ae05549": {
+    "message": "Eliminare il backup del mondo «{name}»?"
+  },
+  "blockera.ui.final.c48a1dce3f77": {
+    "message": "Backup di «{name}» creato."
+  },
+  "blockera.ui.final.efe7a6a2294b": {
+    "message": "Mondo “{name}” è aperto: backup automatico posticipato fino alla chiusura."
+  },
+  "blockera.ui.final.ef3b628f6460": {
+    "message": "Non c'e' nessun mondo da fare."
+  },
+  "blockera.ui.final.efaebd6c8d67": {
+    "message": "E' stato cancellato il backup."
+  },
+  "blockera.ui.final.17c6f6303903": {
+    "message": "Backup automatico cancellato prima di lanciare il gioco."
+  },
+  "blockera.ui.final.05bdd1b20227": {
+    "message": "Non poteva creare rinforzi."
+  },
+  "blockera.ui.final.77c62e4e0868": {
+    "message": "Selezione automatica"
+  },
+  "blockera.ui.final.1f2137119c6f": {
+    "message": "L'installazione deve essere completata"
+  },
+  "blockera.ui.final.cd7275f9df74": {
+    "message": "l'installazione del sistema è incompleta."
+  },
+  "blockera.ui.final.22fa37035d09": {
+    "message": "Nessuna versione Minecraft selezionata."
+  },
+  "blockera.ui.final.f510fa9a3d23": {
+    "message": "Java verrà controllato al momento del lancio."
+  },
+  "blockera.ui.final.355298825954": {
+    "message": "File {count}"
+  },
+  "blockera.ui.final.12acff431893": {
+    "message": "Rimuovere l'account {name} da BlockEra Launcher?"
+  },
+  "blockera.ui.final.2c4c936789ed": {
+    "message": "Inserire il nome del giocatore o l'email."
+  },
+  "blockera.ui.final.43e4723f9e37": {
+    "message": "Controlla il formato dell'indirizzo e-mail."
+  },
+  "blockera.ui.final.558e73fab38a": {
+    "message": "Inserisci la tua password Ely.by."
+  },
+  "blockera.ui.final.6b825b6a99df": {
+    "message": "Il codice deve contenere 6 cifre."
+  },
+  "blockera.ui.final.f07da0efcaaf": {
+    "message": "Controlla il tuo codice di verifica e riprova."
+  },
+  "blockera.ui.final.bda1936b192c": {
+    "message": "Ely.by ha respinto il codice di verifica."
+  },
+  "blockera.ui.final.772802c8077f": {
+    "message": "Ely.by ha respinto il nome utente o la password."
+  },
+  "blockera.ui.final.3e7de22aed3c": {
+    "message": "Non poteva entrare con Ely.by."
+  },
+  "blockera.ui.final.da5600822e2f": {
+    "message": "log di lancio BlockEra"
+  },
+  "blockera.ui.final.d73b93b57847": {
+    "message": "log di avvio del caso in BlockEra Launcher"
+  },
+  "blockera.ui.final.4fa98a3bfc28": {
+    "message": "Nessuna partita in esecuzione rilevata."
+  },
+  "blockera.ui.final.8a664ef9a5da": {
+    "message": "Avvia il gioco per proseguire."
+  },
+  "blockera.ui.final.baf28d53c609": {
+    "message": "Registro attuale"
+  },
+  "blockera.ui.final.829038c9ec94": {
+    "message": "Commento"
+  },
+  "blockera.ui.final.e48b13edc15f": {
+    "message": "Warn"
+  },
+  "blockera.ui.final.e2a01094ae60": {
+    "message": "Info"
+  },
+  "blockera.ui.final.8669d1109dc7": {
+    "message": "Debug"
+  },
+  "blockera.ui.final.3b6543f61554": {
+    "message": "Traccia"
+  },
+  "blockera.ui.final.5b908a9701aa": {
+    "message": "Il registro ({count, number} caratteri) verrà inviato al servizio esterno mclo.gs."
+  },
+  "blockera.ui.final.19b5e790d8d7": {
+    "message": "I token rilevati, i percorsi utente e gli indirizzi IP sono stati nascosti."
+  },
+  "blockera.ui.final.9e5f2c1fd1d2": {
+    "message": "Continuare?"
+  },
+  "blockera.ui.final.f7cb694de479": {
+    "message": "mclo.gs non ha restituito un link al registro."
+  },
+  "blockera.ui.final.826312712b31": {
+    "message": "Non poteva caricare il registro. Selezionare di nuovo per riprovare."
+  },
+  "blockera.ui.final.d096f6958ae8": {
+    "message": "Eliminare il registro precedente «{name}»?"
   }
 }

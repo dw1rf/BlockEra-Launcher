@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import { DownloadIcon, GameIcon, PackageIcon, PlayIcon, ReportIcon } from '@modrinth/assets'
 import type { Version } from '@modrinth/utils'
 import dayjs from 'dayjs'
@@ -21,7 +22,7 @@ const emit = defineEmits<{ play: [] }>()
 
 const modCount = ref(0)
 const updateCount = ref(0)
-const javaLabel = ref('Автоматический выбор')
+const javaLabel = ref('')
 const loading = ref(false)
 const loadError = ref('')
 
@@ -29,22 +30,23 @@ const basePath = computed(() => `/instance/${encodeURIComponent(props.instance.p
 const installLabel = computed(() => {
 	switch (props.instance.install_stage) {
 		case 'installed':
-			return 'Готова к запуску'
+			return launcherMessage('blockera.localized.11c5a1b8fd12')
 		case 'minecraft_installing':
 		case 'pack_installing':
-			return 'Установка продолжается'
+			return launcherMessage('blockera.ui.final.06be04d5698f')
 		case 'pack_installed':
-			return 'Требуется завершить установку'
+			return launcherMessage('blockera.ui.final.1f2137119c6f')
 		default:
-			return 'Требуется восстановление'
+			return launcherMessage('blockera.ui.final.2214e1e16f17')
 	}
 })
 const diagnostics = computed(() => {
 	const issues: string[] = []
-	if (props.instance.install_stage !== 'installed') issues.push('Установка сборки не завершена.')
-	if (!props.instance.game_version) issues.push('Не выбрана версия Minecraft.')
-	if (!props.instance.java_path && javaLabel.value === 'Автоматический выбор')
-		issues.push('Java будет проверена при запуске.')
+	if (props.instance.install_stage !== 'installed')
+		issues.push(launcherMessage('blockera.ui.final.cd7275f9df74'))
+	if (!props.instance.game_version) issues.push(launcherMessage('blockera.ui.final.22fa37035d09'))
+	if (!props.instance.java_path && !javaLabel.value)
+		issues.push(launcherMessage('blockera.ui.final.f510fa9a3d23'))
 	if (loadError.value) issues.push(loadError.value)
 	return issues
 })
@@ -60,7 +62,7 @@ async function loadSummary() {
 		const files = Object.values(projects ?? {}) as Array<{ update_version_id?: string }>
 		modCount.value = files.length
 		updateCount.value = files.filter((file) => file.update_version_id).length
-		javaLabel.value = formatJavaLabel(java)
+		javaLabel.value = formatJavaLabel(java, '')
 	} catch (error) {
 		loadError.value = error instanceof Error ? error.message : String(error)
 	} finally {
@@ -81,7 +83,7 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 			</article>
 			<article>
 				<PackageIcon /><span
-					><small>ЗАГРУЗЧИК</small
+					><small>{{ $t('blockera.localized.ru.05e6bdf962da') }}</small
 					><strong class="capitalize"
 						>{{ instance.loader }} {{ instance.loader_version ?? '' }}</strong
 					></span
@@ -89,26 +91,29 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 			</article>
 			<article>
 				<GameIcon /><span
-					><small>JAVA</small><strong>{{ javaLabel }}</strong></span
+					><small>JAVA</small
+					><strong>{{ javaLabel || $t('blockera.ui.final.77c62e4e0868') }}</strong></span
 				>
 			</article>
 			<article>
 				<PackageIcon /><span
-					><small>КОНТЕНТ</small><strong>{{ modCount }} файлов</strong></span
+					><small>{{ $t('blockera.localized.ru.6c5d6bd2db49') }}</small
+					><strong>{{ $t('blockera.ui.final.355298825954', { count: modCount }) }}</strong></span
 				>
 			</article>
 			<article>
 				<DownloadIcon /><span
-					><small>ОБНОВЛЕНИЯ</small><strong>{{ updateCount || 'Нет' }}</strong></span
+					><small>{{ $t('blockera.localized.ru.90f804da8f0f') }}</small
+					><strong>{{ updateCount || $t('blockera.ui.6eef6648406c') }}</strong></span
 				>
 			</article>
 			<article>
 				<PlayIcon /><span
-					><small>ПОСЛЕДНИЙ ЗАПУСК</small
+					><small>{{ $t('blockera.localized.ru.3064cf1904f4') }}</small
 					><strong>{{
 						instance.last_played
 							? dayjs(instance.last_played).format('DD.MM.YYYY HH:mm')
-							: 'Ещё не запускалась'
+							: $t('blockera.ui.6e46a0f17494')
 					}}</strong></span
 				>
 			</article>
@@ -116,7 +121,7 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 
 		<section class="overview-status">
 			<div>
-				<span>СОСТОЯНИЕ УСТАНОВКИ</span>
+				<span>{{ $t('blockera.localized.ru.d3a5a8006ffa') }}</span>
 				<h2>{{ installLabel }}</h2>
 			</div>
 			<div class="overview-actions">
@@ -126,7 +131,8 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 					:disabled="playing || instance.install_stage !== 'installed'"
 					@click="emit('play')"
 				>
-					<PlayIcon /> {{ playing ? 'Игра запущена' : 'Играть' }}
+					<PlayIcon />
+					{{ playing ? $t('blockera.localized.ru.3c03709189c1') : $t('blockera.ui.5d12bd53552c') }}
 				</button>
 				<router-link :to="`${basePath}/content`">{{ $t('blockera.ui.75aad268487b') }}</router-link>
 				<router-link :to="`${basePath}/worlds`">{{ $t('blockera.ui.8e4d9728828a') }}</router-link>
@@ -137,14 +143,22 @@ watch(() => props.instance.path, loadSummary, { immediate: true })
 		<section class="overview-diagnostics" :class="{ healthy: diagnostics.length === 0 }">
 			<ReportIcon aria-hidden="true" />
 			<div>
-				<strong>{{ diagnostics.length ? 'Нужна проверка' : 'Проблем не обнаружено' }}</strong>
+				<strong>{{
+					diagnostics.length
+						? $t('blockera.localized.ru.95ca3e68b73f')
+						: $t('blockera.localized.ru.ae658e4c59dc')
+				}}</strong>
 				<ul v-if="diagnostics.length">
 					<li v-for="issue in diagnostics" :key="issue">{{ issue }}</li>
 				</ul>
-				<p v-else>Сборка установлена, Java подобрана, критических ошибок нет.</p>
+				<p v-else>{{ $t('blockera.localized.ru.3722cfc4c1ca') }}</p>
 			</div>
 			<button type="button" :disabled="loading" @click="loadSummary">
-				{{ loading ? 'Проверяем…' : 'Проверить снова' }}
+				{{
+					loading
+						? $t('blockera.localized.ru.350473a96835')
+						: $t('blockera.localized.ru.f5a9c44898fc')
+				}}
 			</button>
 		</section>
 	</div>

@@ -15,31 +15,30 @@ watch(
 <template>
 	<div class="launcher-settings-page">
 		<header class="settings-page-header">
-			<p>ПРИВАТНОСТЬ</p>
-			<h2>Данные и интеграции</h2>
-			<span>Управляйте аналитикой и внешними сервисами.</span>
+			<p>{{ $t('blockera.localized.ru.bc1fa27b0c3b') }}</p>
+			<h2>{{ $t('blockera.localized.ru.4dd0afc81bab') }}</h2>
+			<span>{{ $t('blockera.localized.ru.854f1beee13a') }}</span>
 		</header>
 		<section class="settings-section settings-list">
 			<div class="settings-row">
 				<div>
-					<h3>Персонализированная реклама</h3>
-					<p>BlockEra не использует персонализированную рекламу.</p>
+					<h3>{{ $t('blockera.localized.ru.2b222cf61e78') }}</h3>
+					<p>{{ $t('blockera.localized.ru.98c597f472e0') }}</p>
 				</div>
-				<strong>Всегда отключено</strong>
+				<strong>{{ $t('blockera.localized.ru.50410ff26702') }}</strong>
 			</div>
 			<div class="settings-row">
 				<div>
-					<h3>Анонимная аналитика</h3>
-					<p>Сбор аналитики отключён политикой BlockEra.</p>
+					<h3>{{ $t('blockera.localized.ru.1b00018a5d95') }}</h3>
+					<p>{{ $t('blockera.localized.ru.48828ab6b063') }}</p>
 				</div>
-				<strong>Всегда отключено</strong>
+				<strong>{{ $t('blockera.localized.ru.50410ff26702') }}</strong>
 			</div>
 			<div class="settings-row">
 				<div>
-					<h3>Статус в Discord</h3>
+					<h3>{{ $t('blockera.localized.ru.3a65c7dd26a8') }}</h3>
 					<p>
-						Показывать в профиле Discord, что вы используете BlockEra Launcher. Потребуется
-						перезапуск.
+						{{ $t('blockera.localized.ru.9e79628928e4') }}
 					</p>
 				</div>
 				<Toggle id="disable-discord-rpc" v-model="settings.discord_rpc" />

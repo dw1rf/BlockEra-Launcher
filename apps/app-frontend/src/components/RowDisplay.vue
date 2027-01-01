@@ -310,17 +310,23 @@ onUnmounted(() => {
 		<template #play> <PlayIcon /> {{ $t('blockera.ui.5d12bd53552c') }} </template>
 		<template #stop> <StopCircleIcon /> {{ $t('blockera.ui.9e253470c876') }} </template>
 		<template #add_content> <PlusIcon /> {{ $t('blockera.ui.3ba372ed53e9') }} </template>
-		<template #settings> <EyeIcon /> Настройки сборки </template>
-		<template #mods> <PlusIcon /> Установленные моды </template>
+		<template #settings> <EyeIcon /> {{ $t('blockera.localized.29178a29ccf9') }} </template>
+		<template #mods> <PlusIcon /> {{ $t('blockera.localized.331f1a6c3d2e') }} </template>
 		<template #resource_packs> <FolderOpenIcon /> {{ $t('blockera.ui.5aa8824d5c30') }} </template>
 		<template #shader_packs> <FolderOpenIcon /> {{ $t('blockera.ui.92973587e76f') }} </template>
 		<template #saves> <FolderOpenIcon /> {{ $t('blockera.ui.8e4d9728828a') }} </template>
-		<template #export> <ClipboardCopyIcon /> Экспорт </template>
-		<template #repair> <DownloadIcon /> Ремонт </template>
+		<template #export>
+			<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.dd5016c82982') }}
+		</template>
+		<template #repair> <DownloadIcon /> {{ $t('blockera.localized.ru.22df14bc9141') }} </template>
 		<template #delete> <TrashIcon /> {{ $t('blockera.ui.e963907dac5c') }} </template>
 		<template #open_folder> <FolderOpenIcon /> {{ $t('blockera.ui.f963014162aa') }} </template>
-		<template #duplicate> <ClipboardCopyIcon /> Дублировать</template>
-		<template #copy_path> <ClipboardCopyIcon /> Копировать путь </template>
+		<template #duplicate>
+			<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.c9a3458cb504') }}</template
+		>
+		<template #copy_path>
+			<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.8a5b6a5addb1') }}
+		</template>
 		<template #install> <DownloadIcon /> {{ $t('blockera.ui.fd6c3ebf7bef') }} </template>
 		<template #open_link>
 			<GlobeIcon /> {{ $t('blockera.ui.f16fceebe8ec') }} <ExternalIcon />

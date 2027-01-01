@@ -6,7 +6,7 @@
 		class="account-trigger"
 		:class="{ expanded: mode === 'expanded' }"
 		:aria-expanded="showCard"
-		aria-label="Выбрать аккаунт Minecraft"
+		:aria-label="$t('blockera.localized.ru.210695157dfe')"
 		@click="toggleMenu"
 	>
 		<Avatar
@@ -22,9 +22,13 @@
 					v-if="selectedAccount"
 					class="vector-icon"
 				/>
-				{{ selectedAccount ? selectedAccount.profile.name : 'Выбрать аккаунт' }}
+				{{
+					selectedAccount ? selectedAccount.profile.name : $t('blockera.localized.ru.47a31a6fe82c')
+				}}
 			</strong>
-			<span>{{ selectedAccount ? 'Готов к запуску' : 'Требуется вход' }}</span>
+			<span>{{
+				selectedAccount ? $t('blockera.ui.11c5a1b8fd12') : $t('blockera.localized.ru.926eefca4d1c')
+			}}</span>
 		</div>
 		<DropdownIcon class="account-trigger-chevron" :class="{ open: showCard }" />
 	</button>
@@ -38,7 +42,10 @@
 				role="menu"
 			>
 				<div class="account-popover-heading">
-					<div><span>АККАУНТ ДЛЯ ИГРЫ</span><strong>Быстрое переключение</strong></div>
+					<div>
+						<span>{{ $t('blockera.localized.ru.c855e88a5aa8') }}</span
+						><strong>{{ $t('blockera.localized.ru.599445ea12a4') }}</strong>
+					</div>
 					<span class="account-count">{{ accounts.length }}</span>
 				</div>
 				<button
@@ -53,7 +60,7 @@
 					<Avatar :src="getAccountAvatarUrl(account)" size="36px" />
 					<span
 						><strong>{{ account.profile.name }}</strong
-						><small>Аккаунт Minecraft</small></span
+						><small>{{ $t('blockera.localized.ru.30c2f62aaea7') }}</small></span
 					>
 					<span class="account-check">{{
 						account.profile.id === selectedAccount?.profile.id ? '✓' : ''
@@ -61,7 +68,7 @@
 				</button>
 				<div v-if="accounts.length === 0" class="account-empty">
 					<strong>{{ $t('blockera.ui.ea50217c903c') }}</strong>
-					<span>Добавьте Microsoft, Ely.by или офлайн-профиль.</span>
+					<span>{{ $t('blockera.localized.ru.f94c2ea866df') }}</span>
 				</div>
 				<button type="button" class="manage-accounts" @click.stop="showAccountManager">
 					{{ $t('blockera.ui.f360b84e2ce2') }}
@@ -74,13 +81,13 @@
 		<ModalWrapper
 			ref="accountManagerModal"
 			class="account-manager-modal"
-			header="Аккаунты BlockEra"
+			:header="$t('blockera.localized.ru.5bb53759d7e2')"
 		>
 			<div class="account-manager-body">
 				<div class="account-manager-intro">
-					<span>ПРОФИЛИ MINECRAFT</span>
+					<span>{{ $t('blockera.localized.ru.27b23b52f5a5') }}</span>
 					<h2>{{ $t('blockera.ui.c4e348afa8f2') }}</h2>
-					<p>Активный аккаунт будет использоваться при следующем запуске игры.</p>
+					<p>{{ $t('blockera.localized.ru.a8081c159f19') }}</p>
 				</div>
 				<div class="account-provider-grid">
 					<button type="button" :disabled="microsoftLoginDisabled" @click="login()">
@@ -94,12 +101,16 @@
 					</button>
 					<button type="button" @click="showOfflineLoginModal()">
 						<OfflineIcon /><span
-							><strong>Офлайн</strong><small>{{ $t('blockera.ui.9cb46625360a') }}</small></span
+							><strong>{{ $t('blockera.localized.ru.aba1153e3374') }}</strong
+							><small>{{ $t('blockera.ui.9cb46625360a') }}</small></span
 						>
 					</button>
 					<button type="button" :disabled="elyByLoginDisabled" @click="showElyByLoginModal()">
 						<ElyByIcon v-if="!elyByLoginDisabled" /><SpinnerIcon v-else class="animate-spin" />
-						<span><strong>Ely.by</strong><small>Аккаунт Ely.by</small></span>
+						<span
+							><strong>Ely.by</strong
+							><small>{{ $t('blockera.localized.ru.4a95fe4e1468') }}</small></span
+						>
 					</button>
 				</div>
 				<div v-if="accounts.length" class="managed-account-list">
@@ -110,15 +121,15 @@
 								><strong>{{ account.profile.name }}</strong
 								><small>{{
 									account.profile.id === selectedAccount?.profile.id
-										? 'Используется сейчас'
-										: 'Выбрать аккаунт'
+										? $t('blockera.localized.ru.cadfcb033ff5')
+										: $t('blockera.localized.ru.47a31a6fe82c')
 								}}</small></span
 							>
 						</button>
 						<button
 							type="button"
 							class="managed-account-delete"
-							aria-label="Удалить аккаунт"
+							:aria-label="$t('blockera.localized.ru.0e42e93d21a2')"
 							@click="logout(account.profile.id)"
 						>
 							<TrashIcon />
@@ -130,15 +141,17 @@
 		<ModalWrapper
 			ref="requestElyByTwoFactorCodeModal"
 			class="modal"
-			header="Двухфакторная аутентификация Ely.by"
+			:header="$t('blockera.localized.ru.b896ce99fd03')"
 		>
 			<div class="flex flex-col gap-4 px-6 py-5">
-				<label class="label" for="elyby-two-factor">Введите код подтверждения</label>
+				<label class="label" for="elyby-two-factor">{{
+					$t('blockera.localized.ru.e05769221f0d')
+				}}</label>
 				<input
 					id="elyby-two-factor"
 					v-model="elyByTwoFactorCode"
 					type="text"
-					placeholder="Код 2FA"
+					:placeholder="$t('blockera.localized.ru.f0d9bace6b5e')"
 					class="input"
 					:aria-invalid="!!elyByErrors.twoFactorCode"
 					aria-describedby="elyby-two-factor-error"
@@ -147,7 +160,7 @@
 					{{ elyByErrors.twoFactorCode }}
 				</p>
 				<p v-if="elyByErrors.form" class="field-error" role="alert">{{ elyByErrors.form }}</p>
-			<div class="mt-6 ml-auto">
+				<div class="mt-6 ml-auto">
 					<Button
 						:disabled="elyByLoginDisabled"
 						color="primary"
@@ -159,14 +172,20 @@
 				</div>
 			</div>
 		</ModalWrapper>
-		<ModalWrapper ref="addElyByModal" class="modal" header="Вход через Ely.by">
+		<ModalWrapper
+			ref="addElyByModal"
+			class="modal"
+			:header="$t('blockera.localized.ru.fea2fc419f84')"
+		>
 			<div class="flex flex-col gap-4 px-6 py-5">
-				<label class="label" for="elyby-login">Имя игрока или email</label>
+				<label class="label" for="elyby-login">{{
+					$t('blockera.localized.ru.cc6837c94e6a')
+				}}</label>
 				<input
 					id="elyby-login"
 					v-model="elyByLogin"
 					type="text"
-					placeholder="Имя или email"
+					:placeholder="$t('blockera.localized.ru.67077ece715a')"
 					class="input"
 					:aria-invalid="!!elyByErrors.login"
 					aria-describedby="elyby-login-error"
@@ -174,12 +193,14 @@
 				<p v-if="elyByErrors.login" id="elyby-login-error" class="field-error">
 					{{ elyByErrors.login }}
 				</p>
-				<label class="label" for="elyby-password">Пароль</label>
+				<label class="label" for="elyby-password">{{
+					$t('blockera.localized.ru.14f7c63cc128')
+				}}</label>
 				<input
 					id="elyby-password"
 					v-model="elyByPassword"
 					type="password"
-					placeholder="Пароль Ely.by"
+					:placeholder="$t('blockera.localized.ru.b094fa972444')"
 					class="input"
 					:aria-invalid="!!elyByErrors.password"
 					aria-describedby="elyby-password-error"
@@ -200,13 +221,17 @@
 				</div>
 			</div>
 		</ModalWrapper>
-		<ModalWrapper ref="addOfflineModal" class="modal" header="Добавить офлайн-аккаунт">
+		<ModalWrapper
+			ref="addOfflineModal"
+			class="modal"
+			:header="$t('blockera.localized.ru.85c44f2c15b4')"
+		>
 			<div class="flex flex-col gap-4 px-6 py-5">
-				<label class="label">Имя игрока</label>
+				<label class="label">{{ $t('blockera.localized.ru.a321a0b4d357') }}</label>
 				<input
 					v-model="offlinePlayerName"
 					type="text"
-					placeholder="Например, Steve"
+					:placeholder="$t('blockera.localized.ru.064bc8a5e5dc')"
 					class="input"
 				/>
 				<div class="mt-6 ml-auto">
@@ -287,6 +312,7 @@
 </template>
 
 <script setup>
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	DropdownIcon,
 	ElyByIcon,
@@ -447,13 +473,13 @@ async function addElyByProfile() {
 	let password = elyByPassword.value.trim()
 	const twoFactorCode = elyByTwoFactorCode.value.trim()
 	elyByErrors.value = { login: '', password: '', twoFactorCode: '', form: '' }
-	if (!login) elyByErrors.value.login = 'Введите имя игрока или email.'
+	if (!login) elyByErrors.value.login = launcherMessage('blockera.ui.final.2c4c936789ed')
 	else if (login.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login))
-		elyByErrors.value.login = 'Проверьте формат email.'
-	if (!password) elyByErrors.value.password = 'Введите пароль Ely.by.'
+		elyByErrors.value.login = launcherMessage('blockera.ui.final.43e4723f9e37')
+	if (!password) elyByErrors.value.password = launcherMessage('blockera.ui.final.558e73fab38a')
 	const requestingTwoFactor = requestElyByTwoFactorCodeModal.value?.isOpen
 	if ((requestingTwoFactor || twoFactorCode) && !/^\d{6}$/.test(twoFactorCode))
-		elyByErrors.value.twoFactorCode = 'Код должен состоять из 6 цифр.'
+		elyByErrors.value.twoFactorCode = launcherMessage('blockera.ui.final.6b825b6a99df')
 	if (Object.values(elyByErrors.value).some(Boolean)) return
 
 	elyByLoginDisabled.value = true
@@ -472,7 +498,7 @@ async function addElyByProfile() {
 				json_data.errorMessage?.includes('two factor')
 			) {
 				if (requestingTwoFactor) {
-					elyByErrors.value.twoFactorCode = 'Проверьте код подтверждения и повторите попытку.'
+					elyByErrors.value.twoFactorCode = launcherMessage('blockera.ui.final.f07da0efcaaf')
 				} else {
 					switchModal(addElyByModal, requestElyByTwoFactorCodeModal)
 				}
@@ -480,11 +506,12 @@ async function addElyByProfile() {
 			}
 
 			if (requestingTwoFactor) {
-				elyByErrors.value.twoFactorCode = json_data.errorMessage || 'Ely.by отклонил код подтверждения.'
+				elyByErrors.value.twoFactorCode =
+					json_data.errorMessage || launcherMessage('blockera.ui.final.bda1936b192c')
 				return
 			}
 			elyByErrors.value.form =
-				json_data.errorMessage || 'Ely.by отклонил имя пользователя или пароль.'
+				json_data.errorMessage || launcherMessage('blockera.ui.final.772802c8077f')
 			return
 		}
 
@@ -503,7 +530,8 @@ async function addElyByProfile() {
 		await refreshValues()
 	} catch (err) {
 		handleError(err)
-		elyByErrors.value.form = err instanceof Error ? err.message : 'Не удалось войти через Ely.by.'
+		elyByErrors.value.form =
+			err instanceof Error ? err.message : launcherMessage('blockera.ui.final.3e7de22aed3c')
 	} finally {
 		elyByLoginDisabled.value = false
 	}
@@ -629,7 +657,11 @@ async function login() {
 
 const logout = async (id) => {
 	const account = accounts.value.find((entry) => entry.profile.id === id)
-	if (!window.confirm(`Удалить аккаунт ${account?.profile.name ?? ''} из BlockEra Launcher?`))
+	if (
+		!window.confirm(
+			launcherMessage('blockera.ui.final.12acff431893', { name: account?.profile.name ?? '' }),
+		)
+	)
 		return
 	await remove_user(id).catch(handleError)
 	await refreshValues()

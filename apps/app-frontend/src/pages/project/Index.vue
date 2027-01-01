@@ -101,7 +101,9 @@
 								:installing="installing"
 								:installed-version="installedVersion"
 							/>
-							<template #fallback><p role="status">Загружаем раздел…</p></template>
+							<template #fallback
+								><p role="status">{{ $t('blockera.localized.ru.0694e4db54e3') }}</p></template
+							>
 						</Suspense>
 					</RouterView>
 					<aside class="project-details-sidebar">

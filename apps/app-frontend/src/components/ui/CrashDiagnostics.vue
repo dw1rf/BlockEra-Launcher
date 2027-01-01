@@ -91,7 +91,7 @@ onUnmounted(() => {
 				:diagnosis="active.diagnosis"
 				:profile="active.name"
 				:log="active.log"
-			/><button type="button" @click="openLogs">Открыть журнал</button>
+			/><button type="button" @click="openLogs">{{ $t('blockera.ui.4c3958dd9176') }}</button>
 		</div>
 	</ModalWrapper>
 </template>

@@ -10,7 +10,7 @@
 			<DropdownSelect
 				v-model="selectedLogIndex"
 				:default-value="0"
-				name="Дата запуска"
+				:name="$t('blockera.localized.ru.2ab7669bfcf6')"
 				:options="logs.map((_, index) => index)"
 				:display-name="(option) => logs[option]?.name"
 				:disabled="logs.length === 0"
@@ -19,7 +19,11 @@
 				<Button :disabled="!logs[selectedLogIndex]" @click="copyLog()">
 					<ClipboardCopyIcon v-if="!copied" />
 					<CheckIcon v-else />
-					{{ copied ? 'Скопировано' : 'Копировать' }}
+					{{
+						copied
+							? $t('blockera.localized.ru.8922542f90c1')
+							: $t('blockera.localized.ru.4a05d8619ded')
+					}}
 				</Button>
 				<Button
 					color="primary"
@@ -27,14 +31,18 @@
 					@click="share"
 				>
 					<ShareIcon aria-hidden="true" />
-					{{ sharing ? 'Отправляем…' : 'Поделиться' }}
+					{{
+						sharing
+							? $t('blockera.localized.ru.4cbdc4d6d28e')
+							: $t('blockera.localized.ru.99ce26e80688')
+					}}
 				</Button>
 				<Button
 					v-if="logs[selectedLogIndex] && logs[selectedLogIndex].live === true"
 					@click="clearLiveLog()"
 				>
 					<TrashIcon aria-hidden="true" />
-					Очистить
+					{{ $t('blockera.localized.ru.98b2073ed181') }}
 				</Button>
 
 				<Button
@@ -59,7 +67,7 @@
 				autocomplete="off"
 				type="text"
 				class="text-filter"
-				placeholder="Поиск по тексту логов…"
+				:placeholder="$t('blockera.localized.ru.a6cb19b2ba77')"
 			/>
 			<div class="filter-group">
 				<Checkbox
@@ -68,7 +76,7 @@
 					v-model="levelFilters[level.toLowerCase()]"
 					class="filter-checkbox"
 				>
-					{{ level }}
+					{{ $t(logLevelKeys[level]) }}
 				</Checkbox>
 			</div>
 		</div>
@@ -93,9 +101,9 @@
 		</div>
 		<ShareModalWrapper
 			ref="shareModal"
-			header="Поделиться логом"
-			share-title="Лог запуска BlockEra"
-			share-text="Лог запуска сборки в BlockEra Launcher"
+			:header="$t('blockera.localized.ru.d02934afbbc6')"
+			:share-title="$t('blockera.ui.final.da5600822e2f')"
+			:share-text="$t('blockera.ui.final.d73b93b57847')"
 			:open-in-new-tab="false"
 			link
 		/>
@@ -103,6 +111,7 @@
 </template>
 
 <script setup>
+import { launcherMessage } from '@/helpers/launcher-language'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 
 import { CheckIcon, ClipboardCopyIcon, ShareIcon, TrashIcon } from '@modrinth/assets'
@@ -172,7 +181,10 @@ const props = defineProps({
 
 const currentLiveLog = ref(null)
 const currentLiveLogCursor = ref(0)
-const emptyText = ['No live game detected.', 'Start your game to proceed.']
+const emptyText = () => [
+	launcherMessage('blockera.ui.final.4fa98a3bfc28'),
+	launcherMessage('blockera.ui.final.8a664ef9a5da'),
+]
 
 const logs = ref([])
 
@@ -192,7 +204,15 @@ const userScrolled = ref(false)
 const isAutoScrolling = ref(false)
 const shareModal = ref(null)
 
-const levels = ['Comment', 'Error', 'Warn', 'Info', 'Debug', 'Trace']
+const logLevelKeys = {
+	Comment: 'blockera.ui.final.829038c9ec94',
+	Error: 'blockera.localized.7f2f6a15cf8d',
+	Warn: 'blockera.ui.final.e48b13edc15f',
+	Info: 'blockera.ui.final.e2a01094ae60',
+	Debug: 'blockera.ui.final.8669d1109dc7',
+	Trace: 'blockera.ui.final.3b6543f61554',
+}
+const levels = Object.keys(logLevelKeys)
 const levelFilters = ref({})
 levels.forEach((level) => {
 	levelFilters.value[level.toLowerCase()] = true
@@ -262,7 +282,7 @@ async function getLiveStdLog() {
 		})
 		let returnValue
 		if (processes.length === 0) {
-			returnValue = emptyText.join('\n')
+			returnValue = emptyText().join('\n')
 		} else {
 			const logCursor = await get_latest_log_cursor(
 				props.instance.path,
@@ -271,7 +291,12 @@ async function getLiveStdLog() {
 				handleError(error)
 				return null
 			})
-			if (!logCursor) return { name: 'Текущий лог', stdout: emptyText.join('\n'), live: true }
+			if (!logCursor)
+				return {
+					name: launcherMessage('blockera.ui.final.baf28d53c609'),
+					stdout: emptyText().join('\n'),
+					live: true,
+				}
 			if (logCursor.new_file) {
 				currentLiveLog.value = ''
 			}
@@ -279,7 +304,11 @@ async function getLiveStdLog() {
 			currentLiveLogCursor.value = logCursor.cursor
 			returnValue = currentLiveLog.value
 		}
-		return { name: 'Текущий лог', stdout: returnValue, live: true }
+		return {
+			name: launcherMessage('blockera.ui.final.baf28d53c609'),
+			stdout: returnValue,
+			live: true,
+		}
 	}
 	return null
 }
@@ -300,7 +329,7 @@ async function getLogs() {
 				(log.filename.includes('.log') || log.filename.endsWith('.txt')),
 		)
 		.map((log) => {
-			log.name = log.filename || 'Unknown'
+			log.name = log.filename || launcherMessage('project.environment.tag.unknown')
 			log.stdout = null
 			return log
 		})
@@ -333,7 +362,10 @@ const share = async () => {
 	const redacted = sanitized !== selected.stdout
 	if (
 		!window.confirm(
-			`Лог (${sanitized.length.toLocaleString('ru-RU')} символов) будет отправлен во внешний сервис mclo.gs.${redacted ? ' Найденные токены, пользовательские пути и IP-адреса скрыты.' : ''} Продолжить?`,
+			launcherMessage('blockera.ui.final.5b908a9701aa', { count: sanitized.length }) +
+				(redacted ? ' ' + launcherMessage('blockera.ui.final.19b5e790d8d7') : '') +
+				' ' +
+				launcherMessage('blockera.ui.final.9e5f2c1fd1d2'),
 		)
 	)
 		return
@@ -348,7 +380,7 @@ const share = async () => {
 			},
 			body: `content=${encodeURIComponent(sanitized)}`,
 		})
-		if (!url?.url) throw new Error('mclo.gs не вернул ссылку на лог.')
+		if (!url?.url) throw new Error(launcherMessage('blockera.ui.final.f7cb694de479'))
 		shareModal.value.show(url.url)
 	} catch (error) {
 		shareError.value = error instanceof Error ? error.message : String(error)
@@ -365,7 +397,7 @@ watch(
 		userScrolled.value = false
 		if (!selected || selected.live || (selected.stdout !== null && !selected.loadFailed)) return
 		selected.loadFailed = false
-		selected.stdout = 'Загрузка…'
+		selected.stdout = launcherMessage('blockera.localized.33ce417454bf')
 		try {
 			const output = await get_output_by_filename(
 				props.instance.path,
@@ -375,7 +407,7 @@ watch(
 			selected.stdout = output
 		} catch (error) {
 			selected.loadFailed = true
-			selected.stdout = 'Не удалось загрузить лог. Выберите его ещё раз, чтобы повторить.'
+			selected.stdout = launcherMessage('blockera.ui.final.826312712b31')
 			handleError(error)
 		}
 	},
@@ -383,7 +415,13 @@ watch(
 
 const deleteLog = async () => {
 	if (logs.value[selectedLogIndex.value] && selectedLogIndex.value !== 0) {
-		if (!window.confirm(`Удалить исторический лог «${logs.value[selectedLogIndex.value].name}»?`))
+		if (
+			!window.confirm(
+				launcherMessage('blockera.ui.final.d096f6958ae8', {
+					name: logs.value[selectedLogIndex.value].name,
+				}),
+			)
+		)
 			return
 		const deleteIndex = selectedLogIndex.value
 		try {

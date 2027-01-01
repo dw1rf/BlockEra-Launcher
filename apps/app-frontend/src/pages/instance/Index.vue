@@ -8,13 +8,14 @@
 			<InstanceSettingsModal ref="settingsModal" :instance="instance" :offline="offline" />
 			<div class="instance-hero-main">
 				<div class="instance-identity">
-					<span class="instance-eyebrow">ТЕКУЩАЯ СБОРКА</span>
+					<span class="instance-eyebrow">{{ $t('blockera.localized.bbe716c14000') }}</span>
 					<h1>{{ instance.name }}</h1>
 					<div class="instance-meta">
 						<span><GameIcon /> {{ instance.game_version }}</span>
 						<span class="capitalize">{{ instance.loader }}</span>
 						<span
-							><TimerIcon /> {{ timePlayed > 0 ? timePlayedHumanized : 'Ещё не запускалась' }}</span
+							><TimerIcon />
+							{{ timePlayed > 0 ? timePlayedHumanized : $t('blockera.ui.6e46a0f17494') }}</span
 						>
 					</div>
 				</div>
@@ -26,7 +27,8 @@
 					:disabled="repairing"
 					@click="repairInstance()"
 				>
-					<DownloadIcon /> {{ repairing ? 'Исправляем…' : 'Исправить сборку' }}
+					<DownloadIcon />
+					{{ repairing ? $t('blockera.ui.0c43c38d9ef0') : $t('blockera.ui.e6619b65c69f') }}
 				</button>
 				<button
 					v-else-if="playing"
@@ -41,11 +43,12 @@
 					:disabled="loading"
 					@click="startInstance('InstancePage')"
 				>
-					<PlayIcon /> {{ loading ? 'Запуск…' : 'Играть' }}
+					<PlayIcon />
+					{{ loading ? $t('blockera.ui.e5f58095ac29') : $t('blockera.ui.5d12bd53552c') }}
 				</button>
 				<button
 					class="instance-icon-action"
-					aria-label="Настройки сборки"
+					:aria-label="$t('blockera.localized.29178a29ccf9')"
 					@click="settingsModal.show()"
 				>
 					<SettingsIcon />
@@ -64,17 +67,21 @@
 			<div>
 				<span class="health-dot" :class="healthState.tone"></span
 				><span
-					><small>СОСТОЯНИЕ</small><strong>{{ healthState.label }}</strong></span
+					><small>{{ $t('blockera.localized.ru.67a58d4dddc6') }}</small
+					><strong>{{ healthState.label }}</strong></span
 				>
 			</div>
 			<div>
 				<DownloadIcon /><span
-					><small>ОБНОВЛЕНИЯ</small><strong>{{ updateSummary }}</strong></span
+					><small>{{ $t('blockera.localized.ru.90f804da8f0f') }}</small
+					><strong>{{ updateSummary }}</strong></span
 				>
 			</div>
 			<div>
 				<GameIcon /><span
-					><small>{{ instance.loader === 'horizon' ? 'КЛИЕНТ' : 'JAVA' }}</small
+					><small>{{
+						instance.loader === 'horizon' ? $t('blockera.localized.ru.bf8bf381035a') : 'JAVA'
+					}}</small
 					><strong>{{
 						instance.loader === 'horizon' ? 'Horizon · Rust' : optimalJavaLabel
 					}}</strong></span
@@ -82,7 +89,8 @@
 			</div>
 			<div>
 				<PackageIcon /><span
-					><small>БЭКАПЫ</small><strong>{{ backupSummaryLabel }}</strong></span
+					><small>{{ $t('blockera.localized.ru.9425088ecdd9') }}</small
+					><strong>{{ backupSummaryLabel }}</strong></span
 				>
 			</div>
 		</section>
@@ -90,7 +98,7 @@
 		<div class="instance-layout">
 			<main class="instance-content-card">
 				<div v-if="instance.loader === 'horizon'" id="horizon-log-slot" />
-				<nav class="instance-tabs" aria-label="Разделы сборки">
+				<nav class="instance-tabs" :aria-label="$t('blockera.localized.ru.b447cba79aa4')">
 					<router-link v-for="tab in tabs" :key="tab.href" :to="tab.href">{{
 						tab.label
 					}}</router-link>
@@ -113,7 +121,10 @@
 								@stop="() => stopInstance('InstanceSubpage')"
 							></component>
 							<template #fallback>
-								<div class="local-section-skeleton" aria-label="Загрузка раздела">
+								<div
+									class="local-section-skeleton"
+									:aria-label="$t('blockera.localized.ru.5e2709e0a12a')"
+								>
 									<span></span><span></span><span></span>
 								</div>
 							</template>
@@ -123,7 +134,8 @@
 			</main>
 			<aside class="instance-quick-panel">
 				<div class="quick-panel-heading">
-					<span>БЫСТРЫЙ ДОСТУП</span><strong>Файлы сборки</strong>
+					<span>{{ $t('blockera.localized.ru.ddba3e9529a3') }}</span
+					><strong>{{ $t('blockera.localized.ru.9cd70a644ce0') }}</strong>
 				</div>
 				<button
 					v-for="folder in quickFolders"
@@ -148,14 +160,20 @@
 				</button>
 				<button class="quick-backup" :disabled="creatingBackup" @click="createManualBackup">
 					<PackageIcon /><span
-						><strong>{{ creatingBackup ? 'Создаём бэкап…' : 'Сделать бэкап' }}</strong
-						><small>{{ backupActionStatus || 'Все одиночные миры сборки' }}</small></span
+						><strong>{{
+							creatingBackup
+								? $t('blockera.localized.ru.94e766e04212')
+								: $t('blockera.localized.ru.cfa6569a0f70')
+						}}</strong
+						><small>{{
+							backupActionStatus || $t('blockera.localized.ru.0949fe70a990')
+						}}</small></span
 					>
 				</button>
 				<button class="quick-repair" :disabled="repairing" @click="repairInstance">
 					<DownloadIcon /><span
 						><strong>{{ $t('blockera.ui.4fe284aa847a') }}</strong
-						><small>Переустановить повреждённые компоненты</small></span
+						><small>{{ $t('blockera.localized.ru.9a01c5ee43f4') }}</small></span
 					>
 				</button>
 			</aside>
@@ -167,18 +185,20 @@
 			<template #edit> <EditIcon /> {{ $t('blockera.ui.5301648dcf6b') }} </template>
 			<template #copy_path> <ClipboardCopyIcon /> {{ $t('blockera.ui.9804556fd4b8') }} </template>
 			<template #open_folder> <FolderOpenIcon /> {{ $t('blockera.ui.f963014162aa') }} </template>
-			<template #copy_link> <ClipboardCopyIcon /> Копировать ссылку </template>
+			<template #copy_link>
+				<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.69d7d7248a02') }}
+			</template>
 			<template #open_link>
 				<GlobeIcon /> {{ $t('blockera.ui.f16fceebe8ec') }} <ExternalIcon />
 			</template>
 			<template #copy_names><EditIcon />{{ $t('blockera.ui.8e2bdc99ce2a') }}</template>
 			<template #copy_slugs><HashIcon />{{ $t('blockera.ui.8e3b3f51939e') }}</template>
-			<template #copy_links><GlobeIcon />Копировать ссылки</template>
+			<template #copy_links><GlobeIcon />{{ $t('blockera.localized.ru.2c7c18336b5a') }}</template>
 			<template #toggle><EditIcon />{{ $t('blockera.ui.d2de5d61f95f') }}</template>
 			<template #disable><XIcon />{{ $t('blockera.ui.bdc16fe15871') }}</template>
 			<template #enable><CheckCircleIcon />{{ $t('blockera.ui.745d209fc42c') }}</template>
 			<template #hide_show><EyeIcon />{{ $t('blockera.ui.521977540f00') }}</template>
-			<template #update_all><UpdatedIcon />Обновить выбранное</template>
+			<template #update_all><UpdatedIcon />{{ $t('blockera.localized.ru.1ca9a181f0aa') }}</template>
 			<template #filter_update><UpdatedIcon />{{ $t('blockera.ui.b4b2734a2398') }}</template>
 		</ContextMenu>
 	</div>
@@ -192,6 +212,8 @@
 	</div>
 </template>
 <script setup>
+import { useRelativeTime } from '@modrinth/ui'
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	CheckCircleIcon,
 	ClipboardCopyIcon,
@@ -215,7 +237,6 @@ import {
 import { injectNotificationManager } from '@modrinth/ui'
 import dayjs from 'dayjs'
 import duration from 'dayjs/plugin/duration'
-import relativeTime from 'dayjs/plugin/relativeTime'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -247,7 +268,6 @@ import { useSelectedInstance } from '@/store/selected-instance'
 import { useBreadcrumbs } from '@/store/state'
 
 dayjs.extend(duration)
-dayjs.extend(relativeTime)
 
 const { handleError } = injectNotificationManager()
 const route = useRoute()
@@ -269,7 +289,7 @@ const modrinthVersions = ref([])
 const playing = ref(false)
 const loading = ref(false)
 const repairing = ref(false)
-const optimalJavaLabel = ref('Определяем…')
+const optimalJavaLabel = ref(launcherMessage('blockera.dynamic.1e877d923461'))
 const backupSettings = ref({ enabled: false, intervalMinutes: 60, retentionPerWorld: 5 })
 const automaticBackups = ref(backupSettings.value.enabled)
 const pendingBackupBatch = ref(false)
@@ -278,13 +298,19 @@ const creatingBackup = computed(() => pendingBackupBatch.value || worldBackupAct
 const backupActionStatus = ref('')
 const latestBackupAt = ref(null)
 
+const formatRelativeTime = useRelativeTime()
 const backupSummaryLabel = computed(() => {
-	if (latestBackupAt.value) return `Последний: ${dayjs(latestBackupAt.value).fromNow()}`
-	return automaticBackups.value ? 'После закрытия мира, до 5 копий' : 'Автобэкап выключен'
+	if (latestBackupAt.value)
+		return launcherMessage('blockera.backup.last', {
+			time: formatRelativeTime(latestBackupAt.value),
+		})
+	return automaticBackups.value
+		? launcherMessage('blockera.dynamic.2defd8b9294a')
+		: launcherMessage('blockera.dynamic.50c716086a5d')
 })
 const nextBackupLabel = computed(() => {
-	if (!automaticBackups.value) return 'Выключены'
-	return 'Закрытые миры, не чаще раза в час'
+	if (!automaticBackups.value) return launcherMessage('blockera.dynamic.29623c0fa988')
+	return launcherMessage('blockera.dynamic.71b40c659880')
 })
 
 async function refreshBackupStatus() {
@@ -308,7 +334,7 @@ async function fetchInstance() {
 	void updatePlayState()
 	void get_optimal_jre_key(route.params.id)
 		.then((optimalJava) => (optimalJavaLabel.value = formatJavaLabel(optimalJava)))
-		.catch(() => (optimalJavaLabel.value = 'Не определена'))
+		.catch(() => (optimalJavaLabel.value = launcherMessage('blockera.dynamic.657510d2533e')))
 
 	if (!offline.value && instance.value.linked_data && instance.value.linked_data.project_id) {
 		get_project(instance.value.linked_data.project_id, 'must_revalidate')
@@ -346,19 +372,19 @@ const basePath = computed(() => `/instance/${encodeURIComponent(route.params.id)
 
 const tabs = computed(() => [
 	{
-		label: 'Обзор',
+		label: launcherMessage('blockera.ui.0efc2e6be4c2'),
 		href: `${basePath.value}`,
 	},
 	{
-		label: 'Контент',
+		label: launcherMessage('blockera.ui.4f9be057f0ea'),
 		href: `${basePath.value}/content`,
 	},
 	{
-		label: 'Миры',
+		label: launcherMessage('blockera.ui.8e4d9728828a'),
 		href: `${basePath.value}/worlds`,
 	},
 	{
-		label: 'Логи',
+		label: launcherMessage('blockera.ui.126dd3b70a5c'),
 		href: `${basePath.value}/logs`,
 	},
 ])
@@ -402,14 +428,14 @@ const repairInstance = async () => {
 			if (
 				backup.failures.length > 0 &&
 				!window.confirm(
-					`Не удалось создать ${backup.failures.length} резервных копий. Продолжить ремонт без них?`,
+					launcherMessage('blockera.dynamic.4a63adcdbd3b', { count: backup.failures.length }),
 				)
 			) {
 				repairing.value = false
 				return
 			}
 		} catch {
-			if (!window.confirm('Не удалось создать резервные копии миров. Продолжить ремонт без них?')) {
+			if (!window.confirm(launcherMessage('blockera.dynamic.839a4285eee1'))) {
 				repairing.value = false
 				return
 			}
@@ -440,11 +466,17 @@ async function createManualBackup() {
 		const result = await backupProfileWorlds(instance.value.path, 'manual')
 		backupActionStatus.value =
 			result.failures.length > 0
-				? `Создано ${result.count}, ошибок: ${result.failures.length}`
-				: `Создано: ${result.count} · ${(result.totalBytes / 1024 / 1024).toFixed(1)} МБ`
+				? launcherMessage('blockera.dynamic.064e1beb0706', {
+						count: result.count,
+						errors: result.failures.length,
+					})
+				: launcherMessage('blockera.dynamic.e9af3f813adf', {
+						count: result.count,
+						size: (result.totalBytes / 1024 / 1024).toFixed(1),
+					})
 		await refreshBackupStatus()
 	} catch (error) {
-		backupActionStatus.value = 'Не удалось создать бэкап'
+		backupActionStatus.value = launcherMessage('blockera.dynamic.c8aa65a23c42')
 		handleError(error)
 	} finally {
 		pendingBackupBatch.value = false
@@ -452,39 +484,70 @@ async function createManualBackup() {
 }
 
 const quickFolders = computed(() => [
-	{ id: 'root', label: 'Корень сборки', description: 'Все файлы профиля' },
+	{
+		id: 'root',
+		label: launcherMessage('blockera.dynamic.4ee4c0367c24'),
+		description: launcherMessage('blockera.dynamic.f047b4cc2297'),
+	},
 	...(instance.value?.loader === 'horizon'
 		? [
 				{
 					id: 'horizon_native_mods',
-					label: 'Нативные моды',
-					description: 'Плагины Horizon на Rust',
+					label: launcherMessage('blockera.dynamic.7af9340a0294'),
+					description: launcherMessage('blockera.dynamic.91c1f6e5759c'),
 				},
-				{ id: 'horizon_mods', label: 'Контентные моды', description: 'Блоки, предметы и данные' },
+				{
+					id: 'horizon_mods',
+					label: launcherMessage('blockera.dynamic.43fa7326636a'),
+					description: launcherMessage('blockera.dynamic.689ff3d9f2b8'),
+				},
 			]
-		: [{ id: 'mods', label: 'Моды', description: 'Установленные модификации' }]),
-	{ id: 'resource_packs', label: 'Текстуры', description: 'Наборы ресурсов' },
-	{ id: 'shader_packs', label: 'Шейдеры', description: 'Графические наборы' },
-	{ id: 'saves', label: 'Миры', description: 'Сохранения Minecraft' },
-	{ id: 'backups', label: 'Резервные копии', description: 'Архивы миров' },
+		: [
+				{
+					id: 'mods',
+					label: launcherMessage('blockera.ui.cc459f63a7ae'),
+					description: launcherMessage('blockera.dynamic.f3a0ab651eb1'),
+				},
+			]),
+	{
+		id: 'resource_packs',
+		label: launcherMessage('blockera.ui.5aa8824d5c30'),
+		description: launcherMessage('blockera.dynamic.2f111014c8a8'),
+	},
+	{
+		id: 'shader_packs',
+		label: launcherMessage('blockera.ui.92973587e76f'),
+		description: launcherMessage('blockera.dynamic.ab967732485c'),
+	},
+	{
+		id: 'saves',
+		label: launcherMessage('blockera.ui.8e4d9728828a'),
+		description: launcherMessage('blockera.dynamic.2a8a795c822b'),
+	},
+	{
+		id: 'backups',
+		label: launcherMessage('blockera.ui.530cc25bdc7d'),
+		description: launcherMessage('blockera.dynamic.71b087cb4f92'),
+	},
 ])
 
 const healthState = computed(() => {
-	if (offline.value) return { label: 'Офлайн-режим', tone: 'warning' }
+	if (offline.value)
+		return { label: launcherMessage('blockera.dynamic.1e07adeda5c9'), tone: 'warning' }
 	if (instance.value?.install_stage !== 'installed')
-		return { label: 'Требуется ремонт', tone: 'danger' }
-	return { label: 'Готова к запуску', tone: 'success' }
+		return { label: launcherMessage('blockera.dynamic.c8a8c8adee5c'), tone: 'danger' }
+	return { label: launcherMessage('blockera.localized.11c5a1b8fd12'), tone: 'success' }
 })
 
 const updateSummary = computed(() => {
-	if (offline.value) return 'Проверка недоступна'
+	if (offline.value) return launcherMessage('blockera.dynamic.5c033c4c2a00')
 	if (
 		instance.value?.linked_data &&
 		modrinthVersions.value[0]?.id !== instance.value.linked_data.version_id
 	) {
-		return 'Доступна новая версия'
+		return launcherMessage('blockera.dynamic.5ce4599d598e')
 	}
-	return 'Всё актуально'
+	return launcherMessage('blockera.dynamic.ff2697675abc')
 })
 
 const handleRightClick = (event) => {
@@ -577,14 +640,18 @@ onMounted(async () => {
 		if (event.profile !== instance.value?.path) return
 		worldBackupActive.value = event.state === 'started'
 		if (event.state === 'completed') {
-			backupActionStatus.value = `Готово · ${((event.size ?? 0) / 1024 / 1024).toFixed(1)} МБ`
+			backupActionStatus.value = launcherMessage('blockera.dynamic.b78970f138df', {
+				size: ((event.size ?? 0) / 1024 / 1024).toFixed(1),
+			})
 			void refreshBackupStatus()
 		} else if (event.state === 'deferred') {
-			backupActionStatus.value = `Мир «${event.world}» открыт: копия после закрытия`
+			backupActionStatus.value = launcherMessage('blockera.dynamic.5ca42acfeac3', {
+				name: event.world ?? '',
+			})
 		} else if (event.state === 'cancelled') {
-			backupActionStatus.value = 'Отменено перед запуском игры'
+			backupActionStatus.value = launcherMessage('blockera.dynamic.92fd2bf32039')
 		} else if (event.state === 'failed') {
-			backupActionStatus.value = event.error || 'Не удалось создать бэкап'
+			backupActionStatus.value = event.error || launcherMessage('blockera.dynamic.c8aa65a23c42')
 		}
 	})
 })

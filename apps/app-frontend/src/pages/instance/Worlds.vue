@@ -15,21 +15,22 @@
 	<EditWorldModal ref="editWorldModal" :instance="instance" @submit="editWorld" />
 	<ConfirmModalWrapper
 		ref="removeServerModal"
-		:title="`Удалить сервер ${serverToRemove?.name ?? ''}?`"
-		:description="`Сервер будет удалён из списка этой сборки.`"
+		:title="$t('blockera.ui.final.d79a8ad0761e', { name: serverToRemove?.name ?? '' })"
+		:description="$t('blockera.ui.final.ca42a0478119')"
 		:markdown="false"
 		@proceed="proceedRemoveServer"
 	/>
 	<ConfirmModalWrapper
 		ref="deleteWorldModal"
-		:title="`Удалить мир без возможности восстановления?`"
-		:description="`Мир '${worldToDelete?.name}' будет удалён навсегда. Перед удалением рекомендуется создать резервную копию.`"
+		:title="$t('blockera.ui.final.d158fbb79da1')"
+		:description="$t('blockera.ui.final.cc5740bc12d4', { name: worldToDelete?.name ?? '' })"
 		@proceed="proceedDeleteWorld"
 	/>
 	<div class="blockera-worlds">
 		<div v-if="joinError" class="world-launch-error" role="alert">
 			<div>
-				<strong>Не удалось запустить мир</strong><span>{{ joinError }}</span>
+				<strong>{{ $t('blockera.localized.ru.408392cd4401') }}</strong
+				><span>{{ joinError }}</span>
 			</div>
 			<button
 				v-if="failedWorld"
@@ -40,7 +41,11 @@
 				{{ $t('blockera.ui.042c862e4467') }}
 			</button>
 		</div>
-		<div v-if="!worldsLoaded" class="worlds-local-skeleton" aria-label="Загрузка миров">
+		<div
+			v-if="!worldsLoaded"
+			class="worlds-local-skeleton"
+			:aria-label="$t('blockera.localized.ru.c15b97007396')"
+		>
 			<span></span><span></span><span></span>
 		</div>
 		<div v-else-if="worlds.length > 0" class="flex flex-col gap-4">
@@ -50,15 +55,15 @@
 					<input
 						v-model="searchFilter"
 						type="text"
-						placeholder="Поиск миров и серверов…"
+						:placeholder="$t('blockera.localized.ru.856794666b46')"
 						class="text-input search-input"
 						autocomplete="off"
 					/>
 					<Button
 						v-if="searchFilter"
-						v-tooltip="'Очистить поиск'"
+						v-tooltip="$t('blockera.localized.ru.a736131fb81e')"
 						class="r-btn"
-						aria-label="Очистить поиск"
+						:aria-label="$t('blockera.localized.ru.a736131fb81e')"
 						@click="() => (searchFilter = '')"
 					>
 						<XIcon />
@@ -68,7 +73,7 @@
 					<button :disabled="refreshingAll" @click="refreshAllWorlds">
 						<template v-if="refreshingAll">
 							<SpinnerIcon class="animate-spin" />
-							Обновляем…
+							{{ $t('blockera.localized.ru.e882b86458df') }}
 						</template>
 						<template v-else>
 							<UpdatedIcon />
@@ -79,12 +84,17 @@
 				<ButtonStyled>
 					<button @click="addServerModal?.show()">
 						<PlusIcon />
-						Добавить сервер
+						{{ $t('instance.add-server.add-server') }}
 					</button>
 				</ButtonStyled>
 				<ButtonStyled>
 					<button :disabled="backingUp" @click="backupAllWorlds">
-						<PackageIcon /> {{ backingUp ? 'Создаём копии…' : backupLabel }}
+						<PackageIcon />
+						{{
+							backingUp
+								? $t('blockera.localized.ru.021b993d546c')
+								: backupLabel || $t('blockera.ui.final.ce1dd248f8c2')
+						}}
 					</button>
 				</ButtonStyled>
 			</div>
@@ -122,21 +132,21 @@
 		</div>
 		<div v-else class="blockera-worlds-empty">
 			<div class="worlds-empty-icon"><PackageIcon /></div>
-			<span>МИРЫ И СЕРВЕРЫ</span>
-			<h2>Миров пока нет</h2>
-			<p>Создайте мир в Minecraft или добавьте сервер для быстрого подключения.</p>
+			<span>{{ $t('blockera.localized.ru.8550cc90992d') }}</span>
+			<h2>{{ $t('blockera.localized.ru.3b89777e5abd') }}</h2>
+			<p>{{ $t('blockera.localized.ru.ad3a8ed4c9b3') }}</p>
 			<div class="flex gap-2 mt-4 mx-auto">
 				<ButtonStyled>
 					<button @click="addServerModal?.show()">
 						<PlusIcon aria-hidden="true" />
-						Добавить сервер
+						{{ $t('instance.add-server.add-server') }}
 					</button>
 				</ButtonStyled>
 				<ButtonStyled>
 					<button :disabled="refreshingAll" @click="refreshAllWorlds">
 						<template v-if="refreshingAll">
 							<SpinnerIcon aria-hidden="true" class="animate-spin" />
-							Обновляем…
+							{{ $t('blockera.localized.ru.e882b86458df') }}
 						</template>
 						<template v-else>
 							<UpdatedIcon aria-hidden="true" />
@@ -149,8 +159,8 @@
 		<section class="backup-library">
 			<div class="backup-library-heading">
 				<div>
-					<span>РЕЗЕРВНЫЕ КОПИИ</span>
-					<h3>Бэкапы миров</h3>
+					<span>{{ $t('blockera.localized.ru.09cba5f36740') }}</span>
+					<h3>{{ $t('blockera.localized.ru.edf8b8ec5817') }}</h3>
 				</div>
 				<ButtonStyled>
 					<button @click="openProfileFolder(instance.path, 'backups')">
@@ -175,7 +185,11 @@
 							:disabled="playing || restoringBackup === backup.id"
 							@click="restoreBackup(backup)"
 						>
-							{{ restoringBackup === backup.id ? 'Восстанавливаем…' : 'Восстановить' }}
+							{{
+								restoringBackup === backup.id
+									? $t('blockera.localized.ru.c6df0cca87b5')
+									: $t('blockera.localized.ru.29f3b29df0d0')
+							}}
 						</button>
 						<button :disabled="deletingBackup === backup.id" @click="removeBackup(backup)">
 							{{ $t('blockera.ui.e963907dac5c') }}
@@ -183,11 +197,12 @@
 					</div>
 				</article>
 			</div>
-			<p v-else class="backup-empty">Резервных копий пока нет.</p>
+			<p v-else class="backup-empty">{{ $t('blockera.localized.ru.2598e27f78c3') }}</p>
 		</section>
 	</div>
 </template>
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	FolderOpenIcon,
 	PackageIcon,
@@ -296,7 +311,7 @@ const worldsLoaded = ref(false)
 const batchBackupPending = ref(false)
 const worldBackupActive = ref(false)
 const backingUp = computed(() => batchBackupPending.value || worldBackupActive.value)
-const backupLabel = ref('Создать бэкап')
+const backupLabel = ref('')
 const backupStatus = ref('')
 const worldBackups = ref<WorldBackup[]>([])
 const backupListLoaded = ref(false)
@@ -314,7 +329,7 @@ async function backupAllWorlds() {
 	if (backingUp.value) return
 	const localWorlds = worlds.value.filter((world) => world.type === 'singleplayer')
 	if (localWorlds.length === 0) {
-		backupLabel.value = 'Нет миров для копии'
+		backupLabel.value = launcherMessage('blockera.ui.final.ef3b628f6460')
 		return
 	}
 
@@ -322,11 +337,14 @@ async function backupAllWorlds() {
 	try {
 		const result = await backupProfileWorlds(instance.value.path, 'manual')
 		backupLabel.value = result.failures.length
-			? `Готово: ${result.count}/${localWorlds.length}`
-			: `Скопировано: ${result.count}`
+			? launcherMessage('blockera.ui.final.4709b93439d0', {
+					count: result.count,
+					total: localWorlds.length,
+				})
+			: launcherMessage('blockera.ui.final.501bfd3697e9', { count: result.count })
 		backupStatus.value = result.failures.length
 			? result.failures.map((failure) => `${failure.world}: ${failure.error}`).join('; ')
-			: `Создано копий: ${result.count}`
+			: launcherMessage('blockera.ui.final.fa61928cbcb9', { count: result.count })
 		await refreshBackupList()
 	} catch (error) {
 		handleError(error instanceof Error ? error : new Error(String(error)))
@@ -339,7 +357,7 @@ async function backupSingleWorld(world: World) {
 	if (world.type !== 'singleplayer') return
 	try {
 		await backup_world(instance.value.path, world.path)
-		backupStatus.value = `Резервная копия мира «${world.name}» создана.`
+		backupStatus.value = launcherMessage('blockera.ui.final.7354a0ebb664', { name: world.name })
 		await refreshBackupList()
 	} catch (error) {
 		handleError(error instanceof Error ? error : new Error(String(error)))
@@ -359,22 +377,25 @@ function formatBackupDate(value: string) {
 }
 
 function formatBackupSize(bytes: number) {
-	if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} КБ`
-	return `${(bytes / 1024 / 1024).toFixed(1)} МБ`
+	if (bytes < 1024 * 1024)
+		return launcherMessage('blockera.ui.final.ec762c555368', {
+			size: Math.max(1, Math.round(bytes / 1024)),
+		})
+	return launcherMessage('blockera.dynamic.900bd39f4d7f', {
+		size: (bytes / 1024 / 1024).toFixed(1),
+	})
 }
 
 async function restoreBackup(backup: WorldBackup) {
 	if (
 		playing.value ||
-		!window.confirm(
-			`Восстановить мир «${backup.world}» из этой копии? Текущее состояние будет сохранено отдельно.`,
-		)
+		!window.confirm(launcherMessage('blockera.ui.final.ee3d4afd74c4', { name: backup.world }))
 	)
 		return
 	restoringBackup.value = backup.id
 	try {
 		await restoreWorldBackup(instance.value.path, backup.id)
-		backupStatus.value = `Мир «${backup.world}» восстановлен.`
+		backupStatus.value = launcherMessage('blockera.ui.final.92d90617c10a', { name: backup.world })
 		await Promise.all([refreshAllWorlds(), refreshBackupList()])
 	} catch (error) {
 		handleError(error instanceof Error ? error : new Error(String(error)))
@@ -384,11 +405,12 @@ async function restoreBackup(backup: WorldBackup) {
 }
 
 async function removeBackup(backup: WorldBackup) {
-	if (!window.confirm(`Удалить резервную копию мира «${backup.world}»?`)) return
+	if (!window.confirm(launcherMessage('blockera.ui.final.91913ae05549', { name: backup.world })))
+		return
 	deletingBackup.value = backup.id
 	try {
 		await deleteWorldBackup(instance.value.path, backup.id)
-		backupStatus.value = 'Резервная копия удалена.'
+		backupStatus.value = launcherMessage('blockera.ui.final.efaebd6c8d67')
 		await refreshBackupList()
 	} catch (error) {
 		handleError(error instanceof Error ? error : new Error(String(error)))
@@ -663,14 +685,18 @@ onMounted(async () => {
 			if (event.profile !== instance.value.path) return
 			worldBackupActive.value = event.state === 'started'
 			if (event.state === 'completed') {
-				backupStatus.value = `Резервная копия «${event.world}» создана.`
+				backupStatus.value = launcherMessage('blockera.ui.final.c48a1dce3f77', {
+					name: event.world ?? '',
+				})
 				void refreshBackupList()
 			} else if (event.state === 'deferred') {
-				backupStatus.value = `Мир «${event.world}» открыт: автобэкап отложен до закрытия.`
+				backupStatus.value = launcherMessage('blockera.ui.final.efe7a6a2294b', {
+					name: event.world ?? '',
+				})
 			} else if (event.state === 'cancelled') {
-				backupStatus.value = 'Автобэкап отменён перед запуском игры.'
+				backupStatus.value = launcherMessage('blockera.ui.final.17c6f6303903')
 			} else if (event.state === 'failed') {
-				backupStatus.value = event.error || 'Не удалось создать резервную копию.'
+				backupStatus.value = event.error || launcherMessage('blockera.ui.final.05bdd1b20227')
 			}
 		},
 	)

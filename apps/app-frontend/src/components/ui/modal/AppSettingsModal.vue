@@ -23,7 +23,7 @@ import {
 } from '@modrinth/ui'
 import { getVersion } from '@tauri-apps/api/app'
 import { platform as getOsPlatform, version as getOsVersion } from '@tauri-apps/plugin-os'
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
 import AboutBlockEraSettings from '@/components/ui/settings/AboutBlockEraSettings.vue'
@@ -81,7 +81,7 @@ const tabs = [
 	{
 		name: defineMessage({
 			id: 'blockera.settings.tabs.interface',
-			defaultMessage: 'Интерфейс',
+			defaultMessage: 'Interface',
 		}),
 		icon: PaintbrushIcon,
 		content: AppearanceSettings,
@@ -89,7 +89,7 @@ const tabs = [
 	{
 		name: defineMessage({
 			id: 'blockera.settings.tabs.language',
-			defaultMessage: 'Язык',
+			defaultMessage: 'Language',
 		}),
 		icon: LanguagesIcon,
 		content: LanguageSettings,
@@ -98,7 +98,7 @@ const tabs = [
 	{
 		name: defineMessage({
 			id: 'blockera.settings.tabs.privacy',
-			defaultMessage: 'Конфиденциальность',
+			defaultMessage: 'Privacy',
 		}),
 		icon: ShieldIcon,
 		content: PrivacySettings,
@@ -114,7 +114,7 @@ const tabs = [
 	{
 		name: defineMessage({
 			id: 'blockera.settings.tabs.game-launch',
-			defaultMessage: 'Запуск игры',
+			defaultMessage: 'Game launch',
 		}),
 		icon: GameIcon,
 		content: DefaultInstanceSettings,
@@ -122,7 +122,7 @@ const tabs = [
 	{
 		name: defineMessage({
 			id: 'blockera.settings.tabs.storage',
-			defaultMessage: 'Файлы и загрузки',
+			defaultMessage: 'Files and downloads',
 		}),
 		icon: GaugeIcon,
 		content: ResourceManagementSettings,
@@ -139,11 +139,11 @@ const tabs = [
 	{
 		name: defineMessage({
 			id: 'blockera.settings.tabs.about',
-			defaultMessage: 'О BlockEra',
+			defaultMessage: 'About BlockEra',
 		}),
 		icon: BlockEraLogo,
 		content: AboutBlockEraSettings,
-		props: { onOpenOnboarding: () => emit('openOnboarding') },
+		props: { onOpenOnboarding: openOnboarding },
 	},
 ]
 
@@ -155,6 +155,12 @@ function show() {
 
 function hide() {
 	modal.value?.hide()
+}
+
+async function openOnboarding() {
+	hide()
+	await nextTick()
+	emit('openOnboarding')
 }
 
 function toggle(event?: MouseEvent) {
@@ -189,7 +195,7 @@ function devModeCount() {
 const messages = defineMessages({
 	downloading: {
 		id: 'app.settings.downloading',
-		defaultMessage: 'Загрузка v{version}',
+		defaultMessage: 'Downloading v{version}',
 	},
 })
 </script>
@@ -205,8 +211,8 @@ const messages = defineMessages({
 			<div class="settings-title">
 				<span class="settings-title-icon"><SettingsIcon /></span>
 				<span
-					><strong>Настройки BlockEra Launcher</strong
-					><small>Персонализируйте запуск, Java и ресурсы игры</small></span
+					><strong>{{ $t('blockera.localized.4f5aa7d14a18') }}</strong
+					><small>{{ $t('blockera.localized.5f69605326e5') }}</small></span
 				>
 			</div>
 		</template>
@@ -239,9 +245,9 @@ const messages = defineMessages({
 					</p>
 					<div class="flex items-center gap-3">
 						<button
-							v-tooltip="'Режим разработчика'"
+							v-tooltip="$t('blockera.localized.98322696f315')"
 							class="p-0 m-0 bg-transparent border-none cursor-pointer button-animation"
-							aria-label="Переключить режим разработчика"
+							:aria-label="$t('blockera.localized.0108d8dcaa40')"
 							:class="{
 								'text-brand': themeStore.devMode,
 								'text-secondary': !themeStore.devMode,
@@ -262,17 +268,20 @@ const messages = defineMessages({
 							v-if="updateState"
 							type="button"
 							class="w-8 h-8 cursor-pointer hover:brightness-75 neon-icon pulse border-none bg-transparent"
-							aria-label="Открыть обновление"
+							:aria-label="$t('blockera.localized.c324fe2fb604')"
 							@click="!installState && initUpdateModal()"
 						>
 							<template v-if="installState">
 								<SpinnerIcon
-									v-tooltip.bottom="'Устанавливаем обновление…'"
+									v-tooltip.bottom="$t('blockera.localized.04856d96c925')"
 									class="size-6 animate-spin"
 								/>
 							</template>
 							<template v-else>
-								<DownloadIcon v-tooltip.bottom="'Открыть обновление'" class="size-6" />
+								<DownloadIcon
+									v-tooltip.bottom="$t('blockera.localized.c324fe2fb604')"
+									class="size-6"
+								/>
 							</template>
 						</button>
 					</div>
@@ -280,14 +289,22 @@ const messages = defineMessages({
 			</template>
 		</TabbedModal>
 		<!-- [AR] Feature -->
-		<ModalWrapper ref="updateModalView" :has-to-type="false" header="Обновление BlockEra Launcher">
+		<ModalWrapper
+			ref="updateModalView"
+			:has-to-type="false"
+			:header="$t('blockera.localized.96fc0c3812ac')"
+		>
 			<div class="space-y-4 pb-12">
 				<div class="space-y-2">
-					<strong v-if="availableUpdate">Доступна версия {{ availableUpdate.version }}</strong>
-					<strong v-else-if="checkingState">Проверяем обновление…</strong>
-					<strong v-else>Установлена актуальная версия</strong>
+					<strong v-if="availableUpdate">{{
+						$t('blockera.update.available-version', { version: availableUpdate.version })
+					}}</strong>
+					<strong v-else-if="checkingState">{{ $t('blockera.localized.2817459eb07e') }}</strong>
+					<strong v-else>{{ $t('blockera.localized.5fc15792a3b6') }}</strong>
 					<p v-if="availableUpdate?.body" class="text-secondary">{{ availableUpdate.body }}</p>
-					<p v-else class="text-secondary">Текущая версия: {{ version }}</p>
+					<p v-else class="text-secondary">
+						{{ $t('blockera.update.current-version', { version: version }) }}
+					</p>
 					<p v-if="updateError" class="update-request-error">{{ updateError }}</p>
 				</div>
 				<div class="absolute bottom-4 right-4 flex items-center gap-4 neon-button neon">
@@ -300,7 +317,11 @@ const messages = defineMessages({
 						:disabled="installState"
 						@click="initDownload()"
 					>
-						{{ installState ? 'Устанавливаем…' : 'Скачать и перезапустить' }}
+						{{
+							installState
+								? $t('blockera.localized.8d27882331d1')
+								: $t('blockera.localized.52c5be8aa0f2')
+						}}
 					</Button>
 				</div>
 			</div>

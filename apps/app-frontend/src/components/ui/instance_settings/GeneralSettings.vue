@@ -210,15 +210,22 @@ const messages = defineMessages({
 				</button>
 			</ButtonStyled>
 		</template>
-		<h2 class="m-0 mt-4 mb-1 text-lg font-extrabold text-contrast block">Фон сборки</h2>
+		<h2 class="m-0 mt-4 mb-1 text-lg font-extrabold text-contrast block">
+			{{ $t('blockera.localized.ru.b3aac50a6543') }}
+		</h2>
 		<p class="m-0 mb-2">
-			Выбранный кадр используется на главной странице и в карточках этой сборки.
+			{{ $t('blockera.localized.ru.841a32a48a7b') }}
 		</p>
-		<BackgroundPicker :scope="`instance:${props.instance.path}`" label="Выбрать фон сборки" />
+		<BackgroundPicker
+			:scope="`instance:${props.instance.path}`"
+			:label="$t('blockera.localized.ru.1ad1397fa97d')"
+		/>
 		<template v-if="instance.install_stage == 'installed'">
-			<h2 class="m-0 mt-4 mb-1 text-lg font-extrabold text-contrast block">Быстрый запуск</h2>
+			<h2 class="m-0 mt-4 mb-1 text-lg font-extrabold text-contrast block">
+				{{ $t('blockera.localized.ru.916a4f3e402b') }}
+			</h2>
 			<p class="m-0 mb-2">
-				Создайте ярлык на рабочем столе. Он откроет BlockEra Launcher и сразу запустит эту сборку.
+				{{ $t('blockera.localized.ru.0d03f8249803') }}
 			</p>
 			<ButtonStyled>
 				<button :disabled="shortcutPending" @click="addDesktopShortcut">
@@ -226,10 +233,10 @@ const messages = defineMessages({
 					<MonitorIcon v-else />
 					{{
 						shortcutCreated
-							? 'Ярлык создан'
+							? $t('blockera.localized.ru.c252c5fec556')
 							: shortcutPending
-								? 'Создаём ярлык…'
-								: 'Добавить на рабочий стол'
+								? $t('blockera.localized.ru.78c3c6df1b1a')
+								: $t('blockera.localized.ru.e596d64570ba')
 					}}
 				</button>
 			</ButtonStyled>

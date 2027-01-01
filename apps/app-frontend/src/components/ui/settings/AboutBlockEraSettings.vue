@@ -7,30 +7,32 @@ defineProps<{ onOpenOnboarding?: () => void }>()
 const version = await getVersion()
 // Official links confirmed by the BlockEra project owner and website.
 const communityLinks = [
-	{ name: 'Сайт', url: 'https://blockera.space/' },
+	{ name: 'blockera.dynamic.045bef7d2677', url: 'https://blockera.space/' },
 	{ name: 'Discord', url: 'https://discord.gg/c5xAPdHhZW' },
 	{ name: 'YouTube', url: 'https://www.youtube.com/@blockera.official' },
 	{ name: 'TikTok', url: 'https://www.tiktok.com/@blockera.official' },
-	{ name: 'Telegram · Новости', url: 'https://t.me/Block_Era' },
+	{ name: 'blockera.dynamic.38947d9cfca8', url: 'https://t.me/Block_Era' },
 ]
 </script>
 
 <template>
 	<div class="launcher-settings-page about-blockera">
 		<header class="settings-page-header">
-			<p>О ПРОЕКТЕ</p>
+			<p>{{ $t('blockera.localized.ru.941475ecca2a') }}</p>
 			<h2>BlockEra Launcher</h2>
-			<span>Версия {{ version }} · Бесплатный лаунчер для ваших миров и сборок.</span>
+			<span>{{ $t('blockera.dynamic.6f1508f8a3ca', { version }) }}</span>
 			<div class="about-onboarding-action">
 				<div>
-					<strong>Мастер первого запуска</strong>
-					<small>Аккаунт, первая сборка и проверка Java.</small>
+					<strong>{{ $t('blockera.localized.ru.6cfa120f224c') }}</strong>
+					<small>{{ $t('blockera.localized.ru.6f54e4358374') }}</small>
 				</div>
-				<Button @click="onOpenOnboarding?.()">Открыть мастер</Button>
+				<Button @click="onOpenOnboarding?.()">{{
+					$t('blockera.localized.ru.e4aa015edb0f')
+				}}</Button>
 			</div>
 		</header>
 		<section class="about-community" aria-labelledby="about-community-title">
-			<h3 id="about-community-title">Сообщество BlockEra</h3>
+			<h3 id="about-community-title">{{ $t('blockera.localized.ru.61987329f63d') }}</h3>
 			<div class="about-links">
 				<a
 					v-for="link in communityLinks"
@@ -39,7 +41,7 @@ const communityLinks = [
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<span>{{ link.name }}</span
+					<span>{{ link.name.startsWith('blockera.') ? $t(link.name) : link.name }}</span
 					><ExternalIcon aria-hidden="true" />
 				</a>
 			</div>

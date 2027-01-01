@@ -1,5 +1,8 @@
 <template>
-	<nav class="blockera-nav-tabs experimental-styles-within" aria-label="Вкладки раздела">
+	<nav
+		class="blockera-nav-tabs experimental-styles-within"
+		:aria-label="$t('blockera.localized.ru.a4700a367d60')"
+	>
 		<RouterLink
 			v-for="(link, index) in filteredLinks"
 			v-show="link.shown === undefined ? true : link.shown"

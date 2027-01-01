@@ -297,7 +297,7 @@
     "message": "Sürüm değiştir"
   },
   "instance.settings.tabs.installation.change-version.button.install": {
-    "message": "Kur"
+    "message": "Yükle"
   },
   "instance.settings.tabs.installation.change-version.button.installing": {
     "message": "Kuruluyor"
@@ -321,7 +321,7 @@
     "message": "Oyun sürümü"
   },
   "instance.settings.tabs.installation.install": {
-    "message": "Kur"
+    "message": "Yükle"
   },
   "instance.settings.tabs.installation.install.in-progress": {
     "message": "Kurulum üzerinde çalışılıyor"
@@ -532,5 +532,3656 @@
   },
   "search.filter.locked.instance.sync": {
     "message": "Kurulumla senkronize et"
+  },
+  "blockera.ui.dc1649a16c14": {
+    "message": "Çıkış yap"
+  },
+  "blockera.ui.34c808d0a63f": {
+    "message": "Haberler"
+  },
+  "blockera.ui.77966641b7a9": {
+    "message": "Bütün haberleri gör"
+  },
+  "blockera.ui.fd6c3ebf7bef": {
+    "message": "Yükle"
+  },
+  "blockera.ui.77dfd2135f4d": {
+    "message": "İptal"
+  },
+  "blockera.ui.bbfa773e5a63": {
+    "message": "Kapat"
+  },
+  "blockera.ui.4c806c855ac8": {
+    "message": "Ayıklama bilgisi:"
+  },
+  "blockera.ui.55f8ebc805e6": {
+    "message": "Açıklama"
+  },
+  "blockera.ui.bb54db510a92": {
+    "message": "Kabul Et"
+  },
+  "blockera.ui.ada2e9e96fa9": {
+    "message": "Giriş yap"
+  },
+  "blockera.ui.709a23220f2c": {
+    "message": "Dünya Adı"
+  },
+  "blockera.ui.e01fa717bacc": {
+    "message": "Çevrim dışı"
+  },
+  "blockera.ui.4438cd21edb7": {
+    "message": "Kurulumu gör"
+  },
+  "blockera.ui.b04ba49f8486": {
+    "message": "Yükleniyor..."
+  },
+  "blockera.ui.5d12bd53552c": {
+    "message": "Oyna"
+  },
+  "blockera.ui.9e253470c876": {
+    "message": "Durdur"
+  },
+  "blockera.ui.5301648dcf6b": {
+    "message": "Düzenle"
+  },
+  "blockera.ui.f963014162aa": {
+    "message": "Klasörü aç"
+  },
+  "blockera.ui.66587a7a62a9": {
+    "message": "Takip Et"
+  },
+  "blockera.ui.efc007a393f6": {
+    "message": "Kaydet"
+  },
+  "blockera.ui.ee45c30326b7": {
+    "message": "Bildir"
+  },
+  "blockera.ui.164b3d4809f9": {
+    "message": "Değişiklikler"
+  },
+  "blockera.ui.a9a96ec01949": {
+    "message": "Birincil"
+  },
+  "blockera.ui.bce06414177f": {
+    "message": "Ara"
+  },
+  "blockera.ui.f6fdbe48dc54": {
+    "message": "Sil"
+  },
+  "blockera.ui.86c0a35ec883": {
+    "message": "Diğer ayarlar"
+  },
+  "blockera.ui.91a5327cbb34": {
+    "message": "Oyun sürümü"
+  },
+  "blockera.ui.98a5e115c36d": {
+    "message": "Bir hata oluştu"
+  },
+  "blockera.ui.d77989c1e3c0": {
+    "message": "Neden?"
+  },
+  "blockera.ui.9407e9ca65ce": {
+    "message": "Arayüz dili"
+  },
+  "blockera.ui.ce810d5657ec": {
+    "message": "Menüler, bildirimler ve iletişim kutuları için bir dil seçin."
+  },
+  "blockera.ui.89b86ab0e66f": {
+    "message": "Dil"
+  },
+  "blockera.ui.9370d4df1eae": {
+    "message": "Seçiminiz otomatik olarak kaydedilir. Bazı topluluk çevirileri eksik olabilir."
+  },
+  "blockera.ui.ae7e887517b0": {
+    "message": "Kaydediliyor…"
+  },
+  "blockera.ui.ec6f9069daa8": {
+    "message": "Yükleyici"
+  },
+  "blockera.ui.c7f73bb54d92": {
+    "message": "Ayarlar"
+  },
+  "blockera.ui.70f8bb9a8a53": {
+    "message": "Ana sayfa"
+  },
+  "blockera.ui.b8100f5ba8bd": {
+    "message": "Kütüphane"
+  },
+  "blockera.ui.448e244903a8": {
+    "message": "Örnek oluştur"
+  },
+  "blockera.ui.95f5e3fa9d62": {
+    "message": "Yeni örnek"
+  },
+  "blockera.ui.e963907dac5c": {
+    "message": "Kaldır"
+  },
+  "blockera.ui.3ba372ed53e9": {
+    "message": "Mod ara"
+  },
+  "blockera.ui.56e3badc4e6c": {
+    "message": "Yenile"
+  },
+  "blockera.ui.cf01481f626d": {
+    "message": "Gizlilik"
+  },
+  "blockera.ui.ed98902aa712": {
+    "message": "Dosyalar ve indirmeler"
+  },
+  "blockera.ui.11c5a1b8fd12": {
+    "message": "Başlatmaya hazır"
+  },
+  "blockera.ui.2e02623966f9": {
+    "message": "Devam"
+  },
+  "blockera.ui.b52b36b7269f": {
+    "message": "Geri"
+  },
+  "blockera.ui.92973587e76f": {
+    "message": "Shaderlar"
+  },
+  "blockera.ui.cc459f63a7ae": {
+    "message": "Modlar"
+  },
+  "blockera.skin-studio.cancel": {
+    "message": "İptal"
+  },
+  "blockera.localized.1ee2ea7931b0": {
+    "message": "İlk örneğinizi oluşturun"
+  },
+  "blockera.localized.6e1b9ec39079": {
+    "message": "Yeni BlockEra örneği"
+  },
+  "blockera.localized.fc77ac72f676": {
+    "message": "Örnek klasörünü aç"
+  },
+  "blockera.localized.2e0b67fa0538": {
+    "message": "Kurulumu tamamla"
+  },
+  "blockera.localized.d63259e5a0a9": {
+    "message": "Kurulum gerekli"
+  },
+  "blockera.localized.04de58123a77": {
+    "message": "Ana ekran arka planını değiştir"
+  },
+  "blockera.localized.c7c207c250ab": {
+    "message": "Hiç başlatılmadı"
+  },
+  "blockera.localized.331f1a6c3d2e": {
+    "message": "Yüklü modlar"
+  },
+  "blockera.localized.11c5a1b8fd12": {
+    "message": "Başlatmaya hazır"
+  },
+  "blockera.localized.29178a29ccf9": {
+    "message": "Örnek ayarları"
+  },
+  "blockera.localized.f47cee2e23f5": {
+    "message": "Mod yükleyicisi"
+  },
+  "blockera.localized.bb48de1ef2e1": {
+    "message": "Kaplamayı özelleştir"
+  },
+  "blockera.localized.bbe716c14000": {
+    "message": "GEÇERLİ ÖRNEK"
+  },
+  "blockera.localized.20e97c984450": {
+    "message": "Klasör seç"
+  },
+  "blockera.localized.84245fe17d7b": {
+    "message": "ÖRNEK SİHİRBAZI"
+  },
+  "blockera.localized.39a1dfe2911f": {
+    "message": "KARAKTERİNİZ"
+  },
+  "blockera.localized.0ed7e603e8c1": {
+    "message": "Oynamaya hazır"
+  },
+  "blockera.localized.311a31b32817": {
+    "message": "Arka plan seç"
+  },
+  "blockera.localized.d3a274f90fa3": {
+    "message": "Tüm örnekler"
+  },
+  "blockera.localized.ffbcc7485f2a": {
+    "message": "ÖRNEKLERİM"
+  },
+  "blockera.localized.9f5cd8a2e880": {
+    "message": "Yeniden dene"
+  },
+  "blockera.localized.9b4592f9ae45": {
+    "message": "İndiriliyor"
+  },
+  "blockera.localized.a733b809d2f1": {
+    "message": "Aktif"
+  },
+  "blockera.localized.42a8f651d79f": {
+    "message": "Başarılı"
+  },
+  "blockera.localized.7f2f6a15cf8d": {
+    "message": "Hata"
+  },
+  "blockera.localized.6403f2b7eb2a": {
+    "message": "Yeni"
+  },
+  "blockera.localized.64dd60fe1a04": {
+    "message": "Arka plan"
+  },
+  "blockera.home.last-launch": {
+    "message": "Son başlatma: {time}"
+  },
+  "blockera.settings.tabs.language": {
+    "message": "Dil"
+  },
+  "blockera.settings.tabs.privacy": {
+    "message": "Gizlilik"
+  },
+  "blockera.settings.tabs.storage": {
+    "message": "Dosyalar ve indirmeler"
+  },
+  "blockera.localized.ru.5b16fcdd971f": {
+    "message": "Hesap"
+  },
+  "blockera.localized.ru.667904ef22a4": {
+    "message": "Aktif"
+  },
+  "blockera.localized.ru.97c248cbe048": {
+    "message": "Sürüm"
+  },
+  "blockera.localized.ru.29f3b29df0d0": {
+    "message": "Geri yükle"
+  },
+  "blockera.localized.ru.c9a3458cb504": {
+    "message": "Klonla"
+  },
+  "blockera.localized.ru.179acde72207": {
+    "message": "İndirmeler ve güncellemeler"
+  },
+  "blockera.localized.ru.190a9bec3866": {
+    "message": "İstemci"
+  },
+  "blockera.localized.ru.ce35c96d391e": {
+    "message": "İstemci ve sunucu"
+  },
+  "blockera.localized.ru.604651e8ae84": {
+    "message": "İstemci veya sunucu"
+  },
+  "blockera.localized.ru.62d0080315db": {
+    "message": "Örneklerim"
+  },
+  "blockera.localized.ru.ed6e1d0308c4": {
+    "message": "Ara"
+  },
+  "blockera.localized.ru.8167a52f1a3c": {
+    "message": "Desteklenmiyor"
+  },
+  "blockera.localized.ru.413a24839e55": {
+    "message": "Yeni"
+  },
+  "blockera.localized.ru.555ad1c0c33d": {
+    "message": "İptal"
+  },
+  "blockera.localized.ru.14f7c63cc128": {
+    "message": "Parola"
+  },
+  "blockera.localized.ru.858794aaacd7": {
+    "message": "Ortam değişkenleri"
+  },
+  "blockera.localized.ru.99ce26e80688": {
+    "message": "Paylaş"
+  },
+  "blockera.localized.ru.b53ec8fb330b": {
+    "message": "Daha fazla göster"
+  },
+  "blockera.localized.ru.e793d7d895c5": {
+    "message": "Klasörü uygula"
+  },
+  "blockera.localized.ru.22df14bc9141": {
+    "message": "Tamir Et"
+  },
+  "blockera.localized.ru.930d472538c7": {
+    "message": "Örnek"
+  },
+  "blockera.localized.ru.67976486f09c": {
+    "message": "proje"
+  },
+  "blockera.auth.xbox-status": {
+    "message": "Xbox servis durumu"
+  },
+  "blockera.ui.a02107c35fb1": {
+    "message": "Signed in as as as"
+  },
+  "blockera.ui.5fd415e25ac4": {
+    "message": "Hey orada Modrinth kullanıcı!"
+  },
+  "blockera.ui.b82e18096718": {
+    "message": "Oyun oynamak gibi oynamak"
+  },
+  "blockera.ui.9bb640e5a014": {
+    "message": "Sort by:"
+  },
+  "blockera.ui.e357306c9e50": {
+    "message": "Grup Tarafından:"
+  },
+  "blockera.ui.f16fceebe8ec": {
+    "message": "Modrinth"
+  },
+  "blockera.ui.2f84eea5d45d": {
+    "message": "Kopyalama linki"
+  },
+  "blockera.ui.4616cb5e5445": {
+    "message": "Bir hata, giriş yaparken gerçekleşti."
+  },
+  "blockera.ui.042c862e4467": {
+    "message": "Tekrar tekrar deneyin"
+  },
+  "blockera.ui.abf3397267cb": {
+    "message": "Ely.by hesabı eklediken bir hata oluştu. Lütfen aşağıdaki talimatları takip edin."
+  },
+  "blockera.ui.1ff7356d08d9": {
+    "message": "Doğru oyuncu adı veya e-postaya girmiş olduğunuzu kontrol edin."
+  },
+  "blockera.ui.b452f5d3d23b": {
+    "message": "Doğru şifreye girmiş olduğunuzu kontrol edin."
+  },
+  "blockera.ui.4df2b5c61229": {
+    "message": "çevrimdışı hesabı ekledikten sonra bir hata oluştu. Lütfen aşağıdaki talimatları takip edin."
+  },
+  "blockera.ui.785abfa6f8b4": {
+    "message": "Doğru oyuncu adı girmiş olduğunuzu kontrol edin."
+  },
+  "blockera.ui.77db5cb326a2": {
+    "message": "Oyuncu adı en azından olmalıdır"
+  },
+  "blockera.ui.b06ed46f727b": {
+    "message": "Uzun karakterler ve daha fazlası yok"
+  },
+  "blockera.ui.a5cec9ea22e0": {
+    "message": "karakterler."
+  },
+  "blockera.ui.b7831c917e2d": {
+    "message": "Adınızın format gereksinimi ile tanıştığından emin olun \""
+  },
+  "blockera.ui.8de506289d6f": {
+    "message": "Beklenmeyen bir hata oluştu. Lütfen daha sonra deneyin."
+  },
+  "blockera.ui.7cfb4ece229d": {
+    "message": "Profil Kodu"
+  },
+  "blockera.ui.53910b44c66c": {
+    "message": "Profil Bilgileri"
+  },
+  "blockera.ui.71dd2eff9b4d": {
+    "message": "Ad:"
+  },
+  "blockera.ui.2c560c673ce0": {
+    "message": "Ağ sorunları"
+  },
+  "blockera.ui.3dee43ecd306": {
+    "message": "Destek makalemiz"
+  },
+  "blockera.ui.4f4e49d062f2": {
+    "message": "Sorun Gidermek için."
+  },
+  "blockera.ui.a0f20ab6097f": {
+    "message": "Sorunu nasıl düzeltecek adımlar için."
+  },
+  "blockera.ui.a15f2216ac28": {
+    "message": "Başka bir Microsoft hesabı deneyin"
+  },
+  "blockera.ui.b7b62f61a300": {
+    "message": "Doğru hesapla imzaladığınız çift kontrol. Farklı bir Microsoft hesabında Minecraft'e sahip olabilirsiniz."
+  },
+  "blockera.ui.1c3eb22a2c17": {
+    "message": "Başka bir hesabı deneyin"
+  },
+  "blockera.ui.6f614eb6b772": {
+    "message": "PC Game Pass kullanarak, Bedrock'dan geliyor veya sadece oyunu satın aldı?"
+  },
+  "blockera.ui.0f0e301d0134": {
+    "message": "İmzalamayı deneyin"
+  },
+  "blockera.ui.55db19d25943": {
+    "message": "İlk olarak, bittiğinde buraya geri dönün ve içeri imzalayın!"
+  },
+  "blockera.ui.a0eab8b25fc6": {
+    "message": "resmî Minecraft başlatıcısı"
+  },
+  "blockera.ui.c265097df2f4": {
+    "message": "Tekrar imzalamayı deneyin"
+  },
+  "blockera.ui.44e6d88dd13f": {
+    "message": "Change directory izinleri"
+  },
+  "blockera.ui.4785c5c50f00": {
+    "message": "Yeterli yer değil"
+  },
+  "blockera.ui.2f95463cdb9d": {
+    "message": "Retry directory change"
+  },
+  "blockera.ui.9d2ac8f9d7d8": {
+    "message": "Cancel directory değişikliği"
+  },
+  "blockera.ui.5a69a39cf505": {
+    "message": "Minecraft web sitesi"
+  },
+  "blockera.ui.04b27c1aebd9": {
+    "message": "Minecraft'e kaydolun"
+  },
+  "blockera.ui.9854df32b631": {
+    "message": "Bunu aşağıdaki şekillerden biri aracılığıyla düzeltebilirsiniz:"
+  },
+  "blockera.ui.e74f49f3d1f5": {
+    "message": "İnternete bağlı olduğunuzu garanti edin, sonra uygulamayı yeniden başlatmaya çalışın."
+  },
+  "blockera.ui.fea9ac65cca0": {
+    "message": "Uygulamayı indirmek için."
+  },
+  "blockera.ui.9545b2b662f9": {
+    "message": "BlockEra Launcher bu örnek için yükleyici versiyonunu bulamadı."
+  },
+  "blockera.ui.fbcbffec1854": {
+    "message": "Bunu çözmek için, örneği tamir etmeniz gerekir. Bunu yapmak için aşağıdaki düğmeye tıklayın."
+  },
+  "blockera.ui.e6619b65c69f": {
+    "message": "Onarım örneği"
+  },
+  "blockera.ui.9ed2d5a98dab": {
+    "message": "Hiçbir şey çalışmıyorsa ve yardıma ihtiyacınız varsa, ziyaret"
+  },
+  "blockera.ui.8f5b343647fd": {
+    "message": "Destek sayfamız"
+  },
+  "blockera.ui.4541e7a202c6": {
+    "message": "Destek alın"
+  },
+  "blockera.ui.b7c3ca0ee379": {
+    "message": "Copied!"
+  },
+  "blockera.ui.c3511494d913": {
+    "message": "Copy debug Info"
+  },
+  "blockera.ui.f98714ca604d": {
+    "message": "Modpack Name"
+  },
+  "blockera.ui.29156f5ef29f": {
+    "message": "Version number"
+  },
+  "blockera.ui.9bcb6ba81b62": {
+    "message": "Paket içinde eklemek için dosyaları ve klasörleri seçin"
+  },
+  "blockera.ui.f3e4fadb9e37": {
+    "message": "İhracat İhracatı"
+  },
+  "blockera.ui.f28a76e90b95": {
+    "message": "Beklenmeyen bir arkadaşınızın isteği yok:C"
+  },
+  "blockera.ui.ac72c5eba49e": {
+    "message": "Size bir arkadaş isteği gönderdi"
+  },
+  "blockera.ui.d25dee44ac48": {
+    "message": "Sen gönderdin"
+  },
+  "blockera.ui.fb01eb1bad82": {
+    "message": "AMA arkadaş isteği"
+  },
+  "blockera.ui.681f08495e81": {
+    "message": "Bir arkadaş isteği"
+  },
+  "blockera.ui.98f55db57c8e": {
+    "message": "Ignore"
+  },
+  "blockera.ui.91d5082c1dc5": {
+    "message": "Oynandı"
+  },
+  "blockera.ui.6e46a0f17494": {
+    "message": "Asla oynamadı asla oynamadı"
+  },
+  "blockera.ui.4516d56af62f": {
+    "message": "Back to example"
+  },
+  "blockera.ui.4bc72928eb5f": {
+    "message": "Varsayılan Java"
+  },
+  "blockera.ui.9bc1c91ffdea": {
+    "message": "Kurulum:"
+  },
+  "blockera.ui.51656b027e25": {
+    "message": "Varsayılan bir Java bulamaz"
+  },
+  "blockera.ui.4eec0ba33692": {
+    "message": "Kurulum: Lütfen aşağıda bir tane ayarlayın:"
+  },
+  "blockera.ui.67f46635a4f8": {
+    "message": "Otomatik olarak bir Java kurulumunu kullanabilirsiniz. Lütfen aşağıda bir tane ayarlayabilirsiniz:"
+  },
+  "blockera.ui.2f9dc55094a8": {
+    "message": "Lütfen sadece devam etmek için açılan tarayıcı penceresinde oturum açın."
+  },
+  "blockera.ui.da0eed8ce4ff": {
+    "message": "Destekler"
+  },
+  "blockera.ui.8f44dc9b8e8b": {
+    "message": "Hiçbir örnek koşmaz"
+  },
+  "blockera.ui.4962177988ce": {
+    "message": "Use default cape"
+  },
+  "blockera.ui.4bab2d8fe13f": {
+    "message": "Daha Fazla Daha Fazla"
+  },
+  "blockera.ui.2ec856f75b29": {
+    "message": "Change cape"
+  },
+  "blockera.ui.6eef6648406c": {
+    "message": "Hiçbir şey yok"
+  },
+  "blockera.ui.8598222918d3": {
+    "message": "Select Select Select Select Select"
+  },
+  "blockera.ui.3a2af56614b7": {
+    "message": "Henüz oynamadı"
+  },
+  "blockera.ui.ad79dd395a11": {
+    "message": "Yükleniyor modpack..."
+  },
+  "blockera.ui.1d9181b4dde7": {
+    "message": "Jump back in at back in"
+  },
+  "blockera.ui.684d9903aa1c": {
+    "message": "Incompatible version"
+  },
+  "blockera.ui.2dbc2fd2358e": {
+    "message": "online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online online"
+  },
+  "blockera.ui.b53526456e1c": {
+    "message": "Ekle content Ekle"
+  },
+  "blockera.ui.9804556fd4b8": {
+    "message": "Yeniden kopya yolu"
+  },
+  "blockera.ui.8e2bdc99ce2a": {
+    "message": "Kopyalama isimleri"
+  },
+  "blockera.ui.8e3b3f51939e": {
+    "message": "Kopyalamalar"
+  },
+  "blockera.ui.d2de5d61f95f": {
+    "message": "Toggle selected"
+  },
+  "blockera.ui.bdc16fe15871": {
+    "message": "Engelli Seçilebilir Seçilebilir"
+  },
+  "blockera.ui.745d209fc42c": {
+    "message": "Enable seçilmiş"
+  },
+  "blockera.ui.521977540f00": {
+    "message": "Show/Hide uns selected"
+  },
+  "blockera.ui.b4b2734a2398": {
+    "message": "Updatable"
+  },
+  "blockera.ui.eeab067e8c95": {
+    "message": "Proje isimleri"
+  },
+  "blockera.ui.c4bb047317cb": {
+    "message": "Dosya isimleri"
+  },
+  "blockera.ui.c11652f1708d": {
+    "message": "Proje bağlantıları"
+  },
+  "blockera.ui.4a71c8d824be": {
+    "message": "Markdown bağlantıları"
+  },
+  "blockera.ui.b8634f87eb93": {
+    "message": "GitHub Bülteni · .mrpack"
+  },
+  "blockera.ui.052269b2c823": {
+    "message": "Open in browser"
+  },
+  "blockera.ui.5726f65625c8": {
+    "message": "Proje verileri yüklenemezdi."
+  },
+  "blockera.ui.93dbf84cf287": {
+    "message": "Modrinth web sitesi"
+  },
+  "blockera.ui.6ce6c512ea43": {
+    "message": "Files Files Files"
+  },
+  "blockera.ui.0562f32dc56f": {
+    "message": "Bağımlılıklara bağlı olarak"
+  },
+  "blockera.ui.251edc0eb5a8": {
+    "message": "Metadata"
+  },
+  "blockera.ui.ddb05bbae80d": {
+    "message": "Yayınlanma Kanalı"
+  },
+  "blockera.ui.d94ba951992b": {
+    "message": "Version Number Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version Number Version"
+  },
+  "blockera.ui.4f514b04ed6b": {
+    "message": "Paneller"
+  },
+  "blockera.ui.5c0639a491b7": {
+    "message": "Game Versions"
+  },
+  "blockera.ui.a862c2b21b5e": {
+    "message": "Downloads Downloads"
+  },
+  "blockera.ui.0e510417e930": {
+    "message": "Yayın Tarihi"
+  },
+  "blockera.ui.5fda23d62015": {
+    "message": "Yazar"
+  },
+  "blockera.ui.a5534656b0ca": {
+    "message": "Version ID"
+  },
+  "blockera.ui.78d738be87fe": {
+    "message": "Başka bir örnek ekleyin"
+  },
+  "blockera.ui.8e4d9728828a": {
+    "message": "Dünyalar"
+  },
+  "blockera.ui.b92e64f8b332": {
+    "message": "Seç..."
+  },
+  "blockera.ui.ce48c5ce17ea": {
+    "message": "Bu örneği silmek istediğinizden emin misiniz?"
+  },
+  "blockera.ui.5d501fa5d0c8": {
+    "message": "Eğer devam ederseniz, örneğiniz için tüm veriler kaldırılacaktır. Onu kurtaramayacaksınız."
+  },
+  "blockera.ui.157052a2028b": {
+    "message": "Eğer devam ederseniz, örneğin tüm veriler kalıcı olarak silinecektir, dünyalarınız da dahil olmak üzere."
+  },
+  "blockera.ui.eacd1a78acf7": {
+    "message": "Ely.by ile doğrulama olayı devam ederken hata"
+  },
+  "blockera.ui.88644fc91d5a": {
+    "message": "Ely.by ile giriş etkinliğine devam ederken hata"
+  },
+  "blockera.ui.e985fea7bf7e": {
+    "message": "Hata çevrimdışı hesap ile giriş etkinliğine devam ederken"
+  },
+  "blockera.ui.ae312bc773a3": {
+    "message": "Beklenmeyen hata meydana geldi"
+  },
+  "blockera.ui.78582309ac7e": {
+    "message": "CurseForge profil kodu girin"
+  },
+  "blockera.ui.565c7f6f9c1a": {
+    "message": "Export modpack"
+  },
+  "blockera.ui.d7144817e844": {
+    "message": "Modpack adı"
+  },
+  "blockera.ui.c5e2d4de6596": {
+    "message": "modpack açıklamasını girin..."
+  },
+  "blockera.ui.1dacc0980553": {
+    "message": "Select version"
+  },
+  "blockera.ui.7abe09135358": {
+    "message": "Özel Java kurulumu"
+  },
+  "blockera.ui.fef0cbd756b5": {
+    "message": "View friend requests"
+  },
+  "blockera.ui.f4cb180ae6e3": {
+    "message": "Örneğin stop örnek"
+  },
+  "blockera.ui.4c3958dd9176": {
+    "message": "View logs"
+  },
+  "blockera.ui.7201a863cb15": {
+    "message": "Son oynadığım son oyun"
+  },
+  "blockera.ui.621b5f951daa": {
+    "message": "Tarih Oluşturulmuş"
+  },
+  "blockera.ui.dcef8297cd84": {
+    "message": "Tarih değiştirilmiş"
+  },
+  "blockera.ui.7addb39ba68d": {
+    "message": "Sort"
+  },
+  "blockera.ui.ae0632ca0be8": {
+    "message": "Group Dropdowndowndown"
+  },
+  "blockera.ui.86d67413e7f1": {
+    "message": "Instances"
+  },
+  "blockera.ui.4999efb1e67a": {
+    "message": "Minecraft'e kaydolun"
+  },
+  "blockera.ui.2df83aeed195": {
+    "message": "Uygulama dizinini değiştirmeyebilir"
+  },
+  "blockera.ui.d81fae20b27e": {
+    "message": "Hiçbir yükleyici seçilmedi"
+  },
+  "blockera.ui.d42058570989": {
+    "message": "BlockEra Launcher başlatma hatası"
+  },
+  "blockera.ui.f3c7e2b8a976": {
+    "message": "Hata mesajı yok."
+  },
+  "blockera.ui.781961bc81c2": {
+    "message": "Duraklat"
+  },
+  "blockera.ui.b3bd0b5a7049": {
+    "message": "Sürdür"
+  },
+  "blockera.ui.67bb11d08df2": {
+    "message": "İndirmeyi iptal et"
+  },
+  "blockera.ui.c7dfb6f1d9c5": {
+    "message": "Pa used Pa used"
+  },
+  "blockera.ui.cb8f0ceaaa3a": {
+    "message": "Downloading modpack"
+  },
+  "blockera.ui.4ed1bfa63e63": {
+    "message": "Minecraft"
+  },
+  "blockera.ui.d54b189bb66c": {
+    "message": "Downloading paket file"
+  },
+  "blockera.ui.d332d0d13372": {
+    "message": "Fetching Version"
+  },
+  "blockera.ui.80240685779d": {
+    "message": "Fetching projesi metadata"
+  },
+  "blockera.ui.addef936e914": {
+    "message": "Retrieving icon"
+  },
+  "blockera.ui.b2d4d8a76932": {
+    "message": "java sürümünü indirin"
+  },
+  "blockera.ui.cec7d751bb19": {
+    "message": "Fetching java sürüm"
+  },
+  "blockera.ui.05626368f432": {
+    "message": "Overrides"
+  },
+  "blockera.ui.385ef31dc145": {
+    "message": "forge işlemcileri Koşuyor"
+  },
+  "blockera.ui.49a7083645de": {
+    "message": "Ekstraksiyon dosyaları"
+  },
+  "blockera.ui.1798b3ba42ee": {
+    "message": "Tamamlandı"
+  },
+  "blockera.ui.0951c9cfadf4": {
+    "message": "BlockEra Launcher ile Microsoft'in sunucularına bağlanan konular gibi görünüyor. Bu genellikle kötü bir bağlantının sonucu, bu yüzden işe devam edersek tekrar görmeyi tavsiye ederiz."
+  },
+  "blockera.ui.b6a5b59cb7ba": {
+    "message": "BlockEra Launcher Microsoft / Xbox / Minecraft hizmetlerine bağlanmaya çalıştı, ancak uzaktan sunucu bağlantıyı reddetti. Bu, bu hizmetlerin ev dosyası tarafından engellendiğini gösterebilir. Lütfen ziyaret ziyaret edin."
+  },
+  "blockera.ui.94f7df82f77c": {
+    "message": "BlockEra Launcher'in seçtiğiniz diziye yazamadığı gibi görünüyor. Lütfen rehberin izinlerini ayarlayın ve tekrar deneyin veya rehberi iptal edin."
+  },
+  "blockera.ui.e8609c4f76c6": {
+    "message": "Seçilen diziyi içeren diskte yeterince yer yoktur gibi görünüyor. Lütfen bazı alanı serbest bırakın ve tekrar deneyin veya rehberi iptal edin."
+  },
+  "blockera.ui.471d0f52b386": {
+    "message": "BlockEra Launcher seçtiğiniz yeni diziye göç edemiyor. Lütfen rehber değişikliğini iptal etmek için yardım veya iptal etmek için iletişim desteği."
+  },
+  "blockera.ui.81d29ff5cd35": {
+    "message": "Bu örneği oynamak için, aşağıdaki Microsoft ile oturum açmanız gerekir.Eğer bir Minecraft hesabınız yoksa, oyunu oyuna satın alabilirsiniz."
+  },
+  "blockera.ui.efb4051db259": {
+    "message": "BlockEra Launcher doğru bir şekilde yükleyemezdi. Bu, bozulmuş bir dosya nedeniyle olabilir veya uygulama önemli dosyaları eksik."
+  },
+  "blockera.ui.3a75e1310eef": {
+    "message": "ve alt doğrudaki widget kullanarak bir sohbete başlayın ve yardımcı olmaktan daha mutlu olacağız! Ajana aşağıdaki debug bilgilerini sağlamak için emin olun:"
+  },
+  "blockera.ui.cf1ac793741a": {
+    "message": "⁇ Migration Issue • Önemli Duyuru"
+  },
+  "blockera.ui.b931cddd4a11": {
+    "message": "Operasyon sistemleri arasındaki tutarsız çizgi sonlarına neden olan veritabanı geçiş sistemimizle bir sorun tespit ettik (Windows vs. macOS/Linux) Bu uygulama stabilitesini etkileyebilir."
+  },
+  "blockera.ui.617696c8133e": {
+    "message": "Ne oluyor?"
+  },
+  "blockera.ui.206a57f9baad": {
+    "message": "Geçiş doğrulama işlemimiz, hattın sona erdiği zaman değiştirilen göçleri yanlış bir şekilde düzeltti (CRLF ⁇ LF), bu uygulamayı mümkün olmayan hale getirebilir."
+  },
+  "blockera.ui.cea1024f4105": {
+    "message": "Git'in otomatik hat-ending dönüşümleri ve OS farklılıkları, inşa sırasında bu tutarsızlıklara neden olabilir."
+  },
+  "blockera.ui.bca70bf7a9fa": {
+    "message": "Sonraki nedir?"
+  },
+  "blockera.ui.b0afbfcb925b": {
+    "message": "Sürekli bir düzeltme üzerinde çalışıyoruz. Bu arada, sisteminize bağlı olarak aşağıdaki hızlı düzeltmelerden birini uygulayabilirsiniz."
+  },
+  "blockera.ui.8a49d2b769ee": {
+    "message": "Şu anda bir düzeltmeye ihtiyacım var mı?"
+  },
+  "blockera.ui.590a977f879d": {
+    "message": "Göçleri uygulamarken bir hatayla karşılaşırsanız, “Error, göçleri uygularken: geçiş XXXXXXX daha önce uygulandı, ancak geçişle benzer bir sorun, aşağıdaki eylemler yardımcı olabilir:"
+  },
+  "blockera.ui.af199f0f220c": {
+    "message": "Yukarıdaki adımların hiçbiri yardımcı olursa, dosyanın bir kopyasını tasarrufu deneyebilirsiniz"
+  },
+  "blockera.ui.34847c4c35c4": {
+    "message": "Güvenli bir yere, örneğin"
+  },
+  "blockera.ui.31d066ed215e": {
+    "message": "Windows veya"
+  },
+  "blockera.ui.7c829d26d870": {
+    "message": "macOS, sonra orijinal dosyayı sil ve uygulamanın veritabanı dosyasını yeniden yaratmasına izin verir. Bu uygulamanın içinde veri kaybına neden olabilir, bu düzeltmeleri uygulamadan önce başlangıç verilerinize geri dönelim."
+  },
+  "blockera.ui.4a0880ea8254": {
+    "message": "Unix için sistemler (Debian, Ubuntu, macOS ve diğerleri) için düzeltme yapın."
+  },
+  "blockera.ui.66d05094e407": {
+    "message": "Windows için düzeltme"
+  },
+  "blockera.ui.964071606403": {
+    "message": "⁇ Göç düzeltmesi başarıyla uygulandı. Lütfen başlatıcıyı yeniden başlatın ve oyuna giriş yapmaya çalışın :)"
+  },
+  "blockera.ui.cf24c9e25b78": {
+    "message": "Sorun devam ederse, lütfen diğer düzeltmeyi deneyin."
+  },
+  "blockera.ui.bab90054367c": {
+    "message": "⁇ Göç başarısız oldu ya da hiçbir etkisi yoktu."
+  },
+  "blockera.ui.19a24d79867c": {
+    "message": "Change modpack versiyonu"
+  },
+  "blockera.ui.7d759c79c980": {
+    "message": "Özel hafıza tahsisi"
+  },
+  "blockera.ui.383561111117": {
+    "message": "Özel java argümanları"
+  },
+  "blockera.ui.030ab422ea7e": {
+    "message": "java argümanlarını girin..."
+  },
+  "blockera.ui.260f3b6bd8ee": {
+    "message": "Özel çevre değişkenleri"
+  },
+  "blockera.ui.81b0e8164c11": {
+    "message": "Çevre değişkenlerine girin..."
+  },
+  "blockera.ui.2eb4ac18a602": {
+    "message": "Tüm satır uçları geçiş dosyaları LF'ye dönüştürür (Unix-style: \\n)"
+  },
+  "blockera.ui.80f02196acd1": {
+    "message": "Tüm satırları CRLF'ye (Windows-style: \\r\\n) geçiş dosyalarında sonlandırır."
+  },
+  "blockera.ui.e30d3bd53b9b": {
+    "message": "⁇ Migration Fix raporu"
+  },
+  "blockera.ui.44db19896dea": {
+    "message": "Zoom, Minimap, FPS..."
+  },
+  "blockera.ui.171a0606f7c7": {
+    "message": "Grup Grup Grup Grup Grubu"
+  },
+  "blockera.ui.27e90dfa57c3": {
+    "message": "At at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at"
+  },
+  "blockera.ui.4a88d27bbae1": {
+    "message": "Kataloğu Kataloğu"
+  },
+  "blockera.ui.44651c97a627": {
+    "message": "Benim örneğim"
+  },
+  "blockera.ui.3e03229d39e4": {
+    "message": "Skins Skins"
+  },
+  "blockera.ui.0efc2e6be4c2": {
+    "message": "Genel Bakış Genel Bakış Genel Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Bakış Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Genel Bakış Genel Bakış Genel Bakış"
+  },
+  "blockera.ui.4f9be057f0ea": {
+    "message": "Content Content Content"
+  },
+  "blockera.ui.126dd3b70a5c": {
+    "message": "Logs"
+  },
+  "blockera.ui.e98a2eb26d10": {
+    "message": "Instance name"
+  },
+  "blockera.ui.49af9b931cd8": {
+    "message": "Version and loader"
+  },
+  "blockera.ui.fb91e24fa52d": {
+    "message": "Update Update Update Update Update Update"
+  },
+  "blockera.ui.20063ad90532": {
+    "message": "Enable"
+  },
+  "blockera.ui.9a7d4e0687b1": {
+    "message": "Engelliler"
+  },
+  "blockera.ui.7bb4405cdfc9": {
+    "message": "Yüklemeye alındı"
+  },
+  "blockera.ui.7b4db7ef1fa2": {
+    "message": "Arayüz"
+  },
+  "blockera.ui.f5e068a05331": {
+    "message": "Oyunu başlatma"
+  },
+  "blockera.ui.df76cafe14c1": {
+    "message": "BlockEra"
+  },
+  "blockera.ui.f360b84e2ce2": {
+    "message": "Hesap Yönetimi"
+  },
+  "blockera.ui.c4e348afa8f2": {
+    "message": "Sign-in seçenekleri"
+  },
+  "blockera.ui.9cb46625360a": {
+    "message": "Yerel oyuncu adı"
+  },
+  "blockera.ui.f1abbaf60748": {
+    "message": "Microsoft hesabı"
+  },
+  "blockera.ui.61cc55aa0453": {
+    "message": "Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add Add"
+  },
+  "blockera.ui.78b7c9f6d6d7": {
+    "message": "Select Select seçin"
+  },
+  "blockera.ui.04a212215ef9": {
+    "message": "Onay Onay Onay Onay Onaylandı"
+  },
+  "blockera.ui.4fe284aa847a": {
+    "message": "Kontrol dosyaları kontrol dosyaları"
+  },
+  "blockera.ui.530cc25bdc7d": {
+    "message": "Backups"
+  },
+  "blockera.ui.8a772f3c6b5f": {
+    "message": "Otomatik yedeklemeler"
+  },
+  "blockera.ui.75aad268487b": {
+    "message": "Açık içerik"
+  },
+  "blockera.ui.1c5b768c8e72": {
+    "message": "Minit"
+  },
+  "blockera.ui.e3896a930398": {
+    "message": "Pencereyi Kapat Pencere"
+  },
+  "blockera.ui.72115aba2cad": {
+    "message": "Pencereyi Minik"
+  },
+  "blockera.ui.1855c75e374a": {
+    "message": "Maxding veya restore"
+  },
+  "blockera.ui.5aa8824d5c30": {
+    "message": "Textures"
+  },
+  "blockera.ui.ea50217c903c": {
+    "message": "Hiçbir hesap eklenmemiş"
+  },
+  "blockera.ui.e5f58095ac29": {
+    "message": "Başlangıç..."
+  },
+  "blockera.ui.0c43c38d9ef0": {
+    "message": "Onarım..."
+  },
+  "blockera.ui.7ccd783ad2ed": {
+    "message": "Profil ZIP'i indirin..."
+  },
+  "blockera.ui.df237503973c": {
+    "message": "modları indirin..."
+  },
+  "blockera.ui.c781b18cdad8": {
+    "message": "java"
+  },
+  "blockera.ui.09601a94e3c3": {
+    "message": "java"
+  },
+  "blockera.horizon.what-it-adds": {
+    "message": "Bu mod ne ekliyor"
+  },
+  "blockera.horizon.no-description": {
+    "message": "Yazar henüz bir açıklama eklemedi."
+  },
+  "blockera.skin-studio.title": {
+    "message": "Skin editörü"
+  },
+  "blockera.skin-studio.wardrobe": {
+    "message": "Savaş"
+  },
+  "blockera.skin-studio.import": {
+    "message": "Open PNG"
+  },
+  "blockera.skin-studio.export": {
+    "message": "PNG"
+  },
+  "blockera.skin-studio.apply": {
+    "message": "Kaydet ve donatmak"
+  },
+  "blockera.skin-studio.save": {
+    "message": "Kaydet..."
+  },
+  "blockera.skin-studio.save-options-title": {
+    "message": "Nasıl tasarruf etmek istersiniz?"
+  },
+  "blockera.skin-studio.save-copy-hint": {
+    "message": "Orijinal cilt değişmeden kalır. Düzenlemeleriniz yeni bir kopya olarak kaydedilir."
+  },
+  "blockera.skin-studio.save-to-wardrobe": {
+    "message": "Garıt için Kaydet"
+  },
+  "blockera.skin-studio.save-to-wardrobe-hint": {
+    "message": "Ekipmanlı derisi değiştirmeden bir kopyasını ekleyin"
+  },
+  "blockera.skin-studio.save-and-apply-hint": {
+    "message": "Bir kopya ekleyin ve bu hesap için donatın"
+  },
+  "blockera.skin-studio.saving": {
+    "message": "Tasarruf..."
+  },
+  "blockera.skin-studio.tools": {
+    "message": "Araçlar"
+  },
+  "blockera.skin-studio.brush": {
+    "message": "Kalem Kalem"
+  },
+  "blockera.skin-studio.fill": {
+    "message": "doldurun"
+  },
+  "blockera.skin-studio.erase": {
+    "message": "Eraser"
+  },
+  "blockera.skin-studio.sample": {
+    "message": "Eyedropper"
+  },
+  "blockera.skin-studio.rotate": {
+    "message": "Rotate"
+  },
+  "blockera.skin-studio.brush-size": {
+    "message": "Fırça büyüklüğü"
+  },
+  "blockera.skin-studio.undo": {
+    "message": "Undo"
+  },
+  "blockera.skin-studio.redo": {
+    "message": "Redo"
+  },
+  "blockera.skin-studio.workspace": {
+    "message": "Skin workspace"
+  },
+  "blockera.skin-studio.split": {
+    "message": "3D + 2D"
+  },
+  "blockera.skin-studio.model": {
+    "message": "Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model Model"
+  },
+  "blockera.skin-studio.texture": {
+    "message": "Texture"
+  },
+  "blockera.skin-studio.rotate-hint": {
+    "message": "Doğru sürüklenmek için, tekerleği zoom"
+  },
+  "blockera.skin-studio.atlas-label": {
+    "message": "Skin doku. taşımak ve boyamak için ok kullanın."
+  },
+  "blockera.skin-studio.model-view": {
+    "message": "Paintable 3D cilt modeli"
+  },
+  "blockera.skin-studio.parameters": {
+    "message": "Cilt ayarları"
+  },
+  "blockera.skin-studio.classic": {
+    "message": "Klasik Klasik Klasik Klasik Klasik Klasik Klasik"
+  },
+  "blockera.skin-studio.slim": {
+    "message": "Yavaş kolları"
+  },
+  "blockera.skin-studio.layer": {
+    "message": "Paint katmanı"
+  },
+  "blockera.skin-studio.base": {
+    "message": "Base Base"
+  },
+  "blockera.skin-studio.outer": {
+    "message": "Dış katman"
+  },
+  "blockera.skin-studio.show-outer": {
+    "message": "Dış katman göster"
+  },
+  "blockera.skin-studio.grid": {
+    "message": "Pixel network"
+  },
+  "blockera.skin-studio.templates": {
+    "message": "Şablonlar"
+  },
+  "blockera.skin-studio.steve": {
+    "message": "Steve Steve"
+  },
+  "blockera.skin-studio.blank": {
+    "message": "Blank Blank"
+  },
+  "blockera.skin-studio.original": {
+    "message": "Orijinal deri"
+  },
+  "blockera.skin-studio.standard": {
+    "message": "Varsayılan ciltler"
+  },
+  "blockera.skin-studio.choose": {
+    "message": "Bir şablon seçin..."
+  },
+  "blockera.skin-studio.sign-in": {
+    "message": "Deriyi dondurmak için oturum açın. hala PNG'i indirebilirsiniz."
+  },
+  "blockera.skin-studio.account-changed": {
+    "message": "Aktif hesap değişti. Tasarlanan hesap için editörden vazgeç."
+  },
+  "blockera.skin-studio.png-size": {
+    "message": "64 × 64 veya 64 × 32 PNG 2 MB altında seçin."
+  },
+  "blockera.skin-studio.load-error": {
+    "message": "Deriyi yükleyemez. Başka bir şablon veya PNG'i dene."
+  },
+  "blockera.skin-studio.save-error": {
+    "message": "Deriyi kurtaramaz. PNG olarak indirebilirsiniz."
+  },
+  "blockera.skin-studio.discard": {
+    "message": "Editörden vazgeç ve kartsız değişikliklerden vazgeçin?"
+  },
+  "blockera.skin-studio.loading": {
+    "message": "Model Yükleniyor..."
+  },
+  "blockera.skin-studio.preview-unavailable": {
+    "message": "3D modeli mevcut değildir. dokuya boyayabilirsiniz."
+  },
+  "blockera.skin-studio.saved": {
+    "message": "Skin kurtarıldı ve donanımlıydı."
+  },
+  "blockera.skin-studio.saved-local": {
+    "message": "dolabınıza kurtarılan kopya. ⁇ deri değişmeden kalır."
+  },
+  "blockera.skin-studio.zoom": {
+    "message": "Texture zoom"
+  },
+  "blockera.skin-studio.zoom-in": {
+    "message": "Dokunuşun"
+  },
+  "blockera.skin-studio.zoom-out": {
+    "message": "Dokunduğum Dokunuyor"
+  },
+  "blockera.skin-studio.focus-part": {
+    "message": "Paint on Paint on Paint"
+  },
+  "blockera.skin-studio.body-parts": {
+    "message": "Vücut parçaları"
+  },
+  "blockera.skin-studio.head": {
+    "message": "Head Head Head"
+  },
+  "blockera.skin-studio.torso": {
+    "message": "Torso"
+  },
+  "blockera.skin-studio.right-arm": {
+    "message": "Doğru kol kolu sağ"
+  },
+  "blockera.skin-studio.left-arm": {
+    "message": "Sol kolu sol"
+  },
+  "blockera.skin-studio.right-leg": {
+    "message": "Doğru bacak"
+  },
+  "blockera.skin-studio.left-leg": {
+    "message": "Sol bacak"
+  },
+  "blockera.skin-studio.parts-hint": {
+    "message": "Üzerine boyamak için bir parça seçin.The Circles show visible of its base and dış katmanları."
+  },
+  "blockera.skin-studio.lock-part": {
+    "message": "Paint sadece onda"
+  },
+  "blockera.skin-studio.all-parts": {
+    "message": "Tüm görünür parçalar"
+  },
+  "blockera.skin-studio.show-all-parts": {
+    "message": "Tüm parçalara göster"
+  },
+  "blockera.horizon.version-mismatch": {
+    "message": "Mods hedef farklı Horizon versiyonları"
+  },
+  "blockera.horizon.version-mismatch-body": {
+    "message": "Bu, seçilmiş revizyon {revision}. listelenen modları ayırt edebilir veya birlikte inşa etmeye çalışır."
+  },
+  "blockera.horizon.open-installed": {
+    "message": "Open installed mods"
+  },
+  "blockera.horizon.try-build": {
+    "message": "Birlikte inşa etmeye çalışın"
+  },
+  "blockera.horizon.retry-note": {
+    "message": "Horizon, modların birlikte çalıştığını belirleyecektir."
+  },
+  "blockera.horizon.build-failed": {
+    "message": "Horizon müşterisini inşa edemiyor olabilir. ayrıntıları için sekmelerin üstüne giriş yapın."
+  },
+  "blockera.horizon.build-dependency-failed": {
+    "message": "Horizon, {dependency} bağımlılığında durdu. ayrıntıların üzerindeki sekmelerin üstüne bakın."
+  },
+  "blockera.horizon.build-missing-target": {
+    "message": "Aşağıdaki modlar bu Horizon revizyon eksikliğini sağlar ({mods}). Katalogda uyumlu versiyonları bulun veya etkilenen modları devre dışı bırak."
+  },
+  "blockera.horizon.original-description": {
+    "message": "Orijinal Orijinal Orijinal Orijinal Orijinal"
+  },
+  "blockera.horizon.russian-description": {
+    "message": "Rus Rus Rus Rus"
+  },
+  "blockera.horizon.short-translation": {
+    "message": "Rus Özeti. Tam ayrıntılar orijinal olarak mevcuttur."
+  },
+  "blockera.localized.ff3b58fb6d63": {
+    "message": "Minecraft sürümünüzü seçin, yükleyici ve favori modlar - BlockEra Launcher geri kalanını yapar."
+  },
+  "blockera.localized.5c23187986f3": {
+    "message": "Bir yöntem seçin - BlockEra dosyaları hazırlar ve yükleme ilerlemesini gösterir."
+  },
+  "blockera.localized.e064b37e50d7": {
+    "message": "Horizon'i yükleyemez. bağlantınızı kontrol edin ve tekrar deneyin."
+  },
+  "blockera.localized.e6b28902dba2": {
+    "message": "Kişisel Minecraft örneğin: tüm dünyalarınız, modlarınız ve ayarlar parmaklarınızın ucunda."
+  },
+  "blockera.localized.f4bfccda3372": {
+    "message": "Blur, şeffaflık ve pürüzsüz geçişler. Düşük güçlü grafikler kartlarında kullanılabilir."
+  },
+  "blockera.localized.a0851be0a0f0": {
+    "message": "BlockEra dosyayı doğrulayacaktır ve indirme merkezinde her yükleme adımını gösterecektir."
+  },
+  "blockera.localized.805406bc5e49": {
+    "message": "Karanlık mor teması her fırlatma ekranı için optimize edilmiştir."
+  },
+  "blockera.localized.bb987651b86e": {
+    "message": "Standart Windows pencere dekorasyonlarını kullanın. yeniden başlayın."
+  },
+  "blockera.localized.492df435a8c2": {
+    "message": "senkronize içerik, modlar ve fırlatma ayarları ile tam bir modpack."
+  },
+  "blockera.localized.936825cd5530": {
+    "message": "BlockEra Launcher başladığında açılan ekran."
+  },
+  "blockera.localized.0c3d0067b407": {
+    "message": "Işık veya sistem teması çatışmaları ile tek bir yüksek-kontrast tema."
+  },
+  "blockera.localized.253dd792e3ac": {
+    "message": "Desteklenen bir dosya kullanın. bir .mrpack dosyasını kullanın."
+  },
+  "blockera.localized.a2a232e0b4e1": {
+    "message": "Java Edition veya yerli Rust tabanlı Horizon müşterisini seçin."
+  },
+  "blockera.localized.e591ecc29339": {
+    "message": "Yanbar'ı ayrıntılı sayfalarda saklamanıza izin verin."
+  },
+  "blockera.localized.861f84f273f3": {
+    "message": "Deris sayfasındaki karakterinizin üstündeki isim etiketini dinleyin."
+  },
+  "blockera.localized.571e50ae4a61": {
+    "message": "Minecraft'in başlamasından sonra otomatik olarak başlatın."
+  },
+  "blockera.localized.b5be1781c8d6": {
+    "message": "Görünüşe özel olarak, pencere davranışı ve başlangıç ekranı."
+  },
+  "blockera.localized.2fa0dfb9d7aa": {
+    "message": "Son zamanlarda dünyaları oynadığı için kısayolları göster."
+  },
+  "blockera.localized.3aa7a9b3575f": {
+    "message": "Bu platform için Horizon inşaları mevcut değildir."
+  },
+  "blockera.localized.e0a160cd1ba8": {
+    "message": "⁇ /Ctrl + artı veya eksi, ⁇ /Ctrl + 0 reset."
+  },
+  "blockera.localized.5f69605326e5": {
+    "message": "Yenileme, Java ve oyun kaynakları"
+  },
+  "blockera.localized.84ef29739aff": {
+    "message": ".mrpack formatında bir mod paketi seçin."
+  },
+  "blockera.localized.1bf9d485e5dd": {
+    "message": "Kart seçilmiş geçmişi kullanacak."
+  },
+  "blockera.localized.e12985f69dbc": {
+    "message": "Bu ayar bu bilgisayarda kurtarılıyor"
+  },
+  "blockera.localized.6d786490c6e8": {
+    "message": "Görüntüyü değiştirmek için tıklayın"
+  },
+  "blockera.localized.086b7eca56fe": {
+    "message": "İlk önce bir Minecraft versiyonunu seçin."
+  },
+  "blockera.localized.eba876f076d0": {
+    "message": "Bir kapak otomatik olarak seçilir"
+  },
+  "blockera.localized.cef9922cf86a": {
+    "message": "PNG, JPG veya WebP bilgisayarınızdan"
+  },
+  "blockera.localized.0108d8dcaa40": {
+    "message": "Geliştirici modu"
+  },
+  "blockera.localized.1cdab9e6356d": {
+    "message": "Desteklenen format: Modrinth"
+  },
+  "blockera.localized.46501c6d59ea": {
+    "message": "BlockEra büyümeye yardımcı olur"
+  },
+  "blockera.localized.5fc15792a3b6": {
+    "message": "Sürümünüz güncel"
+  },
+  "blockera.localized.81e7ac36460f": {
+    "message": "Collapsible sidebar"
+  },
+  "blockera.localized.96fc0c3812ac": {
+    "message": "BlockEra Launcher update"
+  },
+  "blockera.localized.4f5aa7d14a18": {
+    "message": "BlockEra Launcher ayarları"
+  },
+  "blockera.localized.f78767bd01df": {
+    "message": "import etmek için örnek seçin"
+  },
+  "blockera.localized.c19664088d78": {
+    "message": "Burada bir modpack dosyasını bırakın"
+  },
+  "blockera.localized.a81df388ab15": {
+    "message": "Hide name tag in Skin önizleme"
+  },
+  "blockera.localized.9dd0bc854741": {
+    "message": "Kontrol etmek ve kurmak..."
+  },
+  "blockera.localized.04856d96c925": {
+    "message": "Güncelleme yükleniyor…"
+  },
+  "blockera.localized.5c97ffd8cd4d": {
+    "message": "Açık örnek ayarlar"
+  },
+  "blockera.localized.1f027852f4b0": {
+    "message": "Ev sayfasındaki son dünyalar"
+  },
+  "blockera.localized.8cef3b28e6c7": {
+    "message": "Exact loader Version"
+  },
+  "blockera.localized.024d906ba59c": {
+    "message": "Tanıtıma Hazırlanma"
+  },
+  "blockera.localized.8c694b162815": {
+    "message": "BlockEra teması"
+  },
+  "blockera.localized.52c5be8aa0f2": {
+    "message": "İndir ve yeniden başlat"
+  },
+  "blockera.localized.4729cafdd060": {
+    "message": "Bir Horizon inşa et"
+  },
+  "blockera.localized.6730863f707a": {
+    "message": "Kendi imajınızı ekleyin"
+  },
+  "blockera.localized.0a3f26c5aaa6": {
+    "message": "Başlatıcı klasörünü seç"
+  },
+  "blockera.localized.27113a969535": {
+    "message": "Yerli müşteri · Rust"
+  },
+  "blockera.localized.9f7512fca4fe": {
+    "message": "Yeni Örnek liste listesi listesi"
+  },
+  "blockera.localized.5d5d4b803689": {
+    "message": "Instance creation method"
+  },
+  "blockera.localized.979d28d04957": {
+    "message": "İthalat by profil kodu"
+  },
+  "blockera.localized.c95c402ea7a3": {
+    "message": "Karakter ve aktivite"
+  },
+  "blockera.localized.2817459eb07e": {
+    "message": "Güncellemeler denetleniyor…"
+  },
+  "blockera.localized.658bf9d2fe17": {
+    "message": "Yerli pencere dekorları"
+  },
+  "blockera.localized.ede8ef97ce33": {
+    "message": "Arka planda yükleniyor..."
+  },
+  "blockera.localized.8b6f5fe95e35": {
+    "message": "Başka bir başlatıcıdan"
+  },
+  "blockera.localized.5d74d37f6c46": {
+    "message": "Örneğin, Survival+"
+  },
+  "blockera.localized.7b6ca4df8548": {
+    "message": "Retry başarısız oldu"
+  },
+  "blockera.localized.f8da11d24c77": {
+    "message": "Show snapshots"
+  },
+  "blockera.localized.6389e0e600d0": {
+    "message": "Minecraft çalışıyor"
+  },
+  "blockera.localized.10aa295024cf": {
+    "message": "Otomatik arka plan"
+  },
+  "blockera.localized.0ee27ccaaf72": {
+    "message": "Başlatıcı arayüzü"
+  },
+  "blockera.localized.0e06dc45b037": {
+    "message": "Interface ölçeği"
+  },
+  "blockera.localized.d45f948ef1c5": {
+    "message": "Interface etkiler"
+  },
+  "blockera.localized.c324fe2fb604": {
+    "message": "Güncellemeyi aç"
+  },
+  "blockera.localized.98322696f315": {
+    "message": "Geliştirici modu"
+  },
+  "blockera.localized.255673bf7d05": {
+    "message": "Retry download"
+  },
+  "blockera.localized.a0a0f5bdb9b5": {
+    "message": "PROJE DESTEK"
+  },
+  "blockera.localized.35e9ccdc89cb": {
+    "message": "Startup page"
+  },
+  "blockera.localized.4fc05f2763ba": {
+    "message": "Zoom in Zoom"
+  },
+  "blockera.localized.a4ae4b24a1f5": {
+    "message": "Zoom out"
+  },
+  "blockera.localized.1adf3481f97f": {
+    "message": "Yazıcı sürüm sürüm sürüm sürüm sürüm sürüm sürüm sürümü"
+  },
+  "blockera.localized.4180bfe5a5dc": {
+    "message": "Hiçbir sürüm seçilen sürüm"
+  },
+  "blockera.localized.7ffab7072878": {
+    "message": "Esnek ekosistem ekosistem"
+  },
+  "blockera.localized.1f110b282573": {
+    "message": "Şekilleri elle"
+  },
+  "blockera.localized.c6382602ae06": {
+    "message": "Hiçbir örnek bulunamadı"
+  },
+  "blockera.localized.3900779b7033": {
+    "message": "Dünyanızı inşa edin"
+  },
+  "blockera.localized.1542501c4f85": {
+    "message": "Modern Forge"
+  },
+  "blockera.localized.0139615b45a6": {
+    "message": "WELCOME"
+  },
+  "blockera.localized.aa54ccd8a5b1": {
+    "message": "Instance detayları"
+  },
+  "blockera.localized.898322d1c6d8": {
+    "message": "Minecraft versiyonu"
+  },
+  "blockera.localized.e76a8d89c777": {
+    "message": "Hızlı ve hafif"
+  },
+  "blockera.localized.26bd901bc39c": {
+    "message": "Minecraft oyuncu"
+  },
+  "blockera.localized.2262ab1db0c1": {
+    "message": "Büyük modpacks"
+  },
+  "blockera.localized.8336b27623ae": {
+    "message": "Open .mrpack"
+  },
+  "blockera.localized.4b656c0fa2ac": {
+    "message": "Başlatıcı yolu"
+  },
+  "blockera.localized.e9ef5179d1be": {
+    "message": "Modrinth modpack"
+  },
+  "blockera.localized.8d27882331d1": {
+    "message": "Yüklemek..."
+  },
+  "blockera.localized.e2a29c6a9e92": {
+    "message": "İthalat sonuçları"
+  },
+  "blockera.localized.f440b52bcf7a": {
+    "message": "Hazırlanma..."
+  },
+  "blockera.localized.e6619b65c69f": {
+    "message": "Onarım örneği"
+  },
+  "blockera.localized.f0201c096b2f": {
+    "message": "Özel görüntü"
+  },
+  "blockera.localized.63f72dce8563": {
+    "message": "Dosyayı seçin"
+  },
+  "blockera.localized.820599da89a1": {
+    "message": "İthalat..."
+  },
+  "blockera.localized.50e19fda0d5b": {
+    "message": "Image Image Image"
+  },
+  "blockera.localized.13636008cc19": {
+    "message": "APPEARANCE"
+  },
+  "blockera.localized.d177b60d4207": {
+    "message": "Vanilla oyunu"
+  },
+  "blockera.localized.d96e5b2dd07c": {
+    "message": "Stable Stable Stable"
+  },
+  "blockera.localized.33ce417454bf": {
+    "message": "Yükleniyor…"
+  },
+  "blockera.localized.5a000ad7bd1b": {
+    "message": "Skipped"
+  },
+  "blockera.localized.decd7ca80010": {
+    "message": "Son Son Son Son Son Son Son Son Son"
+  },
+  "blockera.localized.cd38869a9340": {
+    "message": "Dosyadan itibaren"
+  },
+  "blockera.localized.94d7d8ee473f": {
+    "message": "Yaratmak..."
+  },
+  "blockera.localized.6e157c5da441": {
+    "message": "Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create Create"
+  },
+  "blockera.localized.cbb4cc49824b": {
+    "message": "Transfer Transfer"
+  },
+  "blockera.localized.e9b450d14bc2": {
+    "message": "Done"
+  },
+  "blockera.localized.8e4d9728828a": {
+    "message": "Dünyalar"
+  },
+  "blockera.home.running": {
+    "message": "{name} çalışıyor"
+  },
+  "blockera.update.available-version": {
+    "message": "{version} sürümü mevcut"
+  },
+  "blockera.update.current-version": {
+    "message": "Geçerli sürüm: {version}"
+  },
+  "blockera.wizard.horizon-build": {
+    "message": "Horizon inşa"
+  },
+  "blockera.wizard.loader-error": {
+    "message": "{loader} versiyonlarını yükleyemez."
+  },
+  "blockera.wizard.import-results": {
+    "message": "Başarılı oldu: {success} başarısız oldu: {error}, atladı: {skipped}"
+  },
+  "blockera.wizard.folder": {
+    "message": "{name} klasörü"
+  },
+  "blockera.wizard.import-count": {
+    "message": "İthalat: {count}"
+  },
+  "blockera.settings.tabs.interface": {
+    "message": "Arayüz"
+  },
+  "blockera.settings.tabs.java": {
+    "message": "Java"
+  },
+  "blockera.settings.tabs.game-launch": {
+    "message": "Oyunu başlatma"
+  },
+  "blockera.settings.tabs.about": {
+    "message": "BlockEra"
+  },
+  "blockera.localized.ru.b2ca44758370": {
+    "message": "BlockEra Launcher otomatik olarak her Minecraft versiyonu için uygun Java versiyonunu seçer."
+  },
+  "blockera.localized.ru.98c597f472e0": {
+    "message": "BlockEra kişiselleştirilmiş reklam kullanmıyor."
+  },
+  "blockera.localized.ru.880b1e700356": {
+    "message": "Yaratıcı Discord"
+  },
+  "blockera.localized.ru.a92f337a6fed": {
+    "message": "Horizon bir yerli Rust müşteridir. Yeni bir Horizon profili oluşturun başka bir inşa seçmek için.Reinstalls reinstalls the client and prepares resources without deleting your worlds."
+  },
+  "blockera.localized.ru.092702a8247e": {
+    "message": "PNG sadece bu bilgisayarda depolanır ve Ely.by olmadan bağlanır; oyununuzda her zaman göreceksiniz; diğer oyuncular uyumlu sunucuya veya müşteri desteğine ihtiyaç duyar."
+  },
+  "blockera.localized.ru.c855e88a5aa8": {
+    "message": "OYUN ACCOUNT"
+  },
+  "blockera.localized.ru.c794175df4b1": {
+    "message": "Modpack yazar"
+  },
+  "blockera.localized.ru.fc3e0213f6d6": {
+    "message": "Yaratıcı yayınlar Modrinth projelerinden ayrıdır, yazar ve resmi kanal açıkça listelenir."
+  },
+  "blockera.localized.ru.4a95fe4e1468": {
+    "message": "Ely.by hesabı"
+  },
+  "blockera.localized.ru.30c2f62aaea7": {
+    "message": "Minecraft hesabı"
+  },
+  "blockera.localized.ru.6f54e4358374": {
+    "message": "Hesap, ilk örnek ve Java kontrol."
+  },
+  "blockera.localized.ru.5bb53759d7e2": {
+    "message": "BlockEra hesaplar"
+  },
+  "blockera.localized.ru.5d4d3bfb3e2f": {
+    "message": "Etkin görevler"
+  },
+  "blockera.localized.ru.a8081c159f19": {
+    "message": "Aktif hesap bir sonraki sefer oyun başlatılacaktır."
+  },
+  "blockera.localized.ru.1b00018a5d95": {
+    "message": "Anonim Analytics"
+  },
+  "blockera.localized.ru.d33d9fa47f14": {
+    "message": "Rehber arşivleri"
+  },
+  "blockera.localized.ru.0026af54ba36": {
+    "message": "DEFAULT SKINS"
+  },
+  "blockera.localized.ru.db97270d12e9": {
+    "message": "LIBRARY"
+  },
+  "blockera.localized.ru.46e6b35b8316": {
+    "message": "INSTANCE LIBRARY"
+  },
+  "blockera.localized.ru.ddba3e9529a3": {
+    "message": "QUICK ACCESS"
+  },
+  "blockera.localized.ru.9425088ecdd9": {
+    "message": "BACKUPS"
+  },
+  "blockera.localized.ru.599445ea12a4": {
+    "message": "Hızlı geçiş"
+  },
+  "blockera.localized.ru.916a4f3e402b": {
+    "message": "Hızlı başlangıç"
+  },
+  "blockera.localized.ru.fa5b3aeac4a1": {
+    "message": "Backups"
+  },
+  "blockera.localized.ru.edf8b8ec5817": {
+    "message": "Dünya yedekleri"
+  },
+  "blockera.localized.ru.3460cdb083fa": {
+    "message": "Sizin COLLECTION"
+  },
+  "blockera.localized.ru.27fff72abca9": {
+    "message": "SION"
+  },
+  "blockera.localized.ru.6b58b992d535": {
+    "message": "BLOCKERA PICKS"
+  },
+  "blockera.localized.ru.e05769221f0d": {
+    "message": "Onay kodunu girin"
+  },
+  "blockera.localized.ru.d155365ca527": {
+    "message": "Go back back back back"
+  },
+  "blockera.localized.ru.a4700a367d60": {
+    "message": "Bölüm sekmesi"
+  },
+  "blockera.localized.ru.77c754815662": {
+    "message": "Minecraft'e kaydolun"
+  },
+  "blockera.localized.ru.1d7fb04548b9": {
+    "message": "Girişe Giriş Yap"
+  },
+  "blockera.localized.ru.c6df0cca87b5": {
+    "message": "Restoring..."
+  },
+  "blockera.localized.ru.5729ed0a497e": {
+    "message": "İleri İleri İleri"
+  },
+  "blockera.localized.ru.ee147a207e54": {
+    "message": "Geçici proje verileri kaldırılacaktır. Bir sonraki katalog yükü daha uzun sürebilir."
+  },
+  "blockera.localized.ru.abd79efb8cf9": {
+    "message": "Tüm dünyalarınız, modpacks ve tek bir yerde profiller başlat."
+  },
+  "blockera.localized.ru.abdf99ec181c": {
+    "message": "Tüm modlar"
+  },
+  "blockera.localized.ru.0949fe70a990": {
+    "message": "Bu örnekte tüm tek oyuncu dünyaları"
+  },
+  "blockera.localized.ru.d6f0a59388a5": {
+    "message": "Tüm klasörler"
+  },
+  "blockera.localized.ru.c66db688c639": {
+    "message": "Tüm öneriler"
+  },
+  "blockera.localized.ru.4c3689f4bd55": {
+    "message": "Tüm etiketler"
+  },
+  "blockera.localized.ru.03940f356026": {
+    "message": "Tüm dosyalar"
+  },
+  "blockera.localized.ru.046d65652a65": {
+    "message": "Her zaman Minecraft'i tam ekranda çalıştırın."
+  },
+  "blockera.localized.ru.50410ff26702": {
+    "message": "Her zaman her zaman kapalı"
+  },
+  "blockera.localized.ru.fea2fc419f84": {
+    "message": "Ely.by ile oturum açın"
+  },
+  "blockera.localized.ru.8b257e2d2776": {
+    "message": "Java"
+  },
+  "blockera.localized.ru.90403312201b": {
+    "message": "PNG cilt dosyasını seçin"
+  },
+  "blockera.localized.ru.241642b30c55": {
+    "message": "Yedekleri seçin ve modpack arşivlerini indirin. Cached arşivleri kurtarıldıktan 24 saat sonra temizlenebilir. Horizon arka planları, ikonlar ve aletler önbellek büyüklüğüne doğru sayılır, ancak burada temizlenemez."
+  },
+  "blockera.localized.ru.7418296d31f5": {
+    "message": "Seçilmiş Seçilmiş"
+  },
+  "blockera.localized.ru.841a32a48a7b": {
+    "message": "Seçilen görüntü ev sayfasında ve örneğin kartlarda kullanılır."
+  },
+  "blockera.localized.ru.47a31a6fe82c": {
+    "message": "Bir hesap seçin"
+  },
+  "blockera.localized.ru.210695157dfe": {
+    "message": "Bir Minecraft hesabı seçin"
+  },
+  "blockera.localized.ru.1ad1397fa97d": {
+    "message": "Örnek arka arka arka arka plan seçin"
+  },
+  "blockera.localized.ru.6eb7540d7c53": {
+    "message": "Off Off Off"
+  },
+  "blockera.localized.ru.a673e34ea28f": {
+    "message": "Hazır yaratıcı modpacks"
+  },
+  "blockera.localized.ru.4dd0afc81bab": {
+    "message": "Veri ve entegrasyonlar"
+  },
+  "blockera.localized.ru.2ab7669bfcf6": {
+    "message": "Başlangıç tarihi"
+  },
+  "blockera.localized.ru.b896ce99fd03": {
+    "message": "Ely.by iki faktör doğrulama"
+  },
+  "blockera.localized.ru.4fe9c0675c39": {
+    "message": "Action Action Action"
+  },
+  "blockera.localized.ru.0b90c7381ff5": {
+    "message": "Oyun çıkışı tanıları"
+  },
+  "blockera.localized.ru.501cf5fe4170": {
+    "message": "Deneyimli kullanıcılar ve standart olmayan yapılandırmalar için"
+  },
+  "blockera.localized.ru.5be9cc339bae": {
+    "message": "Bu cilt için zaten ayrı bir pıhtı seçti."
+  },
+  "blockera.localized.ru.e6794c0df674": {
+    "message": "En sevdiklerine Ekle"
+  },
+  "blockera.localized.ru.c18dc1af5d40": {
+    "message": "Dosyadan Ekle"
+  },
+  "blockera.localized.ru.e596d64570ba": {
+    "message": "masaüstüne ekleyin"
+  },
+  "blockera.localized.ru.85c44f2c15b4": {
+    "message": "çevrimdışı bir hesap ekleyin"
+  },
+  "blockera.localized.ru.451828ad8edc": {
+    "message": "Bir deri ekleyin"
+  },
+  "blockera.localized.ru.5a0328b3389a": {
+    "message": "Bir deri eklemek"
+  },
+  "blockera.localized.ru.f94c2ea866df": {
+    "message": "Microsoft, Ely.by veya çevrimdışı bir profil ekleyin."
+  },
+  "blockera.localized.ru.176f39be7543": {
+    "message": "modlar, dokular, gölgeler veya veri paketleri BlockEra kataloğundan ekleyin."
+  },
+  "blockera.localized.ru.1be5b7d2f7a6": {
+    "message": "BlockEra'e hoş geldiniz"
+  },
+  "blockera.localized.ru.8bf03fb567f6": {
+    "message": "Koda güveniyorum - müşteri inşa edin"
+  },
+  "blockera.localized.ru.2ce7dd334dc2": {
+    "message": "Ek parametreler"
+  },
+  "blockera.localized.ru.307061f145e2": {
+    "message": "Oyunu doğrulanmış modlar, gölgeler ve kaynak paketleri ile geliştirin."
+  },
+  "blockera.localized.ru.3e3844ac77b4": {
+    "message": "Arkadaşlar, Teknoloji"
+  },
+  "blockera.localized.ru.05e6bdf962da": {
+    "message": "LOADER"
+  },
+  "blockera.localized.ru.5b1713041f7b": {
+    "message": "Sonunda bitirin"
+  },
+  "blockera.localized.ru.c5805825aa40": {
+    "message": "Katalog Yükü"
+  },
+  "blockera.localized.ru.ed951c20fc56": {
+    "message": "Horizon katalogunu yükleyin..."
+  },
+  "blockera.localized.ru.d4ffe437d63c": {
+    "message": "Yükleniyor örnek içerik içerik"
+  },
+  "blockera.localized.ru.0694e4db54e3": {
+    "message": "Yükleme bölümü..."
+  },
+  "blockera.localized.ru.c15b97007396": {
+    "message": "Yükleniyor dünyalar"
+  },
+  "blockera.localized.ru.7ee9dd10e2c2": {
+    "message": "Downloading update..."
+  },
+  "blockera.localized.ru.5e2709e0a12a": {
+    "message": "Yükleme bölümü"
+  },
+  "blockera.localized.ru.d15f483c4df7": {
+    "message": "Yüklemek için deri yükleme"
+  },
+  "blockera.localized.ru.dbf2a0e234cb": {
+    "message": "Downloads Downloads"
+  },
+  "blockera.localized.ru.9b08665732ed": {
+    "message": "Dokunuşu değiştir"
+  },
+  "blockera.localized.ru.aa76d6f58121": {
+    "message": "Minecraft lansmanı"
+  },
+  "blockera.localized.ru.7ffd0ae62c2a": {
+    "message": "Burada henüz bir içerik yok"
+  },
+  "blockera.localized.ru.bbc05a3586db": {
+    "message": "Instances, kütüphaneler ve hizmet dosyaları burada depolanır. Değişiklikler yeniden başladıktan sonra etki alır."
+  },
+  "blockera.localized.ru.7e7f3f471102": {
+    "message": "OYUN BAŞLATICISI"
+  },
+  "blockera.localized.ru.ebcad44514ac": {
+    "message": "GAMEPLAY"
+  },
+  "blockera.localized.ru.3c03709189c1": {
+    "message": "Game running"
+  },
+  "blockera.localized.ru.de666642d765": {
+    "message": "Oyuncu Oyuncu"
+  },
+  "blockera.localized.ru.d268b37b5a66": {
+    "message": "Edit Skin"
+  },
+  "blockera.localized.ru.81eb05bb4b08": {
+    "message": "Deri Değişimi"
+  },
+  "blockera.localized.ru.a321a0b4d357": {
+    "message": "Oyuncu adı"
+  },
+  "blockera.localized.ru.cc6837c94e6a": {
+    "message": "Oyuncu adı veya e-posta"
+  },
+  "blockera.localized.ru.67077ece715a": {
+    "message": "Ad veya e-posta"
+  },
+  "blockera.localized.ru.cadfcb033ff5": {
+    "message": "Şu anda kullanımda"
+  },
+  "blockera.localized.ru.313fe3d30a98": {
+    "message": "Fixes"
+  },
+  "blockera.localized.ru.c36e8e0b2251": {
+    "message": "Kaynak kodu"
+  },
+  "blockera.localized.ru.46536a2e1ef9": {
+    "message": "Güncelleme sonuçları"
+  },
+  "blockera.localized.ru.9d324aac5b84": {
+    "message": "CONTENT CATALOG"
+  },
+  "blockera.localized.ru.bf8bf381035a": {
+    "message": "KENT"
+  },
+  "blockera.localized.ru.6c5d6bd2db49": {
+    "message": "CONTENT"
+  },
+  "blockera.localized.ru.f3fff0693663": {
+    "message": "INSTANCE CONTENT"
+  },
+  "blockera.localized.ru.e645409265ed": {
+    "message": "Kataloğu çevrimdışı değildi. İnternet bağlantınızı kontrol edin ve tekrar deneyin."
+  },
+  "blockera.localized.ru.03ced8ccad1b": {
+    "message": "Klasik Klasik Klasik Klasik Klasik Klasik Klasik"
+  },
+  "blockera.localized.ru.a0dfe61bf1c4": {
+    "message": "Yerli modlarla Müşteri"
+  },
+  "blockera.localized.ru.f0d9bace6b5e": {
+    "message": "2FA kodu"
+  },
+  "blockera.localized.ru.7dbc65b651ab": {
+    "message": "Sonuçlar Sayı Sayısı"
+  },
+  "blockera.localized.ru.03722da2ccca": {
+    "message": "Pre-start komut"
+  },
+  "blockera.localized.ru.c7dd8e8604cd": {
+    "message": "Post-exit komut"
+  },
+  "blockera.localized.ru.ffaa74ac61d9": {
+    "message": "büzücü komut"
+  },
+  "blockera.localized.ru.c2fb2767e22c": {
+    "message": "Örnek için içerik"
+  },
+  "blockera.localized.ru.51129c3ece33": {
+    "message": "Content Content Content"
+  },
+  "blockera.localized.ru.b28cbd3062bf": {
+    "message": "Content Content Content"
+  },
+  "blockera.localized.ru.4a05d8619ded": {
+    "message": "Kopya kopya kopya"
+  },
+  "blockera.localized.ru.b838a7f56822": {
+    "message": "Kopyalama raporu"
+  },
+  "blockera.localized.ru.8a5b6a5addb1": {
+    "message": "Yeniden kopya yolu"
+  },
+  "blockera.localized.ru.2c7c18336b5a": {
+    "message": "Kopyalama bağlantıları"
+  },
+  "blockera.localized.ru.69d7d7248a02": {
+    "message": "Kopyalama linki"
+  },
+  "blockera.localized.ru.e88e170219d4": {
+    "message": "Archive önbellek"
+  },
+  "blockera.localized.ru.0ac92c361878": {
+    "message": "Kataloğu önbellek"
+  },
+  "blockera.localized.ru.2722c3b31f9d": {
+    "message": "Disk önbelli"
+  },
+  "blockera.localized.ru.5bccb563109e": {
+    "message": "BAŞLATICI"
+  },
+  "blockera.localized.ru.f0c7bfb6b306": {
+    "message": "Yerel çevrimdışı profil derisi"
+  },
+  "blockera.localized.ru.8550cc90992d": {
+    "message": "DÜNYAS AND SERVERS"
+  },
+  "blockera.localized.ru.98344fe5665a": {
+    "message": "INSTALLED MODS"
+  },
+  "blockera.localized.ru.2c4d0af7fa51": {
+    "message": "Bir koşu örneği için en fazla RAM."
+  },
+  "blockera.localized.ru.6cfa120f224c": {
+    "message": "İlk başlangıç sihirbazı"
+  },
+  "blockera.localized.ru.01a828e0a0e5": {
+    "message": "Derinizi ve cape'yi değiştirin, en sevdiğiniz görünümlerinizi kurtarın ve bir tıklamada aralarında geçiş yapın."
+  },
+  "blockera.localized.ru.f86379c49188": {
+    "message": "Disk alanı"
+  },
+  "blockera.localized.ru.3b89777e5abd": {
+    "message": "Henüz dünya yok"
+  },
+  "blockera.localized.ru.2c45284f60f0": {
+    "message": "Dünyalar ve örnek ayarlar korunmuş olacaktır. Yerli modlar müşteriyi yeniden inşa etmek gerektirir."
+  },
+  "blockera.localized.ru.8748b8170d49": {
+    "message": "Arm model modeli"
+  },
+  "blockera.localized.ru.7bbb9509b498": {
+    "message": "Horizon modları"
+  },
+  "blockera.localized.ru.28a66f203069": {
+    "message": "Modlar ve eklentiler"
+  },
+  "blockera.localized.ru.1aee0272efa1": {
+    "message": "No mods found. query'ı değiştirin veya katalogu güncelleyin."
+  },
+  "blockera.localized.ru.df3449d99775": {
+    "message": "Kazanın yakınında bahsedilen Mods:"
+  },
+  "blockera.localized.ru.e8003aff40e6": {
+    "message": "Herhangi bir adım at ve BlockEra hakkında sihirbaza geri dönün."
+  },
+  "blockera.localized.ru.07a0c439f469": {
+    "message": "Bu sonuç nelere dayanmaktadır"
+  },
+  "blockera.localized.ru.f350a84a65d4": {
+    "message": "Tekrar seçim için geri dön"
+  },
+  "blockera.localized.ru.61bd0a903a91": {
+    "message": "Dosya veya örnek isim adı"
+  },
+  "blockera.localized.ru.ddf4ba7f27ee": {
+    "message": "Ad, oyun versiyonu veya etiket"
+  },
+  "blockera.localized.ru.92394600ad23": {
+    "message": "Bir örnek bul"
+  },
+  "blockera.localized.ru.064bc8a5e5dc": {
+    "message": "Örneğin, Steve"
+  },
+  "blockera.localized.ru.a4108805102c": {
+    "message": "Örneğin, Survival"
+  },
+  "blockera.localized.ru.66a472cc3f56": {
+    "message": "Örneğin: -XX: +UseG1GC"
+  },
+  "blockera.localized.ru.a6d87e5205b3": {
+    "message": "Özelleştirin"
+  },
+  "blockera.localized.ru.ee3715be923e": {
+    "message": "Yerli · Rust"
+  },
+  "blockera.localized.ru.91894964085c": {
+    "message": "Yerli modlar Rust kodunuzu bilgisayarınıza erişmekle koddur. Kaynak kodlarını gözden geçirin. Horizon indirmeleri Rust ve araçları ayrı olarak inşa eder; ilk inşa 20-30 dakika ve birkaç GB disk alanı alır."
+  },
+  "blockera.localized.ru.92250813ceb7": {
+    "message": "Seçilmedi"
+  },
+  "blockera.localized.ru.590459701c01": {
+    "message": "Katalog yüklemeyebilir"
+  },
+  "blockera.localized.ru.25dc101484db": {
+    "message": "Listeyi yükleyemeyebilir"
+  },
+  "blockera.localized.ru.408392cd4401": {
+    "message": "Dünyayı başlatamaz"
+  },
+  "blockera.localized.ru.92062c644b70": {
+    "message": "Hiçbir yükleme"
+  },
+  "blockera.localized.ru.091634c58348": {
+    "message": "Minecraft"
+  },
+  "blockera.localized.ru.39dba5c0f609": {
+    "message": "Yeni cilt"
+  },
+  "blockera.localized.ru.95ca3e68b73f": {
+    "message": "İnceleme Gerekli"
+  },
+  "blockera.localized.ru.941475ecca2a": {
+    "message": "PROJELER"
+  },
+  "blockera.localized.ru.9e574acbbb6f": {
+    "message": "⁇"
+  },
+  "blockera.localized.ru.90f804da8f0f": {
+    "message": "UPDATES"
+  },
+  "blockera.localized.ru.968715868efd": {
+    "message": "Yeni bir liste almak için yeni boyutlar."
+  },
+  "blockera.localized.ru.81b48d2ccb6b": {
+    "message": "Tümünü güncelle"
+  },
+  "blockera.localized.ru.1ca9a181f0aa": {
+    "message": "Seçilenleri güncelle"
+  },
+  "blockera.localized.ru.914a2947940d": {
+    "message": "Başlatıcıyı güncelle"
+  },
+  "blockera.localized.ru.f0244f9f2ec5": {
+    "message": "Projeyi Güncellemeler"
+  },
+  "blockera.localized.ru.9d9122f89fbc": {
+    "message": "Yeni boyutlar"
+  },
+  "blockera.localized.ru.8d72d2d1db85": {
+    "message": "Güncelleme örneği"
+  },
+  "blockera.localized.ru.c496773d7120": {
+    "message": "Başlatıcı güncellemesi"
+  },
+  "blockera.localized.ru.e882b86458df": {
+    "message": "Updating..."
+  },
+  "blockera.localized.ru.b4130e6abd98": {
+    "message": "Oyun penceresi"
+  },
+  "blockera.localized.ru.5b8b7248908b": {
+    "message": "Memory (RAM)"
+  },
+  "blockera.localized.ru.97d8a7543067": {
+    "message": "Ana navigasyon"
+  },
+  "blockera.localized.ru.ebe8bb6c8ccf": {
+    "message": "Core teknolojileri ve ek-onları ekleyin"
+  },
+  "blockera.localized.ru.a17a6bccb168": {
+    "message": "Oyunu modları değiştirmek veya müşteri inşa etmek için durdurun."
+  },
+  "blockera.localized.ru.e4aa015edb0f": {
+    "message": "Açık büyücü"
+  },
+  "blockera.localized.ru.e3f8fee00ae5": {
+    "message": "Sayfayı açın"
+  },
+  "blockera.localized.ru.d45b892c55db": {
+    "message": "İptal..."
+  },
+  "blockera.localized.ru.4cbdc4d6d28e": {
+    "message": "Gönder..."
+  },
+  "blockera.localized.ru.aba1153e3374": {
+    "message": "çevrimdışı çevrimdışı"
+  },
+  "blockera.localized.ru.98b2073ed181": {
+    "message": "Temiz yukarı"
+  },
+  "blockera.localized.ru.88309a1f3614": {
+    "message": "Gümrük önbelleği?"
+  },
+  "blockera.localized.ru.a736131fb81e": {
+    "message": "Aramayı açıklayın"
+  },
+  "blockera.localized.ru.df2f322b05b5": {
+    "message": "İLK LAUNCH"
+  },
+  "blockera.localized.ru.bf0097f03384": {
+    "message": "PERSONALIZATION"
+  },
+  "blockera.localized.ru.d07d75bcd696": {
+    "message": "POPULAR ON MODRINTH"
+  },
+  "blockera.localized.ru.3064cf1904f4": {
+    "message": "LAST LAUNCH"
+  },
+  "blockera.localized.ru.bc1fa27b0c3b": {
+    "message": "(İngilizce)"
+  },
+  "blockera.localized.ru.27b23b52f5a5": {
+    "message": "MINECRAFT UPLES"
+  },
+  "blockera.localized.ru.bc5431b599ff": {
+    "message": "Folder"
+  },
+  "blockera.localized.ru.eb9aa30d161f": {
+    "message": "BlockEra Launcher klasörü"
+  },
+  "blockera.localized.ru.2d6c13741d5f": {
+    "message": "Data klasörü, önbellek, ağ ve disk kullanımı."
+  },
+  "blockera.localized.ru.d83a476f63ff": {
+    "message": "Folder ve etiketler"
+  },
+  "blockera.localized.ru.edc9d383b6cb": {
+    "message": "Katers kütüphaneyi organize eder. Tags aynı zamanda ayarlarda mevcuttur."
+  },
+  "blockera.localized.ru.d4ea7cc1db62": {
+    "message": "Paralel disk yazar"
+  },
+  "blockera.localized.ru.8a65f0c3467c": {
+    "message": "Paralel indirmeler"
+  },
+  "blockera.localized.ru.6247393db07d": {
+    "message": "Bu ayarlar varsayılan olarak tüm yeni örneklere uygulanır."
+  },
+  "blockera.localized.ru.b094fa972444": {
+    "message": "Ely.by şifre"
+  },
+  "blockera.localized.ru.f9b93304e1c6": {
+    "message": "Dosyayı buraya sürükleyin veya seçmek için tıklayın"
+  },
+  "blockera.localized.ru.9a01c5ee43f4": {
+    "message": "Yeniden yükleme hasarlı bileşenler"
+  },
+  "blockera.localized.ru.9f620251272c": {
+    "message": "Kaldırıldıktan sonra yeniden yükleme"
+  },
+  "blockera.localized.ru.2b222cf61e78": {
+    "message": "Kişiselleştirilmiş Reklam"
+  },
+  "blockera.localized.ru.63f532629139": {
+    "message": "Cloak"
+  },
+  "blockera.localized.ru.604954fce867": {
+    "message": "Bu istekte dosyalar bulunamadı."
+  },
+  "blockera.localized.ru.a96202dff46a": {
+    "message": "Yeniden yükleme"
+  },
+  "blockera.localized.ru.f026196ef0df": {
+    "message": "Yapınız için uyumlu içerik bulun"
+  },
+  "blockera.localized.ru.c841575ba66f": {
+    "message": "BlockEra"
+  },
+  "blockera.localized.ru.d02934afbbc6": {
+    "message": "Girişi paylaş"
+  },
+  "blockera.localized.ru.5855818fc05b": {
+    "message": "Suspected modlar tespit edilmedi."
+  },
+  "blockera.localized.ru.a63ffdab59cc": {
+    "message": "Hesaplama..."
+  },
+  "blockera.localized.ru.e0971a72b3a5": {
+    "message": "Onaylama işlemini onaylayın"
+  },
+  "blockera.localized.ru.e3aecff036f3": {
+    "message": "Temizlemenin Onaylanması"
+  },
+  "blockera.localized.ru.acae13ba51b8": {
+    "message": "Hiçbir uygun Java yüklemeleri bulundu."
+  },
+  "blockera.localized.ru.e0ebddce3acb": {
+    "message": "Henüz temizlemek için uygun dosyalar yoktur."
+  },
+  "blockera.localized.ru.856794666b46": {
+    "message": "Dünyalar ve sunucular için arama..."
+  },
+  "blockera.localized.ru.27acd26e38ab": {
+    "message": "Horizon modları için arama"
+  },
+  "blockera.localized.ru.a6cb19b2ba77": {
+    "message": "Arama log text..."
+  },
+  "blockera.localized.ru.f16bfc1e05f5": {
+    "message": "Arama örnekleri"
+  },
+  "blockera.localized.ru.52bbbff9bdad": {
+    "message": "Arama dosyaları temizlemek için"
+  },
+  "blockera.localized.ru.1d5c0954b00d": {
+    "message": "Henüz yüklenen modlar yok. Onları katalogda seçin."
+  },
+  "blockera.localized.ru.d2b1227be46c": {
+    "message": "Horizon log"
+  },
+  "blockera.localized.ru.b88b7d744fd8": {
+    "message": "Dosyayı göster"
+  },
+  "blockera.localized.ru.9e79628928e4": {
+    "message": "BlockEra Launcher'i Discord profilinizde kullandığınızı göster. yeniden başlatmanız gerekir."
+  },
+  "blockera.localized.ru.1780b893477b": {
+    "message": "Show: Show:"
+  },
+  "blockera.localized.ru.41c7fabdcbf8": {
+    "message": "Destek fırlatmacı gelişimi - tüm özellikler özgür kalacaktır."
+  },
+  "blockera.localized.ru.d5cdbcfbac88": {
+    "message": "Modrinth"
+  },
+  "blockera.localized.ru.e9a211c3c8fa": {
+    "message": "Derilerinizi, kapaklarınızı ve varsayılan Minecraft koleksiyonunu görmek için oturum açın."
+  },
+  "blockera.localized.ru.f451d8bea034": {
+    "message": "Kapanıştan sonra ayrıldıktan sonra"
+  },
+  "blockera.localized.ru.37ab03a9442d": {
+    "message": "View Rapor"
+  },
+  "blockera.localized.ru.671101fc538d": {
+    "message": "İncelemeden önce deleting"
+  },
+  "blockera.localized.ru.0a2e75c83c7d": {
+    "message": "Uyumluluk uyarısı"
+  },
+  "blockera.localized.ru.4205b1307e1c": {
+    "message": "Duraklat"
+  },
+  "blockera.localized.ru.ae658e4c59dc": {
+    "message": "Hiçbir sorun bulunamadı"
+  },
+  "blockera.localized.ru.e7bb546bfa72": {
+    "message": "Yeni bir dünya için doğrulanmış mod paketleri"
+  },
+  "blockera.localized.ru.52dec92eda08": {
+    "message": "Check Check Check Check"
+  },
+  "blockera.localized.ru.f5a9c44898fc": {
+    "message": "Tekrar tekrar kontrol edin"
+  },
+  "blockera.localized.ru.a63f5fa40a82": {
+    "message": "Oluşturulan modları, dokuları ve gölgeleri kontrol edin."
+  },
+  "blockera.localized.ru.350473a96835": {
+    "message": "Checking..."
+  },
+  "blockera.localized.ru.16605c0e337c": {
+    "message": "Proje, seçilen örnekle uyumluluk ilan etmez. Otomatik olarak bağımlılık yüklemeden devam eder mi?"
+  },
+  "blockera.localized.ru.790dd71e7912": {
+    "message": "Skip step"
+  },
+  "blockera.localized.ru.1b46c650da43": {
+    "message": "Yol Yolu Yolu"
+  },
+  "blockera.localized.ru.09cba5f36740": {
+    "message": "BACKUPS"
+  },
+  "blockera.localized.ru.e6156da328e3": {
+    "message": "Koşu Koşu Koşu Koşu"
+  },
+  "blockera.localized.ru.6a6d426fc216": {
+    "message": "Maxify veya restore pencereyi geri yükleme"
+  },
+  "blockera.localized.ru.b447cba79aa4": {
+    "message": "Instance bölümler"
+  },
+  "blockera.localized.ru.7ed54d394316": {
+    "message": "Güncelleme merkezi bölümler"
+  },
+  "blockera.localized.ru.8886bedde752": {
+    "message": "Pencere büyüklüğü ve modu başlangıçtan sonra."
+  },
+  "blockera.localized.ru.a020ac9867c6": {
+    "message": "Instance ve yedekleme boyutları"
+  },
+  "blockera.localized.ru.d4ef4c8b135f": {
+    "message": "Örnek dosyaların boyutları, yedekler ve başlatıcı önbellek."
+  },
+  "blockera.localized.ru.72f931bda23f": {
+    "message": "Backup Backup Backup"
+  },
+  "blockera.localized.ru.2598e27f78c3": {
+    "message": "Henüz yedek yok."
+  },
+  "blockera.localized.ru.222260f54c43": {
+    "message": "CREATÖR MODPACKS"
+  },
+  "blockera.localized.ru.67a58d4dddc6": {
+    "message": "STATUS"
+  },
+  "blockera.localized.ru.d3a5a8006ffa": {
+    "message": "INSTALLATION STATUS"
+  },
+  "blockera.localized.ru.9379dda01352": {
+    "message": "LAUNCH ENVIRONMENT"
+  },
+  "blockera.localized.ru.48828ab6b063": {
+    "message": "Analytics koleksiyonu BlockEra politikası tarafından devre dışı bırakılır."
+  },
+  "blockera.localized.ru.a0185d1cef06": {
+    "message": "Yerli modlarla müşteri kurmak"
+  },
+  "blockera.localized.ru.3722cfc4c1ca": {
+    "message": "Instance kuruldu, Java seçildi, kritik hatalar yok."
+  },
+  "blockera.localized.ru.1c94fb0290aa": {
+    "message": "Hiçbir örnek bulunamadı. Aramanızı veya filtrelerinizi değiştirin."
+  },
+  "blockera.localized.ru.be0fe13def6f": {
+    "message": "Henüz örnek yok"
+  },
+  "blockera.localized.ru.03ead01c5b2d": {
+    "message": "Filtreleri resetleyin"
+  },
+  "blockera.localized.ru.cfa6569a0f70": {
+    "message": "Yedek Oluştur Create backup backup"
+  },
+  "blockera.localized.ru.efbcd31fd2ff": {
+    "message": "Şu anda aktif bir indirme yoktur. Yeni görevler burada otomatik olarak görünecektir."
+  },
+  "blockera.localized.ru.c461f270e27c": {
+    "message": "Downloaded archive"
+  },
+  "blockera.localized.ru.d7ff8f8e316b": {
+    "message": "Deri iyileşme olasılığı olmadan kaldırılır."
+  },
+  "blockera.localized.ru.59261acbc235": {
+    "message": "Skins (beta)"
+  },
+  "blockera.localized.ru.8922542f90c1": {
+    "message": "Copied"
+  },
+  "blockera.localized.ru.ca32fd6b1136": {
+    "message": "Hide Horizon log"
+  },
+  "blockera.localized.ru.08a45422783e": {
+    "message": "Hide yaratımı"
+  },
+  "blockera.localized.ru.5f698f378c27": {
+    "message": "Hide kuruldu"
+  },
+  "blockera.localized.ru.0b4e2c1674bc": {
+    "message": "Bu değeri azaltırsam I/O hataları yaşarsanız veya yavaş bir HDD’ye sahip olursunuz."
+  },
+  "blockera.localized.ru.cb6e4e2c24e5": {
+    "message": "Build client Build"
+  },
+  "blockera.localized.ru.ad3a8ed4c9b3": {
+    "message": "Minecraft'de bir dünya oluşturun veya hızlı bir bağlantı için bir sunucu ekleyin."
+  },
+  "blockera.localized.ru.fd7171b97c1c": {
+    "message": "İlk örneğinizi oluşturun veya katalogdan bir modpack kurun."
+  },
+  "blockera.localized.ru.0d03f8249803": {
+    "message": "Bir masaüstü kısayol oluşturun. BlockEra Launcher açar ve hemen bu örneği başlatır."
+  },
+  "blockera.localized.ru.69b360922918": {
+    "message": "Yeni bir örnek oluşturun"
+  },
+  "blockera.localized.ru.94e766e04212": {
+    "message": "Yedek oluşturmak..."
+  },
+  "blockera.localized.ru.021b993d546c": {
+    "message": "Kopyalar Oluşturun..."
+  },
+  "blockera.localized.ru.78c3c6df1b1a": {
+    "message": "kısayol oluşturmak..."
+  },
+  "blockera.localized.ru.61987329f63d": {
+    "message": "BlockEra topluluğu"
+  },
+  "blockera.localized.ru.0a11e83f559e": {
+    "message": "Deri Kaydet"
+  },
+  "blockera.localized.ru.5503671994fb": {
+    "message": "Kurtarılan ciltler"
+  },
+  "blockera.localized.ru.66dc2b160b84": {
+    "message": "Minecraft"
+  },
+  "blockera.localized.ru.81a9999680eb": {
+    "message": "Kütüphane İstatistikler"
+  },
+  "blockera.localized.ru.3a65c7dd26a8": {
+    "message": "Discord"
+  },
+  "blockera.localized.ru.fb8928175e7e": {
+    "message": "Pre-start scripts, process sarmaper ve post-closing komut."
+  },
+  "blockera.localized.ru.e650b16396b5": {
+    "message": "CURRENT LOOK"
+  },
+  "blockera.localized.ru.d8203fae6b31": {
+    "message": "Comma-separated tags"
+  },
+  "blockera.localized.ru.17df060bfba4": {
+    "message": "Texture"
+  },
+  "blockera.localized.ru.68008c13dda5": {
+    "message": "mod türü"
+  },
+  "blockera.localized.ru.06dc79211ef0": {
+    "message": "Dosya türü temizlemek için"
+  },
+  "blockera.localized.ru.e97970bff1e1": {
+    "message": "Ortak jetler, kullanıcı yolları ve adresleri gizlidir. Raporu göndermeden önce gözden geçirin."
+  },
+  "blockera.localized.ru.c4b550ad5abe": {
+    "message": "Sadece .mrpack"
+  },
+  "blockera.localized.ru.cf7b338323db": {
+    "message": "İnce İnce"
+  },
+  "blockera.localized.ru.926eefca4d1c": {
+    "message": "Sign-in gerekli"
+  },
+  "blockera.localized.ru.6c5732660a75": {
+    "message": "İlk Dünyaya Üç Adım"
+  },
+  "blockera.localized.ru.d9f48a75fd7a": {
+    "message": "Favorilerden Çıkarın"
+  },
+  "blockera.localized.ru.0e42e93d21a2": {
+    "message": "Hesabın Delete"
+  },
+  "blockera.localized.ru.fc9ed1b45c9a": {
+    "message": "Kaldır mod"
+  },
+  "blockera.localized.ru.55c3f75c8b9d": {
+    "message": "Projeyi delete"
+  },
+  "blockera.localized.ru.12efd8f63da2": {
+    "message": "Deriyi Kaldırın"
+  },
+  "blockera.localized.ru.0588d9045299": {
+    "message": "Bu derisi kaldırın?"
+  },
+  "blockera.localized.ru.67e06490d593": {
+    "message": "Deleting..."
+  },
+  "blockera.localized.ru.10861680f99f": {
+    "message": "Geçici proje verilerini ve fırlatmacıyı onları almak için güçlendirin."
+  },
+  "blockera.localized.ru.ad4a914392e7": {
+    "message": "Dosya boyutlarının toplamı verilir. Sert bağlantılar, kompresyon ve paylaşılan kütüphaneler gerçek alanı işgal edebilir."
+  },
+  "blockera.localized.ru.464debdd80ea": {
+    "message": "İyileştirmeler"
+  },
+  "blockera.localized.ru.4a3fa3c2750f": {
+    "message": "İnternet kararsız olduğunda değeri tehlikeye atmayın. Yeniden başlatmadan sonra uygulanacaktır."
+  },
+  "blockera.localized.ru.854f1beee13a": {
+    "message": "Analitik ve dış hizmetleri yönetin."
+  },
+  "blockera.localized.ru.5d302687439d": {
+    "message": "Yüklemek..."
+  },
+  "blockera.localized.ru.fb95ae68da38": {
+    "message": "Yerel modları yükleyin ve etkinleştirin, sonra müşteri inşa edin."
+  },
+  "blockera.localized.ru.a34661f3918e": {
+    "message": "Örneğin yükleme projesi"
+  },
+  "blockera.localized.ru.50afc48c2a43": {
+    "message": "önerilen modpack yükleme"
+  },
+  "blockera.localized.ru.ade5b80ceae5": {
+    "message": "Yükleme modpack"
+  },
+  "blockera.localized.ru.03f45328172a": {
+    "message": "Yükleme sürümünü yükleme"
+  },
+  "blockera.localized.ru.9f1f2269ddd0": {
+    "message": "Yüklemek ve yeniden başlamak..."
+  },
+  "blockera.localized.ru.3408cff17da4": {
+    "message": "Örneğin içerik yükleme"
+  },
+  "blockera.localized.ru.b3c5598da6d5": {
+    "message": "Yüklemeye alındı"
+  },
+  "blockera.localized.ru.753ad3cd0b24": {
+    "message": "Dosyaları temizlemek için"
+  },
+  "blockera.localized.ru.9cd70a644ce0": {
+    "message": "Instance dosyaları"
+  },
+  "blockera.localized.ru.d2d81d01d8af": {
+    "message": "Instance dosyaları"
+  },
+  "blockera.localized.ru.7bee9adac8cc": {
+    "message": "Filtre Tarafından klasörü"
+  },
+  "blockera.localized.ru.5213ee2316e4": {
+    "message": "Filter by tag"
+  },
+  "blockera.localized.ru.67e16da29928": {
+    "message": "Filtreler"
+  },
+  "blockera.localized.ru.b3aac50a6543": {
+    "message": "Instance background"
+  },
+  "blockera.localized.ru.b2b26ada5a8e": {
+    "message": "STORAGEAGE"
+  },
+  "blockera.localized.ru.9fdf51a18062": {
+    "message": "BlockEra Control Center"
+  },
+  "blockera.localized.ru.8d1f71c47017": {
+    "message": "Dosya boyutlarını okumak. Büyük örnekler daha uzun sürebilir."
+  },
+  "blockera.localized.ru.7b55599e7af5": {
+    "message": "What's new"
+  },
+  "blockera.localized.ru.21ca4aa4a9e7": {
+    "message": "ECOSYSTEM HORIZON"
+  },
+  "blockera.localized.ru.dd5016c82982": {
+    "message": "İhracat İhracatı"
+  },
+  "blockera.localized.ru.8cf224d58d1d": {
+    "message": "Bu modpack zaten kuruldu. yeniden yükleyin?"
+  },
+  "blockera.localized.ru.10f82283eb0f": {
+    "message": "Bunlar, kanıtlanan suçlular değil adaydır."
+  },
+  "blockera.localized.ru.47f90a49482d": {
+    "message": "Listelenen modların koduna güveniyorum"
+  },
+  "blockera.localized.ru.c252c5fec556": {
+    "message": "Kısaltı yaratılan"
+  },
+  "blockera.localized.ru.6184d3b85c17": {
+    "message": "Şimdiki sürüm sürüm"
+  },
+  "blockera.localized.ru.25c9d610c895": {
+    "message": "Toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam toplam"
+  },
+  "blockera.localized.ru.4d28d24d7f16": {
+    "message": "Hazır hazır- yapımı"
+  },
+  "blockera.localized.ru.53cecb3daf63": {
+    "message": "downloads downloads"
+  },
+  "blockera.localized.ru.cc7eb8d30517": {
+    "message": "Modrinth"
+  },
+  "blockera.localized.ru.fe5810c451f4": {
+    "message": "Müşteri inşa edilmiş müşteri inşa etti"
+  },
+  "blockera.localized.ru.bcaef02bd082": {
+    "message": "İçerik içeriği"
+  },
+  "blockera.localized.ru.784fa80747c4": {
+    "message": "başlatıcı"
+  },
+  "blockera.localized.ru.055ae5b2c43d": {
+    "message": "mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod mod"
+  },
+  "blockera.localized.ru.cc9aef21a85a": {
+    "message": "Untested"
+  },
+  "blockera.localized.ru.38d81022e56b": {
+    "message": "Yeni sürüm yeni sürüm"
+  },
+  "blockera.localized.ru.1d5d88db8273": {
+    "message": "Gerekli müşteri inşa edilmesi gerekli"
+  },
+  "blockera.localized.ru.853490aba07a": {
+    "message": "takipçileri takipçileri takipçileri"
+  },
+  "blockera.localized.ru.66ee3d95e47c": {
+    "message": "atladın"
+  },
+  "blockera.localized.ru.d73347ff6605": {
+    "message": "Kendi kendi kendine kendi kendine kendi kendine kendi"
+  },
+  "blockera.localized.ru.ba7cbe9dcf25": {
+    "message": "★ Favoriler ★"
+  },
+  "blockera.background.frozen-citadel.label": {
+    "message": "Dondurulmuş citadel"
+  },
+  "blockera.background.frozen-citadel.description": {
+    "message": "Kuzey ışıklarının altında Polar güçlühold"
+  },
+  "blockera.background.autumn-village.label": {
+    "message": "Sonbahar köyü"
+  },
+  "blockera.background.autumn-village.description": {
+    "message": "Sıcak ışık ve rahat yerleşim"
+  },
+  "blockera.background.sky-islands.label": {
+    "message": "Sky adaları"
+  },
+  "blockera.background.sky-islands.description": {
+    "message": "Bulutların üzerindeki adaları"
+  },
+  "blockera.background.jungle-ruins.label": {
+    "message": "Orman kalıntıları yok"
+  },
+  "blockera.background.jungle-ruins.description": {
+    "message": "lush yeşilery'de Kayıp tapınak"
+  },
+  "blockera.background.blockera.label": {
+    "message": "BlockEra dünya"
+  },
+  "blockera.background.blockera.description": {
+    "message": "Başlatıcının özel panoraması"
+  },
+  "blockera.backup.last": {
+    "message": "Son: {time}"
+  },
+  "blockera.download.extract-overrides": {
+    "message": "Modpack dosyaları {detail}"
+  },
+  "blockera.download.forge-processor": {
+    "message": "Forge {detail}"
+  },
+  "blockera.download.mod": {
+    "message": "mod {detail}"
+  },
+  "blockera.download.mod-complete": {
+    "message": "Downloaded mod {detail}"
+  },
+  "blockera.download.downloading": {
+    "message": "{detail}"
+  },
+  "blockera.download.fetching": {
+    "message": "Fetching {detail}"
+  },
+  "blockera.download.extracting": {
+    "message": "{detail}"
+  },
+  "blockera.error.dialog-unavailable": {
+    "message": "Diyaloğu kapatamaz, çünkü artık mevcut değildir. Tekrar uygun bölümü açın ve yeniden deneyin."
+  },
+  "blockera.error.skin-component": {
+    "message": "Deri bileşenini indirmeyebilirsiniz: yerel kopya yok ve uzaktan kaynak kullanılamaz. bağlantınızı kontrol edin ve tekrar deneyin."
+  },
+  "blockera.error.minecraft-profile": {
+    "message": "Minecraft profilini Microsoft işareti sırasında getiremez; ayrıntılar için orijinal hatayı görün."
+  },
+  "blockera.error.minecraft-launch": {
+    "message": "Minecraft başlatamaz: {detail}"
+  },
+  "blockera.error.minecraft-auth": {
+    "message": "Minecraft doğrulama hatası: {detail}"
+  },
+  "blockera.error.no-account": {
+    "message": "Oyunu başlatmak için bir hesap seçin."
+  },
+  "search.filter.option.search.clear.aria_label": {
+    "message": "Temizle"
+  },
+  "project.settings.environment.notice.missing-env.description": {
+    "message": "Projeniz ortam meta verisi bulundurmuyor, lütfen aşağıdan uygun ayarı şeçin."
+  },
+  "project.environment.client-and-server.title": {
+    "message": "İstemci ve sunucu, ikisinde de gerekli"
+  },
+  "project.environment.client-or-server.description": {
+    "message": "İstemci ve sunucunun her ikisinde de, kısmen bile olsa, bazı işlevlere sahiptir."
+  },
+  "project.settings.environment.verification.verify-button": {
+    "message": "Doğrula"
+  },
+  "project.environment.client-and-server.description": {
+    "message": "İstemci ve sunucunun her ikisinde de, kısmen bile olsa, bazı işlevlere sahiptir."
+  },
+  "project.settings.environment.notice.multiple-environments.title": {
+    "message": "Projenizin birden fazla ortamı var"
+  },
+  "project.settings.environment.notice.multiple-environments.description": {
+    "message": "Projenizin farklı sürümlerinde farklı ortamlar şeçili, yani şu an hepsini düzenleyemezsiniz."
+  },
+  "servers.backups.item.auto": {
+    "message": "Otomatik"
+  },
+  "project.environment.client-or-server.title": {
+    "message": "İstemci ve sunucu, ikisinde de tercihe bağlı"
+  },
+  "servers.backups.item.queued-for-backup": {
+    "message": "Yedekleme sırada"
+  },
+  "project.settings.environment.verification.verify-text": {
+    "message": "Projenin ortamının doğru ayarlandığını doğrulayın."
+  },
+  "project-type.project.lowercase": {
+    "message": "{count, plural, one {proje} other {projeler}}"
+  },
+  "project.settings.environment.notice.wrong-project-type.description": {
+    "message": "Sadece mod ve mod paketi projelerinin ortam meta verisi olabilir."
+  },
+  "project.environment.client-or-server-prefers-both.title": {
+    "message": "İstemci ve sunucu, ikisinde olması önerilir"
+  },
+  "project-type.server.capital": {
+    "message": "{count, plural, one {Sunucu} other {Sunucular}}"
+  },
+  "servers.backups.item.rename": {
+    "message": "Yeniden adlandır"
+  },
+  "project.environment.dedicated-server-only.description": {
+    "message": "Tüm işlevler sunucu tarafında gerçekleştirilir ve vanilla istemcilerle uyumludur."
+  },
+  "search.filter.option.show_more": {
+    "message": "Daha fazla göster"
+  },
+  "project.about.compatibility.environments.dedicated-servers-only": {
+    "message": "Yalnızca özel sunucular"
+  },
+  "servers.backups.item.failed-to-restore-backup": {
+    "message": "Yedekten geri yükleme başarısız"
+  },
+  "servers.backups.item.backup-schedule": {
+    "message": "Yedekleme zamanları"
+  },
+  "project.environment.client-or-server-prefers-both.description": {
+    "message": "İstemci ve sunucunun her ikisinde de, kısmen bile olsa, bazı işlevlere sahiptir."
+  },
+  "project.settings.environment.notice.wrong-project-type.title": {
+    "message": "Bu proje ortam meta verisi desteklemiyor"
+  },
+  "project.about.compatibility.environments.server-side": {
+    "message": "Sunucu-taraflı"
+  },
+  "project.environment.server-only.title": {
+    "message": "Yalnız Sunucu-taraflı, tek oyunculuda da çalışır"
+  },
+  "project.environment.unknown.title": {
+    "message": "Bilinmeyen ortam"
+  },
+  "project.environment.client-only-server-optional.title": {
+    "message": "İstemci ve sunucu, sunucuda tercihe bağlı"
+  },
+  "project.about.compatibility.environments.client-side": {
+    "message": "İstemci-taraflı"
+  },
+  "servers.backups.item.restore": {
+    "message": "Geri yükle"
+  },
+  "project.environment.tag.not-applicable": {
+    "message": "N/A"
+  },
+  "servers.backups.item.restoring-backup": {
+    "message": "Yedekten geri yükleniyor..."
+  },
+  "project.about.compatibility.environments.singleplayer": {
+    "message": "Tek Oyunculu"
+  },
+  "project.environment.client-only-server-optional.description": {
+    "message": "İstemci ve sunucunun her ikisinde de, kısmen bile olsa, bazı işlevlere sahiptir."
+  },
+  "project.settings.environment.notice.review-options.title": {
+    "message": "Lütfen aşağıdaki ayarları inceleyin"
+  },
+  "project.environment.server-only-client-optional.description": {
+    "message": "İstemci ve sunucunun her ikisinde de, kısmen bile olsa, bazı işlevlere sahiptir."
+  },
+  "search.filter.option.exclusion.add.tooltip": {
+    "message": "Çıkart"
+  },
+  "settings.language.categories.default": {
+    "message": "Mevcut diller"
+  },
+  "search.filter.option.search.placeholder": {
+    "message": "Ara..."
+  },
+  "project.environment.client-only.title": {
+    "message": "Sadece istemci taraflı"
+  },
+  "servers.backups.item.failed-to-create-backup": {
+    "message": "Yedekleme başarısız"
+  },
+  "search.filter.option.show_fewer": {
+    "message": "Daha az göster"
+  },
+  "project.environment.server-only-client-optional.title": {
+    "message": "İstemci ve sunucu, istemcide tercihe bağlı"
+  },
+  "servers.backups.item.creating-backup": {
+    "message": "Yedekleniyor..."
+  },
+  "project.environment.singleplayer-only.description": {
+    "message": "Sadece Tek Oyunculuda veya bir Çok Oyunculu sunucuya bağlı değilken çalışır."
+  },
+  "project.environment.unknown.description": {
+    "message": "Bu sürüm için ortam belirlenemedi."
+  },
+  "project.environment.client-only.description": {
+    "message": "Tüm işlevler istemci tarafında gerçekleştirilir ve vanilla sunucularla uyumludur."
+  },
+  "project-type.server.lowercase": {
+    "message": "{count, plural, one {sunucu} other {sunucular}}"
+  },
+  "project.about.compatibility.environments.client-and-server": {
+    "message": "İstemci ve sunucu"
+  },
+  "project.environment.singleplayer-only.title": {
+    "message": "Sadece Tek Oyunculu"
+  },
+  "project.environment.dedicated-server-only.title": {
+    "message": "Sadece sunucu taraflı"
+  },
+  "project.settings.environment.notice.missing-env.title": {
+    "message": "Lütfen projeniz için bir ortam şeçin"
+  },
+  "project.about.compatibility.environments.singleplayer-only": {
+    "message": "Sadece Tek Oyunculu"
+  },
+  "project.settings.environment.notice.review-options.description": {
+    "message": "Daha yeni Modrinth'in Ortam sistemini tamamen yeniledik ve yeni ayarlar var. Lütfen aşağıda doğru ayarın şeçili olduğundan emin olun ve 'Doğrula' tuşuna basın!"
+  },
+  "project.environment.tag.unknown": {
+    "message": "Bilinmiyor"
+  },
+  "project.environment.server-only.description": {
+    "message": "Tüm işlevler sunucu tarafında gerçekleştirilir ve vanilla istemcilerle uyumludur."
+  },
+  "blockera.dynamic.11aae776fa31": {
+    "message": "Kuruluyor"
+  },
+  "blockera.dynamic.7b84ec2fed83": {
+    "message": "Orta"
+  },
+  "blockera.dynamic.4c5c517fb3fd": {
+    "message": "Ortam"
+  },
+  "blockera.dynamic.89ef1be5d8e4": {
+    "message": "Ortam"
+  },
+  "blockera.dynamic.7f1ef7b94b88": {
+    "message": "Lisans"
+  },
+  "blockera.dynamic.d52a472ebd3d": {
+    "message": "Açık kaynak"
+  },
+  "blockera.dynamic.292b47d37091": {
+    "message": "Bütün sürümleri göster"
+  },
+  "blockera.dynamic.88cea0c1841b": {
+    "message": "Mod Paketleri"
+  },
+  "blockera.dynamic.29623c0fa988": {
+    "message": "Devre dışı"
+  },
+  "blockera.dynamic.f3a0ab651eb1": {
+    "message": "Yüklü modlar"
+  },
+  "blockera.dynamic.1e07adeda5c9": {
+    "message": "Çevrim dışı mod"
+  },
+  "blockera.dynamic.a8235901ebe1": {
+    "message": "Bir hesap ekle"
+  },
+  "blockera.dynamic.8548a2422391": {
+    "message": "Microsoft veya Ely.by ile oturum açın veya çevrimdışı bir profil oluşturun."
+  },
+  "blockera.dynamic.987ff0ebf0a9": {
+    "message": "Açık hesaplar"
+  },
+  "blockera.dynamic.a534ff745758": {
+    "message": "İlk örneğinizi seçin"
+  },
+  "blockera.dynamic.69a1ea95a441": {
+    "message": "Kendinizi oluşturun, bir .mrpack ithal edin veya katalogdan bir mod paketi seçin."
+  },
+  "blockera.dynamic.5d142dbd0780": {
+    "message": "Create or import"
+  },
+  "blockera.dynamic.95258fa8f681": {
+    "message": "Java'i kontrol edin ve oyunu başlat"
+  },
+  "blockera.dynamic.401715d221d6": {
+    "message": "BlockEra otomatik olarak Java'i seçer ve ilk lansmanından önce tanı gösterir."
+  },
+  "blockera.dynamic.7da0d48bef08": {
+    "message": "Açık Java ayarları"
+  },
+  "blockera.dynamic.acdeb5d0af8a": {
+    "message": "{progress}% Tamamlandı"
+  },
+  "blockera.dynamic.985c01c178b4": {
+    "message": "Aktif görevler: {count}"
+  },
+  "blockera.dynamic.6a088346ae47": {
+    "message": "{name}"
+  },
+  "blockera.dynamic.15b0935523d9": {
+    "message": "Yüklemek sürüm: {version}"
+  },
+  "blockera.dynamic.e20a8e16de7a": {
+    "message": "Bugüne kadarsınız: {version}"
+  },
+  "blockera.dynamic.2394ed15b0a6": {
+    "message": "Başlatıcı güncelleme denetimi: {error}"
+  },
+  "blockera.dynamic.d8a1776b4e0e": {
+    "message": "İndirmeler ve güncelleştirmeler: {count}"
+  },
+  "blockera.dynamic.9e66344f9090": {
+    "message": "Ortalama ilerleme {progress}%"
+  },
+  "blockera.dynamic.69eb0cfc8a56": {
+    "message": "Dosyalar hazırlanıyor"
+  },
+  "blockera.dynamic.267743b10299": {
+    "message": "indirme durumunu alamaz. indirme merkezini tekrar açın."
+  },
+  "blockera.dynamic.44569b55fce5": {
+    "message": "İndirmek için bağlantı kuramaz."
+  },
+  "blockera.dynamic.5857201d02b1": {
+    "message": "Açık proje {name}"
+  },
+  "blockera.dynamic.db223857e076": {
+    "message": "{name}"
+  },
+  "blockera.dynamic.64d709fdec9a": {
+    "message": "Doğru yükleme"
+  },
+  "blockera.dynamic.82886f569a3e": {
+    "message": "Örneğin Add to example"
+  },
+  "blockera.dynamic.19767a4a6090": {
+    "message": "Geri dönüş yüklemeyi onaylamadı."
+  },
+  "blockera.dynamic.78e3c76b3266": {
+    "message": "Downloading · {progress}%"
+  },
+  "blockera.dynamic.a726dfeb897e": {
+    "message": "{name}"
+  },
+  "blockera.dynamic.d560bd62d838": {
+    "message": "CREATÖR MODPACK · {author}"
+  },
+  "blockera.dynamic.8791544c848b": {
+    "message": "Sürüm {version}"
+  },
+  "blockera.dynamic.900bd39f4d7f": {
+    "message": "{size} MB"
+  },
+  "blockera.dynamic.bba0cb7bfaca": {
+    "message": "{count} indirmeleri"
+  },
+  "blockera.dynamic.a3babe06fa57": {
+    "message": "Çiçeği,"
+  },
+  "blockera.dynamic.fd732ed5ffbd": {
+    "message": "Bu örneği ve tüm yerel dosyaları mı?"
+  },
+  "blockera.dynamic.d5e74fff60fb": {
+    "message": "Downloaded Downloaded"
+  },
+  "blockera.dynamic.9d825e28c3c0": {
+    "message": "Özel Özel Özel Özel"
+  },
+  "blockera.dynamic.d0f767202a79": {
+    "message": "Önerilen önerilen önerilen önerilen önerilen"
+  },
+  "blockera.dynamic.846aff7071bb": {
+    "message": "Onaylama"
+  },
+  "blockera.dynamic.6bbb05573b20": {
+    "message": "Bu eylemi onaylayın."
+  },
+  "blockera.dynamic.0e0e0292ac83": {
+    "message": "Güven: {level}"
+  },
+  "blockera.dynamic.803e38ef9354": {
+    "message": "Çıkış kodu: {code}"
+  },
+  "blockera.dynamic.ca4a689318e2": {
+    "message": "Aşağıdaki rapor metnini seçemez."
+  },
+  "blockera.dynamic.3670a3f8df74": {
+    "message": "Yüksek Yüksek Yüksek Yüksek Yüksek Yüksek"
+  },
+  "blockera.dynamic.26d28f1fd0eb": {
+    "message": "Low Low Low Low Low"
+  },
+  "blockera.dynamic.e6a1caac5f4d": {
+    "message": "Oyun bir hatayla çıktı"
+  },
+  "blockera.dynamic.31c74360d21f": {
+    "message": "Giriş, nedeni belirlemek için yeterli bilgi içermiyor."
+  },
+  "blockera.dynamic.22b4f3bb9b22": {
+    "message": "Problemleme için raporu açın veya kopyalayın."
+  },
+  "blockera.dynamic.473de0903ef2": {
+    "message": "bellek dışında"
+  },
+  "blockera.dynamic.60b17218e58b": {
+    "message": "Java bir bellek tahsis hatası bildirdi."
+  },
+  "blockera.dynamic.d84c8bfe9fda": {
+    "message": "Örnek hafıza limitini ve mevcut sistem hafızasını kontrol edin. Limiti çok yüksek ayarlama da başlatı engelleyebilir."
+  },
+  "blockera.dynamic.6afab6020fdb": {
+    "message": "Uyumlu Java sürüm"
+  },
+  "blockera.dynamic.7ddd0ca02814": {
+    "message": "Oyun veya modlarından biri yeni bir Java versiyonu gerektirir."
+  },
+  "blockera.dynamic.fd5da4927e78": {
+    "message": "Java sürümünü Minecraft ile uyumlu olarak seçin ve örnek ayarlarda yükleyici."
+  },
+  "blockera.dynamic.93412ae23025": {
+    "message": "Mod bağımlılığı problem"
+  },
+  "blockera.dynamic.427b71356de2": {
+    "message": "Yükleyici, uyumlu versiyonlarda veya eksik bağımlılıklar tespit etti."
+  },
+  "blockera.dynamic.d4112f1010f2": {
+    "message": "Oluşturulan mod versiyonları ile girişteki gereklilikleri karşılaştırın."
+  },
+  "blockera.dynamic.0d5ae7f7f8e7": {
+    "message": "Mod yükleme hatası"
+  },
+  "blockera.dynamic.dd4d1101c5f8": {
+    "message": "Kaza, bir mod değişikliği uyguladığında veya kodunu uyguladığında meydana geldi. Çoklu modlar da etkileşime girebilir."
+  },
+  "blockera.dynamic.b1108812d161": {
+    "message": "Listelenen mod ve yükleyici versiyonlarını kontrol edin. Örnekin bir kopyası üzerinde test değişiklikleri."
+  },
+  "blockera.dynamic.092f6404fc16": {
+    "message": "Grafikleri başlatamaz"
+  },
+  "blockera.dynamic.abe6a0f32c01": {
+    "message": "Giriş bir grafik bağlam başlangıç hatası içerir."
+  },
+  "blockera.dynamic.3893c8e5de51": {
+    "message": "Grafik sürücünüzü kontrol edin ve seçilmiş grafikler adaptörü."
+  },
+  "blockera.dynamic.8c13a6f039b6": {
+    "message": "Adventure Adventure Adventure Adventure"
+  },
+  "blockera.dynamic.942710b352b5": {
+    "message": "Audio Audio Audio"
+  },
+  "blockera.dynamic.4f2dfacaa34b": {
+    "message": "Bloklar"
+  },
+  "blockera.dynamic.c35abb302a3b": {
+    "message": "Cartoon Cartoon"
+  },
+  "blockera.dynamic.572021248cb0": {
+    "message": "Challeng"
+  },
+  "blockera.dynamic.f02b24584dab": {
+    "message": "Savaşla Mücadele Mücadele"
+  },
+  "blockera.dynamic.518564ae8b39": {
+    "message": "Core gölgers"
+  },
+  "blockera.dynamic.8d3fefa68310": {
+    "message": "Lanetli"
+  },
+  "blockera.dynamic.beaf8326818c": {
+    "message": "Dekorasyon Dekorasyon"
+  },
+  "blockera.dynamic.221597307553": {
+    "message": "Ekonomi Ekonomi Ekonomisi"
+  },
+  "blockera.dynamic.c3e5054ebd7c": {
+    "message": "Entities"
+  },
+  "blockera.dynamic.a619c80a6855": {
+    "message": "Ekipmanlar"
+  },
+  "blockera.dynamic.87338cca41ac": {
+    "message": "Keşif Keşifleri"
+  },
+  "blockera.dynamic.362a19b1529f": {
+    "message": "Fantasy Fantasy"
+  },
+  "blockera.dynamic.2af9ea590327": {
+    "message": "Gıda Gıda Gıda Gıda Gıda Gıda"
+  },
+  "blockera.dynamic.7f850ce1b890": {
+    "message": "Fonts Font"
+  },
+  "blockera.dynamic.e6d08c2daee1": {
+    "message": "Oyun mekaniği"
+  },
+  "blockera.dynamic.a794b2be8fc8": {
+    "message": "Maddeler"
+  },
+  "blockera.dynamic.385a606a4b9c": {
+    "message": "Mutfak lavabosu"
+  },
+  "blockera.dynamic.17608c3182e1": {
+    "message": "Kütüphaneler Kütüphaneler Kütüphaneler Kütüphaneler"
+  },
+  "blockera.dynamic.96dbf8150a87": {
+    "message": "Hafif hafif hafif"
+  },
+  "blockera.dynamic.73dcc01e47ee": {
+    "message": "Yerelleşme Yerelleşme"
+  },
+  "blockera.dynamic.86796661aaeb": {
+    "message": "Magic Magic Magic"
+  },
+  "blockera.dynamic.81edf08c5b84": {
+    "message": "Yönetim Yönetimi Yönetimi Yönetimi"
+  },
+  "blockera.dynamic.6f4f13895975": {
+    "message": "Minigames"
+  },
+  "blockera.dynamic.8db2ff8ba6f4": {
+    "message": "Mobs"
+  },
+  "blockera.dynamic.97c695a164d8": {
+    "message": "Modded"
+  },
+  "blockera.dynamic.51170ea8c1ae": {
+    "message": "Model modelleri"
+  },
+  "blockera.dynamic.edc9dfb27633": {
+    "message": "Gerçekten Çok Zor"
+  },
+  "blockera.dynamic.04bd464156cc": {
+    "message": "Optimizasyon Optimizasyon Optimizasyonu Optimizasyon Optimizasyon Optimizasyon Optimizasyonu Optimizasyon Optimizasyon Optimizasyon Optimizasyon Optimizasyonu"
+  },
+  "blockera.dynamic.a11acfa0699a": {
+    "message": "Quests"
+  },
+  "blockera.dynamic.573ecd16f98c": {
+    "message": "Gerçekist"
+  },
+  "blockera.dynamic.9919034cae31": {
+    "message": "Semi-realist"
+  },
+  "blockera.dynamic.1c79c27782f3": {
+    "message": "Simplistic"
+  },
+  "blockera.dynamic.001a65ab98b3": {
+    "message": "Sosyal Sosyal Sosyal"
+  },
+  "blockera.dynamic.6eb80400ba46": {
+    "message": "Depolama Depolama"
+  },
+  "blockera.dynamic.8f318d2e49b3": {
+    "message": "Teknoloji Teknolojisi Teknolojisi"
+  },
+  "blockera.dynamic.65c468257eca": {
+    "message": "Themed"
+  },
+  "blockera.dynamic.e25d2d0eed35": {
+    "message": "Ulaşım Ulaşım Ulaşım"
+  },
+  "blockera.dynamic.464debdd80ea": {
+    "message": "Tweaks"
+  },
+  "blockera.dynamic.7747b7276846": {
+    "message": "Işın"
+  },
+  "blockera.dynamic.376036ef1d6c": {
+    "message": "Vanilla-like"
+  },
+  "blockera.dynamic.aac0c181e375": {
+    "message": "Dünya nesli"
+  },
+  "blockera.dynamic.4cfaa12a9e81": {
+    "message": "Kategoriler Kategoriler"
+  },
+  "blockera.dynamic.ad57058c1223": {
+    "message": "Özellikler Özellikler Özellikler Özellikler Özellikler"
+  },
+  "blockera.dynamic.b70e31877010": {
+    "message": "Karar Çözümü"
+  },
+  "blockera.dynamic.352216d05217": {
+    "message": "Performans etkisi"
+  },
+  "blockera.dynamic.f5406bbb7601": {
+    "message": "İlişki"
+  },
+  "blockera.dynamic.9f52d47392aa": {
+    "message": "Takipçiler"
+  },
+  "blockera.dynamic.8ad0765b3c02": {
+    "message": "Date published"
+  },
+  "blockera.dynamic.62dbf0f44311": {
+    "message": "Tarih güncellendi"
+  },
+  "blockera.dynamic.db9d03da2151": {
+    "message": "En yeni"
+  },
+  "blockera.dynamic.3ff4384146cf": {
+    "message": "Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme Güncelleme"
+  },
+  "blockera.dynamic.e98d5f891353": {
+    "message": "Clear cache önbelli"
+  },
+  "blockera.dynamic.0acf9ba20998": {
+    "message": "Yeni bir BlockEra Launcher klasörü seçin"
+  },
+  "blockera.dynamic.9a6b2e3350fd": {
+    "message": "Sistem diyalogunda mevcut bir klasör seçin."
+  },
+  "blockera.dynamic.045bef7d2677": {
+    "message": "Web Sitesi Web Sitesi Web Sitesi Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Web Web Web Site Web Site Web Site Web Web Web Site Web Site Web Web Web Web Web Web Web Web Web Site Web Site Web Web Site Web Web Web Web Web Web Web Site Web Web Web Web Web Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web Web Site Web Web Web Web Web Site Web Site Web Site Web Site Web Site Web Site Web Site Web"
+  },
+  "blockera.dynamic.38947d9cfca8": {
+    "message": "Telegram · Haberler"
+  },
+  "blockera.dynamic.6f1508f8a3ca": {
+    "message": "Sürüm {version} · Dünyalarınız ve örnekleriniz için Free başlatıcı."
+  },
+  "blockera.dynamic.6c789ef79223": {
+    "message": "Tamamlanan {count} dosyaları · toplam boyut {size}."
+  },
+  "blockera.dynamic.73f2ae7215e2": {
+    "message": "Bazı dosyalar atlandı · {count}"
+  },
+  "blockera.dynamic.69f61f6366b5": {
+    "message": "Seçilmiş {count} · {size}"
+  },
+  "blockera.dynamic.af459aa3be99": {
+    "message": "{count} dosyaları ({size}) kalıcı olarak silinecektir. Deleted backups restore edilemez."
+  },
+  "hosting.specs.gb-ram": {
+    "message": "{ram} GB RAM"
+  },
+  "hosting.specs.burst.tooltip": {
+    "message": "CPU patlama, sunucunuzun TPS akslarını azaltmaya yardımcı olmak için geçici olarak ek iplikler kullanmasına izin verir. Daha fazla bilgi için tıklayın."
+  },
+  "hosting.specs.gb-storage": {
+    "message": "{storage} GB Storage"
+  },
+  "hosting.specs.shared-cpus": {
+    "message": "{cpus} Ortak CPUlar"
+  },
+  "hosting.specs.burst": {
+    "message": "{cpus} CPU'lara kadar burslar"
+  },
+  "blockera.dynamic.b5b3937f12a7": {
+    "message": "Kaynak paketleri"
+  },
+  "blockera.dynamic.89823305cf7c": {
+    "message": "Data paketleri"
+  },
+  "blockera.dynamic.3ad850e4382c": {
+    "message": "Arama..."
+  },
+  "blockera.dynamic.23459218ed1e": {
+    "message": "{count} projeleri"
+  },
+  "blockera.dynamic.7244e6ff5740": {
+    "message": "Modrinth, {status}'e geri döndü."
+  },
+  "blockera.dynamic.1e877d923461": {
+    "message": "...ing..."
+  },
+  "blockera.dynamic.2defd8b9294a": {
+    "message": "Dünya kapandıktan sonra, 5 yedeklemeye kadar"
+  },
+  "blockera.dynamic.50c716086a5d": {
+    "message": "Otomatik yedeklemeler devre dışı bırakılır"
+  },
+  "blockera.dynamic.71b40c659880": {
+    "message": "Kapalı dünyalar, çoğu kez saatte"
+  },
+  "blockera.dynamic.657510d2533e": {
+    "message": "tespit edilmedi"
+  },
+  "blockera.dynamic.839a4285eee1": {
+    "message": "Dünya yedekleri oluşturamaz mıydı? Onlar olmadan tamir etmeye devam edebilir mi?"
+  },
+  "blockera.dynamic.c8aa65a23c42": {
+    "message": "Yedek oluşturamayabilir"
+  },
+  "blockera.dynamic.4ee4c0367c24": {
+    "message": "Instance kök"
+  },
+  "blockera.dynamic.f047b4cc2297": {
+    "message": "Tüm profil dosyaları"
+  },
+  "blockera.dynamic.7af9340a0294": {
+    "message": "Yerli modlar"
+  },
+  "blockera.dynamic.91c1f6e5759c": {
+    "message": "Horizon eklentileri Rust"
+  },
+  "blockera.dynamic.43fa7326636a": {
+    "message": "Content mods"
+  },
+  "blockera.dynamic.689ff3d9f2b8": {
+    "message": "Bloklar, öğeler ve veriler"
+  },
+  "blockera.dynamic.2f111014c8a8": {
+    "message": "Kaynak paketleri"
+  },
+  "blockera.dynamic.ab967732485c": {
+    "message": "Grafik paketleri"
+  },
+  "blockera.dynamic.2a8a795c822b": {
+    "message": "Minecraft tasarruf eder"
+  },
+  "blockera.dynamic.71b087cb4f92": {
+    "message": "Dünya arşivleri"
+  },
+  "blockera.dynamic.c8a8c8adee5c": {
+    "message": "Gerekli Onarım Gerekli Onarımlar"
+  },
+  "blockera.dynamic.5c033c4c2a00": {
+    "message": "Kontrol mevcut değil"
+  },
+  "blockera.dynamic.5ce4599d598e": {
+    "message": "Mevcut yeni sürüm mevcut"
+  },
+  "blockera.dynamic.ff2697675abc": {
+    "message": "Bugüne kadar"
+  },
+  "blockera.dynamic.92fd2bf32039": {
+    "message": "Oyun başlamadan önce iptal"
+  },
+  "blockera.dynamic.4a63adcdbd3b": {
+    "message": "{count} yedeklemeleri oluşturamaz mıydı? onlar olmadan tamir etmeye devam edin?"
+  },
+  "blockera.dynamic.064e1beb0706": {
+    "message": "Oluşturun: {count}, hatalar: {errors}"
+  },
+  "blockera.dynamic.e9af3f813adf": {
+    "message": "Oluşturun: {count} · {size} MB"
+  },
+  "blockera.dynamic.b78970f138df": {
+    "message": "Done · {size}"
+  },
+  "blockera.dynamic.5ca42acfeac3": {
+    "message": "Dünya “{name}” açık: kapanıştan sonra yedek"
+  },
+  "blockera.auth.xbox-device-unreachable": {
+    "message": "Xbox cihaz kimlik doğrulama hizmetine ulaşılamadı. Microsoft hesabı, lisanslı Minecraft Java Edition için Xbox hizmetlerini kullanır; Xbox konsoluna sahip olmanız gerekmez. Bağlantınızı, Windows sistem proxy ayarlarını, güvenlik duvarını ve otomatik tarih/saat ayarlarını kontrol edip tekrar deneyin. Mevcut çevrimdışı profiller ayrıdır ve çevrimiçi moddaki sunucularda kimlik doğrulamaz."
+  },
+  "blockera.wizard.horizon-description": {
+    "message": "Horizon yerel hesapları destekler. İstemciyi ve kaynakları indirmek için internet gerekir; kurulu profiller çevrimdışı çalışır. Java yalnızca kaynakları hazırlamak için kullanılır. Fabric, Forge, NeoForge, Quilt ve BlockEra Client modları desteklenmez."
+  },
+  "blockera.ui.final.e30261a72daf": {
+    "message": "Kaynak paketleri"
+  },
+  "blockera.ui.final.70fc4a7f5853": {
+    "message": "Data paketleri"
+  },
+  "blockera.ui.final.8c68c71bccbf": {
+    "message": "Güncelleme var"
+  },
+  "blockera.ui.final.0cba4b49124d": {
+    "message": "Devre dışı"
+  },
+  "blockera.ui.final.ce1dd248f8c2": {
+    "message": "Yedek oluştur"
+  },
+  "blockera.ui.final.06be04d5698f": {
+    "message": "Kurulum üzerinde çalışılıyor"
+  },
+  "blockera.ui.final.2214e1e16f17": {
+    "message": "Gerekli Onarım Gerekli Onarımlar"
+  },
+  "blockera.ui.final.e2a01094ae60": {
+    "message": "Bilgi"
+  },
+  "blockera.ui.final.7c705f49ac3c": {
+    "message": "Listeyi yenilemeyebilir: {error}"
+  },
+  "blockera.ui.final.8f37d6f7e113": {
+    "message": "Başarılı: {success} · Hatalı: {error} · Atlanan: {skipped} · Kalan: {remaining}"
+  },
+  "blockera.ui.final.b19ad5fe9185": {
+    "message": "{version}"
+  },
+  "blockera.ui.final.03709d079120": {
+    "message": "Arama {count} projeleri..."
+  },
+  "blockera.ui.final.d1209ddf7ab1": {
+    "message": "{name} güncellemesini iptal et"
+  },
+  "blockera.ui.final.4a296af0411a": {
+    "message": "{status} · İptal etmek için tıkla"
+  },
+  "blockera.ui.final.59d800ceac62": {
+    "message": "Share modpack content"
+  },
+  "blockera.ui.final.f78b5c2c6807": {
+    "message": "Modepack'imde kullandığım projelere göz atın!"
+  },
+  "blockera.ui.final.076f5dfde102": {
+    "message": "Instance file analizi 15 saniye içinde bitmedi."
+  },
+  "blockera.ui.final.407101aeec57": {
+    "message": "Güncelleme iptal ediliyor…"
+  },
+  "blockera.ui.final.667828322d91": {
+    "message": "Güncelleme bekleniyor"
+  },
+  "blockera.ui.final.6729fa914e57": {
+    "message": "Proje yükleniyor"
+  },
+  "blockera.ui.final.1f5eae23721c": {
+    "message": "Güncelleme doğrulanıyor"
+  },
+  "blockera.ui.final.f1cc1543f5b3": {
+    "message": "Proje güncelleniyor…"
+  },
+  "blockera.ui.final.205ecc91fb39": {
+    "message": "Güncelleniyor: %{progress}"
+  },
+  "blockera.ui.final.d79a8ad0761e": {
+    "message": "{name} sunucusu kaldırılsın mı?"
+  },
+  "blockera.ui.final.ca42a0478119": {
+    "message": "Sunucu bu örneğin listesinden kaldırılacak."
+  },
+  "blockera.ui.final.d158fbb79da1": {
+    "message": "Bu dünya kalıcı olarak silinsin mi?"
+  },
+  "blockera.ui.final.cc5740bc12d4": {
+    "message": "“{name}” dünyası kalıcı olarak silinecek. Silmeden önce yedek oluşturmanız önerilir."
+  },
+  "blockera.ui.final.4709b93439d0": {
+    "message": "Done: {count}/{total}"
+  },
+  "blockera.ui.final.501bfd3697e9": {
+    "message": "Copied: {count}"
+  },
+  "blockera.ui.final.fa61928cbcb9": {
+    "message": "Oluşturulan yedeklemeler: {count}"
+  },
+  "blockera.ui.final.7354a0ebb664": {
+    "message": "“{name}” dünyasının yedeği oluşturuldu."
+  },
+  "blockera.ui.final.ec762c555368": {
+    "message": "{size} KB"
+  },
+  "blockera.ui.final.ee3d4afd74c4": {
+    "message": "“{name}” dünyası bu yedekten geri yüklensin mi? Mevcut durumu ayrı kaydedilecek."
+  },
+  "blockera.ui.final.92d90617c10a": {
+    "message": "“{name}” dünyası geri yüklendi."
+  },
+  "blockera.ui.final.91913ae05549": {
+    "message": "“{name}” dünyasının yedeği silinsin mi?"
+  },
+  "blockera.ui.final.c48a1dce3f77": {
+    "message": "“{name}” yedeği oluşturuldu."
+  },
+  "blockera.ui.final.efe7a6a2294b": {
+    "message": "Dünya “{name}” açık: otomatik yedekleme yakınlara kadar ertelendi."
+  },
+  "blockera.ui.final.ef3b628f6460": {
+    "message": "Hiçbir dünya geri dönmeyecek"
+  },
+  "blockera.ui.final.efaebd6c8d67": {
+    "message": "Backup silindi."
+  },
+  "blockera.ui.final.17c6f6303903": {
+    "message": "Otomatik yedekleme oyunu başlatmadan önce iptal edildi."
+  },
+  "blockera.ui.final.05bdd1b20227": {
+    "message": "Yedek oluşturamaz."
+  },
+  "blockera.ui.final.77c62e4e0868": {
+    "message": "Otomatik seçim"
+  },
+  "blockera.ui.final.1f2137119c6f": {
+    "message": "Kurulum tamamlanmalı"
+  },
+  "blockera.ui.final.cd7275f9df74": {
+    "message": "Instance installation eksik."
+  },
+  "blockera.ui.final.22fa37035d09": {
+    "message": "Hiçbir Minecraft versiyonu seçilmiş."
+  },
+  "blockera.ui.final.f510fa9a3d23": {
+    "message": "Java başlangıçta kontrol edilecektir."
+  },
+  "blockera.ui.final.355298825954": {
+    "message": "{count} dosyaları"
+  },
+  "blockera.ui.final.12acff431893": {
+    "message": "{name} hesabı BlockEra Launcher'dan kaldırılsın mı?"
+  },
+  "blockera.ui.final.2c4c936789ed": {
+    "message": "Oyuncu adı veya e-posta girin."
+  },
+  "blockera.ui.final.43e4723f9e37": {
+    "message": "E-posta adresini kontrol edin."
+  },
+  "blockera.ui.final.558e73fab38a": {
+    "message": "Ely.by parolanızı girin."
+  },
+  "blockera.ui.final.6b825b6a99df": {
+    "message": "Kod 6 basamak içermelidir."
+  },
+  "blockera.ui.final.f07da0efcaaf": {
+    "message": "Doğrulama kodunu kontrol edin ve tekrar deneyin."
+  },
+  "blockera.ui.final.bda1936b192c": {
+    "message": "Ely.by doğrulama kodunu reddetti."
+  },
+  "blockera.ui.final.772802c8077f": {
+    "message": "Ely.by kullanıcı veya şifreyi reddetti."
+  },
+  "blockera.ui.final.3e7de22aed3c": {
+    "message": "Ely.by ile imzalanamaz."
+  },
+  "blockera.ui.final.da5600822e2f": {
+    "message": "BlockEra başlangıç logu"
+  },
+  "blockera.ui.final.d73b93b57847": {
+    "message": "Instance start log in BlockEra Launcher"
+  },
+  "blockera.ui.final.4fa98a3bfc28": {
+    "message": "Çalışan oyun algılanmadı."
+  },
+  "blockera.ui.final.8a664ef9a5da": {
+    "message": "Devam etmek için oyunu başlatın."
+  },
+  "blockera.ui.final.baf28d53c609": {
+    "message": "Geçerli günlük"
+  },
+  "blockera.ui.final.829038c9ec94": {
+    "message": "Yorum bırakın"
+  },
+  "blockera.ui.final.e48b13edc15f": {
+    "message": "Warn"
+  },
+  "blockera.ui.final.8669d1109dc7": {
+    "message": "Debug"
+  },
+  "blockera.ui.final.3b6543f61554": {
+    "message": "Trace Trace"
+  },
+  "blockera.ui.final.5b908a9701aa": {
+    "message": "Günlük ({count, number} karakter) harici mclo.gs hizmetine gönderilecek."
+  },
+  "blockera.ui.final.19b5e790d8d7": {
+    "message": "Algılanan belirteçler, kullanıcı yolları ve IP adresleri gizlendi."
+  },
+  "blockera.ui.final.9e5f2c1fd1d2": {
+    "message": "Devam edilsin mi?"
+  },
+  "blockera.ui.final.f7cb694de479": {
+    "message": "mclo.gs bir bağlantıyı loga geri dönmedi."
+  },
+  "blockera.ui.final.826312712b31": {
+    "message": "Girişi yükleyemez. Yeniden denemeyi tekrar seçin."
+  },
+  "blockera.ui.final.d096f6958ae8": {
+    "message": "Eski günlük “{name}” silinsin mi?"
   }
 }

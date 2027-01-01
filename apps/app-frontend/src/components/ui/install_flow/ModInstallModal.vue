@@ -201,14 +201,18 @@ const createInstance = async () => {
 </script>
 
 <template>
-	<ModalWrapper ref="installModal" header="Установить проект в сборку" :on-hide="handleHide">
+	<ModalWrapper
+		ref="installModal"
+		:header="$t('blockera.localized.ru.a34661f3918e')"
+		:on-hide="handleHide"
+	>
 		<div class="modal-body">
 			<input
 				v-model="searchFilter"
 				autocomplete="off"
 				type="text"
 				class="search"
-				placeholder="Найти сборку"
+				:placeholder="$t('blockera.localized.ru.92394600ad23')"
 			/>
 			<div class="profiles" :class="{ 'hide-creation': !showCreation }">
 				<div v-for="profile in shownProfiles" :key="profile.name" class="option">
@@ -234,10 +238,10 @@ const createInstance = async () => {
 							<CheckIcon v-else-if="profile.installedMod" />
 							{{
 								profile.installing
-									? 'Устанавливаем…'
+									? $t('blockera.localized.8d27882331d1')
 									: profile.installedMod
-										? 'Установлено'
-										: 'Установить'
+										? $t('blockera.ui.7bb4405cdfc9')
+										: $t('blockera.ui.fd6c3ebf7bef')
 							}}
 						</Button>
 					</div>
@@ -255,7 +259,11 @@ const createInstance = async () => {
 						/>
 						<Button :disabled="creatingInstance === true || !name" @click="createInstance()">
 							<RightArrowIcon />
-							{{ creatingInstance ? 'Создаём…' : 'Создать' }}
+							{{
+								creatingInstance
+									? $t('blockera.localized.94d7d8ee473f')
+									: $t('blockera.localized.6e157c5da441')
+							}}
 						</Button>
 					</div>
 				</div>
@@ -263,7 +271,11 @@ const createInstance = async () => {
 			<div class="input-group push-right">
 				<Button :color="showCreation ? '' : 'primary'" @click="toggleCreation()">
 					<PlusIcon />
-					{{ showCreation ? 'Скрыть создание' : 'Создать новую сборку' }}
+					{{
+						showCreation
+							? $t('blockera.localized.ru.08a45422783e')
+							: $t('blockera.localized.ru.69b360922918')
+					}}
 				</Button>
 				<Button @click="installModal.hide()">{{ $t('blockera.ui.77dfd2135f4d') }}</Button>
 			</div>

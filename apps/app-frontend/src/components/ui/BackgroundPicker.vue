@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	CheckIcon,
 	ImageIcon,
@@ -26,7 +27,7 @@ const props = withDefaults(
 		compact?: boolean
 		label?: string
 	}>(),
-	{ compact: false, label: 'Фон' },
+	{ compact: false },
 )
 
 const selectedId = ref(selectedBackgroundId(props.scope))
@@ -50,7 +51,12 @@ function sync(event: Event) {
 async function chooseCustomBackground() {
 	const sourcePath = await open({
 		multiple: false,
-		filters: [{ name: 'Изображение', extensions: ['png', 'jpg', 'jpeg', 'webp'] }],
+		filters: [
+			{
+				name: launcherMessage('blockera.localized.50e19fda0d5b'),
+				extensions: ['png', 'jpg', 'jpeg', 'webp'],
+			},
+		],
 	})
 	if (!sourcePath || Array.isArray(sourcePath)) return
 
@@ -73,17 +79,18 @@ onUnmounted(() => window.removeEventListener(BACKGROUND_CHANGED_EVENT, sync))
 
 <template>
 	<details class="background-picker" :class="{ compact }">
-		<summary v-tooltip="compact ? 'Сменить фон главной' : null">
+		<summary v-tooltip="compact ? $t('blockera.localized.04de58123a77') : null">
 			<PaletteIcon />
-			<span>{{ label }}</span>
+			<span>{{ label || $t('blockera.localized.64dd60fe1a04') }}</span>
 		</summary>
 		<div class="background-panel">
 			<div class="panel-heading">
 				<div>
-					<strong>Выберите фон</strong><small>Настройка сохраняется на этом компьютере</small>
+					<strong>{{ $t('blockera.localized.311a31b32817') }}</strong
+					><small>{{ $t('blockera.localized.e12985f69dbc') }}</small>
 				</div>
 				<button
-					v-tooltip="'Автоматический фон'"
+					v-tooltip="$t('blockera.localized.10aa295024cf')"
 					:class="{ active: selectedId === 'auto' }"
 					@click="select('auto')"
 				>
@@ -100,8 +107,8 @@ onUnmounted(() => window.removeEventListener(BACKGROUND_CHANGED_EVENT, sync))
 				>
 					<span class="preview" :style="{ backgroundImage: `url(${background.src})` }"></span>
 					<span class="option-copy"
-						><strong>{{ background.label }}</strong
-						><small>{{ background.description }}</small></span
+						><strong>{{ $t('blockera.background.' + background.id + '.label') }}</strong
+						><small>{{ $t('blockera.background.' + background.id + '.description') }}</small></span
 					>
 					<CheckIcon v-if="selectedId === background.id" />
 				</button>
@@ -120,11 +127,15 @@ onUnmounted(() => window.removeEventListener(BACKGROUND_CHANGED_EVENT, sync))
 						<ImageIcon v-else-if="!customPreview" />
 					</span>
 					<span class="option-copy">
-						<strong>{{ customPreview ? 'Своя картинка' : 'Добавить свою картинку' }}</strong>
+						<strong>{{
+							customPreview
+								? $t('blockera.localized.f0201c096b2f')
+								: $t('blockera.localized.6730863f707a')
+						}}</strong>
 						<small>{{
 							customPreview
-								? 'Нажмите, чтобы заменить изображение'
-								: 'PNG, JPG или WebP с компьютера'
+								? $t('blockera.localized.6d786490c6e8')
+								: $t('blockera.localized.cef9922cf86a')
 						}}</small>
 					</span>
 					<CheckIcon v-if="selectedId === 'custom'" />
@@ -208,7 +219,7 @@ summary svg {
 }
 .background-grid {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 	gap: 0.5rem;
 }
 .background-option {
@@ -281,7 +292,21 @@ summary svg {
 	margin-right: 0.25rem;
 	color: #c084fc;
 }
+.compact {
+	pointer-events: none;
+}
+.compact .background-panel {
+	top: calc(2.65rem + 0.55rem);
+	left: 0;
+	right: auto;
+	width: min(34rem, 100%);
+	max-height: calc(100% - 3.2rem);
+	box-sizing: border-box;
+	overflow-y: auto;
+	pointer-events: auto;
+}
 .compact summary {
+	pointer-events: auto;
 	width: 2.65rem;
 	height: 2.65rem;
 	min-height: 0;

@@ -3,40 +3,49 @@
 		ref="modal"
 		:on-hide="onModalHidden"
 		class="blockera-creation-modal"
-		header="Новая сборка BlockEra"
+		:header="$t('blockera.localized.6e1b9ec39079')"
 		width="min(920px, calc(100vw - 40px))"
 		max-width="920px"
 	>
 		<div class="creation-shell">
 			<section class="creation-intro">
 				<div class="intro-copy">
-					<span>МАСТЕР СБОРКИ</span>
-					<h2>Соберите свой мир</h2>
-					<p>Выберите удобный способ — BlockEra подготовит файлы и покажет прогресс установки.</p>
+					<span>{{ $t('blockera.localized.84245fe17d7b') }}</span>
+					<h2>{{ $t('blockera.localized.3900779b7033') }}</h2>
+					<p>{{ $t('blockera.localized.5c23187986f3') }}</p>
 				</div>
 				<div class="cover-preview" :style="{ backgroundImage: `url(${creationBackdrop})` }">
-					<span>Обложка подберётся автоматически</span>
+					<span>{{ $t('blockera.localized.eba876f076d0') }}</span>
 				</div>
 			</section>
 
-			<nav class="creation-tabs" aria-label="Способ создания сборки">
+			<nav class="creation-tabs" :aria-label="$t('blockera.localized.5d5d4b803689')">
 				<button :class="{ active: creationType === 'custom' }" @click="creationType = 'custom'">
 					<PlusIcon />
-					<span><strong>Новая</strong><small>Настроить вручную</small></span>
+					<span
+						><strong>{{ $t('blockera.localized.6403f2b7eb2a') }}</strong
+						><small>{{ $t('blockera.localized.1f110b282573') }}</small></span
+					>
 				</button>
 				<button
 					:class="{ active: creationType === 'from file' }"
 					@click="creationType = 'from file'"
 				>
 					<FolderOpenIcon />
-					<span><strong>Из файла</strong><small>Открыть .mrpack</small></span>
+					<span
+						><strong>{{ $t('blockera.localized.cd38869a9340') }}</strong
+						><small>{{ $t('blockera.localized.8336b27623ae') }}</small></span
+					>
 				</button>
 				<button
 					:class="{ active: creationType === 'import from launcher' }"
 					@click="creationType = 'import from launcher'"
 				>
 					<FolderSearchIcon />
-					<span><strong>Перенос</strong><small>Из другого лаунчера</small></span>
+					<span
+						><strong>{{ $t('blockera.localized.cbb4cc49824b') }}</strong
+						><small>{{ $t('blockera.localized.8b6f5fe95e35') }}</small></span
+					>
 				</button>
 			</nav>
 
@@ -47,7 +56,7 @@
 							<span>01</span>
 							<div>
 								<h3>{{ $t('blockera.ui.e98a2eb26d10') }}</h3>
-								<p>Карточка будет оформлена выбранным фоном.</p>
+								<p>{{ $t('blockera.localized.1bf9d485e5dd') }}</p>
 							</div>
 						</div>
 						<div class="identity-fields">
@@ -58,7 +67,7 @@
 									autocomplete="off"
 									type="text"
 									maxlength="100"
-									placeholder="Например, Survival+"
+									:placeholder="$t('blockera.localized.5d74d37f6c46')"
 								/>
 							</label>
 						</div>
@@ -69,7 +78,7 @@
 							<span>02</span>
 							<div>
 								<h3>{{ $t('blockera.ui.49af9b931cd8') }}</h3>
-								<p>Выберите Java Edition или нативный клиент Horizon на Rust.</p>
+								<p>{{ $t('blockera.localized.a2a232e0b4e1') }}</p>
 							</div>
 						</div>
 						<div class="loader-grid">
@@ -84,15 +93,12 @@
 							</button>
 							<button :class="{ active: loader === 'horizon' }" @click="loader = 'horizon'">
 								<strong>Horizon</strong>
-								<small>Нативный клиент · Rust</small>
+								<small>{{ $t('blockera.localized.27113a969535') }}</small>
 							</button>
 						</div>
 						<div v-if="loader === 'horizon'" class="horizon-runtime">
 							<p>
-								Horizon поддерживает локальный аккаунт. Интернет нужен для загрузки клиента и
-								ресурсов; установленная сборка запускается без интернета. Java используется только
-								при подготовке ресурсов. Моды Fabric, Forge, NeoForge, Quilt и Blockera Client не
-								поддерживаются.
+								{{ $t('blockera.wizard.horizon-description') }}
 							</p>
 							<div
 								class="field-control"
@@ -100,7 +106,8 @@
 								@keypress.enter.capture="onHorizonOptionKeypress"
 							>
 								<label for="creation-horizon-version"
-									>Сборка Horizon{{ game_version ? ` · Minecraft ${game_version}` : '' }}</label
+									>{{ $t('blockera.wizard.horizon-build')
+									}}{{ game_version ? ` · Minecraft ${game_version}` : '' }}</label
 								>
 								<multiselect
 									id="creation-horizon-version"
@@ -112,12 +119,12 @@
 									:loading="horizon_loading"
 									:show-labels="false"
 									:allow-empty="false"
-									placeholder="Выберите сборку Horizon"
+									:placeholder="$t('blockera.localized.4729cafdd060')"
 								/>
 							</div>
 							<p v-if="horizon_error" role="alert" class="warning">{{ horizon_error }}</p>
 							<Button v-if="horizon_error" :disabled="horizon_loading" @click="loadHorizonVersions">
-								<UpdatedIcon /> Повторить загрузку
+								<UpdatedIcon /> {{ $t('blockera.localized.255673bf7d05') }}
 							</Button>
 						</div>
 						<div v-else class="version-row">
@@ -126,7 +133,9 @@
 								@click.capture="onGameVersionOptionClick"
 								@keypress.enter.capture="onGameVersionOptionKeypress"
 							>
-								<label for="creation-game-version">Версия Minecraft</label>
+								<label for="creation-game-version">{{
+									$t('blockera.localized.898322d1c6d8')
+								}}</label>
 								<multiselect
 									id="creation-game-version"
 									ref="gameVersionSelect"
@@ -141,20 +150,24 @@
 							<Checkbox
 								v-model="showSnapshots"
 								class="snapshot-toggle"
-								label="Показывать снапшоты"
+								:label="$t('blockera.localized.f8da11d24c77')"
 							/>
 						</div>
 						<div v-if="loader !== 'vanilla' && loader !== 'horizon'" class="loader-version-row">
-							<span>Версия загрузчика</span>
+							<span>{{ $t('blockera.localized.1adf3481f97f') }}</span>
 							<p v-if="manifestFailures[activeManifestName]" class="warning" role="status">
-								Не удалось загрузить версии {{ formatLoader(loader) }}.
+								{{ $t('blockera.wizard.loader-error', { loader: formatLoader(loader) }) }}
 								<button
 									type="button"
 									class="btn"
 									:disabled="retryingManifest"
 									@click="retryLoaderManifest"
 								>
-									{{ retryingManifest ? 'Загрузка…' : 'Повторить' }}
+									{{
+										retryingManifest
+											? $t('blockera.localized.33ce417454bf')
+											: $t('blockera.localized.9f5cd8a2e880')
+									}}
 								</button>
 							</p>
 							<div class="mini-tabs">
@@ -162,13 +175,13 @@
 									:class="{ active: loader_version === 'stable' }"
 									@click="loader_version = 'stable'"
 								>
-									Стабильная
+									{{ $t('blockera.localized.d96e5b2dd07c') }}
 								</button>
 								<button
 									:class="{ active: loader_version === 'latest' }"
 									@click="loader_version = 'latest'"
 								>
-									Последняя
+									{{ $t('blockera.localized.decd7ca80010') }}
 								</button>
 								<button
 									:class="{ active: loader_version === 'other' }"
@@ -182,23 +195,31 @@
 								v-model="specified_loader_version"
 								:options="selectable_versions"
 								:searchable="true"
-								placeholder="Точная версия загрузчика"
+								:placeholder="$t('blockera.localized.8cef3b28e6c7')"
 								:show-labels="false"
 							/>
 							<p v-else-if="loader_version === 'other'" class="warning">
-								Сначала выберите версию Minecraft.
+								{{ $t('blockera.localized.086b7eca56fe') }}
 							</p>
 						</div>
 					</section>
 
 					<footer class="creation-actions">
 						<div>
-							<strong>{{ profile_name.trim() || 'Новая сборка' }}</strong
-							><span>{{ game_version || 'Версия не выбрана' }} · {{ formatLoader(loader) }}</span>
+							<strong>{{ profile_name.trim() || $t('blockera.ui.95f5e3fa9d62') }}</strong
+							><span
+								>{{ game_version || $t('blockera.localized.4180bfe5a5dc') }} ·
+								{{ formatLoader(loader) }}</span
+							>
 						</div>
 						<Button @click="hide()"><XIcon /> {{ $t('blockera.ui.77dfd2135f4d') }}</Button>
 						<Button color="primary" :disabled="!check_valid || creating" @click="create_instance()"
-							><PlusIcon v-if="!creating" /> {{ creating ? 'Создаём…' : 'Создать' }}</Button
+							><PlusIcon v-if="!creating" />
+							{{
+								creating
+									? $t('blockera.localized.94d7d8ee473f')
+									: $t('blockera.localized.6e157c5da441')
+							}}</Button
 						>
 					</footer>
 				</div>
@@ -207,15 +228,17 @@
 					<button class="file-dropzone" :disabled="fileImporting" @click="openFile">
 						<span class="drop-icon"><UploadIcon /></span>
 						<strong>{{
-							fileImporting ? 'Проверяем и устанавливаем…' : 'Перетащите сюда файл сборки'
+							fileImporting
+								? $t('blockera.localized.9dd0bc854741')
+								: $t('blockera.localized.c19664088d78')
 						}}</strong>
-						<p>Поддерживается формат Modrinth <code>.mrpack</code></p>
-						<span class="browse-file"><FolderOpenIcon /> Выбрать файл</span>
+						<p>{{ $t('blockera.localized.1cdab9e6356d') }} <code>.mrpack</code></p>
+						<span class="browse-file"
+							><FolderOpenIcon /> {{ $t('blockera.localized.63f72dce8563') }}</span
+						>
 					</button>
 					<div class="import-note">
-						<InfoIcon /><span
-							>BlockEra проверит файл и покажет все этапы установки в центре загрузок.</span
-						>
+						<InfoIcon /><span>{{ $t('blockera.localized.a0851be0a0f0') }}</span>
 					</div>
 				</div>
 
@@ -224,10 +247,9 @@
 						<div class="panel-heading">
 							<span>✓</span>
 							<div>
-								<h3>Итоги переноса</h3>
+								<h3>{{ $t('blockera.localized.e2a29c6a9e92') }}</h3>
 								<p>
-									Успешно: {{ importCounts.success }}, ошибок: {{ importCounts.error }}, пропущено:
-									{{ importCounts.skipped }}
+									{{ $t('blockera.wizard.import-results', importCounts) }}
 								</p>
 							</div>
 						</div>
@@ -246,9 +268,11 @@
 								v-if="importCounts.error > 0 || importCounts.skipped > 0"
 								:disabled="loading"
 								@click="retryFailedImports"
-								>Повторить неудачные</Button
+								>{{ $t('blockera.localized.7b6ca4df8548') }}</Button
 							>
-							<Button color="primary" @click="hide">Готово</Button>
+							<Button color="primary" @click="hide">{{
+								$t('blockera.localized.e9b450d14bc2')
+							}}</Button>
 						</div>
 					</div>
 					<template v-else>
@@ -258,14 +282,14 @@
 							:format-label="(profile) => profile?.name"
 						/>
 						<div class="path-selection">
-							<h3>Папка {{ selectedProfileType.name }}</h3>
+							<h3>{{ $t('blockera.wizard.folder', { name: selectedProfileType.name }) }}</h3>
 							<div class="path-input">
 								<div class="iconified-input">
 									<FolderOpenIcon />
 									<input
 										v-model="selectedProfileType.path"
 										type="text"
-										placeholder="Путь к лаунчеру"
+										:placeholder="$t('blockera.localized.4b656c0fa2ac')"
 										@change="setPath"
 									/>
 									<Button class="r-btn" @click="() => (selectedProfileType.path = '')">
@@ -273,9 +297,9 @@
 									</Button>
 								</div>
 								<Button
-									v-tooltip="'Выбрать папку'"
+									v-tooltip="$t('blockera.localized.20e97c984450')"
 									icon-only
-									aria-label="Выбрать папку лаунчера"
+									:aria-label="$t('blockera.localized.0a3f26c5aaa6')"
 									@click="selectLauncherPath"
 								>
 									<FolderSearchIcon />
@@ -283,7 +307,7 @@
 								<Button
 									v-tooltip="$t('blockera.ui.56e3badc4e6c')"
 									icon-only
-									aria-label="Обновить список сборок"
+									:aria-label="$t('blockera.localized.9f7512fca4fe')"
 									@click="reload"
 								>
 									<UpdatedIcon />
@@ -328,7 +352,9 @@
 									</div>
 								</div>
 							</div>
-							<div v-else class="table-content empty">Сборки не найдены</div>
+							<div v-else class="table-content empty">
+								{{ $t('blockera.localized.c6382602ae06') }}
+							</div>
 						</div>
 						<div class="button-row">
 							<Button
@@ -337,7 +363,7 @@
 								@click="showCurseForgeProfileModal"
 							>
 								<CodeIcon />
-								Импорт по коду профиля
+								{{ $t('blockera.localized.979d28d04957') }}
 							</Button>
 							<Button
 								:disabled="
@@ -351,16 +377,16 @@
 							>
 								{{
 									loading
-										? 'Импортируем…'
+										? $t('blockera.localized.820599da89a1')
 										: Array.from(profiles.values())
 													.flatMap((e) => e)
 													.some((e) => e.selected)
-											? `Импортировать: ${
-													Array.from(profiles.values())
+											? $t('blockera.wizard.import-count', {
+													count: Array.from(profiles.values())
 														.flatMap((e) => e)
-														.filter((e) => e.selected).length
-												} profiles`
-											: 'Выберите сборки для импорта'
+														.filter((e) => e.selected).length,
+												})
+											: $t('blockera.localized.f78767bd01df')
 								}}
 							</Button>
 							<ProgressBar
@@ -377,6 +403,7 @@
 </template>
 
 <script setup>
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	CodeIcon,
 	FolderOpenIcon,
@@ -460,10 +487,9 @@ async function loadHorizonVersions() {
 		horizon_versions.value = await get_horizon_versions()
 		horizon_version.value = horizon_versions.value[0] ?? null
 		if (!horizon_version.value)
-			horizon_error.value = 'Нет доступных сборок Horizon для этой платформы.'
+			horizon_error.value = launcherMessage('blockera.localized.3aa7a9b3575f')
 	} catch (error) {
-		horizon_error.value =
-			'Не удалось получить сборки Horizon. Проверьте соединение и повторите загрузку.'
+		horizon_error.value = launcherMessage('blockera.localized.e064b37e50d7')
 		handleError(error)
 	} finally {
 		horizon_loading.value = false
@@ -508,13 +534,13 @@ function formatLoader(value) {
 
 function loaderDescription(value) {
 	const descriptions = {
-		vanilla: 'Чистая игра',
-		fabric: 'Лёгкий и быстрый',
-		forge: 'Большие модпаки',
-		neoforge: 'Современный Forge',
-		quilt: 'Гибкая экосистема',
+		vanilla: launcherMessage('blockera.localized.d177b60d4207'),
+		fabric: launcherMessage('blockera.localized.e76a8d89c777'),
+		forge: launcherMessage('blockera.localized.2262ab1db0c1'),
+		neoforge: launcherMessage('blockera.localized.1542501c4f85'),
+		quilt: launcherMessage('blockera.localized.7ffab7072878'),
 	}
-	return descriptions[value] ?? 'Загрузчик модов'
+	return descriptions[value] ?? launcherMessage('blockera.localized.f47cee2e23f5')
 }
 
 let modalGeneration = 0
@@ -544,7 +570,7 @@ defineExpose({
 			hide()
 			const { paths } = event.payload
 			if (!paths || paths.length !== 1 || !isSupportedPackFile(paths[0])) {
-				handleError(new Error('Выберите один файл сборки в формате .mrpack.'))
+				handleError(new Error(launcherMessage('blockera.localized.84ef29739aff')))
 				return
 			}
 			await importPackFile(paths[0], 'CreationModalFileDrop')
@@ -742,12 +768,12 @@ const selectable_versions = computed(() => {
 const openFile = async () => {
 	const newProject = await open({
 		multiple: false,
-		filters: [{ name: 'Сборка Modrinth', extensions: ['mrpack'] }],
+		filters: [{ name: launcherMessage('blockera.localized.e9ef5179d1be'), extensions: ['mrpack'] }],
 	})
 	if (!newProject) return
 	const path = newProject.path ?? newProject
 	if (typeof path !== 'string' || !isSupportedPackFile(path)) {
-		handleError(new Error('Выбранный файл не поддерживается. Используйте файл .mrpack.'))
+		handleError(new Error(launcherMessage('blockera.localized.253dd792e3ac')))
 		return
 	}
 	await importPackFile(path, 'CreationModalFileOpen')
@@ -803,7 +829,11 @@ const importCounts = computed(() => ({
 }))
 
 function importStatusLabel(status) {
-	return status === 'success' ? 'Успешно' : status === 'error' ? 'Ошибка' : 'Пропущено'
+	return status === 'success'
+		? launcherMessage('blockera.localized.42a8f651d79f')
+		: status === 'error'
+			? launcherMessage('blockera.localized.7f2f6a15cf8d')
+			: launcherMessage('blockera.localized.5a000ad7bd1b')
 }
 
 // Attempt to get import profiles on default paths

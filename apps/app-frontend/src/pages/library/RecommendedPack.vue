@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	ArrowLeftIcon,
 	CheckCircleIcon,
@@ -110,20 +111,24 @@ const progress = computed(() => {
 })
 
 const creatorStateLabel = computed(() => {
-	if (verification.value === 'corrupted') return 'Повреждена'
+	if (verification.value === 'corrupted') return launcherMessage('blockera.dynamic.a3babe06fa57')
 	switch (installStatus.value?.state) {
 		case 'downloading':
-			return `Загружается · ${Math.round(progress.value)}%`
+			return launcherMessage('blockera.dynamic.78e3c76b3266', {
+				progress: Math.round(progress.value),
+			})
 		case 'installing':
-			return 'Устанавливается'
+			return launcherMessage('blockera.dynamic.11aae776fa31')
 		case 'error':
-			return 'Ошибка'
+			return launcherMessage('blockera.localized.7f2f6a15cf8d')
 		case 'cancelled':
-			return 'Не установлена'
+			return launcherMessage('blockera.localized.ru.92062c644b70')
 		case 'installed':
-			return 'Установлена'
+			return launcherMessage('blockera.localized.ru.b3c5598da6d5')
 		default:
-			return installedProfile.value ? 'Установлена' : 'Не установлена'
+			return installedProfile.value
+				? launcherMessage('blockera.localized.ru.b3c5598da6d5')
+				: launcherMessage('blockera.localized.ru.92062c644b70')
 	}
 })
 
@@ -200,7 +205,7 @@ async function playPack() {
 
 async function deletePack() {
 	if (!activeProfilePath.value) return
-	if (!window.confirm('Удалить профиль этой сборки и все его локальные файлы?')) return
+	if (!window.confirm(launcherMessage('blockera.dynamic.fd732ed5ffbd'))) return
 	try {
 		await remove(activeProfilePath.value)
 		installStatus.value = undefined
@@ -266,25 +271,27 @@ onBeforeUnmount(() => {
 <template>
 	<section v-if="creatorPack" class="pack-dossier creator-dossier">
 		<button class="back-button" @click="router.push('/library/recommended')">
-			<ArrowLeftIcon /> Все рекомендации
+			<ArrowLeftIcon /> {{ $t('blockera.localized.ru.c66db688c639') }}
 		</button>
 
 		<div class="pack-hero">
 			<span class="hero-glow"></span>
 			<img
 				:src="creatorPack.coverUrl ?? industrialEraCover"
-				:alt="`Обложка ${creatorPack.title}`"
+				:alt="$t('blockera.dynamic.a726dfeb897e', { name: creatorPack.title })"
 			/>
 			<div class="hero-copy">
-				<p>СБОРКА АВТОРА · {{ creatorPack.author.channelName }}</p>
+				<p>{{ $t('blockera.dynamic.d560bd62d838', { author: creatorPack.author.channelName }) }}</p>
 				<h1>{{ creatorPack.title }}</h1>
 				<span>{{ creatorPack.summary }}</span>
 				<div class="hero-meta">
 					<span><UserIcon /> {{ creatorPack.author.displayName }}</span>
 					<span><PackageIcon /> Minecraft {{ creatorPack.minecraft }}</span>
 					<span>Forge {{ creatorPack.forge }}</span>
-					<span>Версия {{ creatorPack.version }}</span>
-					<span>{{ formatBytes(creatorPack.size) }} МБ</span>
+					<span>{{ $t('blockera.dynamic.8791544c848b', { version: creatorPack.version }) }}</span>
+					<span>{{
+						$t('blockera.dynamic.900bd39f4d7f', { size: formatBytes(creatorPack.size) })
+					}}</span>
 					<span class="state-pill">{{ creatorStateLabel }}</span>
 				</div>
 			</div>
@@ -304,10 +311,10 @@ onBeforeUnmount(() => {
 					class="danger-button"
 					@click="cancelInstall"
 				>
-					<XIcon /> Отменить
+					<XIcon /> {{ $t('blockera.localized.ru.555ad1c0c33d') }}
 				</button>
 				<button v-if="installStatus?.state === 'installing'" class="primary-button" disabled>
-					<SpinnerIcon class="spin" /> Устанавливается…
+					<SpinnerIcon class="spin" /> {{ $t('blockera.localized.ru.5d302687439d') }}
 				</button>
 				<button v-if="activeProfilePath" class="primary-button" @click="playPack">
 					<PlayIcon /> {{ $t('blockera.ui.5d12bd53552c') }}
@@ -322,23 +329,25 @@ onBeforeUnmount(() => {
 
 		<div class="dossier-grid">
 			<article class="story-card">
-				<p class="section-label">О СБОРКЕ</p>
+				<p class="section-label">{{ $t('blockera.localized.ru.9e574acbbb6f') }}</p>
 				<p v-for="paragraph in creatorPack.description" :key="paragraph">{{ paragraph }}</p>
 				<div class="author-contact">
 					<div>
-						<span>Автор сборки</span>
+						<span>{{ $t('blockera.localized.ru.c794175df4b1') }}</span>
 						<strong>{{ creatorPack.author.displayName }}</strong>
 						<small>{{ creatorPack.author.channelName }}</small>
 					</div>
-					<button @click="openUrl(creatorPack.officialUrl)"><LinkIcon /> Discord автора</button>
+					<button @click="openUrl(creatorPack.officialUrl)">
+						<LinkIcon /> {{ $t('blockera.localized.ru.880b1e700356') }}
+					</button>
 				</div>
 			</article>
 
 			<article class="mods-card">
 				<div class="mods-heading">
 					<div>
-						<p class="section-label">МОДЫ В СБОРКЕ</p>
-						<strong>Основные технологии и дополнения</strong>
+						<p class="section-label">{{ $t('blockera.localized.ru.98344fe5665a') }}</p>
+						<strong>{{ $t('blockera.localized.ru.ebe8bb6c8ccf') }}</strong>
 					</div>
 					<span>{{ creatorPack.mods.length }}</span>
 				</div>
@@ -366,10 +375,10 @@ onBeforeUnmount(() => {
 						v-if="activeProfilePath"
 						@click="router.push(`/instance/${encodeURIComponent(activeProfilePath)}`)"
 					>
-						<PackageIcon /> Открыть профиль
+						<PackageIcon /> {{ $t('friends.friend.view-profile') }}
 					</button>
 					<button v-if="verification === 'corrupted'" @click="reinstallPack">
-						<RefreshCwIcon /> Переустановить после удаления
+						<RefreshCwIcon /> {{ $t('blockera.localized.ru.9f620251272c') }}
 					</button>
 				</div>
 			</article>
@@ -382,13 +391,13 @@ onBeforeUnmount(() => {
 		:style="{ '--pack-accent': popularPack.accent }"
 	>
 		<button class="back-button" @click="router.push('/library/recommended')">
-			<ArrowLeftIcon /> Все рекомендации
+			<ArrowLeftIcon /> {{ $t('blockera.localized.ru.c66db688c639') }}
 		</button>
 		<div class="pack-hero">
 			<span class="hero-glow"></span>
 			<img :src="project?.icon_url ?? popularPack.iconUrl" alt="" />
 			<div class="hero-copy">
-				<p>ПОПУЛЯРНОЕ С MODRINTH</p>
+				<p>{{ $t('blockera.localized.ru.d07d75bcd696') }}</p>
 				<h1>{{ project?.title ?? popularPack.title }}</h1>
 				<span>{{ popularPack.tagline }}</span>
 				<div class="hero-meta">
@@ -396,8 +405,16 @@ onBeforeUnmount(() => {
 						><UserIcon /> {{ popularPack.ownerKind }}{{ $t('blockera.ui.9bc1c91ffdea') }}
 						{{ popularPack.owner }}</span
 					>
-					<span><DownloadIcon /> {{ compactNumber(project?.downloads) }} загрузок</span>
-					<span><PackageIcon /> {{ latestVersion?.version_number ?? 'актуальная версия' }}</span>
+					<span
+						><DownloadIcon />
+						{{
+							$t('blockera.dynamic.bba0cb7bfaca', { count: compactNumber(project?.downloads) })
+						}}</span
+					>
+					<span
+						><PackageIcon />
+						{{ latestVersion?.version_number ?? $t('blockera.localized.ru.6184d3b85c17') }}</span
+					>
 				</div>
 			</div>
 			<button
@@ -406,11 +423,15 @@ onBeforeUnmount(() => {
 				@click="installPopularPack"
 			>
 				<SpinnerIcon v-if="installingPopular" class="spin" /><DownloadIcon v-else />
-				{{ installingPopular ? 'Устанавливается…' : 'Установить сборку' }}
+				{{
+					installingPopular
+						? $t('blockera.localized.ru.5d302687439d')
+						: $t('blockera.localized.ru.ade5b80ceae5')
+				}}
 			</button>
 		</div>
 		<article class="story-card">
-			<p class="section-label">О СБОРКЕ</p>
+			<p class="section-label">{{ $t('blockera.localized.ru.9e574acbbb6f') }}</p>
 			<p v-for="paragraph in popularPack.description" :key="paragraph">{{ paragraph }}</p>
 			<div class="secondary-actions">
 				<button v-for="link in popularPack.links" :key="link.url" @click="openUrl(link.url)">

@@ -1,4 +1,5 @@
 <script setup>
+import { launcherMessage } from '@/helpers/launcher-language'
 import { BoxIcon, FolderSearchIcon, TrashIcon } from '@modrinth/assets'
 import { Button, injectNotificationManager, Slider } from '@modrinth/ui'
 import { open } from '@tauri-apps/plugin-dialog'
@@ -46,7 +47,7 @@ async function findLauncherDir() {
 	const newDir = await open({
 		multiple: false,
 		directory: true,
-		title: 'Выберите новую папку BlockEra Launcher',
+		title: launcherMessage('blockera.dynamic.0acf9ba20998'),
 	})
 
 	if (newDir) {
@@ -58,7 +59,7 @@ async function findLauncherDir() {
 async function applyLauncherDir() {
 	const directory = pendingDirectory.value.trim()
 	if (!directory) {
-		directoryError.value = 'Выберите существующую папку через системный диалог.'
+		directoryError.value = launcherMessage('blockera.dynamic.9a6b2e3350fd')
 		return
 	}
 	directoryError.value = ''
@@ -73,28 +74,27 @@ async function applyLauncherDir() {
 <template>
 	<div class="launcher-settings-page">
 		<header class="settings-page-header">
-			<p>ХРАНИЛИЩЕ</p>
+			<p>{{ $t('blockera.localized.ru.b2b26ada5a8e') }}</p>
 			<h2>{{ $t('blockera.ui.ed98902aa712') }}</h2>
-			<span>Папка данных, кэш и нагрузка на интернет и диск.</span>
+			<span>{{ $t('blockera.localized.ru.2d6c13741d5f') }}</span>
 		</header>
 		<section class="settings-section settings-fields">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Папка BlockEra Launcher</h3>
+					<h3>{{ $t('blockera.localized.ru.eb9aa30d161f') }}</h3>
 					<p>
-						Здесь хранятся сборки, библиотеки и служебные файлы. Изменение применится после
-						перезапуска.
+						{{ $t('blockera.localized.ru.bbc05a3586db') }}
 					</p>
 				</div>
 			</div>
-			<div>
-				<div class="iconified-input w-full">
+			<div class="directory-field">
+				<div class="iconified-input w-full directory-path">
 					<BoxIcon />
 					<input id="appDir" v-model="pendingDirectory" type="text" class="input" readonly />
 					<Button
-						v-tooltip="'Выбрать папку'"
+						v-tooltip="$t('blockera.localized.20e97c984450')"
 						class="r-btn"
-						aria-label="Выбрать папку"
+						:aria-label="$t('blockera.localized.20e97c984450')"
 						@click="findLauncherDir"
 					>
 						<FolderSearchIcon />
@@ -102,9 +102,10 @@ async function applyLauncherDir() {
 				</div>
 				<p v-if="directoryError" class="text-red" role="alert">{{ directoryError }}</p>
 				<Button
+					class="directory-apply"
 					:disabled="pendingDirectory === (settings.custom_dir ?? '')"
 					@click="applyLauncherDir"
-					>Применить папку</Button
+					>{{ $t('blockera.localized.ru.e793d7d895c5') }}</Button
 				>
 			</div>
 		</section>
@@ -114,21 +115,21 @@ async function applyLauncherDir() {
 		<section class="settings-section settings-list">
 			<ConfirmModalWrapper
 				ref="purgeCacheConfirmModal"
-				title="Очистить кэш?"
-				description="Временные данные проектов будут удалены. Следующая загрузка каталога может занять больше времени."
+				:title="$t('blockera.localized.ru.88309a1f3614')"
+				:description="$t('blockera.localized.ru.ee147a207e54')"
 				:has-to-type="false"
-				proceed-label="Очистить кэш"
+				:proceed-label="$t('blockera.dynamic.e98d5f891353')"
 				:show-ad-on-close="false"
 				@proceed="purgeCache"
 			/>
 
 			<div class="settings-row">
 				<div>
-					<h3>Кэш каталога</h3>
-					<p>Удаляет временные данные проектов и заставляет лаунчер получить их заново.</p>
+					<h3>{{ $t('blockera.localized.ru.0ac92c361878') }}</h3>
+					<p>{{ $t('blockera.localized.ru.10861680f99f') }}</p>
 				</div>
 				<button id="purge-cache" class="btn min-w-max" @click="$refs.purgeCacheConfirmModal.show()">
-					<TrashIcon /> Очистить
+					<TrashIcon /> {{ $t('blockera.localized.ru.98b2073ed181') }}
 				</button>
 			</div>
 		</section>
@@ -136,8 +137,8 @@ async function applyLauncherDir() {
 		<section class="settings-section">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Параллельные загрузки</h3>
-					<p>Уменьшите значение при нестабильном интернете. Применится после перезапуска.</p>
+					<h3>{{ $t('blockera.localized.ru.8a65f0c3467c') }}</h3>
+					<p>{{ $t('blockera.localized.ru.4a3fa3c2750f') }}</p>
 				</div>
 				<strong>{{ settings.max_concurrent_downloads }}</strong>
 			</div>
@@ -152,8 +153,8 @@ async function applyLauncherDir() {
 		<section class="settings-section">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Параллельная запись на диск</h3>
-					<p>Снизьте значение при ошибках ввода-вывода или на медленном HDD.</p>
+					<h3>{{ $t('blockera.localized.ru.d4ea7cc1db62') }}</h3>
+					<p>{{ $t('blockera.localized.ru.0b4e2c1674bc') }}</p>
 				</div>
 				<strong>{{ settings.max_concurrent_writes }}</strong>
 			</div>
@@ -167,3 +168,24 @@ async function applyLauncherDir() {
 		</section>
 	</div>
 </template>
+
+<style scoped>
+.directory-field {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	min-width: 0;
+}
+.directory-path {
+	min-width: 0;
+	box-sizing: border-box;
+}
+.directory-path input {
+	min-width: 0;
+	padding-right: 3rem;
+}
+.directory-apply {
+	max-width: 100%;
+}
+</style>

@@ -321,8 +321,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	/>
 	<ConfirmModal
 		ref="deleteSkinModal"
-		title="Удалить этот скин?"
-		description="Скин будет удалён без возможности восстановления."
+		:title="$t('blockera.localized.ru.0588d9045299')"
+		:description="$t('blockera.localized.ru.d7ff8f8e316b')"
 		:proceed-label="$t('blockera.ui.e963907dac5c')"
 		@proceed="deleteSkin"
 	/>
@@ -339,15 +339,15 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 	<main v-else class="skin-studio">
 		<header class="studio-hero">
 			<div>
-				<p class="studio-eyebrow">ПЕРСОНАЛИЗАЦИЯ</p>
-				<h1>Гардероб</h1>
+				<p class="studio-eyebrow">{{ $t('blockera.localized.ru.bf0097f03384') }}</p>
+				<h1>{{ $t('blockera.skin-studio.wardrobe') }}</h1>
 				<p>
-					Меняйте скин и плащ, сохраняйте любимые образы и переключайтесь между ними в один клик.
+					{{ $t('blockera.localized.ru.01a828e0a0e5') }}
 				</p>
 			</div>
 			<div class="studio-actions">
 				<button v-if="currentUser" class="upload-action import-action" @click="openUploadSkinModal">
-					<PlusIcon /> Добавить скин
+					<PlusIcon /> {{ $t('blockera.localized.ru.451828ad8edc') }}
 				</button>
 				<button class="upload-action" @click="openWorkshop(selectedSkin ?? undefined)">
 					<PaintbrushIcon /> {{ $t('blockera.skin-studio.title') }}
@@ -357,11 +357,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 		<div v-if="currentUser && offlineAccount" class="offline-skin-notice">
 			<UpdatedIcon />
 			<div>
-				<strong>Локальный скин офлайн-профиля</strong>
-				<span
-					>PNG хранится только на этом компьютере и подключается без Ely.by. Вы всегда увидите его в
-					своей игре; другим игрокам нужна совместимая серверная или клиентская поддержка.</span
-				>
+				<strong>{{ $t('blockera.localized.ru.f0c7bfb6b306') }}</strong>
+				<span>{{ $t('blockera.localized.ru.092702a8247e') }}</span>
 			</div>
 		</div>
 
@@ -369,10 +366,12 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 			<div class="preview-panel">
 				<div class="panel-heading">
 					<div>
-						<p>ТЕКУЩИЙ ОБРАЗ</p>
-						<h2>{{ username || 'Игрок' }}</h2>
+						<p>{{ $t('blockera.localized.ru.e650b16396b5') }}</p>
+						<h2>{{ username || $t('blockera.localized.ru.de666642d765') }}</h2>
 					</div>
-					<span class="equipped-pill"><UpdatedIcon /> Активен</span>
+					<span class="equipped-pill"
+						><UpdatedIcon /> {{ $t('blockera.localized.ru.667904ef22a4') }}</span
+					>
 				</div>
 				<div class="preview-container">
 					<SkinPreviewRenderer
@@ -389,7 +388,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 							<ButtonStyled :disabled="!!selectedSkin?.cape_id">
 								<button
 									v-tooltip="
-										selectedSkin?.cape_id ? 'Для этого скина уже выбран отдельный плащ.' : undefined
+										selectedSkin?.cape_id ? $t('blockera.localized.ru.5be9cc339bae') : undefined
 									"
 									:disabled="!!selectedSkin?.cape_id"
 									@click="
@@ -404,7 +403,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 									"
 								>
 									<UpdatedIcon />
-									Настроить плащ
+									{{ $t('blockera.localized.ru.a6d87e5205b3') }}
 								</button>
 							</ButtonStyled>
 						</template>
@@ -412,12 +411,24 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 				</div>
 				<div class="preview-footer">
 					<div>
-						<span>Модель</span
-						><strong>{{ skinVariant === 'SLIM' ? 'Тонкие руки' : 'Классическая' }}</strong>
+						<span>{{ $t('blockera.skin-studio.model') }}</span
+						><strong>{{
+							skinVariant === 'SLIM'
+								? $t('blockera.skin-studio.slim')
+								: $t('blockera.skin-studio.classic')
+						}}</strong>
 					</div>
 					<div>
-						<span>{{ offlineAccount ? 'Аккаунт' : 'Плащ' }}</span
-						><strong>{{ offlineAccount ? 'Offline' : currentCape?.name || 'Не выбран' }}</strong>
+						<span>{{
+							offlineAccount
+								? $t('blockera.localized.ru.5b16fcdd971f')
+								: $t('blockera.localized.ru.63f532629139')
+						}}</span
+						><strong>{{
+							offlineAccount
+								? 'Offline'
+								: currentCape?.name || $t('blockera.localized.ru.92250813ceb7')
+						}}</strong>
 					</div>
 				</div>
 			</div>
@@ -426,8 +437,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 				<section class="skin-section">
 					<div class="library-heading">
 						<div>
-							<p>ВАША КОЛЛЕКЦИЯ</p>
-							<h2>Сохранённые скины</h2>
+							<p>{{ $t('blockera.localized.ru.3460cdb083fa') }}</p>
+							<h2>{{ $t('blockera.localized.ru.5503671994fb') }}</h2>
 						</div>
 						<span>{{ savedSkins.length }} сохранено</span>
 					</div>
@@ -436,7 +447,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 							<template #icon>
 								<PlusIcon class="size-8" />
 							</template>
-							<span>Новый скин</span>
+							<span>{{ $t('blockera.localized.ru.39dba5c0f609') }}</span>
 						</SkinLikeTextButton>
 
 						<SkinButton
@@ -459,7 +470,7 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 								/></Button>
 								<Button
 									color="green"
-									aria-label="Изменить скин"
+									:aria-label="$t('blockera.localized.ru.81eb05bb4b08')"
 									class="pointer-events-auto"
 									@click.stop="(e: MouseEvent) => editSkinModal?.show(e, skin)"
 								>
@@ -467,8 +478,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 								</Button>
 								<Button
 									v-show="!skin.is_equipped"
-									v-tooltip="'Удалить скин'"
-									aria-label="Удалить скин"
+									v-tooltip="$t('blockera.localized.ru.12efd8f63da2')"
+									:aria-label="$t('blockera.localized.ru.12efd8f63da2')"
 									color="red"
 									class="!rounded-[100%] pointer-events-auto"
 									icon-only
@@ -484,8 +495,8 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 				<section class="skin-section defaults-section">
 					<div class="library-heading">
 						<div>
-							<p>БАЗОВЫЕ ОБРАЗЫ</p>
-							<h2>Стандартные скины</h2>
+							<p>{{ $t('blockera.localized.ru.0026af54ba36') }}</p>
+							<h2>{{ $t('blockera.skin-studio.standard') }}</h2>
 						</div>
 						<span>{{ defaultSkins.length }} доступно</span>
 					</div>
@@ -528,15 +539,17 @@ await Promise.all([loadCapes(), loadSkins(), loadCurrentUser()])
 				></div>
 
 				<div class="flex flex-col gap-5">
-					<h1 class="text-3xl font-extrabold m-0">Войдите в Minecraft</h1>
+					<h1 class="text-3xl font-extrabold m-0">
+						{{ $t('blockera.localized.ru.77c754815662') }}
+					</h1>
 					<p class="text-lg m-0">
-						После входа здесь появятся ваши скины, плащи и стандартная коллекция Minecraft.
+						{{ $t('blockera.localized.ru.e9a211c3c8fa') }}
 					</p>
 					<ButtonStyled v-show="accountsCard" color="brand" :disabled="accountsCard.loginDisabled">
 						<button :disabled="accountsCard.loginDisabled" @click="login">
 							<LogInIcon v-if="!accountsCard.loginDisabled" />
 							<SpinnerIcon v-else class="animate-spin" />
-							Войти в аккаунт
+							{{ $t('blockera.localized.ru.1d7fb04548b9') }}
 						</button>
 					</ButtonStyled>
 				</div>

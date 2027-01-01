@@ -23,14 +23,32 @@ async function updateJavaVersion(version) {
 <template>
 	<div class="launcher-settings-page">
 		<header class="settings-page-header">
-			<p>СРЕДА ЗАПУСКА</p>
-			<h2>Установки Java</h2>
-			<span>BlockEra Launcher автоматически подбирает подходящую Java для каждой версии Minecraft.</span>
+			<p>{{ $t('blockera.localized.ru.9379dda01352') }}</p>
+			<h2>{{ $t('app.settings.tabs.java-installations') }}</h2>
+			<span>{{ $t('blockera.localized.ru.b2ca44758370') }}</span>
 		</header>
 		<section class="settings-section java-stack">
-			<div v-for="javaVersion in [25, 21, 17, 8]" :key="`java-${javaVersion}`" class="java-version-row">
-				<div><strong>Java {{ javaVersion }}</strong><span>{{ javaVersion >= 21 ? 'Новые версии Minecraft' : javaVersion === 17 ? 'Minecraft 1.18–1.20.4' : 'Старые версии Minecraft' }}</span></div>
-				<JavaSelector :id="'java-selector-' + javaVersion" v-model="javaVersions[javaVersion]" :version="javaVersion" @update:model-value="updateJavaVersion" />
+			<div
+				v-for="javaVersion in [25, 21, 17, 8]"
+				:key="`java-${javaVersion}`"
+				class="java-version-row"
+			>
+				<div>
+					<strong>Java {{ javaVersion }}</strong
+					><span>{{
+						javaVersion >= 21
+							? $t('blockera.localized.ru.091634c58348')
+							: javaVersion === 17
+								? 'Minecraft 1.18–1.20.4'
+								: $t('blockera.localized.ru.66dc2b160b84')
+					}}</span>
+				</div>
+				<JavaSelector
+					:id="'java-selector-' + javaVersion"
+					v-model="javaVersions[javaVersion]"
+					:version="javaVersion"
+					@update:model-value="updateJavaVersion"
+				/>
 			</div>
 		</section>
 	</div>

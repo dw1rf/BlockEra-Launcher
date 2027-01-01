@@ -46,27 +46,27 @@ onUnmounted(() => {
 	<main class="library-page" :style="{ '--library-hero': `url(${heroVibrant})` }">
 		<section class="library-hero">
 			<div>
-				<p class="eyebrow">БИБЛИОТЕКА</p>
-				<h1>Мои сборки</h1>
-				<p class="library-subtitle">Все ваши миры, модпаки и профили запуска — в одном месте.</p>
+				<p class="eyebrow">{{ $t('blockera.localized.ru.db97270d12e9') }}</p>
+				<h1>{{ $t('blockera.localized.ru.62d0080315db') }}</h1>
+				<p class="library-subtitle">{{ $t('blockera.localized.ru.abd79efb8cf9') }}</p>
 			</div>
-			<div class="library-stats" aria-label="Статистика библиотеки">
+			<div class="library-stats" :aria-label="$t('blockera.localized.ru.81a9999680eb')">
 				<div>
 					<strong>{{ instances.length }}</strong
-					><span>всего</span>
+					><span>{{ $t('blockera.localized.ru.25c9d610c895') }}</span>
 				</div>
 				<div>
 					<strong>{{ downloadedCount }}</strong
-					><span>готовых</span>
+					><span>{{ $t('blockera.localized.ru.4d28d24d7f16') }}</span>
 				</div>
 				<div>
 					<strong>{{ customCount }}</strong
-					><span>своих</span>
+					><span>{{ $t('blockera.localized.ru.d73347ff6605') }}</span>
 				</div>
 			</div>
 			<Button color="primary" :disabled="offline" @click="$refs.installationModal.show()">
 				<PlusIcon />
-				Создать
+				{{ $t('blockera.localized.6e157c5da441') }}
 			</Button>
 		</section>
 
@@ -74,10 +74,10 @@ onUnmounted(() => {
 			<NavTabs
 				class="library-tabs"
 				:links="[
-					{ label: 'Все сборки', href: `/library` },
-					{ label: 'Загруженные', href: `/library/downloaded` },
-					{ label: 'Пользовательские', href: `/library/custom` },
-					{ label: 'Рекомендуемые', href: `/library/recommended` },
+					{ label: $t('blockera.localized.d3a274f90fa3'), href: `/library` },
+					{ label: $t('blockera.dynamic.d5e74fff60fb'), href: `/library/downloaded` },
+					{ label: $t('blockera.dynamic.9d825e28c3c0'), href: `/library/custom` },
+					{ label: $t('blockera.dynamic.d0f767202a79'), href: `/library/recommended` },
 					{ label: 'Shared with me', href: `/library/shared`, shown: false },
 					{ label: 'Saved', href: `/library/saved`, shown: false },
 				]"
@@ -87,10 +87,10 @@ onUnmounted(() => {
 			</template>
 			<div v-else class="no-instance">
 				<div class="icon"><NewInstanceImage /></div>
-				<h3>Сборок пока нет</h3>
-				<p>Создайте первую сборку или установите готовую из каталога.</p>
+				<h3>{{ $t('blockera.localized.ru.be0fe13def6f') }}</h3>
+				<p>{{ $t('blockera.localized.ru.fd7171b97c1c') }}</p>
 				<Button color="primary" :disabled="offline" @click="$refs.installationModal.show()">
-					<PlusIcon /> Создать
+					<PlusIcon /> {{ $t('blockera.localized.6e157c5da441') }}
 				</Button>
 			</div>
 		</section>

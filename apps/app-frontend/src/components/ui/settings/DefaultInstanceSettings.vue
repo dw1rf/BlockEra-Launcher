@@ -66,28 +66,28 @@ watch(
 <template>
 	<div class="launcher-settings-page">
 		<header class="settings-page-header">
-			<p>ИГРОВОЙ ПРОЦЕСС</p>
-			<h2>Запуск Minecraft</h2>
-			<span>Параметры применяются ко всем новым сборкам по умолчанию.</span>
+			<p>{{ $t('blockera.localized.ru.ebcad44514ac') }}</p>
+			<h2>{{ $t('blockera.localized.ru.aa76d6f58121') }}</h2>
+			<span>{{ $t('blockera.localized.ru.6247393db07d') }}</span>
 		</header>
 
 		<section class="settings-section settings-list">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Окно игры</h3>
-					<p>Размер и режим окна после запуска.</p>
+					<h3>{{ $t('blockera.localized.ru.b4130e6abd98') }}</h3>
+					<p>{{ $t('blockera.localized.ru.8886bedde752') }}</p>
 				</div>
 			</div>
 			<div class="settings-row">
 				<div>
-					<h3>Полноэкранный режим</h3>
-					<p>Всегда запускать Minecraft на весь экран.</p>
+					<h3>{{ $t('instance.settings.tabs.window.fullscreen') }}</h3>
+					<p>{{ $t('blockera.localized.ru.046d65652a65') }}</p>
 				</div>
 				<Toggle id="fullscreen" v-model="settings.force_fullscreen" />
 			</div>
 			<div class="settings-resolution">
 				<label
-					><span>Ширина</span
+					><span>{{ $t('instance.settings.tabs.window.width') }}</span
 					><input
 						id="width"
 						v-model.number="settings.game_resolution[0]"
@@ -97,7 +97,7 @@ watch(
 						placeholder="1920"
 				/></label>
 				<label
-					><span>Высота</span
+					><span>{{ $t('instance.settings.tabs.window.height') }}</span
 					><input
 						id="height"
 						v-model.number="settings.game_resolution[1]"
@@ -112,8 +112,8 @@ watch(
 		<section class="settings-section">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Оперативная память</h3>
-					<p>Максимальный объём RAM для одной запущенной сборки.</p>
+					<h3>{{ $t('blockera.localized.ru.5b8b7248908b') }}</h3>
+					<p>{{ $t('blockera.localized.ru.2c4d0af7fa51') }}</p>
 				</div>
 				<strong>{{ settings.memory.maximum }} MB</strong>
 			</div>
@@ -132,21 +132,21 @@ watch(
 		<section class="settings-section settings-fields">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Дополнительные параметры</h3>
-					<p>Для опытных пользователей и нестандартных конфигураций.</p>
+					<h3>{{ $t('blockera.localized.ru.2ce7dd334dc2') }}</h3>
+					<p>{{ $t('blockera.localized.ru.501cf5fe4170') }}</p>
 				</div>
 			</div>
 			<label
-				><span>Аргументы Java</span
+				><span>{{ $t('instance.settings.tabs.java.java-arguments') }}</span
 				><input
 					id="java-args"
 					v-model="launchArgs"
 					autocomplete="off"
 					type="text"
-					placeholder="Например: -XX:+UseG1GC"
+					:placeholder="$t('blockera.localized.ru.66a472cc3f56')"
 			/></label>
 			<label
-				><span>Переменные окружения</span
+				><span>{{ $t('blockera.localized.ru.858794aaacd7') }}</span
 				><input
 					id="env-vars"
 					v-model="envVars"
@@ -159,36 +159,36 @@ watch(
 		<section class="settings-section settings-fields">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Команды запуска</h3>
-					<p>Сценарии до запуска, обёртка процесса и команда после закрытия.</p>
+					<h3>{{ $t('instance.settings.tabs.hooks') }}</h3>
+					<p>{{ $t('blockera.localized.ru.fb8928175e7e') }}</p>
 				</div>
 			</div>
 			<label
-				><span>Перед запуском</span
+				><span>{{ $t('instance.settings.tabs.hooks.pre-launch') }}</span
 				><input
 					id="pre-launch"
 					v-model="settings.hooks.pre_launch"
 					autocomplete="off"
 					type="text"
-					placeholder="Команда перед запуском"
+					:placeholder="$t('blockera.localized.ru.03722da2ccca')"
 			/></label>
 			<label
-				><span>Обёртка</span
+				><span>{{ $t('instance.settings.tabs.hooks.wrapper') }}</span
 				><input
 					id="wrapper"
 					v-model="settings.hooks.wrapper"
 					autocomplete="off"
 					type="text"
-					placeholder="Команда-обёртка"
+					:placeholder="$t('blockera.localized.ru.ffaa74ac61d9')"
 			/></label>
 			<label
-				><span>После закрытия</span
+				><span>{{ $t('blockera.localized.ru.f451d8bea034') }}</span
 				><input
 					id="post-exit"
 					v-model="settings.hooks.post_exit"
 					autocomplete="off"
 					type="text"
-					placeholder="Команда после выхода"
+					:placeholder="$t('blockera.localized.ru.c7dd8e8604cd')"
 			/></label>
 		</section>
 	</div>

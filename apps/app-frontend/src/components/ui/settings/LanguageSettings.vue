@@ -38,7 +38,7 @@ async function changeLanguage(locale: string) {
 				:model-value="settings.locale"
 				:options="LOCALES.map((locale) => ({ value: locale.code, label: locale.name }))"
 				:display-value="LOCALES.find((locale) => locale.code === settings.locale)?.name"
-				name="Language"
+				:name="launcherText('Language')"
 				class="language-select"
 				:disabled="changing"
 				@update:model-value="changeLanguage"

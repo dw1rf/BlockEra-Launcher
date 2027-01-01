@@ -6,8 +6,8 @@
 			class="blockera-empty-state blockera-loading-state"
 		>
 			<LoadingIndicator />
-			<h2>Загружаем контент сборки</h2>
-			<p>Проверяем установленные моды, текстуры и шейдеры.</p>
+			<h2>{{ $t('blockera.localized.ru.d4ffe437d63c') }}</h2>
+			<p>{{ $t('blockera.localized.ru.a63f5fa40a82') }}</p>
 		</div>
 		<div
 			v-else-if="projectsError && projects.length === 0"
@@ -15,8 +15,8 @@
 			role="alert"
 		>
 			<div class="empty-state-icon"><UpdatedIcon /></div>
-			<span>КОНТЕНТ СБОРКИ</span>
-			<h2>Не удалось загрузить список</h2>
+			<span>{{ $t('blockera.localized.ru.f3fff0693663') }}</span>
+			<h2>{{ $t('blockera.localized.ru.25dc101484db') }}</h2>
 			<p>{{ projectsError }}</p>
 			<div class="empty-state-actions">
 				<ButtonStyled
@@ -29,25 +29,29 @@
 		</div>
 		<template v-else-if="projects?.length > 0">
 			<div v-if="projectsError" class="projects-refresh-error" role="alert">
-				Не удалось обновить список: {{ projectsError }}
+				{{ $t('blockera.ui.final.7c705f49ac3c', { error: projectsError }) }}
 			</div>
 			<section v-if="updateReport" class="update-report" aria-live="polite">
 				<div>
-					<strong>Итоги обновления</strong>
-					<span
-						>Успешно: {{ updateReport.items.filter((item) => item.status === 'success').length }} ·
-						Ошибок: {{ updateReport.items.filter((item) => item.status === 'error').length }} ·
-						Пропущено: {{ updateReport.items.filter((item) => item.status === 'skipped').length }} ·
-						Осталось: {{ updateReport.remainingUpdates ?? 'не проверено' }}</span
-					>
+					<strong>{{ $t('blockera.localized.ru.46536a2e1ef9') }}</strong>
+					<span>{{
+						$t('blockera.ui.final.8f37d6f7e113', {
+							success: updateReport.items.filter((item) => item.status === 'success').length,
+							error: updateReport.items.filter((item) => item.status === 'error').length,
+							skipped: updateReport.items.filter((item) => item.status === 'skipped').length,
+							remaining: updateReport.remainingUpdates ?? $t('blockera.localized.ru.cc9aef21a85a'),
+						})
+					}}</span>
 				</div>
 				<ul>
 					<li v-for="item in updateReport.items" :key="item.path" :class="`is-${item.status}`">
 						{{ item.name }} —
 						{{
 							item.status === 'success'
-								? `установлена ${item.installedVersion ?? 'новая версия'}`
-								: (item.error ?? 'пропущено')
+								? $t('blockera.ui.final.b19ad5fe9185', {
+										version: item.installedVersion ?? $t('blockera.localized.ru.38d81022e56b'),
+									})
+								: (item.error ?? $t('blockera.localized.ru.66ee3d95e47c'))
 						}}
 					</li>
 				</ul>
@@ -56,7 +60,7 @@
 					type="button"
 					@click="retryFailedUpdates"
 				>
-					Повторить неудачные
+					{{ $t('blockera.localized.7b6ca4df8548') }}
 				</button>
 			</section>
 			<div class="flex items-center gap-2 mb-4">
@@ -65,14 +69,14 @@
 					<input
 						v-model="searchFilter"
 						type="text"
-						:placeholder="`Поиск по ${filteredProjects.length} проектам…`"
+						:placeholder="$t('blockera.ui.final.03709d079120', { count: filteredProjects.length })"
 						class="text-input search-input"
 						autocomplete="off"
 					/>
 					<Button
-						v-tooltip="'Очистить поиск'"
+						v-tooltip="$t('blockera.localized.ru.a736131fb81e')"
 						class="r-btn"
-						aria-label="Очистить поиск"
+						:aria-label="$t('blockera.localized.ru.a736131fb81e')"
 						@click="() => (searchFilter = '')"
 					>
 						<XIcon />
@@ -184,7 +188,7 @@
 									},
 								]"
 							>
-								<ShareIcon /> Поделиться <DropdownIcon />
+								<ShareIcon /> {{ $t('blockera.localized.ru.99ce26e80688') }} <DropdownIcon />
 								<template #share-names>
 									<TextInputIcon /> {{ $t('blockera.ui.eeab067e8c95') }}
 								</template>
@@ -233,7 +237,9 @@
 						hover-color-fill="text"
 						@click="() => updateAll()"
 					>
-						<button class="w-max"><DownloadIcon /> Обновить всё</button>
+						<button class="w-max">
+							<DownloadIcon /> {{ $t('blockera.localized.ru.81b48d2ccb6b') }}
+						</button>
 					</ButtonStyled>
 					<ButtonStyled
 						v-if="canUpdatePack"
@@ -243,7 +249,7 @@
 						hover-color-fill="text"
 					>
 						<button class="w-max" :disabled="installing" @click="modpackVersionModal?.show()">
-							<DownloadIcon /> Обновить сборку
+							<DownloadIcon /> {{ $t('blockera.localized.ru.8d72d2d1db85') }}
 						</button>
 					</ButtonStyled>
 				</template>
@@ -256,13 +262,15 @@
 						:disabled="!canCancelModUpdate(rowUpdate(item.data))"
 						:aria-label="
 							canCancelModUpdate(rowUpdate(item.data))
-								? `Отменить обновление ${item.data.name}`
-								: modUpdateLabel(rowUpdate(item.data)!)
+								? $t('blockera.ui.final.d1209ddf7ab1', { name: item.data.name })
+								: localizedModUpdateLabel(rowUpdate(item.data)!)
 						"
 						v-tooltip="
 							canCancelModUpdate(rowUpdate(item.data))
-								? `${modUpdateLabel(rowUpdate(item.data)!)} · Нажмите для отмены`
-								: modUpdateLabel(rowUpdate(item.data)!)
+								? $t('blockera.ui.final.4a296af0411a', {
+										status: localizedModUpdateLabel(rowUpdate(item.data)!),
+									})
+								: localizedModUpdateLabel(rowUpdate(item.data)!)
 						"
 						@click="cancelProjectUpdate(item.data)"
 					>
@@ -303,7 +311,7 @@
 					>
 						<button
 							v-tooltip="$t('blockera.ui.fb91e24fa52d')"
-							aria-label="Обновить проект"
+							:aria-label="$t('blockera.localized.ru.f0244f9f2ec5')"
 							:disabled="togglingFiles.has(item.data.file_name)"
 							@click="updateProject(item.data)"
 						>
@@ -320,7 +328,7 @@
 					<ButtonStyled type="transparent" circular>
 						<button
 							v-tooltip="$t('blockera.ui.e963907dac5c')"
-							aria-label="Удалить проект"
+							:aria-label="$t('blockera.localized.ru.55c3f75c8b9d')"
 							:disabled="!!rowUpdate(item.data)"
 							@click="removeMod(item)"
 						>
@@ -344,8 +352,12 @@
 							direction="left"
 						>
 							<MoreVerticalIcon />
-							<template #show-file> <ExternalIcon /> Показать файл </template>
-							<template #copy-link> <ClipboardCopyIcon /> Копировать ссылку </template>
+							<template #show-file>
+								<ExternalIcon /> {{ $t('blockera.localized.ru.b88b7d744fd8') }}
+							</template>
+							<template #copy-link>
+								<ClipboardCopyIcon /> {{ $t('blockera.localized.ru.69d7d7248a02') }}
+							</template>
 						</OverflowMenu>
 					</ButtonStyled>
 				</template>
@@ -362,17 +374,17 @@
 		</template>
 		<div v-else class="blockera-empty-state">
 			<div class="empty-state-icon"><PlusIcon /></div>
-			<span>БИБЛИОТЕКА СБОРКИ</span>
-			<h2>Здесь пока нет контента</h2>
-			<p>Добавьте моды, текстуры, шейдеры или датапаки из каталога BlockEra.</p>
+			<span>{{ $t('blockera.localized.ru.46e6b35b8316') }}</span>
+			<h2>{{ $t('blockera.localized.ru.7ffd0ae62c2a') }}</h2>
+			<p>{{ $t('blockera.localized.ru.176f39be7543') }}</p>
 			<div>
 				<AddContentButton :instance="instance" />
 			</div>
 		</div>
 		<ShareModalWrapper
 			ref="shareModal"
-			share-title="Sharing modpack content"
-			share-text="Check out the projects I'm using in my modpack!"
+			:share-title="$t('blockera.ui.final.59d800ceac62')"
+			:share-text="$t('blockera.ui.final.f78b5c2c6807')"
 			:open-in-new-tab="false"
 		/>
 		<ExportModal v-if="projects.length > 0" ref="exportModal" :instance="instance" />
@@ -385,6 +397,7 @@
 	</div>
 </template>
 <script setup lang="ts">
+import { launcherMessage } from '@/helpers/launcher-language'
 import {
 	CheckCircleIcon,
 	ClipboardCopyIcon,
@@ -446,7 +459,7 @@ import {
 	enqueueModUpdate,
 	getModUpdateTask,
 	hasModUpdateTasks,
-	modUpdateLabel,
+	type ModUpdateTask,
 	removeModUpdateTask,
 	startModUpdateTask,
 } from '@/helpers/mod-update-progress'
@@ -680,7 +693,7 @@ async function loadProjects(cacheBehaviour?: CacheBehaviour) {
 			new Promise<never>(
 				(_, reject) =>
 					(timeoutId = setTimeout(
-						() => reject(new Error('Анализ файлов сборки не завершился за 15 секунд.')),
+						() => reject(new Error(launcherMessage('blockera.ui.final.076f5dfde102'))),
 						PROJECTS_TIMEOUT_MS,
 					)),
 			),
@@ -699,6 +712,17 @@ async function loadProjects(cacheBehaviour?: CacheBehaviour) {
 
 void loadProjects()
 
+function localizedModUpdateLabel(task: ModUpdateTask) {
+	if (task.cancellationRequested && task.phase !== 'commit' && task.phase !== 'finished')
+		return launcherMessage('blockera.ui.final.407101aeec57')
+	if (task.phase === 'queued') return launcherMessage('blockera.ui.final.667828322d91')
+	if (task.phase === 'commit') return launcherMessage('blockera.ui.final.6729fa914e57')
+	if (task.phase === 'finished') return launcherMessage('blockera.ui.final.1f5eae23721c')
+	return task.fraction === null
+		? launcherMessage('blockera.ui.final.f1cc1543f5b3')
+		: launcherMessage('blockera.ui.final.205ecc91fb39', { progress: Math.floor(task.fraction * 100) })
+}
+
 const modpackVersionModal = ref<InstanceType<typeof ModpackVersionModal> | null>()
 const installing = computed(() => props.instance.install_stage !== 'installed')
 
@@ -708,10 +732,10 @@ type FilterOption = {
 }
 
 const projectTypeLabels: Record<string, string> = {
-	mod: 'Моды',
-	resourcepack: 'Текстуры',
-	shader: 'Шейдеры',
-	datapack: 'Датапаки',
+	mod: 'blockera.ui.cc459f63a7ae',
+	resourcepack: 'blockera.ui.final.e30261a72daf',
+	shader: 'blockera.ui.92973587e76f',
+	datapack: 'blockera.ui.final.70fc4a7f5853',
 }
 
 const filterOptions: ComputedRef<FilterOption[]> = computed(() => {
@@ -727,21 +751,23 @@ const filterOptions: ComputedRef<FilterOption[]> = computed(() => {
 	types.forEach((type) => {
 		options.push({
 			id: type,
-			formattedName: projectTypeLabels[type] ?? formatProjectType(type),
+			formattedName: projectTypeLabels[type]
+				? launcherMessage(projectTypeLabels[type])
+				: formatProjectType(type),
 		})
 	})
 
 	if (!isPackLocked.value && projects.value.some((m) => m.outdated)) {
 		options.push({
 			id: 'updates',
-			formattedName: 'Есть обновления',
+			formattedName: launcherMessage('blockera.ui.final.8c68c71bccbf'),
 		})
 	}
 
 	if (projects.value.some((m) => m.disabled)) {
 		options.push({
 			id: 'disabled',
-			formattedName: 'Отключённые',
+			formattedName: launcherMessage('blockera.ui.final.0cba4b49124d'),
 		})
 	}
 

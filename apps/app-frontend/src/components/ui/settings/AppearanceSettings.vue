@@ -56,37 +56,37 @@ watch(
 <template>
 	<div class="launcher-settings-page">
 		<header class="settings-page-header">
-			<p>ВНЕШНИЙ ВИД</p>
-			<h2>Интерфейс лаунчера</h2>
-			<span>Настройте оформление, поведение окна и стартовый экран.</span>
+			<p>{{ $t('blockera.localized.13636008cc19') }}</p>
+			<h2>{{ $t('blockera.localized.0ee27ccaaf72') }}</h2>
+			<span>{{ $t('blockera.localized.b5be1781c8d6') }}</span>
 		</header>
 
 		<section class="settings-section">
 			<div class="settings-section-heading">
 				<div>
-					<h3>Фирменная тема BlockEra</h3>
-					<p>Тёмное фиолетовое оформление оптимизировано для всех экранов лаунчера.</p>
+					<h3>{{ $t('blockera.localized.8c694b162815') }}</h3>
+					<p>{{ $t('blockera.localized.805406bc5e49') }}</p>
 				</div>
 			</div>
 			<div class="settings-row">
 				<div>
 					<h3>BlockEra Dark</h3>
-					<p>Единая контрастная тема без светлых и системных конфликтов.</p>
+					<p>{{ $t('blockera.localized.0c3d0067b407') }}</p>
 				</div>
-				<span class="theme-active-badge">Активна</span>
+				<span class="theme-active-badge">{{ $t('blockera.localized.a733b809d2f1') }}</span>
 			</div>
 		</section>
 
 		<section class="settings-section settings-list">
 			<div class="settings-row">
 				<div>
-					<h3>Масштаб интерфейса</h3>
-					<p>⌘/Ctrl + плюс или минус, ⌘/Ctrl + 0 для сброса.</p>
+					<h3>{{ $t('blockera.localized.0e06dc45b037') }}</h3>
+					<p>{{ $t('blockera.localized.e0a160cd1ba8') }}</p>
 				</div>
-				<div class="ui-zoom-control" aria-label="Масштаб интерфейса">
+				<div class="ui-zoom-control" :aria-label="$t('blockera.localized.0e06dc45b037')">
 					<button
 						type="button"
-						aria-label="Уменьшить масштаб"
+						:aria-label="$t('blockera.localized.a4ae4b24a1f5')"
 						:disabled="uiZoom <= MIN_UI_ZOOM"
 						@click="changeUiZoom(uiZoom - 10)"
 					>
@@ -95,7 +95,7 @@ watch(
 					<output>{{ uiZoom }}%</output>
 					<button
 						type="button"
-						aria-label="Увеличить масштаб"
+						:aria-label="$t('blockera.localized.4fc05f2763ba')"
 						:disabled="uiZoom >= MAX_UI_ZOOM"
 						@click="changeUiZoom(uiZoom + 10)"
 					>
@@ -105,8 +105,8 @@ watch(
 			</div>
 			<div class="settings-row">
 				<div>
-					<h3>Эффекты интерфейса</h3>
-					<p>Размытие, прозрачность и плавные переходы. Отключите на слабых видеокартах.</p>
+					<h3>{{ $t('blockera.localized.d45f948ef1c5') }}</h3>
+					<p>{{ $t('blockera.localized.f4bfccda3372') }}</p>
 				</div>
 
 				<Toggle
@@ -123,24 +123,24 @@ watch(
 
 			<div class="settings-row">
 				<div>
-					<h3>Скрывать ник в примерочной</h3>
-					<p>Не показывать подпись над персонажем на странице скинов.</p>
+					<h3>{{ $t('blockera.localized.a81df388ab15') }}</h3>
+					<p>{{ $t('blockera.localized.861f84f273f3') }}</p>
 				</div>
 				<Toggle id="hide-nametag-skins-page" v-model="settings.hide_nametag_skins_page" />
 			</div>
 
 			<div v-if="os !== 'MacOS'" class="settings-row">
 				<div>
-					<h3>Системная рамка окна</h3>
-					<p>Использовать стандартное оформление Windows. Потребуется перезапуск.</p>
+					<h3>{{ $t('blockera.localized.658bf9d2fe17') }}</h3>
+					<p>{{ $t('blockera.localized.bb987651b86e') }}</p>
 				</div>
 				<Toggle id="native-decorations" v-model="settings.native_decorations" />
 			</div>
 
 			<div class="settings-row">
 				<div>
-					<h3>Сворачивать при запуске</h3>
-					<p>Автоматически скрывать лаунчер после запуска Minecraft.</p>
+					<h3>{{ $t('blockera.localized.024d906ba59c') }}</h3>
+					<p>{{ $t('blockera.localized.571e50ae4a61') }}</p>
 				</div>
 				<Toggle id="minimize-launcher" v-model="settings.hide_on_process_start" />
 			</div>
@@ -149,8 +149,8 @@ watch(
 		<section class="settings-section settings-list">
 			<div class="settings-row">
 				<div>
-					<h3>Стартовая вкладка</h3>
-					<p>Экран, который открывается сразу после запуска BlockEra Launcher.</p>
+					<h3>{{ $t('blockera.localized.35e9ccdc89cb') }}</h3>
+					<p>{{ $t('blockera.localized.936825cd5530') }}</p>
 				</div>
 				<Combobox
 					id="opening-page"
@@ -158,17 +158,21 @@ watch(
 					name="Opening page dropdown"
 					class="w-40"
 					:options="[
-						{ value: 'home', label: 'Главная' },
-						{ value: 'library', label: 'Библиотека' },
+						{ value: 'home', label: $t('blockera.ui.70f8bb9a8a53') },
+						{ value: 'library', label: $t('blockera.ui.b8100f5ba8bd') },
 					]"
-					:display-value="settings.default_page === 'library' ? 'Библиотека' : 'Главная'"
+					:display-value="
+						settings.default_page === 'library'
+							? $t('blockera.ui.b8100f5ba8bd')
+							: $t('blockera.ui.70f8bb9a8a53')
+					"
 				/>
 			</div>
 
 			<div class="settings-row">
 				<div>
-					<h3>Недавние миры на главной</h3>
-					<p>Показывать быстрый переход к недавно запущенным мирам.</p>
+					<h3>{{ $t('blockera.localized.1f027852f4b0') }}</h3>
+					<p>{{ $t('blockera.localized.2fa0dfb9d7aa') }}</p>
 				</div>
 				<Toggle
 					:model-value="themeStore.getFeatureFlag('worlds_in_home')"
@@ -184,8 +188,8 @@ watch(
 
 			<div class="settings-row">
 				<div>
-					<h3>Сворачиваемая боковая панель</h3>
-					<p>Разрешить скрывать боковую панель на детальных страницах.</p>
+					<h3>{{ $t('blockera.localized.81e7ac36460f') }}</h3>
+					<p>{{ $t('blockera.localized.e591ecc29339') }}</p>
 				</div>
 				<Toggle
 					id="toggle-sidebar"

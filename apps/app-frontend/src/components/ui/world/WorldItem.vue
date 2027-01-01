@@ -452,7 +452,7 @@ const messages = defineMessages({
 						</template>
 						<template #backup>
 							<ClipboardCopyIcon aria-hidden="true" />
-							Сделать бэкап
+							{{ $t('blockera.localized.ru.cfa6569a0f70') }}
 						</template>
 						<template #copy-address>
 							<ClipboardCopyIcon aria-hidden="true" />

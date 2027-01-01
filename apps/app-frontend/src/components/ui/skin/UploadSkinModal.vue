@@ -1,7 +1,9 @@
 <template>
 	<ModalWrapper ref="modal" @on-hide="hide(true)">
 		<template #title>
-			<span class="text-lg font-extrabold text-contrast"> Загрузка скина </span>
+			<span class="text-lg font-extrabold text-contrast">
+				{{ $t('blockera.localized.ru.d15f483c4df7') }}
+			</span>
 		</template>
 		<div class="relative">
 			<div
@@ -9,10 +11,10 @@
 				@click="triggerFileInput"
 			>
 				<p class="mx-auto mb-0 text-primary font-bold text-lg text-center flex items-center gap-2">
-					<UploadIcon /> Выберите PNG-файл скина
+					<UploadIcon /> {{ $t('blockera.localized.ru.90403312201b') }}
 				</p>
 				<p class="mx-auto mt-0 text-secondary text-sm text-center">
-					Перетащите файл сюда или нажмите для выбора
+					{{ $t('blockera.localized.ru.f9b93304e1c6') }}
 				</p>
 				<input
 					ref="fileInput"

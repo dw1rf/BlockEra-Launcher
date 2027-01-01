@@ -704,7 +704,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 			>
 				<CompassIcon />
 			</NavButton>
-			<NavButton v-tooltip.right="'Скины (бета)'" to="/skins">
+			<NavButton v-tooltip.right="$t('blockera.localized.ru.59261acbc235')" to="/skins">
 				<ChangeSkinIcon />
 			</NavButton>
 			<NavButton
@@ -785,9 +785,9 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 						<LeftArrowIcon />
 					</button>
 					<button
-						v-tooltip="'Вперёд'"
+						v-tooltip="$t('blockera.localized.ru.5729ed0a497e')"
 						class="cursor-pointer p-0 m-0 text-contrast border-none outline-none bg-button-bg rounded-full flex items-center justify-center w-6 h-6 hover:brightness-75 transition-all"
-						aria-label="Вперёд"
+						:aria-label="$t('blockera.localized.ru.5729ed0a497e')"
 						@click="navigateHistory('forward')"
 					>
 						<RightArrowIcon />
@@ -829,7 +829,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 						v-tooltip="$t('blockera.ui.1855c75e374a')"
 						class="titlebar-button"
 						icon-only
-						aria-label="Развернуть или восстановить окно"
+						:aria-label="$t('blockera.localized.ru.6a6d426fc216')"
 						@click="() => getCurrentWindow().toggleMaximize()"
 					>
 						<RestoreIcon v-if="isMaximized" />
@@ -850,10 +850,10 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 		<header v-else class="cinematic-topbar" @mousedown="handleWindowDrag">
 			<button
 				v-if="showProjectBack"
-				v-tooltip.bottom="'Вернуться назад'"
+				v-tooltip.bottom="$t('blockera.localized.ru.d155365ca527')"
 				class="cinematic-project-back"
 				type="button"
-				aria-label="Вернуться назад"
+				:aria-label="$t('blockera.localized.ru.d155365ca527')"
 				@click="closeActiveProject"
 			>
 				<LeftArrowIcon aria-hidden="true" />
@@ -863,10 +863,10 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 				<BlockEraLogo aria-hidden="true" />
 				<span class="cinematic-brand-copy">
 					<strong>BLOCKERA</strong>
-					<small>ИГРОВОЙ ЛАУНЧЕР</small>
+					<small>{{ $t('blockera.localized.ru.7e7f3f471102') }}</small>
 				</span>
 			</router-link>
-			<nav class="cinematic-nav" aria-label="Основная навигация">
+			<nav class="cinematic-nav" :aria-label="$t('blockera.localized.ru.97d8a7543067')">
 				<router-link to="/" class="cinematic-nav-link" :aria-label="$t('blockera.ui.70f8bb9a8a53')">
 					<HomeIcon />
 					<span>{{ $t('blockera.ui.70f8bb9a8a53') }}</span>
@@ -938,7 +938,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 						v-tooltip="$t('blockera.ui.1855c75e374a')"
 						class="titlebar-button"
 						icon-only
-						aria-label="Развернуть или восстановить окно"
+						:aria-label="$t('blockera.localized.ru.6a6d426fc216')"
 						@click="() => getCurrentWindow().toggleMaximize()"
 					>
 						<RestoreIcon v-if="isMaximized" />
@@ -1015,7 +1015,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 						<template #fallback>
 							<div class="route-loading-state" role="status" aria-live="polite">
 								<span class="route-loading-spinner" aria-hidden="true"></span>
-								<span>Загружаем раздел…</span>
+								<span>{{ $t('blockera.localized.ru.0694e4db54e3') }}</span>
 							</div>
 						</template>
 					</Suspense>

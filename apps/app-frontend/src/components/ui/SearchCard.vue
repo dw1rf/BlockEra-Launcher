@@ -5,7 +5,7 @@
 		<button
 			class="search-card-open"
 			type="button"
-			:aria-label="`Открыть проект ${project.title}`"
+			:aria-label="$t('blockera.dynamic.5857201d02b1', { name: project.title })"
 			@click="openProject"
 		/>
 		<div class="icon w-[96px] h-[96px] relative">
@@ -16,7 +16,9 @@
 				<span class="text-lg font-extrabold text-contrast m-0 leading-none">
 					{{ project.title }}
 				</span>
-				<span v-if="project.author" class="text-secondary"> · автор {{ project.author }}</span>
+				<span v-if="project.author" class="text-secondary">
+					· {{ $t('blockera.dynamic.db223857e076', { name: project.author }) }}</span
+				>
 			</div>
 			<div class="m-0 line-clamp-2">
 				{{ project.description }}
@@ -31,7 +33,7 @@
 					class="text-sm font-semibold text-secondary flex gap-1 px-[0.375rem] py-0.5 bg-button-bg rounded-full"
 				>
 					<template v-if="project.client_side === 'optional' && project.server_side === 'optional'">
-						Клиент или сервер
+						{{ $t('blockera.localized.ru.604651e8ae84') }}
 					</template>
 					<template
 						v-else-if="
@@ -39,7 +41,7 @@
 							(project.server_side === 'optional' || project.server_side === 'unsupported')
 						"
 					>
-						Клиент
+						{{ $t('blockera.localized.ru.190a9bec3866') }}
 					</template>
 					<template
 						v-else-if="
@@ -47,19 +49,19 @@
 							(project.client_side === 'optional' || project.client_side === 'unsupported')
 						"
 					>
-						Сервер
+						{{ $t('instance.worlds.type.server') }}
 					</template>
 					<template
 						v-else-if="
 							project.client_side === 'unsupported' && project.server_side === 'unsupported'
 						"
 					>
-						Не поддерживается
+						{{ $t('blockera.localized.ru.8167a52f1a3c') }}
 					</template>
 					<template
 						v-else-if="project.client_side === 'required' && project.server_side === 'required'"
 					>
-						Клиент и сервер
+						{{ $t('blockera.localized.ru.ce35c96d391e') }}
 					</template>
 				</div>
 				<div
@@ -76,14 +78,14 @@
 				<DownloadIcon class="shrink-0" />
 				<span>
 					{{ formatNumber(project.downloads) }}
-					<span class="text-secondary">загрузок</span>
+					<span class="text-secondary">{{ $t('blockera.localized.ru.53cecb3daf63') }}</span>
 				</span>
 			</div>
 			<div class="flex items-center gap-2">
 				<HeartIcon class="shrink-0" />
 				<span>
 					{{ formatNumber(project.follows ?? project.followers) }}
-					<span class="text-secondary">подписчиков</span>
+					<span class="text-secondary">{{ $t('blockera.localized.ru.853490aba07a') }}</span>
 				</span>
 			</div>
 			<div class="mt-auto relative">
@@ -110,6 +112,7 @@
 </template>
 
 <script setup>
+import { launcherMessage } from '@/helpers/launcher-language'
 import { CheckIcon, DownloadIcon, HeartIcon, PlusIcon, TagsIcon } from '@modrinth/assets'
 import { Avatar, ButtonStyled, injectNotificationManager } from '@modrinth/ui'
 import { formatCategory, formatNumber } from '@modrinth/utils'
@@ -160,11 +163,14 @@ const installError = ref('')
 const installing = computed(() => installActionPending(installState.value))
 const effectivelyInstalled = computed(() => props.installed || installState.value === 'success')
 const installLabel = computed(() => {
-	if (installState.value === 'awaiting-confirmation') return 'Подтвердите установку'
-	if (installState.value === 'installing') return 'Устанавливаем…'
-	if (effectivelyInstalled.value) return 'Установлено'
-	if (installState.value === 'error') return 'Повторить'
-	return modpack.value || props.instance ? 'Установить' : 'Добавить в сборку'
+	if (installState.value === 'awaiting-confirmation')
+		return launcherMessage('blockera.dynamic.64d709fdec9a')
+	if (installState.value === 'installing') return launcherMessage('blockera.localized.8d27882331d1')
+	if (effectivelyInstalled.value) return launcherMessage('blockera.ui.7bb4405cdfc9')
+	if (installState.value === 'error') return launcherMessage('blockera.localized.9f5cd8a2e880')
+	return modpack.value || props.instance
+		? launcherMessage('instance.settings.tabs.installation.change-version.button.install')
+		: launcherMessage('blockera.dynamic.82886f569a3e')
 })
 
 function openProject() {
@@ -206,7 +212,8 @@ async function install() {
 			installState.value = nextInstallActionState(installState.value, 'cancel')
 			return
 		}
-		if (result?.status !== 'success') throw new Error('Backend не подтвердил установку.')
+		if (result?.status !== 'success')
+			throw new Error(launcherMessage('blockera.dynamic.19767a4a6090'))
 		installState.value = nextInstallActionState(installState.value, 'succeed')
 		emit('install', props.project.project_id ?? props.project.id)
 	} catch (error) {

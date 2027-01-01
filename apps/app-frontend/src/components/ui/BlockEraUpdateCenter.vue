@@ -4,10 +4,11 @@
 			v-if="updateState && !installState"
 			class="launcher-update-shortcut"
 			type="button"
-			aria-label="Обновить лаунчер"
+			:aria-label="$t('blockera.localized.ru.914a2947940d')"
 			@click="installUpdate(true)"
 		>
-			Обновить<span> лаунчер</span>
+			{{ $t('blockera.ui.fb91e24fa52d')
+			}}<span> {{ $t('blockera.localized.ru.784fa80747c4') }}</span>
 		</button>
 		<button
 			ref="trigger"
@@ -43,8 +44,16 @@
 			>
 				<header>
 					<div>
-						<h3 id="blockera-update-center-title">Загрузки и обновления</h3>
-						<p>{{ taskCount ? `Активные задачи: ${taskCount}` : 'Центр управления BlockEra' }}</p>
+						<h3 id="blockera-update-center-title">
+							{{ $t('blockera.localized.ru.179acde72207') }}
+						</h3>
+						<p>
+							{{
+								taskCount
+									? $t('blockera.dynamic.985c01c178b4', { count: taskCount })
+									: $t('blockera.localized.ru.9fdf51a18062')
+							}}
+						</p>
 					</div>
 					<button
 						type="button"
@@ -58,7 +67,7 @@
 				<nav
 					class="update-tabs"
 					role="tablist"
-					aria-label="Разделы центра обновлений"
+					:aria-label="$t('blockera.localized.ru.7ed54d394316')"
 					@keydown="navigateTabs"
 				>
 					<button
@@ -70,7 +79,7 @@
 						:class="{ active: activeTab === 'updates' }"
 						@click="activeTab = 'updates'"
 					>
-						Загрузки
+						{{ $t('blockera.localized.ru.dbf2a0e234cb') }}
 					</button>
 					<button
 						id="center-notes-tab"
@@ -81,7 +90,7 @@
 						:class="{ active: activeTab === 'notes' }"
 						@click="activeTab = 'notes'"
 					>
-						Что нового
+						{{ $t('blockera.localized.ru.7b55599e7af5') }}
 					</button>
 				</nav>
 
@@ -93,9 +102,9 @@
 					class="update-tab-panel"
 				>
 					<section class="download-section" aria-labelledby="active-downloads-title">
-						<h4 id="active-downloads-title">Активные задачи</h4>
+						<h4 id="active-downloads-title">{{ $t('blockera.localized.ru.5d4d3bfb3e2f') }}</h4>
 						<p v-if="taskCount === 0" class="download-empty">
-							Сейчас нет активных загрузок. Новые задачи появятся здесь автоматически.
+							{{ $t('blockera.localized.ru.efbcd31fd2ff') }}
 						</p>
 						<div v-if="installState" class="download-task">
 							<div class="task-title">
@@ -105,7 +114,7 @@
 							<div
 								class="task-progress"
 								role="progressbar"
-								aria-label="Обновление лаунчера"
+								:aria-label="$t('blockera.localized.ru.c496773d7120')"
 								:aria-valuenow="launcherUpdateProgress ?? undefined"
 								aria-valuemin="0"
 								aria-valuemax="100"
@@ -114,7 +123,11 @@
 								<span :style="{ width: `${launcherUpdateProgress ?? 40}%` }" />
 							</div>
 							<p>
-								{{ launcherUpdateInstalling ? 'Установка и перезапуск…' : 'Загрузка обновления…' }}
+								{{
+									launcherUpdateInstalling
+										? $t('blockera.localized.ru.9f1f2269ddd0')
+										: $t('blockera.localized.ru.7ee9dd10e2c2')
+								}}
 								· {{ formatDownloadBytes(launcherUpdateDownloadedBytes) }}
 							</p>
 						</div>
@@ -142,9 +155,9 @@
 							<div class="task-details">
 								<span>{{
 									task.download_state === 'paused'
-										? 'Пауза'
+										? $t('blockera.ui.781961bc81c2')
 										: task.download_state === 'cancelled'
-											? 'Отмена…'
+											? $t('blockera.localized.ru.d45b892c55db')
 											: downloadMessage(task.message)
 								}}</span
 								><span v-if="task.downloaded_bytes"
@@ -163,30 +176,42 @@
 										controlTask(task, task.download_state === 'paused' ? 'running' : 'paused')
 									"
 								>
-									{{ task.download_state === 'paused' ? 'Продолжить' : 'Приостановить' }}
+									{{
+										task.download_state === 'paused'
+											? $t('blockera.ui.b3bd0b5a7049')
+											: $t('blockera.localized.ru.4205b1307e1c')
+									}}
 								</button>
 								<button
 									type="button"
-									:aria-label="`Отменить ${taskTitle(task)}`"
+									:aria-label="$t('blockera.dynamic.6a088346ae47', { name: taskTitle(task) })"
 									:disabled="pendingActions.has(task.loading_bar_uuid)"
 									@click="controlTask(task, 'cancelled')"
 								>
-									Отменить
+									{{ $t('blockera.localized.ru.555ad1c0c33d') }}
 								</button>
 							</div>
 						</article>
 						<p v-if="tasksError" role="status" class="update-error">
 							{{ tasksError }}
-							<button type="button" class="retry-tasks" @click="refreshTasks">Повторить</button>
+							<button type="button" class="retry-tasks" @click="refreshTasks">
+								{{ $t('blockera.ui.042c862e4467') }}
+							</button>
 						</p>
 					</section>
 					<div v-if="!installState" class="launcher-update" :class="{ available: updateState }">
 						<div class="launcher-update-copy">
-							<span>ЛАУНЧЕР</span>
-							<strong v-if="updateState">Доступна версия {{ availableUpdate?.version }}</strong>
-							<strong v-else-if="checkingState">Проверяем обновление…</strong>
-							<strong v-else-if="updateError">Установлена версия {{ currentVersion }}</strong>
-							<strong v-else>Установлена актуальная версия {{ currentVersion }}</strong>
+							<span>{{ $t('blockera.localized.ru.5bccb563109e') }}</span>
+							<strong v-if="updateState">{{
+								$t('blockera.update.available-version', { version: availableUpdate?.version })
+							}}</strong>
+							<strong v-else-if="checkingState">{{ $t('blockera.localized.2817459eb07e') }}</strong>
+							<strong v-else-if="updateError">{{
+								$t('blockera.dynamic.15b0935523d9', { version: currentVersion })
+							}}</strong>
+							<strong v-else>{{
+								$t('blockera.dynamic.e20a8e16de7a', { version: currentVersion })
+							}}</strong>
 							<small v-if="availableUpdate?.body">{{ availableUpdate.body }}</small>
 						</div>
 						<button
@@ -196,17 +221,19 @@
 							@click="installUpdate(false)"
 						>
 							<DownloadIcon />
-							Обновить
+							{{ $t('blockera.ui.fb91e24fa52d') }}
 						</button>
 					</div>
-					<p v-if="updateError" class="update-error">Проверка лаунчера: {{ updateError }}</p>
+					<p v-if="updateError" class="update-error">
+						{{ $t('blockera.dynamic.2394ed15b0a6', { error: updateError }) }}
+					</p>
 					<footer v-if="!installState">
 						<button
 							type="button"
 							:disabled="checkingState || installState"
 							@click="checkLauncherUpdate"
 						>
-							<RefreshCwIcon /> Проверить снова
+							<RefreshCwIcon /> {{ $t('blockera.localized.ru.f5a9c44898fc') }}
 						</button>
 					</footer>
 				</div>
@@ -221,25 +248,25 @@
 					<article v-for="note in releaseNotes" :key="note.version" class="release-note">
 						<header class="release-note-heading">
 							<div>
-								<span>ВЕРСИЯ</span>
+								<span>{{ $t('blockera.localized.ru.27fff72abca9') }}</span>
 								<h4>{{ note.version }}</h4>
 							</div>
 							<time>{{ note.date }}</time>
 						</header>
 						<section v-if="note.highlights.length">
-							<strong>Новое</strong>
+							<strong>{{ $t('blockera.localized.ru.413a24839e55') }}</strong>
 							<ul>
 								<li v-for="item in note.highlights" :key="item">{{ item }}</li>
 							</ul>
 						</section>
 						<section v-if="note.fixes.length">
-							<strong>Исправления</strong>
+							<strong>{{ $t('blockera.localized.ru.313fe3d30a98') }}</strong>
 							<ul>
 								<li v-for="item in note.fixes" :key="item">{{ item }}</li>
 							</ul>
 						</section>
 						<section v-if="note.improvements.length">
-							<strong>Улучшения</strong>
+							<strong>{{ $t('blockera.localized.ru.464debdd80ea') }}</strong>
 							<ul>
 								<li v-for="item in note.improvements" :key="item">{{ item }}</li>
 							</ul>
@@ -252,8 +279,8 @@
 						rel="noopener noreferrer"
 					>
 						<div>
-							<strong>Поддержать BlockEra</strong
-							><span>Помогите развитию лаунчера — все функции останутся бесплатными.</span>
+							<strong>{{ $t('blockera.localized.ru.c841575ba66f') }}</strong
+							><span>{{ $t('blockera.localized.ru.41c7fabdcbf8') }}</span>
 						</div>
 						<b>Boosty</b>
 					</a>
@@ -279,7 +306,7 @@ import {
 	visibleDownloadTasks,
 } from '@/helpers/download-progress'
 import { loading_listener } from '@/helpers/events'
-import { downloadMessage } from '@/helpers/launcher-language'
+import { downloadMessage, launcherMessage } from '@/helpers/launcher-language'
 import { download_control, progress_bars_list } from '@/helpers/state'
 import {
 	availableUpdate,
@@ -317,8 +344,12 @@ const totalProgress = computed(() =>
 )
 const centerLabel = computed(() =>
 	taskCount.value
-		? `Загрузки и обновления: ${taskCount.value}${totalProgress.value === null ? '' : ` · средний прогресс ${totalProgress.value}%`}`
-		: 'Загрузки и обновления',
+		? launcherMessage('blockera.dynamic.d8a1776b4e0e', { count: taskCount.value }) +
+			(totalProgress.value === null
+				? ''
+				: ' · ' +
+					launcherMessage('blockera.dynamic.9e66344f9090', { progress: totalProgress.value }))
+		: launcherMessage('blockera.localized.ru.179acde72207'),
 )
 
 function taskTitle(task: DownloadTask): string {
@@ -331,7 +362,7 @@ function taskTitle(task: DownloadTask): string {
 		type.profile_name ||
 		taskFileName(type.profile_path) ||
 		downloadMessage(task.message) ||
-		'Подготовка файлов'
+		launcherMessage('blockera.dynamic.69eb0cfc8a56')
 	)
 }
 
@@ -357,8 +388,7 @@ async function refreshTasks() {
 			}
 		} while (refreshAgain && !disposed)
 	} catch {
-		if (!disposed)
-			tasksError.value = 'Не удалось получить состояние загрузок. Нажмите на центр ещё раз.'
+		if (!disposed) tasksError.value = launcherMessage('blockera.dynamic.267743b10299')
 	} finally {
 		refreshing = false
 	}
@@ -483,7 +513,7 @@ onMounted(async () => {
 		}
 		unlisten = stop
 	} catch {
-		tasksError.value = 'Не удалось подключиться к загрузкам.'
+		tasksError.value = launcherMessage('blockera.dynamic.44569b55fce5')
 	}
 	void refreshTasks()
 	try {

@@ -277,8 +277,8 @@ onUnmounted(() => {
 	<section class="horizon-content">
 		<header class="horizon-heading">
 			<div>
-				<span>ЭКОСИСТЕМА HORIZON</span>
-				<h2>Моды и плагины</h2>
+				<span>{{ $t('blockera.localized.ru.21ca4aa4a9e7') }}</span>
+				<h2>{{ $t('blockera.localized.ru.28a66f203069') }}</h2>
 				<p>
 					Каталог Horizon для Minecraft {{ instance.game_version }}. Все файлы проверяются
 					официальными инструментами Horizon.
@@ -290,12 +290,12 @@ onUnmounted(() => {
 		</header>
 		<div class="native-panel">
 			<div>
-				<strong>Клиент с нативными модами</strong>
+				<strong>{{ $t('blockera.localized.ru.a0dfe61bf1c4') }}</strong>
 				<p>
 					{{
 						state.native_enabled
-							? `${state.native_enabled} включено · ${state.needs_build ? 'нужна сборка клиента' : 'клиент собран'}`
-							: 'Установите и включите нативные моды, затем соберите клиент.'
+							? `${state.native_enabled} включено · ${state.needs_build ? $t('blockera.localized.ru.1d5d88db8273') : $t('blockera.localized.ru.fe5810c451f4')}`
+							: $t('blockera.localized.ru.fb95ae68da38')
 					}}
 				</p>
 			</div>
@@ -304,10 +304,10 @@ onUnmounted(() => {
 				:disabled="disabled || !state.native_enabled"
 				@click="openBuildConfirm()"
 			>
-				Собрать клиент
+				{{ $t('blockera.localized.ru.cb6e4e2c24e5') }}
 			</button>
 		</div>
-		<p v-if="playing" class="note">Остановите игру, чтобы изменить моды или собрать клиент.</p>
+		<p v-if="playing" class="note">{{ $t('blockera.localized.ru.a17a6bccb168') }}</p>
 		<p v-if="busy" class="note" role="status">
 			{{ busy }} Прогресс — в журнале над вкладками. Первый нативный билд может занять 20–30 минут.
 		</p>
@@ -330,7 +330,7 @@ onUnmounted(() => {
 			</div>
 		</div>
 		<div class="toolbar">
-			<nav aria-label="Моды Horizon">
+			<nav :aria-label="$t('blockera.localized.ru.7bbb9509b498')">
 				<button :class="{ active: tab === 'catalog' }" @click="tab = 'catalog'">
 					{{ $t('blockera.ui.4a88d27bbae1') }}</button
 				><button :class="{ active: tab === 'installed' }" @click="tab = 'installed'">
@@ -340,21 +340,21 @@ onUnmounted(() => {
 			<label class="search"
 				><SearchIcon /><input
 					v-model="search"
-					aria-label="Поиск модов Horizon"
+					:aria-label="$t('blockera.localized.ru.27acd26e38ab')"
 					:placeholder="$t('blockera.ui.44db19896dea')"
 			/></label>
-			<select v-model="filter" aria-label="Тип модов">
-				<option value="all">Все моды</option>
-				<option value="native-mod">Нативные · Rust</option>
-				<option value="mod">Контентные</option>
+			<select v-model="filter" :aria-label="$t('blockera.localized.ru.68008c13dda5')">
+				<option value="all">{{ $t('blockera.localized.ru.abdf99ec181c') }}</option>
+				<option value="native-mod">{{ $t('blockera.localized.ru.ee3715be923e') }}</option>
+				<option value="mod">{{ $t('blockera.localized.ru.51129c3ece33') }}</option>
 			</select>
 		</div>
-		<p v-if="loading" role="status">Загружаем каталог Horizon…</p>
+		<p v-if="loading" role="status">{{ $t('blockera.localized.ru.ed951c20fc56') }}</p>
 		<p v-else-if="!filtered.length" class="empty">
 			{{
 				tab === 'installed'
-					? 'Пока нет установленных модов. Выберите их в каталоге.'
-					: 'Моды не найдены. Измените запрос или обновите каталог.'
+					? $t('blockera.localized.ru.1d5c0954b00d')
+					: $t('blockera.localized.ru.1aee0272efa1')
 			}}
 		</p>
 		<div class="mod-grid">
@@ -376,14 +376,16 @@ onUnmounted(() => {
 					</div>
 					<div>
 						<h3>{{ mod.name }}</h3>
-						<span v-if="mod.kind === 'mod'">Контентный</span>
+						<span v-if="mod.kind === 'mod'">{{ $t('blockera.localized.ru.b28cbd3062bf') }}</span>
 					</div>
 					<span class="details-arrow" aria-hidden="true">↗</span>
 				</button>
 				<p v-if="summaryFor(mod)">{{ summaryFor(mod) }}</p>
 				<small>{{ mod.authors?.join(', ') }} · {{ mod.version }}</small>
 				<div class="mod-actions">
-					<button @click="openSource(mod.source)">Исходный код</button>
+					<button @click="openSource(mod.source)">
+						{{ $t('blockera.localized.ru.c36e8e0b2251') }}
+					</button>
 					<template v-if="installed(mod.id)">
 						<button
 							v-if="tab === 'catalog' && installed(mod.id)?.version !== mod.version"
@@ -397,7 +399,11 @@ onUnmounted(() => {
 							:class="{ active: installed(mod.id)?.enabled }"
 							@click="act(installed(mod.id)?.enabled ? 'disable' : 'enable', mod)"
 						>
-							{{ installed(mod.id)?.enabled ? 'Включён' : 'Выключен' }}
+							{{
+								installed(mod.id)?.enabled
+									? $t('instance.add-server.resource-pack.enabled')
+									: $t('blockera.localized.ru.6eb7540d7c53')
+							}}
 						</button>
 						<button
 							:disabled="disabled"
@@ -438,7 +444,7 @@ onUnmounted(() => {
 						</p>
 					</div>
 					<button v-if="details.source" class="details-source" @click="openSource(details.source)">
-						Исходный код
+						{{ $t('blockera.localized.ru.c36e8e0b2251') }}
 					</button>
 				</div>
 				<div class="details-heading">
@@ -465,7 +471,11 @@ onUnmounted(() => {
 		<Teleport defer to="#horizon-log-slot">
 			<div class="log-panel">
 				<button @click="toggleLog">
-					{{ showLog ? 'Скрыть журнал Horizon' : 'Показать журнал Horizon' }}
+					{{
+						showLog
+							? $t('blockera.localized.ru.ca32fd6b1136')
+							: $t('blockera.localized.ru.d2b1227be46c')
+					}}
 				</button>
 				<pre v-if="showLog" aria-live="polite">{{ log }}</pre>
 			</div>
@@ -479,28 +489,29 @@ onUnmounted(() => {
 					aria-modal="true"
 					aria-labelledby="native-confirm-title"
 				>
-					<h3 id="native-confirm-title">Сборка клиента с нативными модами</h3>
+					<h3 id="native-confirm-title">{{ $t('blockera.localized.ru.a0185d1cef06') }}</h3>
 					<p v-if="retryMismatch" class="compatibility-note">
 						{{ t('blockera.horizon.retry-note') }}
 					</p>
 					<p>
-						Нативные моды — Rust-код с доступом к вашему компьютеру. Проверьте их исходники. Horizon
-						загрузит отдельный Rust и инструменты сборки; первый билд занимает 20–30 минут и
-						несколько ГБ на диске.
+						{{ $t('blockera.localized.ru.91894964085c') }}
 					</p>
 					<ul class="native-confirm-mods">
 						<li v-for="mod in nativeMods" :key="mod.id">
 							{{ mod.name }} {{ mod.version }}
-							<button @click="openSource(mod.source)">Исходный код</button>
+							<button @click="openSource(mod.source)">
+								{{ $t('blockera.localized.ru.c36e8e0b2251') }}
+							</button>
 						</li>
 					</ul>
 					<label
-						><input v-model="trusted" type="checkbox" /> Я доверяю коду перечисленных модов</label
+						><input v-model="trusted" type="checkbox" />
+						{{ $t('blockera.localized.ru.47f90a49482d') }}</label
 					>
 					<div class="mod-actions">
 						<button @click="confirmBuild = false">{{ $t('blockera.ui.77dfd2135f4d') }}</button
 						><button class="primary" :disabled="!trusted || disabled" @click="act('build')">
-							Доверяю — собрать клиент
+							{{ $t('blockera.localized.ru.8bf03fb567f6') }}
 						</button>
 					</div>
 				</div>
@@ -515,12 +526,12 @@ onUnmounted(() => {
 						{{ $t('blockera.ui.e963907dac5c') }} {{ removeTarget.name }}?
 					</h3>
 					<p>
-						Миры и настройки сборки сохранятся. Для нативных модов потребуется пересборка клиента.
+						{{ $t('blockera.localized.ru.2c45284f60f0') }}
 					</p>
 					<div class="mod-actions">
 						<button @click="removeTarget = null">{{ $t('blockera.ui.77dfd2135f4d') }}</button
 						><button :disabled="disabled" @click="act('remove', removeTarget ?? undefined)">
-							Удалить мод
+							{{ $t('blockera.localized.ru.fc9ed1b45c9a') }}
 						</button>
 					</div>
 				</div>

@@ -1,11 +1,15 @@
 <template>
-	<ModalWrapper ref="detectJavaModal" header="Выберите Java" :show-ad-on-close="false">
+	<ModalWrapper
+		ref="detectJavaModal"
+		:header="$t('blockera.localized.ru.8b257e2d2776')"
+		:show-ad-on-close="false"
+	>
 		<div class="auto-detect-modal">
 			<div class="table">
 				<div class="table-row table-head">
-					<div class="table-cell table-text">Версия</div>
-					<div class="table-cell table-text">Путь</div>
-					<div class="table-cell table-text">Действие</div>
+					<div class="table-cell table-text">{{ $t('blockera.localized.ru.97c248cbe048') }}</div>
+					<div class="table-cell table-text">{{ $t('blockera.localized.ru.1b46c650da43') }}</div>
+					<div class="table-cell table-text">{{ $t('blockera.localized.ru.4fe9c0675c39') }}</div>
 				</div>
 				<div v-for="javaInstall in chosenInstallOptions" :key="javaInstall.path" class="table-row">
 					<div class="table-cell table-text">
@@ -16,7 +20,7 @@
 					</div>
 					<div class="table-cell table-text manage">
 						<Button v-if="currentSelected.path === javaInstall.path" disabled
-							><CheckIcon /> Выбрана</Button
+							><CheckIcon /> {{ $t('blockera.localized.ru.7418296d31f5') }}</Button
 						>
 						<Button v-else @click="setJavaInstall(javaInstall)"
 							><PlusIcon /> {{ $t('blockera.ui.78b7c9f6d6d7') }}</Button
@@ -24,7 +28,7 @@
 					</div>
 				</div>
 				<div v-if="chosenInstallOptions.length === 0" class="table-row entire-row">
-					<div class="table-cell table-text">Подходящие установки Java не найдены.</div>
+					<div class="table-cell table-text">{{ $t('blockera.localized.ru.acae13ba51b8') }}</div>
 				</div>
 			</div>
 			<div class="input-group push-right">

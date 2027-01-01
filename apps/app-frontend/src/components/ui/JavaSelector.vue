@@ -24,28 +24,32 @@
 				@click="reinstallJava"
 			>
 				<DownloadIcon />
-				{{ installingJava ? 'Устанавливаем…' : 'Установить рекомендуемую' }}
+				{{
+					installingJava
+						? $t('blockera.localized.8d27882331d1')
+						: $t('blockera.localized.ru.50afc48c2a43')
+				}}
 			</Button>
 			<Button :disabled="props.disabled" @click="autoDetect">
 				<SearchIcon />
-				Найти
+				{{ $t('blockera.localized.ru.ed6e1d0308c4') }}
 			</Button>
 			<Button :disabled="props.disabled" @click="handleJavaFileInput()">
 				<FolderSearchIcon />
 				{{ $t('blockera.ui.78b7c9f6d6d7') }}
 			</Button>
-			<Button v-if="testingJava" disabled> Проверяем… </Button>
+			<Button v-if="testingJava" disabled> {{ $t('blockera.localized.ru.350473a96835') }} </Button>
 			<Button v-else-if="testingJavaSuccess === true">
 				<CheckIcon class="test-success" />
-				Работает
+				{{ $t('blockera.localized.ru.e6156da328e3') }}
 			</Button>
 			<Button v-else-if="testingJavaSuccess === false">
 				<XIcon class="test-fail" />
-				Ошибка
+				{{ $t('blockera.localized.7f2f6a15cf8d') }}
 			</Button>
 			<Button v-else :disabled="props.disabled" @click="testJava">
 				<PlayIcon />
-				Проверить
+				{{ $t('blockera.localized.ru.52dec92eda08') }}
 			</Button>
 		</span>
 	</div>

@@ -18,12 +18,12 @@ defineProps({
 	},
 	title: {
 		type: String,
-		default: 'Подтверждение',
+		default: undefined,
 		required: true,
 	},
 	description: {
 		type: String,
-		default: 'Подтвердите действие.',
+		default: undefined,
 		required: true,
 	},
 	proceedIcon: {
@@ -32,7 +32,7 @@ defineProps({
 	},
 	proceedLabel: {
 		type: String,
-		default: 'Продолжить',
+		default: undefined,
 	},
 	danger: {
 		type: Boolean,
@@ -77,10 +77,10 @@ function proceed() {
 		ref="modal"
 		:confirmation-text="confirmationText"
 		:has-to-type="hasToType"
-		:title="title"
-		:description="description"
+		:title="title ?? $t('blockera.dynamic.846aff7071bb')"
+		:description="description ?? $t('blockera.dynamic.6bbb05573b20')"
 		:proceed-icon="proceedIcon"
-		:proceed-label="proceedLabel"
+		:proceed-label="proceedLabel ?? $t('blockera.ui.2e02623966f9')"
 		:noblur="!themeStore.advancedRendering"
 		:danger="danger"
 		:markdown="markdown"
