@@ -19,7 +19,7 @@ import { Button, DropdownSelect, injectNotificationManager } from '@modrinth/ui'
 import { formatCategoryHeader } from '@modrinth/utils'
 import { useStorage } from '@vueuse/core'
 import dayjs from 'dayjs'
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import Instance from '@/components/ui/Instance.vue'
@@ -254,50 +254,131 @@ function selectView(item) {
 	foldersExpanded.value = false
 }
 function canDrop(item) {
-	return draggingPath.value && (item.type === 'folder' || item.type === 'unassigned')
+	return !!draggingPath.value && (item.type === 'folder' || item.type === 'unassigned')
 }
 const draggingPath = ref('')
 const dropView = ref(null)
-function dragStart(path, event) {
-	if (!event.dataTransfer || event.target.closest('button, input, select, a')) {
-		event.preventDefault()
+const dragPosition = ref({ x: 0, y: 0 })
+const libraryRoot = ref(null)
+let pendingDrag = null
+let suppressDragClick = false
+
+// Keep internal card dragging independent of the OS drag & drop pipeline.
+// Tauri's native file-drop handler must stay enabled for importing mods and packs.
+function startPointerDrag(path, event) {
+	if (
+		!event.isPrimary ||
+		event.button !== 0 ||
+		event.pointerType === 'touch' ||
+		event.target.closest('button, input, select, a, textarea, [role="button"]')
+	)
+		return
+	pendingDrag = {
+		path,
+		pointerId: event.pointerId,
+		x: event.clientX,
+		y: event.clientY,
+		source: event.currentTarget,
+		expanded: foldersExpanded.value,
+	}
+}
+function folderAtPoint(event) {
+	const row = document
+		.elementFromPoint(event.clientX, event.clientY)
+		?.closest('[data-library-drop]')
+	if (!row || !libraryRoot.value?.contains(row)) return null
+	return (
+		sidebarViews.value.find(
+			(item) =>
+				item.type === row.dataset.libraryDrop &&
+				item.name === row.dataset.folderName &&
+				canDrop(item),
+		) ?? null
+	)
+}
+function movePointerDrag(event) {
+	if (!pendingDrag || event.pointerId !== pendingDrag.pointerId) return
+	if (!(event.buttons & 1)) {
+		endPointerDrag()
 		return
 	}
-	draggingPath.value = path
-	event.dataTransfer.setData('application/x-blockera-library-profile', path)
-	event.dataTransfer.effectAllowed = 'move'
-}
-function dragOver(item, event) {
-	if (
-		!canDrop(item) ||
-		!event.dataTransfer?.types.includes('application/x-blockera-library-profile')
-	)
-		return
+	if (!draggingPath.value) {
+		if (Math.hypot(event.clientX - pendingDrag.x, event.clientY - pendingDrag.y) < 6) return
+		draggingPath.value = pendingDrag.path
+		suppressDragClick = true
+		foldersExpanded.value = true
+		// Pointer capture keeps subsequent events local to the webview, even above child buttons.
+		try {
+			pendingDrag.source.setPointerCapture(event.pointerId)
+		} catch {
+			// Window-level listeners also work when capture is unavailable.
+		}
+	}
 	event.preventDefault()
-	event.dataTransfer.dropEffect = 'move'
-	dropView.value = item
+	dragPosition.value = {
+		x: Math.max(8, Math.min(event.clientX + 16, window.innerWidth - 220)),
+		y: Math.max(8, Math.min(event.clientY + 16, window.innerHeight - 52)),
+	}
+	dropView.value = folderAtPoint(event)
 }
-function dragLeave(item, event) {
-	if (
-		!event.currentTarget.contains(event.relatedTarget) &&
-		dropView.value?.type === item.type &&
-		dropView.value?.name === item.name
-	)
-		dropView.value = null
-}
-function endDrag() {
+function endPointerDrag() {
+	const drag = pendingDrag
+	pendingDrag = null
+	if (draggingPath.value && drag) {
+		foldersExpanded.value = drag.expanded
+		if (drag.source.hasPointerCapture?.(drag.pointerId))
+			drag.source.releasePointerCapture(drag.pointerId)
+	}
 	draggingPath.value = ''
 	dropView.value = null
 }
-function dropOnFolder(item, event) {
-	if (!canDrop(item)) return
-	event.preventDefault()
-	const path = event.dataTransfer?.getData('application/x-blockera-library-profile')
-	if (path === draggingPath.value && props.instances.some((instance) => instance.path === path)) {
-		organization.value = assignLibraryFolder(organization.value, path, item.name)
+function finishPointerDrag(event) {
+	if (!pendingDrag || event.pointerId !== pendingDrag.pointerId) return
+	if (draggingPath.value) {
+		event.preventDefault()
+		const item = folderAtPoint(event)
+		const path = draggingPath.value
+		if (item && props.instances.some((instance) => instance.path === path)) {
+			organization.value = assignLibraryFolder(organization.value, path, item.name)
+		}
 	}
-	endDrag()
+	endPointerDrag()
 }
+function cancelPointerDrag(event) {
+	if (pendingDrag && event.pointerId === pendingDrag.pointerId) endPointerDrag()
+}
+function escapePointerDrag(event) {
+	if (event.key === 'Escape' && pendingDrag) endPointerDrag()
+}
+function resetDragClick() {
+	// A new intentional press must never inherit click suppression from a previous drag.
+	suppressDragClick = false
+}
+function preventDragClick(event) {
+	if (!suppressDragClick || event.detail === 0) return
+	suppressDragClick = false
+	event.preventDefault()
+	event.stopImmediatePropagation()
+}
+onMounted(() => {
+	window.addEventListener('pointerdown', resetDragClick, true)
+	window.addEventListener('pointermove', movePointerDrag, { passive: false })
+	window.addEventListener('pointerup', finishPointerDrag)
+	window.addEventListener('pointercancel', cancelPointerDrag)
+	window.addEventListener('keydown', escapePointerDrag)
+	window.addEventListener('blur', endPointerDrag)
+	window.addEventListener('click', preventDragClick, true)
+})
+onUnmounted(() => {
+	endPointerDrag()
+	window.removeEventListener('pointerdown', resetDragClick, true)
+	window.removeEventListener('pointermove', movePointerDrag)
+	window.removeEventListener('pointerup', finishPointerDrag)
+	window.removeEventListener('pointercancel', cancelPointerDrag)
+	window.removeEventListener('keydown', escapePointerDrag)
+	window.removeEventListener('blur', endPointerDrag)
+	window.removeEventListener('click', preventDragClick, true)
+})
 const folderDialog = ref(null)
 const folderDialogMode = ref('create')
 const folderTarget = ref('')
@@ -585,7 +666,7 @@ const filteredResults = computed(() => {
 })
 </script>
 <template>
-	<div class="library-organization">
+	<div ref="libraryRoot" class="library-organization">
 		<aside
 			class="library-folders"
 			:class="{ expanded: foldersExpanded }"
@@ -611,9 +692,8 @@ const filteredResults = computed(() => {
 						'drop-target': canDrop(item),
 						'drop-hover': dropView?.type === item.type && dropView?.name === item.name,
 					}"
-					@dragover="dragOver(item, $event)"
-					@dragleave="dragLeave(item, $event)"
-					@drop="dropOnFolder(item, $event)"
+					:data-library-drop="item.type"
+					:data-folder-name="item.name"
 				>
 					<button
 						type="button"
@@ -697,14 +777,22 @@ const filteredResults = computed(() => {
 					{{ $t('blockera.localized.ru.03ead01c5b2d') }}
 				</button>
 			</div>
-			<p v-if="draggingPath" class="drop-hint" aria-live="polite">
-				<FolderIcon />
-				{{
-					dropView
-						? $t('blockera.library.drop-in-folder', { name: dropView.label })
-						: $t('blockera.library.move-to-folder')
-				}}
-			</p>
+			<Teleport to="body">
+				<p
+					v-if="draggingPath"
+					class="drop-hint"
+					:class="{ 'drop-hint-ready': dropView }"
+					:style="{ left: dragPosition.x + 'px', top: dragPosition.y + 'px' }"
+					role="status"
+				>
+					<FolderIcon />
+					{{
+						dropView
+							? $t('blockera.library.drop-in-folder', { name: dropView.label })
+							: $t('blockera.library.move-to-folder')
+					}}
+				</p>
+			</Teleport>
 			<p
 				v-if="![...filteredResults.values()].some((items) => items.length)"
 				class="library-empty"
@@ -846,30 +934,34 @@ const filteredResults = computed(() => {
 					<hr aria-hidden="true" />
 				</div>
 				<section class="instances">
-					<Instance
+					<div
 						v-for="instance in instanceSection.value"
-						ref="instanceComponents"
 						:key="instance.path + instance.install_stage"
-						:instance="instance"
-						:library-meta="{
-							...organization[instance.path],
-							tags: instance.groups ?? [],
-							world:
-								worldSummaries[instance.path] === null
-									? $t('blockera.library.world-not-played')
-									: worldSummaries[instance.path] === false
-										? $t('blockera.library.world-read-error')
-										: (worldSummaries[instance.path] ?? $t('blockera.localized.ru.c15b97007396')),
-						}"
-						:draggable="true"
+						class="library-drag-source"
 						:class="{ 'dragging-card': draggingPath === instance.path }"
-						@dragstart="dragStart(instance.path, $event)"
-						@dragend="endDrag"
-						@menu="(event) => handleRightClick(event, instance.path)"
-						@favorite="toggleFavorite(instance.path)"
-						@organize="organize(instance)"
-						@contextmenu.prevent.stop="(event) => handleRightClick(event, instance.path)"
-					/>
+						@pointerdown="startPointerDrag(instance.path, $event)"
+						@lostpointercapture="cancelPointerDrag"
+						@dragstart.prevent
+					>
+						<Instance
+							ref="instanceComponents"
+							:instance="instance"
+							:library-meta="{
+								...organization[instance.path],
+								tags: instance.groups ?? [],
+								world:
+									worldSummaries[instance.path] === null
+										? $t('blockera.library.world-not-played')
+										: worldSummaries[instance.path] === false
+											? $t('blockera.library.world-read-error')
+											: (worldSummaries[instance.path] ?? $t('blockera.localized.ru.c15b97007396')),
+							}"
+							@menu="(event) => handleRightClick(event, instance.path)"
+							@favorite="toggleFavorite(instance.path)"
+							@organize="organize(instance)"
+							@contextmenu.prevent.stop="(event) => handleRightClick(event, instance.path)"
+						/>
+					</div>
 				</section>
 			</div>
 		</section>
@@ -1059,15 +1151,47 @@ const filteredResults = computed(() => {
 	border: 1px solid rgba(226, 232, 240, 0.15);
 }
 .drop-hint {
+	position: fixed;
+	z-index: 9999;
+	pointer-events: none;
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
-	border: 1px dashed #c084fc;
-	color: #e9d5ff;
-	background: #a855f719;
+	max-width: min(13rem, 90vw);
+	padding: 0.65rem 0.85rem;
+	border: 1px solid #c084fc;
+	color: #f3e8ff;
+	background: #21152f;
+	font-size: 0.85rem;
+	box-shadow: 0 6px 24px #0008;
+}
+.drop-hint svg {
+	flex-shrink: 0;
+	width: 1rem;
+	height: 1rem;
+}
+.drop-hint-ready {
+	background: #43216b;
+	border-color: #e9d5ff;
+}
+.library-drag-source {
+	display: flex;
+	min-width: 0;
+	user-select: none;
+	cursor: grab;
+}
+.library-drag-source :deep(.instance-library-cell) {
+	flex: 1;
+}
+.library-drag-source :deep(.instance-library-card) {
+	cursor: grab;
 }
 .dragging-card {
 	opacity: 0.55;
+	cursor: grabbing;
+}
+.dragging-card :deep(.instance-library-card) {
+	cursor: grabbing;
 }
 .folder-dialog select,
 .folder-dialog-actions button {
