@@ -53,6 +53,8 @@ function editor() {
 			if (id === 'vue-i18n') return { useI18n: () => ({ t: (key) => key }) }
 			if (id === 'vue-router') return { onBeforeRouteLeave() {} }
 			if (id.endsWith('/skin-tone')) return skinTone
+			if (id.endsWith('/skin-catalog'))
+				return { loadSkinCatalog: async () => [], searchSkinCatalog: (items) => items }
 			if (id.endsWith('/skin-dress')) return { DRESS_CATEGORIES: [], DRESS_PRESETS: [] }
 			if (id.endsWith('/skin-paint'))
 				return {

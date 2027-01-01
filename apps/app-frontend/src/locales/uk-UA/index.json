@@ -4302,7 +4302,7 @@
     "message": "Взуття"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Увесь зовнішній шар"
+    "message": "Аксесуари"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Обидва шари"
@@ -4314,7 +4314,7 @@
     "message": "Імпорт PNG-джерела"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Готовий одяг"
+    "message": "Одяг"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Виберіть категорію, а потім скін або предмет одягу."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Близько 4 с · 360° · Без звуку"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "З інших скінів"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Каталог скінів"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Пошук у каталозі"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Колекція"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Усі колекції"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Повторити"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Предметів: {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Нічого не знайдено"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Показати ще"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Аксесуар накладається поверх одягу."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "Це замінить увесь зовнішній шар."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Стритвір і стиль"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Чоловічий одяг"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Жіночий одяг"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Милі"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Фентезі"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Зимові"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Професії"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Моторошні"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Тварини"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Кумедні"
   }
 }

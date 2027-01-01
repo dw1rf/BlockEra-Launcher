@@ -173,3 +173,26 @@ export function presetPixels(preset: DressPreset, model: KnownModel) {
 	})
 	return data
 }
+
+/** Layer a transparent accessory over an existing outfit without erasing any
+ * of the other clothing. Donor masks are authored for the outer UV layer. */
+export function addSkinAccessory(
+	target: Uint8ClampedArray,
+	donor: Uint8ClampedArray,
+	targetModel: KnownModel,
+	donorModel: KnownModel,
+): Uint8ClampedArray {
+	const length = SKIN_SIZE * SKIN_SIZE * 4
+	if (target.length !== length || donor.length !== length)
+		throw new Error('Expected two 64 × 64 RGBA skins')
+	const result = target.slice()
+	const aligned = donor.slice()
+	resizeSkinArms(aligned, donorModel, targetModel)
+	const mask = dressLayerMask(targetModel, 'accessories', 'outer')
+	for (let pixel = 0; pixel < mask.length; pixel++) {
+		const i = pixel * 4
+		if (!mask[pixel] || !aligned[i + 3]) continue
+		result.set(aligned.subarray(i, i + 4), i)
+	}
+	return result
+}

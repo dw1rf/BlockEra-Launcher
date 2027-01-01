@@ -4302,7 +4302,7 @@
     "message": "Kasut"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Seluruh lapisan luar"
+    "message": "Aksesori"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Kedua-dua lapisan"
@@ -4314,7 +4314,7 @@
     "message": "Import PNG sumber"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Templat pakaian"
+    "message": "Pakaian"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Pilih kategori, kemudian pilih skin atau item pakaian."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Kira-kira 4 s · 360° · Tanpa audio"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "Skin lain"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Katalog skin"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Cari dalam katalog"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Koleksi"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Semua koleksi"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Cuba lagi"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Item: {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Tiada hasil"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Papar lagi"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Aksesori ini diletakkan di atas pakaian anda."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "Ini menggantikan seluruh lapisan luar."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Streetwear"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Pakaian lelaki"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Pakaian wanita"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Comel"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Fantasi"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Musim sejuk"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Profesion"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Seram"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Haiwan"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Lucu"
   }
 }

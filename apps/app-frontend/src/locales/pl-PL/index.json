@@ -4302,7 +4302,7 @@
     "message": "Buty"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Cała warstwa zewnętrzna"
+    "message": "Akcesoria"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Obie warstwy"
@@ -4314,7 +4314,7 @@
     "message": "Importuj źródłowy PNG"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Gotowe ubrania"
+    "message": "Ubrania"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Wybierz kategorię, a następnie skórkę lub ubranie."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Około 4 s · 360° · Bez dźwięku"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "Inne skiny"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Katalog skinów"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Przeszukaj katalog"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Kolekcja"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Wszystkie kolekcje"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Spróbuj ponownie"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Przedmioty: {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Nic nie znaleziono"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Pokaż więcej"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Akcesorium nakładane jest na ubranie."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "To zastępuje całą warstwę zewnętrzną."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Streetwear i styl"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Moda męska"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Moda damska"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Urocze"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Fantasy"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Zima"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Zawody"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Straszne"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Zwierzęta"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Zabawne"
   }
 }

@@ -4302,7 +4302,7 @@
     "message": "Chaussures"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Couche externe entière"
+    "message": "Accessoires"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Les deux calques"
@@ -4314,7 +4314,7 @@
     "message": "Importer un PNG source"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Modèles de vêtements"
+    "message": "Vêtements"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Choisissez une catégorie, puis un skin ou un vêtement."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Env. 4 s · 360° · Sans audio"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "Autres skins"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Catalogue de skins"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Rechercher dans le catalogue"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Collection"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Toutes les collections"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Réessayer"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Articles : {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Aucun résultat"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Afficher plus"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Cet accessoire se superpose à votre tenue."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "Cela remplace toute la couche externe."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Streetwear et style"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Mode masculine"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Mode féminine"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Mignons"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Fantaisie"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Hiver"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Métiers"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Effrayants"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Animaux"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Drôles"
   }
 }

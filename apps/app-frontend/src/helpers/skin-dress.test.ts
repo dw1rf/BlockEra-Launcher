@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
 	composeSkinPart,
+	addSkinAccessory,
 	DRESS_CATEGORIES,
 	DRESS_PRESETS,
 	dressLayerMask,
@@ -85,4 +86,17 @@ test('every original clothing preset contains only the intended layer and catego
 			assert.ok(visible > 0)
 		}
 	}
+})
+
+test('a wardrobe accessory overlays only its nontransparent outer pixels', () => {
+	const target = new Uint8ClampedArray(64 * 64 * 4).fill(42)
+	const donor = new Uint8ClampedArray(target.length)
+	const mask = skinFaceMask('CLASSIC', 'outer')
+	const selected = mask.findIndex(Boolean)
+	donor.set([124, 13, 220, 255], selected * 4)
+	const result = addSkinAccessory(target, donor, 'CLASSIC', 'CLASSIC')
+	assert.deepEqual([...result.slice(selected * 4, selected * 4 + 4)], [124, 13, 220, 255])
+	for (let i = 0; i < target.length; i++)
+		if (i < selected * 4 || i >= selected * 4 + 4) assert.equal(result[i], target[i])
+	assert.deepEqual([...target.slice(selected * 4, selected * 4 + 4)], [42, 42, 42, 42])
 })

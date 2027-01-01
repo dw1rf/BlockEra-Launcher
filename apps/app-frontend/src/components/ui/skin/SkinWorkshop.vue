@@ -7,6 +7,7 @@ import {
 	RedoIcon,
 	RotateClockwiseIcon,
 	SaveIcon,
+	SearchIcon,
 	SparklesIcon,
 	UndoIcon,
 	UserIcon,
@@ -20,6 +21,7 @@ import steveSkin from '@/assets/skins/steve.png'
 import SkinPaintPreview from '@/components/ui/skin/SkinPaintPreview.vue'
 import SkinMediaStudio from '@/components/ui/skin/SkinMediaStudio.vue'
 import {
+	addSkinAccessory,
 	composeSkinPart,
 	DRESS_CATEGORIES,
 	DRESS_PRESETS,
@@ -40,6 +42,13 @@ import {
 	type SkinPart,
 	visitLine,
 } from '@/helpers/skin-paint'
+import {
+	catalogPreviewUrl,
+	catalogTextureUrl,
+	loadSkinCatalog,
+	searchSkinCatalog,
+	type SkinCatalogItem,
+} from '@/helpers/skin-catalog'
 import { autoTonePixel, brushOffsets, createSkinMirrorMap } from '@/helpers/skin-tone'
 import {
 	add_and_equip_custom_skin,
@@ -84,6 +93,7 @@ const dressContext = dressCanvas.getContext('2d', { willReadFrequently: true })!
 const dressRevision = ref(0)
 const donorInput = useTemplateRef('donorInput')
 const donor = shallowRef<{
+	accessory?: boolean
 	id: string
 	label: string
 	pixels: ImageData
@@ -94,7 +104,38 @@ const donorLoading = ref(false)
 const donorError = ref('')
 const dressApplied = ref(false)
 const dressChanged = ref(false)
-const dressSource = ref<'saved' | 'templates' | 'presets'>('presets')
+const dressSource = ref<'saved' | 'templates' | 'presets' | 'catalog'>('presets')
+const catalogItems = shallowRef<SkinCatalogItem[]>([])
+const catalogLoading = ref(false)
+const catalogError = ref(false)
+const catalogSearch = ref('')
+const catalogGroup = ref('')
+const catalogLimit = ref(30)
+let catalogRequest = 0
+const catalogKind = computed(() =>
+	dressSource.value === 'catalog' || dressCategory.value === 'base' ? 'skins' : dressCategory.value,
+)
+const isCatalog = computed(() => dressSource.value === 'presets' || dressSource.value === 'catalog')
+const catalogGroups = computed(() => [...new Set(catalogItems.value.map((item) => item.group))])
+const filteredCatalog = computed(() =>
+	searchSkinCatalog(catalogItems.value, catalogSearch.value, catalogGroup.value),
+)
+const visibleCatalog = computed(() => filteredCatalog.value.slice(0, catalogLimit.value))
+async function refreshCatalog() {
+	const request = ++catalogRequest
+	if (editorMode.value !== 'dress' || !isCatalog.value) return
+	catalogLoading.value = true
+	catalogError.value = false
+	catalogItems.value = []
+	try {
+		const items = await loadSkinCatalog(catalogKind.value)
+		if (request === catalogRequest) catalogItems.value = items
+	} catch {
+		if (request === catalogRequest) catalogError.value = true
+	} finally {
+		if (request === catalogRequest) catalogLoading.value = false
+	}
+}
 const donorModel = ref<'CLASSIC' | 'SLIM'>('CLASSIC')
 let donorRequest = 0
 
@@ -140,13 +181,9 @@ function chooseCategory(category: DressCategory) {
 	if (dressCategory.value === category) return
 	cancelDressPreview()
 	dressCategory.value = category
-	dressSource.value = dressPresets.value.length
-		? 'presets'
-		: props.savedSkins?.length
-			? 'saved'
-			: 'templates'
+	dressSource.value = 'presets'
 }
-function chooseSource(source: 'saved' | 'templates' | 'presets') {
+function chooseSource(source: 'saved' | 'templates' | 'presets' | 'catalog') {
 	cancelDressPreview()
 	dressSource.value = source
 }
@@ -154,6 +191,8 @@ async function loadDonor(
 	id: string,
 	label: string,
 	getSource: () => Promise<{ pixels: ImageData; variant: 'CLASSIC' | 'SLIM' }>,
+	preset = false,
+	accessory = false,
 ) {
 	if (busy.value) return
 	const request = ++donorRequest
@@ -165,7 +204,7 @@ async function loadDonor(
 	try {
 		const source = await getSource()
 		if (request !== donorRequest) return
-		donor.value = { ...source, id, label, preset: false }
+		donor.value = { ...source, id, label, preset, accessory }
 		if (dressLayerMode.value !== 'base') outerVisible.value = true
 		donorModel.value = source.variant
 		refreshDressPreview()
@@ -202,6 +241,16 @@ async function importDonor(event: Event) {
 			URL.revokeObjectURL(url)
 		}
 	})
+}
+function selectCatalogItem(item: SkinCatalogItem) {
+	const clothing = item.category !== 'skins'
+	void loadDonor(
+		'catalog:' + item.id,
+		item.name,
+		async () => ({ pixels: await imageData(catalogTextureUrl(item)), variant: 'CLASSIC' }),
+		clothing,
+		item.category === 'accessories',
+	)
 }
 function selectPreset(preset: DressPreset) {
 	cancelDressPreview()
@@ -314,14 +363,21 @@ const presetImages = Object.fromEntries(
 function refreshDressPreview() {
 	const base = ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
 	if (donor.value) {
-		const result = composeSkinPart(
-			base.data,
-			donor.value.pixels.data,
-			modelType(variant.value),
-			donorModel.value,
-			dressCategory.value,
-			dressLayerMode.value,
-		)
+		const result = donor.value.accessory
+			? addSkinAccessory(
+					base.data,
+					donor.value.pixels.data,
+					modelType(variant.value),
+					donorModel.value,
+				)
+			: composeSkinPart(
+					base.data,
+					donor.value.pixels.data,
+					modelType(variant.value),
+					donorModel.value,
+					dressCategory.value,
+					dressLayerMode.value,
+				)
 		dressChanged.value = result.some((pixel, i) => pixel !== base.data[i])
 		base.data.set(result)
 	} else dressChanged.value = false
@@ -796,6 +852,19 @@ function focusWorkshop(event: PointerEvent) {
 	if (control && control !== workshop.value) return
 	workshop.value?.focus({ preventScroll: true })
 }
+watch(
+	[editorMode, dressSource, dressCategory],
+	() => {
+		catalogGroup.value = ''
+		catalogSearch.value = ''
+		catalogLimit.value = 30
+		void refreshCatalog()
+	},
+	{ immediate: true },
+)
+watch([catalogSearch, catalogGroup], () => {
+	catalogLimit.value = 30
+})
 watch([mask, view, editorMode], refreshAtlas, { flush: 'post' })
 watch([dressLayer, donorModel], () => {
 	if (editorMode.value === 'dress' && donor.value && dressLayerMode.value !== 'base')
@@ -870,9 +939,8 @@ onMounted(async () => {
 					<UploadIcon /> {{ tr('import') }}
 				</button>
 				<button
-					v-if="editorMode === 'paint'"
 					type="button"
-					:disabled="busy"
+					:disabled="busy || donorLoading || dressHasPreview"
 					@click="openMediaStudio"
 				>
 					<ImageIcon /> {{ t('blockera.skin-media.title') }}
@@ -1192,9 +1260,9 @@ onMounted(async () => {
 				</div>
 				<div class="dress-source-tabs" role="group" :aria-label="tr('dress-source')">
 					<button
-						v-for="source in ['presets', 'saved', 'templates'] as const"
+						v-for="source in ['presets', 'catalog', 'saved', 'templates'] as const"
 						:key="source"
-						v-show="source !== 'presets' || dressPresets.length"
+						v-show="source !== 'catalog' || dressCategory !== 'base'"
 						type="button"
 						:aria-pressed="dressSource === source"
 						:disabled="busy"
@@ -1203,29 +1271,98 @@ onMounted(async () => {
 						{{
 							tr(
 								source === 'presets'
-									? 'dress-preset'
-									: source === 'saved'
-										? 'dress-saved'
-										: 'templates',
+									? dressCategory === 'base'
+										? 'dress-skin-catalog'
+										: 'dress-preset'
+									: source === 'catalog'
+										? 'dress-public-skins'
+										: source === 'saved'
+											? 'dress-saved'
+											: 'templates',
 							)
 						}}
 					</button>
 				</div>
-				<div v-if="dressSource === 'presets'" class="dress-item-grid">
-					<button
-						v-for="preset in dressPresets"
-						:key="preset.id"
-						type="button"
-						class="dress-item"
-						:aria-pressed="donor?.id === 'preset:' + preset.id"
-						:disabled="busy"
-						@click="selectPreset(preset)"
-					>
-						<img :src="presetImages[preset.id]" alt="" /><span>{{
-							tr('dress-preset-' + preset.id)
-						}}</span>
-					</button>
-				</div>
+				<template v-if="isCatalog">
+					<div class="catalog-filters">
+						<label class="catalog-search">
+							<SearchIcon aria-hidden="true" />
+							<input
+								v-model="catalogSearch"
+								type="search"
+								:placeholder="tr('dress-catalog-search')"
+								:aria-label="tr('dress-catalog-search')"
+							/>
+						</label>
+						<select v-model="catalogGroup" :aria-label="tr('dress-catalog-filter')">
+							<option value="">{{ tr('dress-catalog-all') }}</option>
+							<option v-for="group in catalogGroups" :key="group" :value="group">
+								{{ tr('dress-group-' + group) }}
+							</option>
+						</select>
+					</div>
+					<p v-if="catalogLoading" class="account-hint" role="status">{{ tr('dress-loading') }}</p>
+					<p v-else-if="catalogError" class="studio-error" role="alert">
+						{{ tr('dress-load-error') }}
+						<button type="button" @click="refreshCatalog">{{ tr('dress-catalog-retry') }}</button>
+					</p>
+					<template v-else>
+						<p class="catalog-count">
+							{{ t(namespace + 'dress-catalog-count', { count: filteredCatalog.length }) }}
+						</p>
+						<div class="dress-item-grid catalog-grid">
+							<button
+								v-for="item in visibleCatalog"
+								:key="item.id"
+								type="button"
+								class="dress-item catalog-item"
+								:aria-pressed="donor?.id === 'catalog:' + item.id"
+								:disabled="busy || donorLoading"
+								@click="selectCatalogItem(item)"
+							>
+								<img
+									:src="catalogPreviewUrl(item)"
+									alt=""
+									loading="lazy"
+									decoding="async"
+								/><span>{{ item.name }}</span>
+							</button>
+							<template
+								v-if="
+									dressSource === 'presets' &&
+									dressCategory === 'base' &&
+									!catalogSearch &&
+									!catalogGroup
+								"
+							>
+								<button
+									v-for="preset in dressPresets"
+									:key="preset.id"
+									type="button"
+									class="dress-item"
+									:aria-pressed="donor?.id === 'preset:' + preset.id"
+									:disabled="busy"
+									@click="selectPreset(preset)"
+								>
+									<img :src="presetImages[preset.id]" alt="" /><span>{{
+										tr('dress-preset-' + preset.id)
+									}}</span>
+								</button>
+							</template>
+						</div>
+						<p v-if="!filteredCatalog.length" class="account-hint">
+							{{ tr('dress-catalog-empty') }}
+						</p>
+						<button
+							v-if="visibleCatalog.length < filteredCatalog.length"
+							type="button"
+							class="catalog-more"
+							@click="catalogLimit += 30"
+						>
+							{{ tr('dress-catalog-more') }}
+						</button>
+					</template>
+				</template>
 				<div v-else class="dress-item-grid">
 					<button
 						v-if="dressSource === 'templates'"
@@ -1277,7 +1414,17 @@ onMounted(async () => {
 						<span v-else>{{ tr(dressLayerMode) }}</span>
 					</label>
 					<p class="account-hint">
-						{{ tr(dressHasPreview ? 'dress-preview-hint' : 'dress-no-changes') }}
+						{{
+							tr(
+								dressHasPreview
+									? donor.accessory
+										? 'dress-accessory-hint'
+										: dressCategory === 'accessories'
+											? 'dress-outer-all-hint'
+											: 'dress-preview-hint'
+									: 'dress-no-changes',
+							)
+						}}
 					</p>
 					<div class="dress-selection-actions">
 						<button type="button" :disabled="busy" @click="cancelDressPreview">
@@ -1911,7 +2058,7 @@ select {
 	color: white;
 }
 .workshop-layout.dress-layout {
-	grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr) minmax(17rem, 25rem);
+	grid-template-columns: minmax(10rem, 12.5rem) minmax(0, 1fr) minmax(26rem, 1fr);
 }
 .dress-layout .canvas-panes {
 	height: clamp(27rem, 60vh, 42rem);
@@ -1980,6 +2127,66 @@ select {
 	max-height: 20rem;
 	overflow-y: auto;
 	padding: 0.15rem;
+}
+.catalog-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+.catalog-search {
+	display: flex;
+	align-items: center;
+	flex: 1 1 8rem;
+	gap: 0.4rem;
+	border: 1px solid #d8b4fe29;
+	border-radius: 0.55rem;
+	background: #1a2030;
+	padding: 0 0.45rem;
+	min-width: 0;
+}
+.catalog-search svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+	color: #b6a3d2;
+}
+.catalog-search input {
+	background: transparent;
+	border: 0;
+	color: #eee8f8;
+	padding: 0.5rem 0;
+	min-width: 0;
+	width: 100%;
+	font: inherit;
+}
+.catalog-filters select {
+	flex: 0 1 11rem;
+	min-width: 0;
+	padding: 0.4rem;
+}
+.catalog-count {
+	color: #b6a3d2;
+	font-size: 0.73rem;
+}
+.catalog-grid {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+	max-height: clamp(22rem, 49vh, 35rem);
+}
+.catalog-grid .catalog-item {
+	min-height: 10.1rem;
+	padding: 0.3rem 0.3rem 0.65rem;
+}
+.catalog-grid .catalog-item img {
+	max-width: 100%;
+	height: 8rem;
+	width: 100%;
+	object-fit: contain;
+	image-rendering: auto;
+}
+.catalog-more {
+	width: 100%;
+	justify-content: center;
+	font-size: 0.77rem;
 }
 .dress-item {
 	flex-direction: column;

@@ -4302,7 +4302,7 @@
     "message": "Scarpe"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Intero livello esterno"
+    "message": "Accessori"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Entrambi i livelli"
@@ -4314,7 +4314,7 @@
     "message": "Importa PNG sorgente"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Abiti predefiniti"
+    "message": "Abbigliamento"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Scegli una categoria, quindi una skin o un indumento."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Circa 4 s · 360° · Senza audio"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "Altre skin"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Catalogo skin"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Cerca nel catalogo"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Collezione"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Tutte le collezioni"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Riprova"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Articoli: {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Nessun risultato"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Mostra altro"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Questo accessorio si sovrappone al tuo abbigliamento."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "Questo sostituisce l’intero livello esterno."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Streetwear e stile"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Moda maschile"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Moda femminile"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Carini"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Fantasy"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Inverno"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Professioni"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Spettrali"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Animali"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Divertenti"
   }
 }

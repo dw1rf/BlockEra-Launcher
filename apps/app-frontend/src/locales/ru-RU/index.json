@@ -4284,7 +4284,7 @@
     "message": "Обувь"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Внешний слой целиком"
+    "message": "Аксессуары"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Оба слоя"
@@ -4299,7 +4299,7 @@
     "message": "Импорт PNG-донора"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Готовая одежда"
+    "message": "Одежда"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Выберите категорию, затем скин или предмет одежды."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Около 4 с · 360° · Без звука"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "Из других скинов"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Каталог скинов"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Поиск по каталогу"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Коллекция"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Все коллекции"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Повторить"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Предметов: {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Ничего не найдено"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Показать ещё"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Аксессуар накладывается поверх одежды."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "Это заменит весь внешний слой."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Стритвир и стиль"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Мужская одежда"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Женская одежда"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Милые"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Фэнтези"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Зимние"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Профессии"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Хоррор"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Животные"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Забавные"
   }
 }

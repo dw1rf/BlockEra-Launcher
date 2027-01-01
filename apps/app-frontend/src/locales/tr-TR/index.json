@@ -4302,7 +4302,7 @@
     "message": "Ayakkabı"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "Tüm dış katman"
+    "message": "Aksesuarlar"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "Her iki katman"
@@ -4314,7 +4314,7 @@
     "message": "Kaynak PNG içe aktar"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "Hazır giysiler"
+    "message": "Kıyafetler"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "Bir kategori seçin, ardından bir kaplama veya giysi seçin."
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "Yaklaşık 4 sn. · 360° · Sessiz"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "Diğer skinler"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "Skin kataloğu"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "Katalogda ara"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "Koleksiyon"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "Tüm koleksiyonlar"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "Tekrar dene"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "Öğe: {count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "Sonuç bulunamadı"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "Daha fazla göster"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "Bu aksesuar kıyafetinin üzerine eklenir."
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "Bu tüm dış katmanı değiştirir."
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "Sokak modası"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "Erkek giyim"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "Kadın giyim"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "Sevimli"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "Fantezi"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "Kış"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "Meslekler"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "Korku"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "Hayvanlar"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "Eğlenceli"
   }
 }

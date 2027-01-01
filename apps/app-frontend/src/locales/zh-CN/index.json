@@ -4302,7 +4302,7 @@
     "message": "鞋子"
   },
   "blockera.skin-studio.dress-accessories": {
-    "message": "整个外层"
+    "message": "配饰"
   },
   "blockera.skin-studio.dress-layer-both": {
     "message": "两个图层"
@@ -4314,7 +4314,7 @@
     "message": "导入来源 PNG"
   },
   "blockera.skin-studio.dress-preset": {
-    "message": "预设服装"
+    "message": "服装"
   },
   "blockera.skin-studio.dress-select-category": {
     "message": "选择类别，然后选择皮肤或服装。"
@@ -4531,5 +4531,68 @@
   },
   "blockera.skin-media.video-detail-approx": {
     "message": "约 4 秒 · 360° · 无音频"
+  },
+  "blockera.skin-studio.dress-public-skins": {
+    "message": "其他皮肤"
+  },
+  "blockera.skin-studio.dress-skin-catalog": {
+    "message": "皮肤目录"
+  },
+  "blockera.skin-studio.dress-catalog-search": {
+    "message": "搜索目录"
+  },
+  "blockera.skin-studio.dress-catalog-filter": {
+    "message": "系列"
+  },
+  "blockera.skin-studio.dress-catalog-all": {
+    "message": "全部系列"
+  },
+  "blockera.skin-studio.dress-catalog-retry": {
+    "message": "重试"
+  },
+  "blockera.skin-studio.dress-catalog-count": {
+    "message": "物品：{count}"
+  },
+  "blockera.skin-studio.dress-catalog-empty": {
+    "message": "未找到结果"
+  },
+  "blockera.skin-studio.dress-catalog-more": {
+    "message": "显示更多"
+  },
+  "blockera.skin-studio.dress-accessory-hint": {
+    "message": "此配饰叠加在服装上。"
+  },
+  "blockera.skin-studio.dress-outer-all-hint": {
+    "message": "这将替换整个外层。"
+  },
+  "blockera.skin-studio.dress-group-cool": {
+    "message": "街头潮流"
+  },
+  "blockera.skin-studio.dress-group-boys": {
+    "message": "男装"
+  },
+  "blockera.skin-studio.dress-group-girls": {
+    "message": "女装"
+  },
+  "blockera.skin-studio.dress-group-cute": {
+    "message": "可爱"
+  },
+  "blockera.skin-studio.dress-group-fantasy": {
+    "message": "奇幻"
+  },
+  "blockera.skin-studio.dress-group-winter": {
+    "message": "冬季"
+  },
+  "blockera.skin-studio.dress-group-jobs": {
+    "message": "职业"
+  },
+  "blockera.skin-studio.dress-group-spooky": {
+    "message": "恐怖"
+  },
+  "blockera.skin-studio.dress-group-animals": {
+    "message": "动物"
+  },
+  "blockera.skin-studio.dress-group-funny": {
+    "message": "搞怪"
   }
 }

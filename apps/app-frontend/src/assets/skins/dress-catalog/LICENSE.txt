@@ -1,0 +1,11 @@
+Free Minecraft skins by Mint, https://mint.gg/free-minecraft-skins
+
+Each skin is a 64 x 64 PNG in two versions: "classic" has arms 4 pixels wide, "slim" has arms 3 pixels wide.
+Java Edition: Minecraft Launcher, Minecraft: Java Edition, Skins, New Skin. Choose Classic/Wide or Slim to match the file.
+Bedrock Edition: Dressing Room, Create Character, Classic Skin, then import the PNG.
+
+License: CC0 1.0, public domain. Use, change and share them, no credit needed.
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
+BlockEra derivatives: original source skins and clothing crops remapped to outer UVs, with original 3D orthographic thumbnail renders. Redistribution under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
