@@ -136,3 +136,105 @@ export function mergeSkinCatalog(bundled: SkinCatalogItem[], online: SkinCatalog
 		return true
 	})
 }
+
+type FullIndex = { schema: 2; mint: Record<string, string[]>; counts: Record<string, number> }
+const fullCache = new Map<CatalogKind, { time: number; items: SkinCatalogItem[] }>()
+let lastIndex: { time: number; value: FullIndex } | undefined
+
+async function readCatalogJson(url: string, client: typeof fetch, signal: AbortSignal) {
+	const response = await client(url, { signal, credentials: 'omit', redirect: 'error' })
+	if (!response.ok || !response.body || Number(response.headers.get('content-length')) > MAX_BODY)
+		throw new Error('Online wardrobe unavailable')
+	const reader = response.body.getReader()
+	const decoder = new TextDecoder()
+	let body = ''
+	let bytes = 0
+	try {
+		while (true) {
+			const { value, done } = await reader.read()
+			if (done) break
+			bytes += value.byteLength
+			if (bytes > MAX_BODY) throw new Error('Wardrobe response too large')
+			body += decoder.decode(value, { stream: true })
+		}
+		return JSON.parse(body + decoder.decode())
+	} finally {
+		await reader.cancel().catch(() => {})
+	}
+}
+
+function verifyIndex(value: unknown, kind: CatalogKind) {
+	if (!value || typeof value !== 'object') throw new Error('Invalid wardrobe index')
+	const index = value as FullIndex
+	const chunks = index.mint?.[kind]
+	const count = index.counts?.[kind]
+	if (
+		index.schema !== 2 ||
+		!Array.isArray(chunks) ||
+		chunks.length > 100 ||
+		new Set(chunks).size !== chunks.length ||
+		chunks.some(
+			(path) =>
+				typeof path !== 'string' || !new RegExp('^' + kind + '-[0-9]{2,3}\\.json$').test(path),
+		) ||
+		!Number.isSafeInteger(count) ||
+		count < 0 ||
+		count > MAX_ITEMS
+	)
+		throw new Error('Invalid wardrobe index')
+	return { index, chunks, count }
+}
+
+/** Full wardrobe comes from the independently published data branch. No
+ * static clothing collections are included in the application bundle. */
+export async function fetchCompleteSkinCatalog(kind: CatalogKind, client: typeof fetch = fetch) {
+	const cached = fullCache.get(kind)
+	if (cached && Date.now() - cached.time < CACHE_AGE) return cached.items
+	const abort = new AbortController()
+	const timeout = setTimeout(() => abort.abort(), 12000)
+	try {
+		const rawIndex =
+			lastIndex && Date.now() - lastIndex.time < CACHE_AGE
+				? lastIndex.value
+				: await readCatalogJson(ORIGIN + 'full-index.json', client, abort.signal)
+		const { index, chunks, count } = verifyIndex(rawIndex, kind)
+		lastIndex = { time: Date.now(), value: index }
+		const supplementary = fetchOnlineSkinCatalog(kind, client)
+		const mint: SkinCatalogItem[] = []
+		for (let start = 0; start < chunks.length; start += 6) {
+			const pages = await Promise.all(
+				chunks.slice(start, start + 6).map(async (chunk) => {
+					const raw = await readCatalogJson(ORIGIN + 'mint/' + chunk, client, abort.signal)
+					if (!Array.isArray(raw) || raw.length > 12) throw new Error('Invalid wardrobe chunk')
+					return parseOnlineCatalog(
+						{
+							schema: 1,
+							kind,
+							items: raw.map((item) => ({
+								...item,
+								source: {
+									name: 'Mint',
+									url: 'https://mint.gg/free-minecraft-skins',
+									license: 'CC0-1.0',
+								},
+							})),
+						},
+						kind,
+					)
+				}),
+			)
+			mint.push(...pages.flat())
+		}
+		if (mint.length !== count || new Set(mint.map((item) => item.id)).size !== count)
+			throw new Error('Incomplete wardrobe')
+		const items = mergeSkinCatalog(mint, await supplementary)
+		fullCache.set(kind, { time: Date.now(), items })
+		return items
+	} catch (error) {
+		if (cached) return cached.items
+		throw error
+	} finally {
+		abort.abort()
+		clearTimeout(timeout)
+	}
+}

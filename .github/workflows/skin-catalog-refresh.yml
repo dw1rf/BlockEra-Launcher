@@ -35,7 +35,9 @@ jobs:
           cd "$RUNNER_TEMP/catalog-worktree"
           mkdir -p catalog
           cp "$RUNNER_TEMP/new-catalog/"*.json catalog/
-          git add catalog
+          rm -rf catalog/mint
+          cp -a "$RUNNER_TEMP/new-catalog/mint" catalog/mint
+          git add -A catalog
           if git diff --cached --quiet; then
             echo "Catalog unchanged"
             exit 0

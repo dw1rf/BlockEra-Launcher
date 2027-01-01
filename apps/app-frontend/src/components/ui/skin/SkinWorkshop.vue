@@ -52,7 +52,6 @@ import {
 import {
 	catalogPreviewUrl,
 	catalogTextureUrl,
-	loadBundledSkinCatalog,
 	loadSkinCatalog,
 	searchSkinCatalog,
 	type SkinCatalogItem,
@@ -159,10 +158,6 @@ async function refreshCatalog() {
 	catalogItems.value = []
 	try {
 		const kind = catalogKind.value
-		const bundled = await loadBundledSkinCatalog(kind)
-		if (request !== catalogRequest) return
-		catalogItems.value = bundled
-		catalogLoading.value = false
 		const items = await loadSkinCatalog(kind)
 		if (request === catalogRequest) catalogItems.value = items
 	} catch {

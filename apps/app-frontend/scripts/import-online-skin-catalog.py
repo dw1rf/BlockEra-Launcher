@@ -181,6 +181,22 @@ def make_feeds(output, baseline=None):
     # Keep a last-known-good state on transient errors: callers publish only
     # after this function succeeds for every source and category.
     items = mint_items()
+    # Full online Mint snapshot; the launcher no longer embeds these textures.
+    # Keep chunks small so only the chosen category is fetched.
+    mint_dir = output / "mint"
+    mint_dir.mkdir(parents=True, exist_ok=True)
+    full_index = {}
+    mint_counts = {}
+    for kind in KINDS:
+        records = [{k: v for k, v in item.items() if k != "source"} for item in items if item["category"] == kind]
+        mint_counts[kind] = len(records)
+        chunks = []
+        for offset in range(0, len(records), 12):
+            name = f"{kind}-{offset//12:02d}.json"
+            (mint_dir / name).write_text(json.dumps(records[offset:offset+12], separators=(",",":"))+"\n")
+            chunks.append(name)
+        full_index[kind] = chunks
+    (output / "full-index.json").write_text(json.dumps({"schema":2,"mint":full_index,"counts":mint_counts},indent=2)+"\n")
     html = fetch(PIXELPELT + "/minecraft-skins/", MAX_PAGE).decode()
     pages = pixelpelt_pages(html)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

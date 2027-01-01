@@ -1,8 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { fetchOnlineSkinCatalog, mergeSkinCatalog, parseOnlineCatalog } from './skin-catalog-online'
+import {
+	fetchCompleteSkinCatalog,
+	fetchOnlineSkinCatalog,
+	mergeSkinCatalog,
+	parseOnlineCatalog,
+} from './skin-catalog-online'
 import type { SkinCatalogItem } from './skin-catalog'
 import head from '../assets/skins/dress-catalog/head-00.json'
+import top from '../assets/skins/dress-catalog/top-00.json'
 
 const item = {
 	...head[0],
@@ -57,5 +63,29 @@ describe('open wardrobe updates', () => {
 		expect(await fetchOnlineSkinCatalog('head', client)).toEqual([item])
 		expect(await fetchOnlineSkinCatalog('head', client)).toEqual([item])
 		expect(client).toHaveBeenCalledTimes(1)
+	})
+})
+
+describe('complete online-only wardrobe', () => {
+	it('gets the index, Mint chunks and supplementary items without bundled fallback', async () => {
+		const first = { ...top[0], category: 'top' }
+		const client = vi.fn(async (url: RequestInfo | URL) => {
+			const address = String(url)
+			let payload: unknown
+			if (address.endsWith('/full-index.json'))
+				payload = { schema: 2, mint: { top: ['top-00.json'] }, counts: { top: 1 } }
+			else if (address.endsWith('/mint/top-00.json')) payload = [first]
+			else payload = { schema: 1, kind: 'top', items: [] }
+			return new Response(JSON.stringify(payload))
+		})
+		const loaded = await fetchCompleteSkinCatalog('top', client)
+		expect(loaded).toHaveLength(1)
+		expect(loaded[0].source?.name).toBe('Mint')
+		expect(client).toHaveBeenCalledTimes(3)
+	})
+	it('fails explicitly when the online catalog is unavailable instead of using a bundled wardrobe', async () => {
+		// Current full index has no shoes, so the category cannot be loaded.
+		const client = vi.fn(async () => new Response('unavailable', { status: 503 }))
+		await expect(fetchCompleteSkinCatalog('shoes', client)).rejects.toThrow()
 	})
 })

@@ -8,7 +8,7 @@ import {
 	UserIcon,
 } from '@modrinth/assets'
 import { Button, LOCALES } from '@modrinth/ui'
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
 import { useAppSettings } from '@/composables/use-app-settings'
@@ -29,6 +29,7 @@ const completed = ref(new Set<number>())
 defineExpose({ show })
 onMounted(show)
 const { settings, saveKey } = await useAppSettings()
+const languagePanel = ref<HTMLElement>()
 const choosingLanguage = ref(props.chooseLanguage)
 const languageSaving = ref(false)
 const languageError = ref(false)
@@ -126,6 +127,17 @@ function show() {
 	currentStep.value = 0
 	completed.value = new Set()
 	modal.value?.show()
+	if (choosingLanguage.value) {
+		void nextTick(() => {
+			// The generic modal focuses its first input. Prefer the selected radio
+			// after its own initial focus pass so keyboard users start in the saved language.
+			requestAnimationFrame(() => {
+				languagePanel.value
+					?.querySelector<HTMLInputElement>('input:checked')
+					?.focus({ preventScroll: true })
+			})
+		})
+	}
 }
 </script>
 
@@ -135,13 +147,13 @@ function show() {
 		class="onboarding-modal"
 		:header="
 			choosingLanguage
-				? languageText('blockera.ui.9407e9ca65ce')
+				? languageText('blockera.localized.ru.1be5b7d2f7a6')
 				: $t('blockera.localized.ru.1be5b7d2f7a6')
 		"
 		:closable="!languageSaving"
 		:on-hide="() => emit('close')"
 	>
-		<div v-if="choosingLanguage" class="language-shell" :lang="selectedLocale">
+		<div v-if="choosingLanguage" ref="languagePanel" class="language-shell" :lang="selectedLocale">
 			<header class="language-header">
 				<div class="language-mark" aria-hidden="true"><LanguagesIcon /></div>
 				<div>
@@ -168,6 +180,7 @@ function show() {
 						name="setup-language"
 						:value="locale.code"
 						:lang="locale.code"
+						:autofocus="selectedLocale === locale.code"
 						@change="languageError = false"
 					/>
 					<span :lang="locale.code">{{ locale.name }}</span>
@@ -275,7 +288,7 @@ function show() {
 	max-height: min(23rem, 49vh);
 	overflow-y: auto;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 0.45rem;
 }
 .language-option {
@@ -326,6 +339,11 @@ function show() {
 	color: var(--color-red, #f87171);
 	margin: 0 auto 0 0;
 	font-size: 0.85rem;
+}
+@media (max-width: 850px) {
+	.language-options {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 @media (max-width: 650px) {
 	.language-options {
