@@ -141,6 +141,8 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 !define MUI_LANGDLL_REGISTRY_ROOT "HKCU"
 !define MUI_LANGDLL_REGISTRY_KEY "${MANUPRODUCTKEY}"
 !define MUI_LANGDLL_REGISTRY_VALUENAME "Installer Language"
+; Interactive reinstalls must let the user change a formerly saved language.
+!define MUI_LANGDLL_ALWAYSSHOW
 
 ; Installer pages, must be ordered as they appear
 ; 1. Welcome Page
@@ -472,8 +474,10 @@ Function BlockEraFinishShow
   StrCpy $BlockEraFinishStrongFace "$(^Font)"
   ; The two Chinese locales need the native CJK face. All other bundled
   ; strings are Latin/Cyrillic and covered by the private faces.
-  ${If} $LANGUAGE != ${LANG_SIMPCHINESE}
-  ${AndIf} $LANGUAGE != ${LANG_TRADCHINESE}
+  ; LANG_SIMPCHINESE (2052) and LANG_TRADCHINESE (1028) are defined
+  ; only after this callback in the upstream template. Use their LCIDs here.
+  ${If} $LANGUAGE != 2052
+  ${AndIf} $LANGUAGE != 1028
     System::Call 'gdi32::AddFontResourceExW(w "$PLUGINSDIR\blockera-setup-display.ttf",i 0x10,p 0)i .r0'
     ${If} $0 > 0
       StrCpy $BlockEraFinishDisplayFace "BlockEra Setup Display"
@@ -491,12 +495,27 @@ Function BlockEraFinishShow
   CreateFont $BlockEraFinishTitleFont "$BlockEraFinishDisplayFace" "19" "650"
   CreateFont $BlockEraFinishTextFont "$BlockEraFinishTextFace" "9" "450"
 
-  ; The selected cinematic is composed using the repository art and logo.
-  ; Left half remains a solid ink color for legible, native controls.
-  ${NSD_CreateBitmap} 0u 0u 100% 100% ""
+  ; The left side is painted by the dialog itself, not by a STATIC bitmap.
+  ; A full-window STATIC image can cover later nsDialogs children on Windows.
+  ; Keep the artwork physically outside the text/control region (ends at 193u)
+  ; regardless of control creation order, DPI or changes to child z-order.
+  ${NSD_CreateBitmap} 196u 0u 1u 1u ""
   Pop $BlockEraFinishBackgroundControl
-  !insertmacro BlockEraLoadScaledBitmap $BlockEraFinishBackgroundControl "$PLUGINSDIR\blockera-setup-bg.bmp" $BlockEraFinishBackgroundBitmap
-  System::Call 'user32::SetWindowPos(p $BlockEraFinishBackgroundControl,p 1,i 0,i 0,i 0,i 0,i 0x0013)i'
+  System::Call '* (i 196,i 0,i 196,i 0) p .r0'
+  System::Call 'user32::MapDialogRect(p $mui.FinishPage,p r0)i'
+  System::Call '*$0(i .r1,i,i,i)'
+  System::Free $0
+  System::Call '* (i 0,i 0,i 0,i 0) p .r0'
+  System::Call 'user32::GetClientRect(p $mui.FinishPage,p r0)i'
+  System::Call '*$0(i,i,i .r2,i .r3)'
+  System::Free $0
+  IntOp $2 $2 - $1
+  ${If} $2 > 0
+    System::Call 'user32::SetWindowPos(p $BlockEraFinishBackgroundControl,p 1,i r1,i 0,i r2,i r3,i 0x0010)i'
+    !insertmacro BlockEraLoadScaledBitmap $BlockEraFinishBackgroundControl "$PLUGINSDIR\blockera-setup-bg.bmp" $BlockEraFinishBackgroundBitmap
+  ${Else}
+    ShowWindow $BlockEraFinishBackgroundControl ${SW_HIDE}
+  ${EndIf}
   ${NSD_CreateBitmap} 18u 26u 24u 24u ""
   Pop $0
   !insertmacro BlockEraLoadScaledBitmap $0 "$PLUGINSDIR\blockera-setup-logo.bmp" $BlockEraFinishLogoIcon
@@ -542,6 +561,8 @@ Function BlockEraFinishShow
   SendMessage $0 ${WM_SETFONT} $BlockEraFinishTextFont 0
   ${NSD_OnClick} $0 BlockEraFinishLink
 
+  ; Lower the noninteractive image after all other child controls exist.
+  System::Call 'user32::SetWindowPos(p $BlockEraFinishBackgroundControl,p 1,i 0,i 0,i 0,i 0,i 0x0013)i'
   ; Map the button layout through dialog units, then raise the genuine Next
   ; control above the dark page. It still owns IDOK, keyboard activation,
   ; and the original MUI leave event (Run/shortcut/etc.).
@@ -560,6 +581,8 @@ Function BlockEraFinishShow
   ; On the newer Windows shell, also use a dark system caption. Older Windows
   ; simply ignores this optional DWM attribute.
   System::Call 'dwmapi::DwmSetWindowAttribute(p $HWNDPARENT,i 20,*i 1,i 4)i'
+  ; Reassert the localized native caption after page layout.
+  ${NSD_SetText} $mui.Button.Next "$(MUI_BUTTONTEXT_FINISH)"
   Call BlockEraFinishPaintButton
   ${NSD_SetFocus} $mui.Button.Next
 FunctionEnd
