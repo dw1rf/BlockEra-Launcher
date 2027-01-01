@@ -1,10 +1,20 @@
 <script setup lang="ts">
-import { CheckIcon, CoffeeIcon, GameIcon, RightArrowIcon, UserIcon } from '@modrinth/assets'
-import { Button } from '@modrinth/ui'
+import {
+	CheckIcon,
+	CoffeeIcon,
+	GameIcon,
+	LanguagesIcon,
+	RightArrowIcon,
+	UserIcon,
+} from '@modrinth/assets'
+import { Button, LOCALES } from '@modrinth/ui'
 import { computed, onMounted, ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
 import { useAppSettings } from '@/composables/use-app-settings'
+import i18n from '@/i18n.config'
+
+const props = withDefaults(defineProps<{ chooseLanguage?: boolean }>(), { chooseLanguage: false })
 
 const emit = defineEmits<{
 	accounts: []
@@ -18,7 +28,38 @@ const currentStep = ref(0)
 const completed = ref(new Set<number>())
 defineExpose({ show })
 onMounted(show)
-const { saveKey } = await useAppSettings()
+const { settings, saveKey } = await useAppSettings()
+const choosingLanguage = ref(props.chooseLanguage)
+const languageSaving = ref(false)
+const languageError = ref(false)
+const selectedLocale = ref(
+	LOCALES.some((locale) => locale.code === settings.value.locale) ? settings.value.locale : 'ru-RU',
+)
+
+// Translate the language page in the highlighted language before persisting it.
+function languageText(key: string) {
+	return i18n.global.t(key, {}, { locale: selectedLocale.value })
+}
+
+async function confirmLanguage() {
+	if (languageSaving.value || !LOCALES.some((locale) => locale.code === selectedLocale.value))
+		return
+	const previous = settings.value.locale
+	const locale = selectedLocale.value
+	languageError.value = false
+	languageSaving.value = true
+	try {
+		await saveKey('locale', locale)
+		i18n.global.locale.value = locale
+		document.documentElement.lang = locale
+		choosingLanguage.value = false
+	} catch {
+		settings.value.locale = previous
+		languageError.value = true
+	} finally {
+		languageSaving.value = false
+	}
+}
 
 const steps = [
 	{
@@ -77,6 +118,11 @@ async function finish() {
 }
 
 function show() {
+	choosingLanguage.value = props.chooseLanguage
+	selectedLocale.value = LOCALES.some((locale) => locale.code === settings.value.locale)
+		? settings.value.locale
+		: 'ru-RU'
+	languageError.value = false
 	currentStep.value = 0
 	completed.value = new Set()
 	modal.value?.show()
@@ -87,10 +133,60 @@ function show() {
 	<ModalWrapper
 		ref="modal"
 		class="onboarding-modal"
-		:header="$t('blockera.localized.ru.1be5b7d2f7a6')"
+		:header="
+			choosingLanguage
+				? languageText('blockera.ui.9407e9ca65ce')
+				: $t('blockera.localized.ru.1be5b7d2f7a6')
+		"
+		:closable="!languageSaving"
 		:on-hide="() => emit('close')"
 	>
-		<div class="onboarding-shell">
+		<div v-if="choosingLanguage" class="language-shell" :lang="selectedLocale">
+			<header class="language-header">
+				<div class="language-mark" aria-hidden="true"><LanguagesIcon /></div>
+				<div>
+					<span class="language-eyebrow">BlockEra Launcher</span>
+					<h2 id="setup-language-title">{{ languageText('blockera.ui.9407e9ca65ce') }}</h2>
+					<p id="setup-language-description">{{ languageText('blockera.ui.ce810d5657ec') }}</p>
+				</div>
+			</header>
+			<fieldset
+				class="language-options"
+				:disabled="languageSaving"
+				aria-labelledby="setup-language-title"
+				aria-describedby="setup-language-description"
+			>
+				<label
+					v-for="locale in LOCALES"
+					:key="locale.code"
+					class="language-option"
+					:class="{ selected: selectedLocale === locale.code }"
+				>
+					<input
+						v-model="selectedLocale"
+						type="radio"
+						name="setup-language"
+						:value="locale.code"
+						:lang="locale.code"
+						@change="languageError = false"
+					/>
+					<span :lang="locale.code">{{ locale.name }}</span>
+					<CheckIcon v-if="selectedLocale === locale.code" aria-hidden="true" />
+				</label>
+			</fieldset>
+			<footer class="language-footer">
+				<p v-if="languageError" class="language-error" role="alert">
+					{{ languageText('blockera.ui.8de506289d6f') }}
+				</p>
+				<Button color="primary" :disabled="languageSaving" @click="confirmLanguage">
+					{{
+						languageText(languageSaving ? 'blockera.ui.ae7e887517b0' : 'blockera.ui.2e02623966f9')
+					}}
+					<RightArrowIcon />
+				</Button>
+			</footer>
+		</div>
+		<div v-else class="onboarding-shell">
 			<header>
 				<span>{{ $t('blockera.localized.ru.df2f322b05b5') }}</span>
 				<h2>{{ $t('blockera.localized.ru.6c5732660a75') }}</h2>
@@ -133,6 +229,110 @@ function show() {
 </template>
 
 <style scoped lang="scss">
+.language-shell {
+	width: min(44rem, calc(100vw - 3rem));
+	padding: 1.15rem;
+	display: grid;
+	gap: 1rem;
+}
+.language-header {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+.language-mark {
+	width: 3.2rem;
+	height: 3.2rem;
+	flex: 0 0 3.2rem;
+	display: grid;
+	place-items: center;
+	border: 1px solid var(--blockera-border, #4a355e);
+	border-radius: var(--radius-lg);
+	background: var(--color-raised-bg);
+	color: var(--blockera-accent, #c084fc);
+}
+.language-mark svg {
+	width: 1.8rem;
+	height: 1.8rem;
+}
+.language-eyebrow {
+	color: var(--blockera-accent, #c084fc);
+	font-size: 0.72rem;
+	font-weight: 700;
+}
+.language-header h2 {
+	margin: 0.25rem 0;
+}
+.language-header p {
+	color: var(--color-secondary);
+	margin: 0;
+}
+.language-options {
+	border: none;
+	padding: 0.2rem;
+	margin: 0 -0.2rem;
+	min-width: 0;
+	max-height: min(23rem, 49vh);
+	overflow-y: auto;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.45rem;
+}
+.language-option {
+	position: relative;
+	min-height: 2.45rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.55rem 0.7rem;
+	color: var(--color-base);
+	background: var(--color-raised-bg);
+	border: 1px solid var(--blockera-border, var(--color-button-bg));
+	border-radius: var(--radius-md);
+	cursor: pointer;
+}
+.language-option.selected {
+	border-color: var(--blockera-accent, #c084fc);
+	background: color-mix(in srgb, var(--blockera-accent, #c084fc) 10%, var(--color-raised-bg));
+}
+.language-option:focus-within {
+	outline: 2px solid var(--blockera-focus, #e879f9);
+	outline-offset: 1px;
+}
+.language-option input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	margin: 0;
+}
+.language-option span {
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+.language-option > svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	flex-shrink: 0;
+	color: var(--blockera-accent, #c084fc);
+}
+.language-footer {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 0.75rem;
+}
+.language-error {
+	color: var(--color-red, #f87171);
+	margin: 0 auto 0 0;
+	font-size: 0.85rem;
+}
+@media (max-width: 650px) {
+	.language-options {
+		grid-template-columns: 1fr;
+	}
+}
+
 .onboarding-shell {
 	width: min(46rem, calc(100vw - 4rem));
 	display: grid;

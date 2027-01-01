@@ -17,7 +17,33 @@
 		"windows": {
 			"nsis": {
 				"installMode": "currentUser",
-				"installerHooks": "./nsis/hooks.nsi"
+				"installerHooks": "./nsis/hooks.nsi",
+				"template": "./nsis/installer.nsi",
+				"installerIcon": "./icons/icon.ico",
+				"headerImage": "./nsis/header.bmp",
+				"sidebarImage": "./nsis/sidebar.bmp",
+				"displayLanguageSelector": true,
+				"languages": [
+					"English",
+					"Russian",
+					"German",
+					"SpanishInternational",
+					"Spanish",
+					"French",
+					"Italian",
+					"Malay",
+					"Polish",
+					"PortugueseBR",
+					"Portuguese",
+					"Turkish",
+					"Ukrainian",
+					"SimpChinese",
+					"TradChinese"
+				],
+				"customLanguageFiles": {
+					"Malay": "./nsis/Malay.nsh",
+					"Polish": "./nsis/Polish.nsh"
+				}
 			}
 		},
 		"longDescription": "",

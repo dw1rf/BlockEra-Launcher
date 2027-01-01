@@ -134,6 +134,7 @@ window.addEventListener('online', () => {
 })
 
 const showOnboarding = ref(false)
+const firstLaunchOnboarding = ref(false)
 const onboardingModal = ref(null)
 const settingsModal = ref(null)
 const installationModal = ref(null)
@@ -267,6 +268,7 @@ async function setupApp() {
 	os.value = await getOS()
 	const dev = await isDev()
 	const version = await getVersion()
+	firstLaunchOnboarding.value = !onboarded
 	showOnboarding.value = !onboarded
 
 	nativeDecorations.value = os.value === 'MacOS' || native_decorations
@@ -548,6 +550,11 @@ provide('accountsCard', accounts)
 const accountRevision = ref(0)
 provide('accountRevision', accountRevision)
 
+function openSetupWizard() {
+	firstLaunchOnboarding.value = false
+	showOnboarding.value = true
+}
+
 function openOnboardingAccounts() {
 	;(cinematicAccounts.value ?? accounts.value)?.showAccountManager?.()
 }
@@ -664,12 +671,13 @@ provideAppUpdateDownloadProgress(appUpdateDownload) // [AR Note] If delete this 
 		}"
 	>
 		<Suspense>
-			<AppSettingsModal ref="settingsModal" @open-onboarding="showOnboarding = true" />
+			<AppSettingsModal ref="settingsModal" @open-onboarding="openSetupWizard" />
 		</Suspense>
 		<Suspense>
 			<OnboardingModal
 				v-if="showOnboarding"
 				ref="onboardingModal"
+				:choose-language="firstLaunchOnboarding"
 				@accounts="openOnboardingAccounts"
 				@create="openOnboardingCreation"
 				@java="openOnboardingJava"
