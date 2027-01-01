@@ -4609,5 +4609,98 @@
   },
   "blockera.skin-studio.dress-group-funny": {
     "message": "搞怪"
+  },
+  "blockera.skin-studio.mosaicary-tab": {
+    "message": "Mosaicary"
+  },
+  "blockera.skin-studio.mosaicary-credit": {
+    "message": "Mosaicary 提供的目录"
+  },
+  "blockera.skin-studio.mosaicary-fallback": {
+    "message": "开放合集"
+  },
+  "blockera.skin-studio.mosaicary-open-collections": {
+    "message": "开放合集"
+  },
+  "blockera.skin-studio.mosaicary-category": {
+    "message": "类别"
+  },
+  "blockera.skin-studio.mosaicary-category-girls": {
+    "message": "女生"
+  },
+  "blockera.skin-studio.mosaicary-category-boys": {
+    "message": "男生"
+  },
+  "blockera.skin-studio.mosaicary-category-characters": {
+    "message": "角色"
+  },
+  "blockera.skin-studio.mosaicary-category-creatures": {
+    "message": "生物"
+  },
+  "blockera.skin-studio.mosaicary-sort": {
+    "message": "排序"
+  },
+  "blockera.skin-studio.mosaicary-sort-popular": {
+    "message": "热门"
+  },
+  "blockera.skin-studio.mosaicary-sort-new": {
+    "message": "最新"
+  },
+  "blockera.skin-studio.mosaicary-sort-downloads": {
+    "message": "下载量"
+  },
+  "blockera.skin-studio.mosaicary-source-all": {
+    "message": "所有来源"
+  },
+  "blockera.skin-studio.mosaicary-source-published": {
+    "message": "已发布"
+  },
+  "blockera.skin-studio.mosaicary-source-found": {
+    "message": "从玩家发现"
+  },
+  "blockera.skin-studio.mosaicary-whole-only": {
+    "message": "需要授权"
+  },
+  "blockera.skin-studio.mosaicary-rate-limit": {
+    "message": "已达到 Mosaicary 限额，请稍后重试。"
+  },
+  "blockera.skin-studio.mosaicary-error": {
+    "message": "Mosaicary 不可用，请重试或使用开放合集。"
+  },
+  "blockera.skin-studio.mosaicary-source-link": {
+    "message": "来源"
+  },
+  "blockera.skin-studio.mosaicary-remix-allowed": {
+    "message": "CC0 允许修改，请选择身体部位。"
+  },
+  "blockera.skin-studio.mosaicary-remix-restricted": {
+    "message": "没有开放修改许可证。可试用完整皮肤，或在获得授权后使用部位。"
+  },
+  "blockera.skin-studio.mosaicary-model-all": {
+    "message": "所有模型"
+  },
+  "blockera.skin-studio.mosaicary-private-remix": {
+    "message": "经授权使用"
+  },
+  "blockera.skin-studio.mosaicary-confirm-private-remix": {
+    "message": "我拥有此皮肤或已获修改授权。仅在个人编辑器中使用该部位？"
+  },
+  "blockera.skin-studio.mosaicary-no-license": {
+    "message": "未注明许可证"
+  },
+  "blockera.skin-studio.mosaicary-remix-part": {
+    "message": "使用所选部位"
+  },
+  "blockera.skin-studio.mosaicary-equip-whole": {
+    "message": "使用完整皮肤"
+  },
+  "blockera.skin-studio.mosaicary-confirm-equip": {
+    "message": "要将此未经修改的皮肤应用到当前 Minecraft 账户吗？"
+  },
+  "blockera.skin-studio.mosaicary-equipped": {
+    "message": "皮肤已应用。"
+  },
+  "blockera.skin-studio.mosaicary-attribution": {
+    "message": "分享时请注明原作者及来源。"
   }
 }

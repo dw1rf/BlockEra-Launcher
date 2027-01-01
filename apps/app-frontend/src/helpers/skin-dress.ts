@@ -196,3 +196,26 @@ export function addSkinAccessory(
 	}
 	return result
 }
+
+/** Candidate accessory pixels from a full donor: the outer face bands and
+ * collar only. Never copy the donor's base body, sleeves, or trouser overlay. */
+export function extractAccessoryOverlay(
+	donor: Uint8ClampedArray,
+	model: KnownModel,
+): Uint8ClampedArray {
+	if (donor.length !== SKIN_SIZE * SKIN_SIZE * 4) throw new Error('Expected a 64 × 64 RGBA skin')
+	const result = new Uint8ClampedArray(donor.length)
+	const mask = skinFaceMask(model, 'outer')
+	for (let pixel = 0; pixel < mask.length; pixel++) {
+		const part = partForRegion(mask[pixel])
+		const face = (mask[pixel] - 1) % 6
+		const y = Math.floor(pixel / SKIN_SIZE)
+		if (face < 2) continue
+		const headDetail = part === 'head' && y >= 10 && y <= 14
+		const collar = part === 'torso' && y >= 36 && y <= 39
+		if (!headDetail && !collar) continue
+		const offset = pixel * 4
+		result.set(donor.subarray(offset, offset + 4), offset)
+	}
+	return result
+}

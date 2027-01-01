@@ -4609,5 +4609,98 @@
   },
   "blockera.skin-studio.dress-group-funny": {
     "message": "Divertidos"
+  },
+  "blockera.skin-studio.mosaicary-tab": {
+    "message": "Mosaicary"
+  },
+  "blockera.skin-studio.mosaicary-credit": {
+    "message": "Catálogo de Mosaicary"
+  },
+  "blockera.skin-studio.mosaicary-fallback": {
+    "message": "Colecciones abiertas"
+  },
+  "blockera.skin-studio.mosaicary-open-collections": {
+    "message": "Colecciones abiertas"
+  },
+  "blockera.skin-studio.mosaicary-category": {
+    "message": "Categoría"
+  },
+  "blockera.skin-studio.mosaicary-category-girls": {
+    "message": "Chicas"
+  },
+  "blockera.skin-studio.mosaicary-category-boys": {
+    "message": "Chicos"
+  },
+  "blockera.skin-studio.mosaicary-category-characters": {
+    "message": "Personajes"
+  },
+  "blockera.skin-studio.mosaicary-category-creatures": {
+    "message": "Criaturas"
+  },
+  "blockera.skin-studio.mosaicary-sort": {
+    "message": "Orden"
+  },
+  "blockera.skin-studio.mosaicary-sort-popular": {
+    "message": "Populares"
+  },
+  "blockera.skin-studio.mosaicary-sort-new": {
+    "message": "Nuevos"
+  },
+  "blockera.skin-studio.mosaicary-sort-downloads": {
+    "message": "Descargas"
+  },
+  "blockera.skin-studio.mosaicary-source-all": {
+    "message": "Todas las fuentes"
+  },
+  "blockera.skin-studio.mosaicary-source-published": {
+    "message": "Publicados"
+  },
+  "blockera.skin-studio.mosaicary-source-found": {
+    "message": "Encontrados en jugadores"
+  },
+  "blockera.skin-studio.mosaicary-whole-only": {
+    "message": "Requiere permiso"
+  },
+  "blockera.skin-studio.mosaicary-rate-limit": {
+    "message": "Se alcanzó el límite de Mosaicary. Inténtalo más tarde."
+  },
+  "blockera.skin-studio.mosaicary-error": {
+    "message": "Mosaicary no está disponible. Reintenta o usa las colecciones abiertas."
+  },
+  "blockera.skin-studio.mosaicary-source-link": {
+    "message": "Fuente"
+  },
+  "blockera.skin-studio.mosaicary-remix-allowed": {
+    "message": "CC0 permite mezclar. Elige una parte del cuerpo."
+  },
+  "blockera.skin-studio.mosaicary-remix-restricted": {
+    "message": "Sin licencia abierta para remezclar. Prueba el skin completo o usa una parte con permiso."
+  },
+  "blockera.skin-studio.mosaicary-model-all": {
+    "message": "Todos los modelos"
+  },
+  "blockera.skin-studio.mosaicary-private-remix": {
+    "message": "Usar con permiso"
+  },
+  "blockera.skin-studio.mosaicary-confirm-private-remix": {
+    "message": "Este skin es mío o tengo permiso para editarlo. ¿Usar la parte en mi editor personal?"
+  },
+  "blockera.skin-studio.mosaicary-no-license": {
+    "message": "Sin licencia indicada"
+  },
+  "blockera.skin-studio.mosaicary-remix-part": {
+    "message": "Usar parte seleccionada"
+  },
+  "blockera.skin-studio.mosaicary-equip-whole": {
+    "message": "Usar skin completo"
+  },
+  "blockera.skin-studio.mosaicary-confirm-equip": {
+    "message": "¿Usar este skin sin cambios en tu cuenta de Minecraft activa?"
+  },
+  "blockera.skin-studio.mosaicary-equipped": {
+    "message": "Skin equipado."
+  },
+  "blockera.skin-studio.mosaicary-attribution": {
+    "message": "Indica el autor y la fuente al compartir."
   }
 }

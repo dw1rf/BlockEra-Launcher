@@ -13,13 +13,30 @@ import {
 	UserIcon,
 	UploadIcon,
 } from '@modrinth/assets'
-import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import {
+	computed,
+	nextTick,
+	onMounted,
+	onBeforeUnmount,
+	ref,
+	shallowRef,
+	useTemplateRef,
+	watch,
+} from 'vue'
+import { openUrl } from '@tauri-apps/plugin-opener'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave } from 'vue-router'
 
 import steveSkin from '@/assets/skins/steve.png'
 import SkinPaintPreview from '@/components/ui/skin/SkinPaintPreview.vue'
 import WardrobePartIcon from '@/components/ui/skin/WardrobePartIcon.vue'
+import MosaicaryCatalog from '@/components/ui/skin/MosaicaryCatalog.vue'
+import {
+	canRemixMosaicary,
+	getMosaicaryPng,
+	MosaicaryRateLimit,
+	type MosaicarySkin,
+} from '@/helpers/mosaicary-catalog'
 import {
 	outfitSelection,
 	recordOutfit,
@@ -30,6 +47,7 @@ import SkinMediaStudio from '@/components/ui/skin/SkinMediaStudio.vue'
 import {
 	addSkinAccessory,
 	composeSkinPart,
+	extractAccessoryOverlay,
 	DRESS_CATEGORIES,
 	DRESS_PRESETS,
 	type DressCategory,
@@ -112,7 +130,7 @@ const hasDetailView = computed(() =>
 	['head', 'top', 'pants', 'shoes'].includes(dressCategory.value),
 )
 const dressFrame = computed<DressCategory>(() =>
-	dressFullView.value ? 'base' : dressCategory.value,
+	donor.value?.whole || dressFullView.value ? 'base' : dressCategory.value,
 )
 const dressLayer = ref<DressLayer>('both')
 const dressCanvas = document.createElement('canvas')
@@ -122,6 +140,9 @@ const dressRevision = ref(0)
 const donorInput = useTemplateRef('donorInput')
 const donor = shallowRef<{
 	accessory?: boolean
+	whole?: boolean
+	remoteSkin?: MosaicarySkin
+	remixAuthorized?: boolean
 	id: string
 	label: string
 	preview?: string
@@ -133,7 +154,10 @@ const donorLoading = ref(false)
 const donorError = ref('')
 const dressApplied = ref(false)
 const dressChanged = ref(false)
-const dressSource = ref<'saved' | 'templates' | 'presets' | 'catalog'>('presets')
+type DressSource = 'saved' | 'templates' | 'presets' | 'catalog' | 'mosaicary'
+const dressSource = ref<DressSource>('mosaicary')
+const mosaicaryEquipped = ref(false)
+let mosaicaryController: AbortController | undefined
 const catalogItems = shallowRef<SkinCatalogItem[]>([])
 const catalogLoading = ref(false)
 const catalogError = ref(false)
@@ -182,7 +206,10 @@ const dressLayerMode = computed<DressLayer>(() =>
 			? 'outer'
 			: dressLayer.value,
 )
-const dressHasPreview = computed(() => !!donor.value && dressChanged.value)
+const dressHasPreview = computed(() => !!donor.value && (donor.value.whole || dressChanged.value))
+const displayVariant = computed(() =>
+	editorMode.value === 'dress' && donor.value?.whole ? donor.value.variant : variant.value,
+)
 const dressedRevision = computed(() =>
 	editorMode.value === 'dress' ? dressRevision.value : revision.value,
 )
@@ -193,6 +220,8 @@ function modelType(model: SkinModel): 'CLASSIC' | 'SLIM' {
 	return model === 'SLIM' ? 'SLIM' : 'CLASSIC'
 }
 function cancelDressPreview() {
+	mosaicaryController?.abort()
+	mosaicaryController = undefined
 	donorRequest++
 	donor.value = undefined
 	donorLoading.value = false
@@ -212,9 +241,9 @@ function chooseCategory(category: DressCategory) {
 	cancelDressPreview()
 	dressCategory.value = category
 	dressFullView.value = false
-	dressSource.value = 'presets'
+	dressSource.value = category === 'base' ? 'mosaicary' : 'presets'
 }
-function chooseSource(source: 'saved' | 'templates' | 'presets' | 'catalog') {
+function chooseSource(source: DressSource) {
 	cancelDressPreview()
 	dressSource.value = source
 }
@@ -225,6 +254,7 @@ async function loadDonor(
 	preset = false,
 	accessory = false,
 	preview?: string,
+	remoteSkin?: MosaicarySkin,
 ) {
 	if (busy.value) return
 	const request = ++donorRequest
@@ -236,12 +266,26 @@ async function loadDonor(
 	try {
 		const source = await getSource()
 		if (request !== donorRequest) return
-		donor.value = { ...source, id, label, preset, accessory, preview }
-		if (dressLayerMode.value !== 'base') outerVisible.value = true
+		donor.value = {
+			...source,
+			id,
+			label,
+			preset,
+			accessory:
+				accessory ||
+				(!!remoteSkin && dressCategory.value === 'accessories' && canRemixMosaicary(remoteSkin)),
+			preview,
+			remoteSkin,
+			whole: !!remoteSkin && (dressCategory.value === 'base' || !canRemixMosaicary(remoteSkin)),
+		}
+		if (remoteSkin || dressLayerMode.value !== 'base') outerVisible.value = true
 		donorModel.value = source.variant
 		refreshDressPreview()
-	} catch {
-		if (request === donorRequest) donorError.value = tr('dress-load-error')
+	} catch (err) {
+		if (request === donorRequest)
+			donorError.value = tr(
+				err instanceof MosaicaryRateLimit ? 'mosaicary-rate-limit' : 'dress-load-error',
+			)
 	} finally {
 		if (request === donorRequest) donorLoading.value = false
 	}
@@ -285,6 +329,97 @@ function selectCatalogItem(item: SkinCatalogItem) {
 		catalogPreviewUrl(item),
 	)
 }
+
+function selectMosaicarySkin(skin: MosaicarySkin) {
+	if (busy.value) return
+	mosaicaryController?.abort()
+	const controller = new AbortController()
+	mosaicaryController = controller
+	mosaicaryEquipped.value = false
+	dressFullView.value = dressCategory.value === 'base' || !canRemixMosaicary(skin)
+	const label = !dressFullView.value && skin.by ? skin.name + ' · ' + skin.by + ' · CC0' : skin.name
+	void loadDonor(
+		'mosaicary:' + skin.id,
+		label,
+		async () => {
+			const bytes = await getMosaicaryPng(skin, 'preview', controller.signal)
+			const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
+			try {
+				return { pixels: await imageData(url), variant: skin.variant }
+			} finally {
+				URL.revokeObjectURL(url)
+			}
+		},
+		false,
+		false,
+		skin.picture,
+		skin,
+	)
+}
+function remixMosaicaryPart() {
+	const selected = donor.value
+	if (!selected?.remoteSkin || !selected.whole || busy.value) return
+	const skin = selected.remoteSkin
+	const openlyLicensed = canRemixMosaicary(skin)
+	if (
+		!openlyLicensed &&
+		!selected.remixAuthorized &&
+		!window.confirm(tr('mosaicary-confirm-private-remix'))
+	)
+		return
+	const credit = [skin.by, skin.license?.toUpperCase() || tr('mosaicary-no-license')]
+		.filter(Boolean)
+		.join(' · ')
+	donor.value = {
+		...selected,
+		whole: false,
+		remixAuthorized: !openlyLicensed || selected.remixAuthorized,
+		accessory: dressCategory.value === 'accessories',
+		label: skin.name + (credit ? ' · ' + credit : ''),
+	}
+	dressFullView.value = false
+	refreshDressPreview()
+}
+function restoreMosaicaryWhole() {
+	if (!donor.value?.remoteSkin || busy.value) return
+	donor.value = { ...donor.value, whole: true }
+	dressFullView.value = true
+	refreshDressPreview()
+}
+function viewMosaicarySource() {
+	const skin = donor.value?.remoteSkin
+	if (skin) void openUrl(skin.page).catch(() => {})
+}
+async function equipMosaicaryWhole() {
+	const skin = donor.value?.remoteSkin
+	if (!skin || !donor.value?.whole || busy.value || !canApply.value) return
+	if (!window.confirm(tr('mosaicary-confirm-equip') + '\n' + skin.name)) return
+	saving.value = true
+	donorError.value = ''
+	mosaicaryEquipped.value = false
+	try {
+		const bytes = await getMosaicaryPng(skin, 'download')
+		const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
+		try {
+			await imageData(url)
+		} finally {
+			URL.revokeObjectURL(url)
+		}
+		if (!canApply.value) throw new Error(tr('account-changed'))
+		await add_and_equip_custom_skin(bytes, skin.variant, undefined, props.accountId)
+		mosaicaryEquipped.value = true
+		emit('saved')
+	} catch (err) {
+		donorError.value =
+			err instanceof MosaicaryRateLimit
+				? tr('mosaicary-rate-limit')
+				: skin_error_message(err, tr('save-error'))
+	} finally {
+		saving.value = false
+	}
+}
+onBeforeUnmount(() => mosaicaryController?.abort())
+
 function selectPreset(preset: DressPreset) {
 	cancelDressPreview()
 	outerVisible.value = true
@@ -394,19 +529,31 @@ async function loadStevePreview() {
 const presetImages = Object.fromEntries(
 	DRESS_PRESETS.map((preset) => [preset.id, presetPreview(preset)]),
 )
+function effectiveDonorPixels() {
+	const source = donor.value!
+	return source.remoteSkin && source.accessory
+		? extractAccessoryOverlay(source.pixels.data, donorModel.value)
+		: source.pixels.data
+}
 function refreshDressPreview() {
 	const base = ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
+	if (donor.value?.whole) {
+		dressContext.putImageData(donor.value.pixels, 0, 0)
+		dressChanged.value = true
+		dressRevision.value++
+		return
+	}
 	if (donor.value) {
 		const result = donor.value.accessory
 			? addSkinAccessory(
 					base.data,
-					donor.value.pixels.data,
+					effectiveDonorPixels(),
 					modelType(variant.value),
 					donorModel.value,
 				)
 			: composeSkinPart(
 					base.data,
-					donor.value.pixels.data,
+					effectiveDonorPixels(),
 					modelType(variant.value),
 					donorModel.value,
 					dressCategory.value,
@@ -418,15 +565,50 @@ function refreshDressPreview() {
 	dressContext.putImageData(base, 0, 0)
 	dressRevision.value++
 }
-function applyDressPart() {
-	if (busy.value || donorLoading.value || !dressHasPreview.value || !donor.value) return
+async function applyDressPart() {
+	if (
+		busy.value ||
+		donorLoading.value ||
+		!dressHasPreview.value ||
+		!donor.value ||
+		donor.value.whole ||
+		(donor.value.remoteSkin &&
+			!canRemixMosaicary(donor.value.remoteSkin) &&
+			!donor.value.remixAuthorized)
+	)
+		return
+	// A temporary 3D preview is not a download. Count the file only after
+	// the user explicitly applies this licensed donor part.
+	if (donor.value.remoteSkin) {
+		const selected = donor.value
+		saving.value = true
+		donorError.value = ''
+		try {
+			const bytes = await getMosaicaryPng(selected.remoteSkin!, 'download')
+			const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
+			try {
+				const downloaded = await imageData(url)
+				if (downloaded.data.some((value, i) => value !== selected.pixels.data[i]))
+					throw new Error(tr('dress-load-error'))
+			} finally {
+				URL.revokeObjectURL(url)
+			}
+			if (donor.value !== selected) return
+		} catch (err) {
+			donorError.value =
+				err instanceof MosaicaryRateLimit ? tr('mosaicary-rate-limit') : tr('dress-load-error')
+			return
+		} finally {
+			saving.value = false
+		}
+	}
 	const previous = snapshot()
 	remember(previous)
 	outfit.value = recordOutfit(outfit.value, previous.pixels.data, {
 		category: dressCategory.value,
 		label: donor.value.label,
 		preview: donor.value.preview,
-		pixels: donor.value.pixels.data,
+		pixels: effectiveDonorPixels(),
 		donorModel: donorModel.value,
 		layer: dressLayerMode.value,
 		additive: !!donor.value.accessory,
@@ -1251,7 +1433,7 @@ onMounted(async () => {
 			<section class="workshop-canvas" :aria-label="tr('workspace')">
 				<div v-if="editorMode === 'dress'" class="canvas-toolbar dress-preview-toolbar">
 					<div
-						v-if="hasDetailView"
+						v-if="hasDetailView && !donor?.whole"
 						class="segments dress-camera-segments"
 						role="group"
 						:aria-label="tr('workspace')"
@@ -1312,9 +1494,11 @@ onMounted(async () => {
 							:texture="activeTexture"
 							:active="visibleView !== 'texture'"
 							:revision="dressedRevision"
-							:variant="variant"
+							:variant="displayVariant"
 							:layer="layer"
-							:show-outer="outerVisible || (editorMode === 'paint' && layer === 'outer')"
+							:show-outer="
+								donor?.whole || outerVisible || (editorMode === 'paint' && layer === 'outer')
+							"
 							:hidden-parts="editorMode === 'dress' ? { base: [], outer: [] } : hiddenParts"
 							:locked-part="editorMode === 'dress' ? '' : lockedPart"
 							:rotate="editorMode === 'dress' || tool === 'rotate'"
@@ -1398,7 +1582,7 @@ onMounted(async () => {
 				</div>
 				<div class="dress-source-tabs" role="group" :aria-label="tr('dress-source')">
 					<button
-						v-for="source in ['presets', 'catalog', 'saved', 'templates'] as const"
+						v-for="source in ['mosaicary', 'presets', 'catalog', 'saved', 'templates'] as const"
 						:key="source"
 						v-show="source !== 'catalog' || dressCategory !== 'base'"
 						type="button"
@@ -1408,24 +1592,85 @@ onMounted(async () => {
 					>
 						{{
 							tr(
-								source === 'presets'
-									? dressCategory === 'base'
-										? 'dress-skin-catalog'
-										: 'dress-preset'
-									: source === 'catalog'
-										? 'dress-public-skins'
-										: source === 'saved'
-											? 'dress-saved'
-											: 'templates',
+								source === 'mosaicary'
+									? 'mosaicary-tab'
+									: source === 'presets'
+										? dressCategory === 'base'
+											? 'mosaicary-open-collections'
+											: 'dress-preset'
+										: source === 'catalog'
+											? 'dress-public-skins'
+											: source === 'saved'
+												? 'dress-saved'
+												: 'templates',
 							)
 						}}
 					</button>
 				</div>
-				<div v-if="donor" class="dress-selection" :class="{ compact: donor.preset }">
+				<div v-if="donor?.whole && donor.remoteSkin" class="dress-selection mosaicary-selection">
+					<strong>{{ donor.remoteSkin.name }}</strong>
+					<p class="account-hint">
+						<span v-if="donor.remoteSkin.by">{{ donor.remoteSkin.by }} · </span>
+						{{ donor.remoteSkin.license?.toUpperCase() || tr('mosaicary-whole-only') }}
+						<button class="remote-source-link" type="button" @click="viewMosaicarySource">
+							{{ tr('mosaicary-source-link') }} ↗
+						</button>
+					</p>
+					<p class="account-hint">
+						{{
+							tr(
+								canRemixMosaicary(donor.remoteSkin)
+									? 'mosaicary-remix-allowed'
+									: 'mosaicary-remix-restricted',
+							)
+						}}
+					</p>
+					<div class="dress-selection-actions">
+						<button type="button" :disabled="busy" @click="remixMosaicaryPart">
+							{{
+								tr(
+									canRemixMosaicary(donor.remoteSkin)
+										? 'mosaicary-remix-part'
+										: 'mosaicary-private-remix',
+								)
+							}}
+						</button>
+						<button
+							type="button"
+							class="primary"
+							:disabled="busy || !canApply"
+							@click="equipMosaicaryWhole"
+						>
+							{{ tr('mosaicary-equip-whole') }}
+						</button>
+						<button type="button" :disabled="busy" @click="cancelDressPreview">
+							{{ tr('dress-cancel-preview') }}
+						</button>
+					</div>
+					<p v-if="!canApply" class="account-hint">{{ tr('sign-in') }}</p>
+					<p v-if="mosaicaryEquipped" role="status" class="account-hint">
+						{{ tr('mosaicary-equipped') }}
+					</p>
+				</div>
+				<div v-else-if="donor" class="dress-selection" :class="{ compact: donor.preset }">
 					<strong>{{ donor.label }}</strong>
+					<p v-if="donor.remoteSkin" class="account-hint">
+						{{ tr('mosaicary-attribution') }}
+						<button class="remote-source-link" type="button" @click="viewMosaicarySource">
+							{{ tr('mosaicary-source-link') }} ↗
+						</button>
+					</p>
+					<button
+						v-if="donor.remoteSkin"
+						type="button"
+						:disabled="busy"
+						@click="restoreMosaicaryWhole"
+					>
+						{{ tr('dress-full-view') }}
+					</button>
 					<label v-if="!donor.preset" class="field"
 						>{{ tr('dress-donor-model')
-						}}<select v-model="donorModel" :disabled="donor.preset || busy">
+						}}<select v-model="donorModel" :disabled="donor.preset || !!donor.remoteSkin || busy">
 							<option value="CLASSIC">{{ tr('classic') }}</option>
 							<option value="SLIM">{{ tr('slim') }}</option>
 						</select></label
@@ -1471,7 +1716,15 @@ onMounted(async () => {
 					</div>
 				</div>
 				<p v-else-if="donorLoading" role="status" class="account-hint">{{ tr('dress-loading') }}</p>
-				<template v-if="isCatalog">
+				<MosaicaryCatalog
+					v-if="dressSource === 'mosaicary'"
+					:part="dressCategory"
+					:busy="busy || donorLoading"
+					:selected-id="donor?.remoteSkin?.id"
+					@select="selectMosaicarySkin"
+					@fallback="chooseSource('presets')"
+				/>
+				<template v-else-if="isCatalog">
 					<div class="catalog-filters">
 						<label class="catalog-search">
 							<SearchIcon aria-hidden="true" />
@@ -2677,5 +2930,17 @@ select {
 	.model-pane {
 		min-height: 20rem;
 	}
+}
+
+.remote-source-link {
+	background: transparent;
+	border: 0;
+	padding: 0.15rem;
+	color: #c6adff;
+	font-size: inherit;
+	text-decoration: underline;
+}
+.mosaicary-selection {
+	border-color: #7862ab;
 }
 </style>

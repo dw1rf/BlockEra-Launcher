@@ -4609,5 +4609,98 @@
   },
   "blockera.skin-studio.dress-group-funny": {
     "message": "Eğlenceli"
+  },
+  "blockera.skin-studio.mosaicary-tab": {
+    "message": "Mosaicary"
+  },
+  "blockera.skin-studio.mosaicary-credit": {
+    "message": "Mosaicary kataloğu"
+  },
+  "blockera.skin-studio.mosaicary-fallback": {
+    "message": "Açık koleksiyonlar"
+  },
+  "blockera.skin-studio.mosaicary-open-collections": {
+    "message": "Açık koleksiyonlar"
+  },
+  "blockera.skin-studio.mosaicary-category": {
+    "message": "Kategori"
+  },
+  "blockera.skin-studio.mosaicary-category-girls": {
+    "message": "Kızlar"
+  },
+  "blockera.skin-studio.mosaicary-category-boys": {
+    "message": "Erkekler"
+  },
+  "blockera.skin-studio.mosaicary-category-characters": {
+    "message": "Karakterler"
+  },
+  "blockera.skin-studio.mosaicary-category-creatures": {
+    "message": "Yaratıklar"
+  },
+  "blockera.skin-studio.mosaicary-sort": {
+    "message": "Sıralama"
+  },
+  "blockera.skin-studio.mosaicary-sort-popular": {
+    "message": "Popüler"
+  },
+  "blockera.skin-studio.mosaicary-sort-new": {
+    "message": "Yeni"
+  },
+  "blockera.skin-studio.mosaicary-sort-downloads": {
+    "message": "İndirmeler"
+  },
+  "blockera.skin-studio.mosaicary-source-all": {
+    "message": "Tüm kaynaklar"
+  },
+  "blockera.skin-studio.mosaicary-source-published": {
+    "message": "Yayımlananlar"
+  },
+  "blockera.skin-studio.mosaicary-source-found": {
+    "message": "Oyuncularda bulunanlar"
+  },
+  "blockera.skin-studio.mosaicary-whole-only": {
+    "message": "İzin gerekli"
+  },
+  "blockera.skin-studio.mosaicary-rate-limit": {
+    "message": "Mosaicary sınırına ulaşıldı. Daha sonra tekrar dene."
+  },
+  "blockera.skin-studio.mosaicary-error": {
+    "message": "Mosaicary kullanılamıyor. Tekrar dene veya açık koleksiyonları kullan."
+  },
+  "blockera.skin-studio.mosaicary-source-link": {
+    "message": "Kaynak"
+  },
+  "blockera.skin-studio.mosaicary-remix-allowed": {
+    "message": "CC0 düzenlemeye izin verir. Bir vücut bölümü seç."
+  },
+  "blockera.skin-studio.mosaicary-remix-restricted": {
+    "message": "Açık düzenleme lisansı yok. Tam görünümü dene veya izinle bir parça kullan."
+  },
+  "blockera.skin-studio.mosaicary-model-all": {
+    "message": "Tüm modeller"
+  },
+  "blockera.skin-studio.mosaicary-private-remix": {
+    "message": "İzinle kullan"
+  },
+  "blockera.skin-studio.mosaicary-confirm-private-remix": {
+    "message": "Bu görünüm bana ait veya değiştirme iznim var. Parçayı kişisel düzenleyicimde kullanayım mı?"
+  },
+  "blockera.skin-studio.mosaicary-no-license": {
+    "message": "Lisans belirtilmedi"
+  },
+  "blockera.skin-studio.mosaicary-remix-part": {
+    "message": "Seçili bölümü kullan"
+  },
+  "blockera.skin-studio.mosaicary-equip-whole": {
+    "message": "Tam görünümü kullan"
+  },
+  "blockera.skin-studio.mosaicary-confirm-equip": {
+    "message": "Bu değişmemiş görünümü aktif Minecraft hesabında kullan?"
+  },
+  "blockera.skin-studio.mosaicary-equipped": {
+    "message": "Görünüm uygulandı."
+  },
+  "blockera.skin-studio.mosaicary-attribution": {
+    "message": "Paylaşırken orijinal yaratıcıyı ve kaynağı belirt."
   }
 }

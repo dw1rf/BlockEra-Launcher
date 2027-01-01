@@ -71,3 +71,25 @@ test('removing an earlier accessory never resurrects it after removing a newer s
 	expect(two.operations).toHaveLength(2)
 	expect(base.operations).toHaveLength(0)
 })
+
+test('full skin accessory extraction preserves just the outer head detail and collar', async () => {
+	const { extractAccessoryOverlay } = await import('./skin-dress')
+	const { skinFaceMask, partForRegion } = await import('./skin-paint')
+	const filled = new Uint8ClampedArray(64 * 64 * 4).fill(255)
+	for (const model of ['CLASSIC', 'SLIM'] as const) {
+		const part = extractAccessoryOverlay(filled, model)
+		const mask = skinFaceMask(model, 'outer')
+		let selected = 0
+		for (let i = 0; i < mask.length; i++) {
+			const y = Math.floor(i / 64)
+			const region = partForRegion(mask[i])
+			const face = (mask[i] - 1) % 6
+			const eligible =
+				face >= 2 &&
+				((region === 'head' && y >= 10 && y <= 14) || (region === 'torso' && y >= 36 && y <= 39))
+			expect(part[i * 4 + 3]).toBe(eligible ? 255 : 0)
+			if (eligible) selected++
+		}
+		expect(selected).toBeGreaterThan(0)
+	}
+})

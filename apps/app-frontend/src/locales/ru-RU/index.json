@@ -4609,5 +4609,98 @@
   },
   "blockera.skin-studio.dress-group-funny": {
     "message": "Забавные"
+  },
+  "blockera.skin-studio.mosaicary-tab": {
+    "message": "Mosaicary"
+  },
+  "blockera.skin-studio.mosaicary-credit": {
+    "message": "Каталог от Mosaicary"
+  },
+  "blockera.skin-studio.mosaicary-fallback": {
+    "message": "Открытые коллекции"
+  },
+  "blockera.skin-studio.mosaicary-open-collections": {
+    "message": "Открытые коллекции"
+  },
+  "blockera.skin-studio.mosaicary-category": {
+    "message": "Категория"
+  },
+  "blockera.skin-studio.mosaicary-category-girls": {
+    "message": "Девушки"
+  },
+  "blockera.skin-studio.mosaicary-category-boys": {
+    "message": "Парни"
+  },
+  "blockera.skin-studio.mosaicary-category-characters": {
+    "message": "Персонажи"
+  },
+  "blockera.skin-studio.mosaicary-category-creatures": {
+    "message": "Существа"
+  },
+  "blockera.skin-studio.mosaicary-sort": {
+    "message": "Сортировка"
+  },
+  "blockera.skin-studio.mosaicary-sort-popular": {
+    "message": "Популярные"
+  },
+  "blockera.skin-studio.mosaicary-sort-new": {
+    "message": "Новые"
+  },
+  "blockera.skin-studio.mosaicary-sort-downloads": {
+    "message": "Загрузки"
+  },
+  "blockera.skin-studio.mosaicary-source-all": {
+    "message": "Все источники"
+  },
+  "blockera.skin-studio.mosaicary-source-published": {
+    "message": "Опубликованные"
+  },
+  "blockera.skin-studio.mosaicary-source-found": {
+    "message": "Найденные у игроков"
+  },
+  "blockera.skin-studio.mosaicary-whole-only": {
+    "message": "Нужно разрешение"
+  },
+  "blockera.skin-studio.mosaicary-rate-limit": {
+    "message": "Достигнут лимит Mosaicary. Повторите позже."
+  },
+  "blockera.skin-studio.mosaicary-error": {
+    "message": "Mosaicary недоступен. Повторите попытку или откройте открытые коллекции."
+  },
+  "blockera.skin-studio.mosaicary-source-link": {
+    "message": "Источник"
+  },
+  "blockera.skin-studio.mosaicary-remix-allowed": {
+    "message": "Лицензия CC0 разрешает смешивание. Выберите часть тела."
+  },
+  "blockera.skin-studio.mosaicary-remix-restricted": {
+    "message": "Открытая лицензия на ремикс не указана. Можно примерить целиком или взять часть, если у вас есть разрешение."
+  },
+  "blockera.skin-studio.mosaicary-model-all": {
+    "message": "Все модели"
+  },
+  "blockera.skin-studio.mosaicary-private-remix": {
+    "message": "Взять часть с разрешением"
+  },
+  "blockera.skin-studio.mosaicary-confirm-private-remix": {
+    "message": "Этот скин мой или у меня есть разрешение на его изменение. Взять часть для личной мастерской?"
+  },
+  "blockera.skin-studio.mosaicary-no-license": {
+    "message": "Лицензия не указана"
+  },
+  "blockera.skin-studio.mosaicary-remix-part": {
+    "message": "Использовать выбранную часть"
+  },
+  "blockera.skin-studio.mosaicary-equip-whole": {
+    "message": "Надеть скин целиком"
+  },
+  "blockera.skin-studio.mosaicary-confirm-equip": {
+    "message": "Надеть этот скин без изменений на активный аккаунт Minecraft?"
+  },
+  "blockera.skin-studio.mosaicary-equipped": {
+    "message": "Скин надет."
+  },
+  "blockera.skin-studio.mosaicary-attribution": {
+    "message": "При публикации укажите автора и источник."
   }
 }
