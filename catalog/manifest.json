@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "counts": {
+    "skins": 72,
+    "head": 9,
+    "top": 42,
+    "pants": 42,
+    "shoes": 42,
+    "accessories": 0
+  },
+  "sources": [
+    {
+      "name": "Mint",
+      "url": "https://mint.gg/free-minecraft-skins",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PixelPelt",
+      "url": "https://freeskineditor.com/minecraft-skins/",
+      "license": "Free to use, edit, share and sell; no credit needed."
+    }
+  ]
+}

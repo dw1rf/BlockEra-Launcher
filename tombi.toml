@@ -1,2 +1,0 @@
-[files]
-exclude = ["target/", "**/node_modules/"]
