@@ -163,6 +163,21 @@ const donor = shallowRef<{
 	variant: 'CLASSIC' | 'SLIM'
 	preset: boolean
 }>()
+const donorFrame = computed<DressCategory>(() => {
+	if (donor.value?.whole) return 'base'
+	if (dressCategory.value !== 'accessories') return dressCategory.value
+	const parts = accessoryParts.value
+	if (!parts.length) return 'base'
+	if (parts.every((part) => part === 'head')) return 'head'
+	if (parts.every((part) => part === 'torso' || part.endsWith('arm'))) return 'top'
+	if (parts.every((part) => part.endsWith('leg'))) return 'pants'
+	return 'base'
+})
+const donorOutline = computed<SkinPart | ''>(() =>
+	dressCategory.value === 'accessories' && !donor.value?.whole && accessoryParts.value.length === 1
+		? accessoryParts.value[0]
+		: '',
+)
 const donorLoading = ref(false)
 const donorError = ref('')
 const dressApplied = ref(false)
@@ -1675,6 +1690,24 @@ onMounted(async () => {
 				</div>
 				<section v-if="donor" class="donor-preview-panel" :aria-label="tr('dress-donor-preview')">
 					<h2>{{ tr('dress-donor-preview') }}</h2>
+					<fieldset
+						v-if="dressCategory === 'accessories' && !donor.whole"
+						class="accessory-part-picker"
+					>
+						<legend>{{ tr('dress-accessory-parts') }}</legend>
+						<div class="accessory-part-grid">
+							<button
+								v-for="part in SKIN_PARTS"
+								:key="part"
+								type="button"
+								:aria-pressed="accessoryParts.includes(part)"
+								:disabled="busy"
+								@click="toggleAccessoryPart(part)"
+							>
+								{{ tr(part) }}
+							</button>
+						</div>
+					</fieldset>
 					<div class="donor-mannequin">
 						<SkinPaintPreview
 							:texture="donorCanvas"
@@ -1684,10 +1717,10 @@ onMounted(async () => {
 							layer="outer"
 							:show-outer="true"
 							:hidden-parts="{ base: [], outer: [] }"
-							locked-part=""
+							:locked-part="donorOutline"
 							:rotate="true"
 							:disabled="busy"
-							:frame-category="donor.whole ? 'base' : dressCategory"
+							:frame-category="donorFrame"
 						/>
 					</div>
 					<p class="donor-legend">
@@ -1775,21 +1808,7 @@ onMounted(async () => {
 						</select>
 						<span v-else>{{ tr(dressLayerMode) }}</span>
 					</label>
-					<fieldset v-if="dressCategory === 'accessories'" class="accessory-part-picker">
-						<legend>{{ tr('dress-accessory-parts') }}</legend>
-						<div class="accessory-part-grid">
-							<button
-								v-for="part in SKIN_PARTS"
-								:key="part"
-								type="button"
-								:aria-pressed="accessoryParts.includes(part)"
-								:disabled="busy"
-								@click="toggleAccessoryPart(part)"
-							>
-								{{ tr(part) }}
-							</button>
-						</div>
-					</fieldset>
+
 					<p v-if="!donor.preset || donor.accessory" class="account-hint">
 						{{
 							tr(
