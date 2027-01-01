@@ -1,0 +1,32 @@
+name: NSIS finish smoke
+on:
+  push:
+    branches: ['fix/nsis-finish-visibility']
+  pull_request:
+    paths:
+      - 'apps/app/nsis/**'
+      - '.github/workflows/nsis-finish-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  native-finish:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download the pinned Tauri NSIS distribution
+        shell: pwsh
+        run: |
+          Invoke-WebRequest 'https://github.com/tauri-apps/binary-releases/releases/download/nsis-3/nsis-3.zip' -OutFile "$env:RUNNER_TEMP/nsis.zip"
+          Expand-Archive "$env:RUNNER_TEMP/nsis.zip" "$env:RUNNER_TEMP/nsis"
+      - name: Compile real finish page without launcher payload
+        shell: pwsh
+        run: python apps/app/nsis/tests/build_smoke.py --makensis "$env:RUNNER_TEMP/nsis/nsis-3.08/Bin/makensis.exe" --output "$env:RUNNER_TEMP/finish"
+      - name: Verify Russian and English native GUI
+        shell: pwsh
+        run: apps/app/nsis/tests/check-smoke.ps1 -Installer "$env:RUNNER_TEMP/finish/finish-smoke.exe" -Output "$env:RUNNER_TEMP/finish-observed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-finish-observed
+          path: '${{ runner.temp }}/finish-observed'
