@@ -1,0 +1,40 @@
+name: Mod update native smoke
+on:
+  push:
+    branches: ['fix/mod-update-responsiveness']
+  pull_request:
+    paths:
+      - 'packages/app-lib/src/api/profile/mod.rs'
+      - 'packages/app-lib/src/state/profiles.rs'
+      - 'packages/app-lib/src/event/download_control.rs'
+      - '.github/workflows/mod-update-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  mod-update-native:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: '. -> target'
+          cache-on-failure: true
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            packages/app-lib/java/*.gradle.kts
+            packages/app-lib/java/gradle/wrapper/gradle-wrapper.properties
+      - name: Prepare app library configuration
+        shell: pwsh
+        run: Copy-Item packages/app-lib/.env.prod packages/app-lib/.env
+      - name: Test native download cancellation
+        run: cargo test --locked -p theseus --lib event::download_control::tests -- --nocapture

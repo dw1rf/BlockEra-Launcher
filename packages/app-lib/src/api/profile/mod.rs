@@ -327,41 +327,95 @@ pub async fn update_project(
 ) -> crate::Result<String> {
     if let Some(profile) = get(profile_path).await? {
         let state = State::get().await?;
-        if let Some((_, file)) = profile
-            .get_projects(
-                Some(CacheBehaviour::MustRevalidate),
-                &state.pool,
-                &state.api_semaphore,
-            )
-            .await?
-            .remove(project_path)
-            && let Some(update_version) = &file.update_version_id
-        {
-            let path = Profile::add_project_version(
-                profile_path,
-                update_version,
-                &state.pool,
-                &state.fetch_semaphore,
-                &state.io_semaphore,
-                Some(project_path),
-            )
+        // Register cancellation before metadata lookups, not only after
+        // downloads begin. A large profile's scan or a slow API request must
+        // not block the per-mod cancel button.
+        let loading_bar = init_loading(
+            LoadingBarType::ProjectUpdate {
+                profile_path: profile_path.to_owned(),
+                profile_name: profile.name.clone(),
+                project_path: project_path.to_owned(),
+            },
+            1.0,
+            "Подготовка загрузки проекта",
+        )
+        .await?;
+
+        let (version, file, bytes) =
+            crate::download_control::run(loading_bar.uuid(), async {
+                emit_loading(
+                    &loading_bar,
+                    0.0,
+                    Some("Проверка обновления проекта"),
+                )?;
+                let (_, installed) = profile
+                    .get_projects_filtered(
+                        Some(project_path),
+                        Some(CacheBehaviour::MustRevalidate),
+                        &state.pool,
+                        &state.api_semaphore,
+                    )
+                    .await?
+                    .remove(project_path)
+                    .ok_or_else(|| {
+                        crate::ErrorKind::InputError(
+                            "This project cannot be updated!".to_string(),
+                        )
+                        .as_error()
+                    })?;
+                let update_version =
+                    installed.update_version_id.ok_or_else(|| {
+                        crate::ErrorKind::InputError(
+                            "This project cannot be updated!".to_string(),
+                        )
+                        .as_error()
+                    })?;
+                let version = Profile::get_project_version(
+                    &update_version,
+                    &state.pool,
+                    &state.fetch_semaphore,
+                )
+                .await?;
+                let file = Profile::primary_project_file(&version)?.clone();
+                let bytes = Profile::download_project_file(
+                    &file,
+                    &loading_bar,
+                    &state.fetch_semaphore,
+                    &state.pool,
+                )
+                .await?;
+                Ok((version, file, bytes))
+            })
             .await?;
 
-            if path != project_path {
-                Profile::remove_project(profile_path, project_path).await?;
-            }
+        // Cancellation ends before disk mutation. Keep the original mod until
+        // the new file is downloaded and hash-checked.
+        emit_loading(&loading_bar, 0.0, Some("Установка проекта"))?;
+        let filename = if project_path.ends_with(".disabled") {
+            format!("{}.disabled", file.filename)
+        } else {
+            file.filename.clone()
+        };
+        let path = Profile::add_project_bytes(
+            profile_path,
+            &filename,
+            bytes,
+            file.hashes.get("sha1").map(|x| &**x),
+            ProjectType::get_from_loaders(version.loaders),
+            &state.io_semaphore,
+            &state.pool,
+        )
+        .await?;
 
-            if !skip_send_event.unwrap_or(false) {
-                emit_profile(profile_path, ProfilePayloadType::Edited).await?;
-            }
-
-            return Ok(path);
+        if path != project_path {
+            Profile::remove_project(profile_path, project_path).await?;
         }
 
-        Err(crate::ErrorKind::InputError(
-            "This project cannot be updated!".to_string(),
-        )
-        .as_error())
+        if !skip_send_event.unwrap_or(false) {
+            emit_profile(profile_path, ProfilePayloadType::Edited).await?;
+        }
+
+        Ok(path)
     } else {
         Err(
             crate::ErrorKind::UnmanagedProfileError(profile_path.to_string())

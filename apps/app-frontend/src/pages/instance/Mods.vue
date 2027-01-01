@@ -459,6 +459,7 @@ import {
 	enqueueModUpdate,
 	getModUpdateTask,
 	hasModUpdateTasks,
+	listModUpdateTasks,
 	type ModUpdateTask,
 	removeModUpdateTask,
 	startModUpdateTask,
@@ -528,11 +529,19 @@ const selectedProjects = computed(() =>
 
 const selectionMap = ref(new Map())
 
-const initProjects = async (cacheBehaviour?: CacheBehaviour, request?: { active: boolean }) => {
+const initProjects = async (
+	cacheBehaviour?: CacheBehaviour,
+	request?: { active: boolean },
+	verifiedProjects?: Record<string, ContentFile>,
+) => {
 	const newProjects: ProjectListEntry[] = []
 
-	const profileProjects = ((await get_projects(props.instance.path, cacheBehaviour)) ??
-		{}) as Record<string, ContentFile>
+	const profileProjects =
+		verifiedProjects ??
+		(((await get_projects(props.instance.path, cacheBehaviour)) ?? {}) as Record<
+			string,
+			ContentFile
+		>)
 	const fetchProjects = []
 	const fetchVersions = []
 
@@ -679,7 +688,10 @@ function getProjectsErrorMessage(error: unknown) {
 
 let activeProjectsRequest: { active: boolean } | null = null
 
-async function loadProjects(cacheBehaviour?: CacheBehaviour) {
+async function loadProjects(
+	cacheBehaviour?: CacheBehaviour,
+	verifiedProjects?: Record<string, ContentFile>,
+) {
 	if (props.instance.loader === 'horizon') return
 	if (activeProjectsRequest) activeProjectsRequest.active = false
 	const request = { active: true }
@@ -689,7 +701,7 @@ async function loadProjects(cacheBehaviour?: CacheBehaviour) {
 	projectsError.value = ''
 	try {
 		await Promise.race([
-			initProjects(cacheBehaviour, request),
+			initProjects(cacheBehaviour, request, verifiedProjects),
 			new Promise<never>(
 				(_, reject) =>
 					(timeoutId = setTimeout(
@@ -720,7 +732,9 @@ function localizedModUpdateLabel(task: ModUpdateTask) {
 	if (task.phase === 'finished') return launcherMessage('blockera.ui.final.1f5eae23721c')
 	return task.fraction === null
 		? launcherMessage('blockera.ui.final.f1cc1543f5b3')
-		: launcherMessage('blockera.ui.final.205ecc91fb39', { progress: Math.floor(task.fraction * 100) })
+		: launcherMessage('blockera.ui.final.205ecc91fb39', {
+				progress: Math.floor(task.fraction * 100),
+			})
 }
 
 const modpackVersionModal = ref<InstanceType<typeof ModpackVersionModal> | null>()
@@ -883,16 +897,26 @@ const updateAll = async (targets = projects.value.filter((project) => project.ou
 		(project) =>
 			project.outdated &&
 			!togglingFiles.value.has(project.file_name) &&
-			startModUpdateTask(instancePath, project.path),
+			startModUpdateTask(instancePath, project.path, project.name, props.instance.name),
 	)
 	if (outdated.length === 0) return
-	const taskFor = (path: string) => getModUpdateTask(instancePath, path)
 	ownedUpdateBatches++
 	await enqueueModUpdate(instancePath, async () => {
+		// Coalesce nearby clicks into one batch and one world backup. Later
+		// queued callbacks find no work when their task was already processed.
+		await new Promise<void>((resolve) => setTimeout(resolve, 120))
+		const batch = listModUpdateTasks().filter(
+			(task) =>
+				task.profilePath === instancePath && task.phase === 'queued' && !task.cancellationRequested,
+		)
+		const byPath = new Map(batch.map((task) => [task.projectPath, task]))
+		const taskFor = (path: string) => byPath.get(path)
+		let verifiedProjects: Record<string, ContentFile> | undefined
 		try {
+			if (!batch.length) return
 			await ensureModUpdateProgressListener()
 			updateReport.value = await runInstanceUpdate(instancePath, {
-				onlyPaths: outdated.map((project) => project.path),
+				onlyPaths: batch.map((task) => task.projectPath),
 				shouldCancel: (path) => taskFor(path)?.cancellationRequested === true,
 				onStart: (path) => {
 					const task = taskFor(path)
@@ -900,10 +924,19 @@ const updateAll = async (targets = projects.value.filter((project) => project.ou
 				},
 				onItem: (item) => {
 					const task = taskFor(item.path)
-					if (task) task.phase = 'finished'
+					if (!task) return
+					task.phase = 'finished'
+					if (item.status === 'skipped' && task.cancellationRequested)
+						removeModUpdateTask(instancePath, item.path, task)
+				},
+				onVerifiedProjects: (snapshot) => {
+					verifiedProjects = snapshot
 				},
 			})
-			await loadProjects('must_revalidate')
+			// The verification snapshot already came from disk. Reusing it avoids
+			// a redundant full filesystem/metadata scan after every download.
+			if (verifiedProjects && props.instance.path === instancePath)
+				await loadProjects(undefined, verifiedProjects)
 			trackEvent('InstanceUpdateAll', {
 				loader: props.instance.loader,
 				game_version: props.instance.game_version,
@@ -913,7 +946,7 @@ const updateAll = async (targets = projects.value.filter((project) => project.ou
 		} catch (error) {
 			handleError(error instanceof Error ? error : new Error(String(error)))
 		} finally {
-			for (const project of outdated) removeModUpdateTask(instancePath, project.path)
+			for (const task of batch) removeModUpdateTask(instancePath, task.projectPath, task)
 			ownedUpdateBatches--
 		}
 	})
