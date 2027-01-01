@@ -4556,6 +4556,18 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "Tiada hasil"
   },
+  "blockera.skin-studio.dress-character": {
+    "message": "Watak"
+  },
+  "blockera.skin-studio.dress-slot-empty": {
+    "message": "Belum dipilih"
+  },
+  "blockera.skin-studio.dress-custom-skin": {
+    "message": "Skin sendiri"
+  },
+  "blockera.skin-studio.dress-remove-part": {
+    "message": "Tanggalkan"
+  },
   "blockera.skin-studio.dress-full-view": {
     "message": "Skin penuh"
   },

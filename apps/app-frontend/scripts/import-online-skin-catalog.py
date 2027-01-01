@@ -23,6 +23,22 @@ KINDS = ("skins", "head", "top", "pants", "shoes", "accessories")
 MINT = "https://mint.gg/minecraft-skins/mint-minecraft-skins.zip"
 PIXELPELT = "https://freeskineditor.com"
 PIXELPELT_LICENSE = "Free to use, edit, share and sell; no credit needed."
+# Hand-reviewed overlay details from PixelPelt originals. Use only the selected
+# upper-layer pixels: no donor face, skin, or full costume is copied.
+PIXELPELT_ACCESSORIES = {
+    "black-cat": "Red Collar",
+    "cowboy": "Ochre Headband",
+    "desert-nomad": "Desert Face Wrap",
+    "gamer-boy": "Gaming Headset",
+    "glitch-figure": "Glitch Accent",
+    "masked-rogue": "Rogue Mask",
+    "masked-ronin": "Golden Headband",
+    "motorbike-rider": "Crimson Visor",
+    "neon-cyber-runner": "Cyber Visor",
+    "shadow-ninja": "Scarlet Headband",
+    "sunburnt-tourist": "Summer Headband",
+}
+
 MAX_PAGE = 2_000_000
 MAX_PNG = 100_000
 MAX_ITEMS = 2500
@@ -120,7 +136,7 @@ def pixelpelt_item(path):
     items = []
     def add(category, texture):
         item = wardrobe.entry("pixelpelt-" + slug, group, category, texture)
-        item["name"] = wardrobe.title(slug)
+        item["name"] = PIXELPELT_ACCESSORIES[slug] if category == "accessories" else wardrobe.title(slug)
         item["source"] = attribution
         items.append(item)
     add("skins", image)
@@ -133,6 +149,10 @@ def pixelpelt_item(path):
             piece = wardrobe.masked_texture(image, category, slug)
             if piece.getchannel("A").histogram()[255] >= minimum:
                 add(category, piece)
+    if slug in PIXELPELT_ACCESSORIES:
+        piece = wardrobe.masked_texture(image, "accessories", slug)
+        if piece.getchannel("A").histogram()[255] >= 12:
+            add("accessories", piece)
     return items
 
 def read_records(directory):

@@ -4556,6 +4556,18 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "Нічого не знайдено"
   },
+  "blockera.skin-studio.dress-character": {
+    "message": "Персонаж"
+  },
+  "blockera.skin-studio.dress-slot-empty": {
+    "message": "Не вибрано"
+  },
+  "blockera.skin-studio.dress-custom-skin": {
+    "message": "Власний скін"
+  },
+  "blockera.skin-studio.dress-remove-part": {
+    "message": "Зняти"
+  },
   "blockera.skin-studio.dress-full-view": {
     "message": "Увесь скін"
   },

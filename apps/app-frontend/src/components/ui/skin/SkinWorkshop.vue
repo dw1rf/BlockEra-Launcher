@@ -19,6 +19,13 @@ import { onBeforeRouteLeave } from 'vue-router'
 
 import steveSkin from '@/assets/skins/steve.png'
 import SkinPaintPreview from '@/components/ui/skin/SkinPaintPreview.vue'
+import WardrobePartIcon from '@/components/ui/skin/WardrobePartIcon.vue'
+import {
+	outfitSelection,
+	recordOutfit,
+	removeOutfitCategory,
+	type OutfitState,
+} from '@/helpers/skin-outfit'
 import SkinMediaStudio from '@/components/ui/skin/SkinMediaStudio.vue'
 import {
 	addSkinAccessory,
@@ -87,6 +94,20 @@ const saveChoiceFirst = useTemplateRef('saveChoiceFirst')
 const revision = ref(0)
 const editorMode = ref<'dress' | 'paint'>('dress')
 const dressCategory = ref<DressCategory>('base')
+const outfit = shallowRef<OutfitState>({
+	baseName: props.initialSkin?.name || tr(props.initialSkin ? 'original' : 'steve'),
+	operations: [],
+})
+const outfitSlots = computed(() =>
+	Object.fromEntries(
+		DRESS_CATEGORIES.map((category) => [category, outfitSelection(outfit.value, category)]),
+	),
+)
+const outfitCount = computed(
+	() =>
+		DRESS_CATEGORIES.filter((category) => category !== 'base' && outfitSlots.value[category])
+			.length,
+)
 const dressFullView = ref(false)
 const hasDetailView = computed(() =>
 	['head', 'top', 'pants', 'shoes'].includes(dressCategory.value),
@@ -104,6 +125,7 @@ const donor = shallowRef<{
 	accessory?: boolean
 	id: string
 	label: string
+	preview?: string
 	pixels: ImageData
 	variant: 'CLASSIC' | 'SLIM'
 	preset: boolean
@@ -207,6 +229,7 @@ async function loadDonor(
 	getSource: () => Promise<{ pixels: ImageData; variant: 'CLASSIC' | 'SLIM' }>,
 	preset = false,
 	accessory = false,
+	preview?: string,
 ) {
 	if (busy.value) return
 	const request = ++donorRequest
@@ -218,7 +241,7 @@ async function loadDonor(
 	try {
 		const source = await getSource()
 		if (request !== donorRequest) return
-		donor.value = { ...source, id, label, preset, accessory }
+		donor.value = { ...source, id, label, preset, accessory, preview }
 		if (dressLayerMode.value !== 'base') outerVisible.value = true
 		donorModel.value = source.variant
 		refreshDressPreview()
@@ -264,6 +287,7 @@ function selectCatalogItem(item: SkinCatalogItem) {
 		async () => ({ pixels: await imageData(catalogTextureUrl(item)), variant: 'CLASSIC' }),
 		clothing,
 		item.category === 'accessories',
+		catalogPreviewUrl(item),
 	)
 }
 function selectPreset(preset: DressPreset) {
@@ -275,6 +299,7 @@ function selectPreset(preset: DressPreset) {
 	donor.value = {
 		id: 'preset:' + preset.id,
 		label: tr('dress-preset-' + preset.id),
+		preview: presetImages[preset.id],
 		pixels,
 		variant: model,
 		preset: true,
@@ -399,11 +424,34 @@ function refreshDressPreview() {
 	dressRevision.value++
 }
 function applyDressPart() {
-	if (busy.value || donorLoading.value || !dressHasPreview.value) return
-	remember(snapshot())
+	if (busy.value || donorLoading.value || !dressHasPreview.value || !donor.value) return
+	const previous = snapshot()
+	remember(previous)
+	outfit.value = recordOutfit(outfit.value, previous.pixels.data, {
+		category: dressCategory.value,
+		label: donor.value.label,
+		preview: donor.value.preview,
+		pixels: donor.value.pixels.data,
+		donorModel: donorModel.value,
+		layer: dressLayerMode.value,
+		additive: !!donor.value.accessory,
+	})
 	ctx.putImageData(dressContext.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE), 0, 0)
 	cancelDressPreview()
 	dressApplied.value = true
+	updated()
+}
+
+function removeDressPart(category: DressCategory) {
+	if (busy.value) return
+	const removed = removeOutfitCategory(outfit.value, category, modelType(variant.value))
+	if (!removed) return
+	cancelDressPreview()
+	remember(snapshot())
+	const pixels = ctx.createImageData(SKIN_SIZE, SKIN_SIZE)
+	pixels.data.set(removed.pixels)
+	ctx.putImageData(pixels, 0, 0)
+	outfit.value = removed.state
 	updated()
 }
 
@@ -485,7 +533,7 @@ function changeAtlasZoom(amount: number) {
 const busy = computed(() => loading.value || saving.value)
 const canApply = computed(() => !!props.accountId && props.accountId === props.activeAccountId)
 
-type Snapshot = { pixels: ImageData; variant: SkinModel }
+type Snapshot = { pixels: ImageData; variant: SkinModel; outfit?: OutfitState }
 const undoStack = shallowRef<Snapshot[]>([])
 const redoStack = shallowRef<Snapshot[]>([])
 const baseline = shallowRef<Snapshot>()
@@ -495,7 +543,11 @@ let strokeChanged = false
 let atlasPointer: number | undefined
 
 function snapshot(): Snapshot {
-	return { pixels: ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE), variant: variant.value }
+	return {
+		pixels: ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE),
+		variant: variant.value,
+		outfit: outfit.value,
+	}
 }
 const dirty = computed(() => {
 	if (!baseline.value || !revision.value) return false
@@ -527,6 +579,10 @@ function remember(previous: Snapshot) {
 }
 function restore(state: Snapshot) {
 	variant.value = state.variant
+	outfit.value = state.outfit ?? {
+		baseName: props.initialSkin?.name || tr(props.initialSkin ? 'original' : 'steve'),
+		operations: [],
+	}
 	ctx.putImageData(state.pixels, 0, 0)
 	updated()
 }
@@ -553,6 +609,7 @@ function changeModel(event: Event) {
 	resizeSkinArms(pixels.data, variant.value, model)
 	ctx.putImageData(pixels, 0, 0)
 	variant.value = model
+	outfit.value = { baseName: tr('dress-custom-skin'), operations: [] }
 	updated()
 }
 function rgba() {
@@ -643,7 +700,10 @@ function startStroke(pixel: Pixel) {
 	if (tool.value === 'fill') endStroke()
 }
 function endStroke() {
-	if (before && strokeChanged) remember(before)
+	if (before && strokeChanged) {
+		remember(before)
+		outfit.value = { baseName: tr('dress-custom-skin'), operations: [] }
+	}
 	before = undefined
 	last = undefined
 	strokeChanged = false
@@ -702,7 +762,10 @@ async function imageData(url: string) {
 	context.drawImage(image, 0, 0)
 	return context.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
 }
-async function replaceSkin(getSource: () => Promise<{ pixels: ImageData; variant: SkinModel }>) {
+async function replaceSkin(
+	getSource: () => Promise<{ pixels: ImageData; variant: SkinModel }>,
+	label = tr('dress-custom-skin'),
+) {
 	if (busy.value) return
 	cancelDressPreview()
 	loading.value = true
@@ -710,7 +773,7 @@ async function replaceSkin(getSource: () => Promise<{ pixels: ImageData; variant
 	try {
 		const source = await getSource()
 		remember(snapshot())
-		restore(source)
+		restore({ ...source, outfit: { baseName: label, operations: [] } })
 	} catch (err) {
 		error.value = err instanceof Error ? err.message : tr('load-error')
 	} finally {
@@ -718,10 +781,13 @@ async function replaceSkin(getSource: () => Promise<{ pixels: ImageData; variant
 	}
 }
 function useTemplate(skin?: Skin) {
-	void replaceSkin(async () => ({
-		pixels: await imageData(skin ? await get_normalized_skin_texture(skin) : steveSkin),
-		variant: skin?.variant === 'SLIM' ? 'SLIM' : 'CLASSIC',
-	}))
+	void replaceSkin(
+		async () => ({
+			pixels: await imageData(skin ? await get_normalized_skin_texture(skin) : steveSkin),
+			variant: skin?.variant === 'SLIM' ? 'SLIM' : 'CLASSIC',
+		}),
+		skin?.name || tr(skin ? 'original' : 'steve'),
+	)
 }
 function blankSkin() {
 	void replaceSkin(async () => {
@@ -730,7 +796,7 @@ function blankSkin() {
 			if (region) pixels.data.set(neutral, i * 4)
 		})
 		return { pixels, variant: variant.value }
-	})
+	}, tr('blank'))
 }
 async function importSkin(event: Event) {
 	const input = event.target as HTMLInputElement
@@ -747,7 +813,7 @@ async function importSkin(event: Event) {
 		} finally {
 			URL.revokeObjectURL(url)
 		}
-	})
+	}, file.name)
 }
 async function pngBytes() {
 	const blob = await new Promise<Blob>((resolve, reject) =>
@@ -984,21 +1050,70 @@ onMounted(async () => {
 			:inert="saveDialogOpen"
 		>
 			<aside v-if="editorMode === 'dress'" class="dress-nav tool-panel">
-				<h2>{{ tr('dress-categories') }}</h2>
+				<div class="wardrobe-nav-heading">
+					<h2>{{ tr('wardrobe') }}</h2>
+					<span class="wardrobe-count" :title="tr('dress-applied')">{{ outfitCount }}/5</span>
+				</div>
+				<div class="wardrobe-progress" aria-hidden="true">
+					<span :style="{ width: outfitCount * 20 + '%' }" />
+				</div>
 				<div class="dress-categories" role="group" :aria-label="tr('dress-categories')">
-					<button
-						v-for="(category, index) in DRESS_CATEGORIES"
-						:key="category"
-						type="button"
-						:aria-pressed="dressCategory === category"
-						:disabled="busy"
-						@click="chooseCategory(category)"
-					>
-						<span class="category-index" aria-hidden="true">{{
-							String(index + 1).padStart(2, '0')
-						}}</span
-						><span>{{ tr('dress-' + category) }}</span>
-					</button>
+					<template v-for="(category, index) in DRESS_CATEGORIES" :key="category">
+						<div v-if="index === 0" class="wardrobe-section-label">{{ tr('dress-character') }}</div>
+						<div v-if="index === 1" class="wardrobe-section-label">{{ tr('dress-preset') }}</div>
+						<div
+							class="wardrobe-row"
+							:class="{
+								selected: dressCategory === category,
+								filled: category === 'base' || outfitSlots[category],
+							}"
+						>
+							<button
+								type="button"
+								class="wardrobe-slot"
+								:aria-pressed="dressCategory === category"
+								:disabled="busy"
+								@click="chooseCategory(category)"
+							>
+								<span class="category-index" aria-hidden="true">
+									<CheckIcon v-if="category === 'base' || outfitSlots[category]" />
+									<span v-else>{{ index + 1 }}</span>
+								</span>
+								<span class="wardrobe-icon">
+									<img
+										v-if="outfitSlots[category]?.preview"
+										:src="outfitSlots[category]?.preview"
+										alt=""
+									/>
+									<WardrobePartIcon v-else :category="category" />
+								</span>
+								<span class="wardrobe-slot-copy">
+									<strong>{{ tr('dress-' + category) }}</strong>
+									<span :class="{ equipped: category === 'base' || outfitSlots[category] }">
+										{{
+											outfitSlots[category]?.label ||
+											(category === 'base' ? outfit.baseName : tr('dress-slot-empty'))
+										}}
+										<small
+											v-if="category === 'accessories' && (outfitSlots[category]?.count ?? 0) > 1"
+											>+{{ outfitSlots[category]!.count - 1 }}</small
+										>
+									</span>
+								</span>
+							</button>
+							<button
+								v-if="category !== 'base' && outfitSlots[category]"
+								class="wardrobe-remove"
+								type="button"
+								:title="tr('dress-remove-part')"
+								:aria-label="tr('dress-remove-part') + ': ' + tr('dress-' + category)"
+								:disabled="busy"
+								@click="removeDressPart(category)"
+							>
+								×
+							</button>
+						</div>
+					</template>
 				</div>
 				<label class="field"
 					>{{ tr('model')
@@ -1311,6 +1426,56 @@ onMounted(async () => {
 						}}
 					</button>
 				</div>
+				<div v-if="donor" class="dress-selection" :class="{ compact: donor.preset }">
+					<strong>{{ donor.label }}</strong>
+					<label v-if="!donor.preset" class="field"
+						>{{ tr('dress-donor-model')
+						}}<select v-model="donorModel" :disabled="donor.preset || busy">
+							<option value="CLASSIC">{{ tr('classic') }}</option>
+							<option value="SLIM">{{ tr('slim') }}</option>
+						</select></label
+					>
+					<label v-if="!donor.preset" class="field"
+						>{{ tr('layer') }}
+						<select
+							v-if="dressCategory !== 'base' && dressCategory !== 'accessories' && !donor.preset"
+							v-model="dressLayer"
+							:disabled="busy"
+						>
+							<option value="both">{{ tr('dress-layer-both') }}</option>
+							<option value="base">{{ tr('base') }}</option>
+							<option value="outer">{{ tr('outer') }}</option>
+						</select>
+						<span v-else>{{ tr(dressLayerMode) }}</span>
+					</label>
+					<p v-if="!donor.preset || donor.accessory" class="account-hint">
+						{{
+							tr(
+								dressHasPreview
+									? donor.accessory
+										? 'dress-accessory-hint'
+										: dressCategory === 'accessories'
+											? 'dress-outer-all-hint'
+											: 'dress-preview-hint'
+									: 'dress-no-changes',
+							)
+						}}
+					</p>
+					<div class="dress-selection-actions">
+						<button type="button" :disabled="busy" @click="cancelDressPreview">
+							{{ tr('dress-cancel-preview') }}
+						</button>
+						<button
+							type="button"
+							class="primary"
+							:disabled="busy || !dressHasPreview"
+							@click="applyDressPart"
+						>
+							<CheckIcon />{{ tr('dress-apply-part') }}
+						</button>
+					</div>
+				</div>
+				<p v-else-if="donorLoading" role="status" class="account-hint">{{ tr('dress-loading') }}</p>
 				<template v-if="isCatalog">
 					<div class="catalog-filters">
 						<label class="catalog-search">
@@ -1420,56 +1585,6 @@ onMounted(async () => {
 					{{ tr('dress-no-saved') }}
 				</p>
 				<p v-if="donorError" class="studio-error" role="alert">{{ donorError }}</p>
-				<div v-if="donor" class="dress-selection">
-					<strong>{{ donor.label }}</strong>
-					<label class="field"
-						>{{ tr('dress-donor-model')
-						}}<select v-model="donorModel" :disabled="donor.preset || busy">
-							<option value="CLASSIC">{{ tr('classic') }}</option>
-							<option value="SLIM">{{ tr('slim') }}</option>
-						</select></label
-					>
-					<label class="field"
-						>{{ tr('layer') }}
-						<select
-							v-if="dressCategory !== 'base' && dressCategory !== 'accessories' && !donor.preset"
-							v-model="dressLayer"
-							:disabled="busy"
-						>
-							<option value="both">{{ tr('dress-layer-both') }}</option>
-							<option value="base">{{ tr('base') }}</option>
-							<option value="outer">{{ tr('outer') }}</option>
-						</select>
-						<span v-else>{{ tr(dressLayerMode) }}</span>
-					</label>
-					<p class="account-hint">
-						{{
-							tr(
-								dressHasPreview
-									? donor.accessory
-										? 'dress-accessory-hint'
-										: dressCategory === 'accessories'
-											? 'dress-outer-all-hint'
-											: 'dress-preview-hint'
-									: 'dress-no-changes',
-							)
-						}}
-					</p>
-					<div class="dress-selection-actions">
-						<button type="button" :disabled="busy" @click="cancelDressPreview">
-							{{ tr('dress-cancel-preview') }}
-						</button>
-						<button
-							type="button"
-							class="primary"
-							:disabled="busy || !dressHasPreview"
-							@click="applyDressPart"
-						>
-							<CheckIcon />{{ tr('dress-apply-part') }}
-						</button>
-					</div>
-				</div>
-				<p v-else-if="donorLoading" role="status" class="account-hint">{{ tr('dress-loading') }}</p>
 				<div class="dress-finish">
 					<h2>{{ tr('dress-finish') }}</h2>
 					<p class="account-hint">{{ tr('dress-finish-hint') }}</p>
@@ -2087,37 +2202,182 @@ select {
 	color: white;
 }
 .workshop-layout.dress-layout {
-	grid-template-columns: minmax(10rem, 12.5rem) minmax(0, 1fr) minmax(26rem, 1fr);
+	grid-template-columns: minmax(12rem, 14rem) minmax(0, 0.9fr) minmax(24rem, 1.1fr);
 }
 .dress-layout .canvas-panes {
 	height: clamp(27rem, 60vh, 42rem);
 }
 .dress-layout .model-pane {
-	background: radial-gradient(ellipse at 50% 46%, #302347 0%, #161829 46%, #0b101b 78%);
+	background: radial-gradient(ellipse at 50% 42%, #20283a 0%, #111522 55%, #0a0d16 100%);
+}
+.dress-nav {
+	padding: 0.8rem 0.65rem;
+	gap: 0.55rem;
+	border: 1px solid #252b3b;
+	border-radius: 0.55rem;
+	background: #111522;
+}
+.wardrobe-nav-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-inline: 0.3rem;
+}
+.wardrobe-count {
+	color: #a7adbd;
+	font-size: 0.72rem;
+	font-variant-numeric: tabular-nums;
+}
+.wardrobe-progress {
+	height: 3px;
+	border-radius: 2px;
+	overflow: hidden;
+	background: #242a3a;
+	margin: 0 0.3rem 0.35rem;
+}
+.wardrobe-progress span {
+	display: block;
+	height: 100%;
+	background: #a855f7;
+	transition: width 180ms ease;
 }
 .dress-categories {
 	display: grid;
-	gap: 0.25rem;
+	gap: 0.18rem;
 }
-.dress-categories button {
-	justify-content: flex-start;
-	min-height: 3rem;
-	text-align: left;
-	font-size: 0.82rem;
+.wardrobe-section-label {
+	color: #939bad;
+	font-size: 0.68rem;
 	font-weight: 650;
-	background: transparent;
-	border-radius: 0.5rem;
-	border-color: transparent;
+	padding: 0.5rem 0.35rem 0.18rem;
+	letter-spacing: 0.02em;
 }
-.dress-categories button[aria-pressed='true'] {
-	background: #a855f724;
-	border-color: #c084fc54;
-	color: #f3e8ff;
+.wardrobe-row {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	min-width: 0;
+	border-radius: 0.4rem;
+	border: 1px solid transparent;
+}
+.wardrobe-row.selected {
+	background: #24203a;
+	border-color: #6a438e;
+}
+.wardrobe-row.selected::before {
+	position: absolute;
+	content: '';
+	left: -1px;
+	inset-block: 0.5rem;
+	width: 3px;
+	background: #bc87ff;
+	border-radius: 3px;
+}
+.dress-categories .wardrobe-slot {
+	flex: 1;
+	min-width: 0;
+	min-height: 3.35rem;
+	justify-content: start;
+	gap: 0.45rem;
+	padding: 0.35rem;
+	text-align: left;
+	font-size: 0.78rem;
+	background: transparent;
+	border: 0;
+	border-radius: 0.35rem;
+	color: #e0e3ec;
+}
+.dress-categories .wardrobe-slot:hover:not(:disabled) {
+	background: #ffffff08;
 }
 .category-index {
-	color: #bc83f7;
-	font-size: 0.69rem;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 1.1rem;
+	height: 1.1rem;
+	font-size: 0.66rem;
 	font-variant-numeric: tabular-nums;
+	color: #909aae;
+	border: 1px solid #394156;
+	border-radius: 0.25rem;
+	background: #171d2b;
+}
+.wardrobe-row.selected .category-index,
+.wardrobe-row.filled .category-index {
+	color: #f5eaff;
+	background: #8047c6;
+	border-color: #a976e9;
+}
+.category-index svg {
+	width: 0.7rem;
+	height: 0.7rem;
+}
+.wardrobe-icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 2.45rem;
+	height: 2.7rem;
+	border: 1px solid #394155;
+	border-radius: 0.35rem;
+	background: #191f2c;
+	overflow: hidden;
+}
+.wardrobe-icon :deep(svg) {
+	width: 1.65rem;
+	height: 2.15rem;
+}
+.wardrobe-icon img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	image-rendering: pixelated;
+}
+.wardrobe-slot-copy {
+	min-width: 0;
+	display: grid;
+	gap: 0.2rem;
+	flex: 1;
+}
+.wardrobe-slot-copy strong {
+	font-size: 0.78rem;
+	font-weight: 650;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+.wardrobe-slot-copy > span {
+	font-size: 0.7rem;
+	color: #8892a6;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.wardrobe-slot-copy > span.equipped {
+	color: #d3b6ff;
+}
+.wardrobe-slot-copy small {
+	color: #e3c9ff;
+}
+.dress-categories .wardrobe-remove {
+	flex: none;
+	align-self: center;
+	min-height: 1.65rem;
+	width: 1.5rem;
+	padding: 0;
+	margin-right: 0.15rem;
+	border: 0;
+	background: transparent;
+	color: #a4adbf;
+	font-size: 1.1rem;
+}
+.dress-categories .wardrobe-remove:hover {
+	color: #fca5a5;
+	background: #fca5a514;
+}
+@media (prefers-reduced-motion: reduce) {
+	.wardrobe-progress span {
+		transition: none;
+	}
 }
 .catalog-heading {
 	display: flex;
@@ -2247,12 +2507,12 @@ select {
 	min-width: 0;
 	min-height: 8rem;
 	padding: 0.6rem 0.3rem;
-	background: linear-gradient(145deg, #242137, #131927 75%);
+	background: #191f2c;
 	text-align: center;
 	font-size: 0.75rem;
 }
 .dress-item[aria-pressed='true'] {
-	background: linear-gradient(135deg, #38234e, #1d2032);
+	background: #29233c;
 	border-color: #c084fc;
 	box-shadow: 0 0 0 1px #c084fc55;
 }
@@ -2283,6 +2543,27 @@ select {
 	border-radius: 0.75rem;
 	padding: 0.8rem;
 	background: #17192a;
+}
+.dress-selection.compact {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+	padding: 0.5rem;
+	background: #1b2030;
+	border-color: #3d3457;
+}
+.dress-selection.compact strong {
+	flex: 1;
+	min-width: 6rem;
+}
+.dress-selection.compact .dress-selection-actions {
+	flex: 1 1 12rem;
+}
+.dress-selection.compact .account-hint {
+	order: 2;
+	flex-basis: 100%;
+	margin: 0;
 }
 .dress-selection strong {
 	overflow-wrap: anywhere;
@@ -2356,7 +2637,7 @@ select {
 }
 @media (max-width: 1100px) {
 	.workshop-layout.dress-layout {
-		grid-template-columns: 12rem minmax(0, 1fr);
+		grid-template-columns: 13.5rem minmax(0, 1fr);
 	}
 	.dress-layout .dress-catalog {
 		grid-column: 1 / -1;
@@ -2371,6 +2652,12 @@ select {
 	}
 	.dress-nav .dress-categories {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.wardrobe-section-label {
+		grid-column: 1 / -1;
+	}
+	.wardrobe-row {
+		min-width: 0;
 	}
 	.dress-layout .dress-catalog {
 		grid-column: auto;

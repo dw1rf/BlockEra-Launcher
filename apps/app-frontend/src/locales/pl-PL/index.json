@@ -4556,6 +4556,18 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "Nic nie znaleziono"
   },
+  "blockera.skin-studio.dress-character": {
+    "message": "Postać"
+  },
+  "blockera.skin-studio.dress-slot-empty": {
+    "message": "Nie wybrano"
+  },
+  "blockera.skin-studio.dress-custom-skin": {
+    "message": "Własny skin"
+  },
+  "blockera.skin-studio.dress-remove-part": {
+    "message": "Zdejmij"
+  },
   "blockera.skin-studio.dress-full-view": {
     "message": "Cały skin"
   },

@@ -4556,6 +4556,18 @@
   "blockera.skin-studio.dress-catalog-empty": {
     "message": "未找到结果"
   },
+  "blockera.skin-studio.dress-character": {
+    "message": "角色"
+  },
+  "blockera.skin-studio.dress-slot-empty": {
+    "message": "未选择"
+  },
+  "blockera.skin-studio.dress-custom-skin": {
+    "message": "自定义皮肤"
+  },
+  "blockera.skin-studio.dress-remove-part": {
+    "message": "脱下"
+  },
   "blockera.skin-studio.dress-full-view": {
     "message": "完整皮肤"
   },
