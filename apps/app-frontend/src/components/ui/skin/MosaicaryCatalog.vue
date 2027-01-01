@@ -6,7 +6,6 @@ import { useI18n } from 'vue-i18n'
 import type { DressCategory } from '@/helpers/skin-dress'
 
 import {
-	canRemixMosaicary,
 	listMosaicary,
 	MOSAICARY_CATEGORIES,
 	MOSAICARY_CREDIT,
@@ -252,9 +251,6 @@ function openCatalogue() {
 				</span>
 				<span class="remote-name">{{ skin.name }}</span>
 				<small v-if="author(skin)" class="remote-by">{{ author(skin) }}</small>
-				<small class="remote-license">{{
-					canRemixMosaicary(skin) ? skin.license?.toUpperCase() : tr('mosaicary-whole-only')
-				}}</small>
 			</button>
 		</div>
 		<button v-if="more" class="remote-more" type="button" :disabled="loading" @click="load()">
@@ -468,7 +464,7 @@ function openCatalogue() {
 	gap: 0.4rem;
 	max-height: clamp(20rem, 47vh, 32rem);
 	overflow-y: auto;
-	grid-auto-rows: minmax(172px, auto);
+	grid-auto-rows: minmax(156px, auto);
 }
 .remote-card {
 	min-width: 0;
@@ -482,8 +478,8 @@ function openCatalogue() {
 	border-radius: 0.55rem;
 	padding: 0.35rem;
 	height: auto;
-	min-height: 172px;
-	grid-template-rows: 112px auto auto auto;
+	min-height: 156px;
+	grid-template-rows: 112px auto auto;
 	align-self: start;
 }
 .remote-card:hover,
@@ -531,17 +527,13 @@ function openCatalogue() {
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
-.remote-by,
-.remote-license {
+.remote-by {
 	font-size: 0.62rem;
 	color: #aaa8bc;
 	width: 100%;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-}
-.remote-license {
-	color: #bda4ef;
 }
 .remote-more {
 	justify-self: stretch;
