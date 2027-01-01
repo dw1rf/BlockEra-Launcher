@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.ec762c555368": {
     "message": "{size} КБ"
+  },
+  "blockera.library.folders": {
+    "message": "Папки"
+  },
+  "blockera.library.favorites": {
+    "message": "Обране"
+  },
+  "blockera.library.unassigned": {
+    "message": "Без папки"
+  },
+  "blockera.library.new-folder": {
+    "message": "Нова папка"
+  },
+  "blockera.library.folder-name": {
+    "message": "Назва папки"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Перейменувати папку"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Видалити папку"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Видалити папку «{name}»? Збірки залишаться в бібліотеці без папки."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Перемістити до папки…"
+  },
+  "blockera.library.move-build": {
+    "message": "Перемістити «{name}»"
+  },
+  "blockera.library.move": {
+    "message": "Перемістити"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Перемістити до {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Папка з такою назвою вже існує."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Введіть назву папки."
+  },
+  "blockera.library.organization": {
+    "message": "Організація"
+  },
+  "blockera.library.recent-world": {
+    "message": "Останній світ"
+  },
+  "blockera.library.in-game": {
+    "message": "У грі"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Немає даних про останній світ"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Не вдалося прочитати світи"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Показати папки"
+  },
+  "blockera.library.folder-options": {
+    "message": "Дії з папкою"
+  },
+  "blockera.library.empty-folder": {
+    "message": "У цій папці поки немає збірок."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Менше хвилини"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} хв."
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} год. {minutes} хв."
   }
 }

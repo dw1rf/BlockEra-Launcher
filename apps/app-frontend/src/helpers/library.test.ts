@@ -27,3 +27,16 @@ test('playtime handles subminute and combined hour boundaries', () => {
 	assert.equal(libraryPlaytime(59), 'Меньше минуты')
 	assert.equal(libraryPlaytime(3661), '1 ч. 1 мин.')
 })
+
+test('playtime can use the current locale without coupling the helper to Vue', () => {
+	const format = (key: string, values?: Record<string, string | number>) =>
+		JSON.stringify({ key, values })
+	assert.equal(
+		libraryPlaytime(59, format),
+		JSON.stringify({ key: 'blockera.library.playtime-under-minute' }),
+	)
+	assert.equal(
+		libraryPlaytime(3661, format),
+		JSON.stringify({ key: 'blockera.library.playtime-hours', values: { hours: 1, minutes: 1 } }),
+	)
+})

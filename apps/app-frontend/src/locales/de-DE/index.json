@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d096f6958ae8": {
     "message": "Altes Protokoll „{name}“ löschen?"
+  },
+  "blockera.library.folders": {
+    "message": "Ordner"
+  },
+  "blockera.library.favorites": {
+    "message": "Favoriten"
+  },
+  "blockera.library.unassigned": {
+    "message": "Ohne Ordner"
+  },
+  "blockera.library.new-folder": {
+    "message": "Neuer Ordner"
+  },
+  "blockera.library.folder-name": {
+    "message": "Ordnername"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Ordner umbenennen"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Ordner entfernen"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Ordner „{name}“ entfernen? Die Instanzen bleiben ohne Ordner in der Bibliothek."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "In Ordner verschieben…"
+  },
+  "blockera.library.move-build": {
+    "message": "„{name}“ verschieben"
+  },
+  "blockera.library.move": {
+    "message": "Verschieben"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Nach {name} verschieben"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Dieser Ordnername wird bereits verwendet."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Gib einen Ordnernamen ein."
+  },
+  "blockera.library.organization": {
+    "message": "Organisation"
+  },
+  "blockera.library.recent-world": {
+    "message": "Letzte Welt"
+  },
+  "blockera.library.in-game": {
+    "message": "Im Spiel"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Keine Daten zur letzten Welt"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Welten konnten nicht gelesen werden"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Ordner anzeigen"
+  },
+  "blockera.library.folder-options": {
+    "message": "Ordneroptionen"
+  },
+  "blockera.library.empty-folder": {
+    "message": "Dieser Ordner enthält noch keine Instanzen."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Weniger als eine Minute"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} Min."
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} Std. {minutes} Min."
   }
 }

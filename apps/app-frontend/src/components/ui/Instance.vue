@@ -2,6 +2,7 @@
 import {
 	DownloadIcon,
 	GameIcon,
+	MoreHorizontalIcon,
 	PlayIcon,
 	SpinnerIcon,
 	StopCircleIcon,
@@ -16,6 +17,7 @@ import { trackEvent } from '@/helpers/analytics'
 import { process_listener } from '@/helpers/events'
 import { instanceBackgroundFor } from '@/helpers/instance-backgrounds'
 import { libraryPlaytime } from '@/helpers/library'
+import { launcherMessage } from '@/helpers/launcher-language'
 import { get_by_profile_path } from '@/helpers/process'
 import { finish_install, kill, run } from '@/helpers/profile'
 import { openProfileFolder, showProfileInFolder } from '@/helpers/utils.js'
@@ -26,7 +28,7 @@ const { handleError } = injectNotificationManager()
 const selectedInstanceStore = useSelectedInstance()
 const formatRelativeTime = useRelativeTime()
 
-defineEmits(['favorite', 'organize'])
+defineEmits(['favorite', 'organize', 'menu'])
 const props = defineProps({
 	libraryMeta: { type: Object, default: null },
 	instance: {
@@ -275,6 +277,15 @@ onUnmounted(() => unlisten())
 					<button type="button" @click.stop="$emit('organize')">
 						{{ $t('blockera.localized.ru.d83a476f63ff') }}
 					</button>
+					<button
+						type="button"
+						class="library-card-menu"
+						:aria-label="$t('blockera.ui.86c0a35ec883')"
+						:title="$t('blockera.ui.86c0a35ec883')"
+						@click.stop="$emit('menu', $event)"
+					>
+						<MoreHorizontalIcon />
+					</button>
 				</div>
 				<p class="m-0 text-md font-bold text-contrast leading-tight line-clamp-1">
 					{{ instance.name }}
@@ -290,14 +301,17 @@ onUnmounted(() => unlisten())
 						>{{
 							libraryPlaytime(
 								(instance.recent_time_played ?? 0) + (instance.submitted_time_played ?? 0),
+								launcherMessage,
 							)
 						}}
-						в игре</small
+						{{ $t('blockera.library.in-game') }}</small
 					>
 					<small class="library-world" :title="libraryMeta.world"
-						>Последний мир · {{ libraryMeta.world }}</small
+						>{{ $t('blockera.library.recent-world') }} · {{ libraryMeta.world }}</small
 					>
-					<small v-if="libraryMeta.folder">Папка · {{ libraryMeta.folder }}</small>
+					<small v-if="libraryMeta.folder"
+						>{{ $t('blockera.localized.ru.bc5431b599ff') }} · {{ libraryMeta.folder }}</small
+					>
 					<div v-if="libraryMeta.tags.length" class="library-tags">
 						<span v-for="tag in libraryMeta.tags" :key="tag">{{ tag }}</span>
 					</div>
@@ -322,6 +336,13 @@ onUnmounted(() => unlisten())
 	padding: 0.2rem 0.45rem;
 	cursor: pointer;
 	font-size: 0.75rem;
+}
+.library-card-menu {
+	margin-left: auto;
+}
+.library-card-actions button.library-card-menu svg {
+	width: 1rem;
+	height: 1rem;
 }
 .library-card-actions button.favorite {
 	color: #e3b8ff;

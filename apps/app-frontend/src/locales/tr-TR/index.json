@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d096f6958ae8": {
     "message": "Eski günlük “{name}” silinsin mi?"
+  },
+  "blockera.library.folders": {
+    "message": "Klasörler"
+  },
+  "blockera.library.favorites": {
+    "message": "Favoriler"
+  },
+  "blockera.library.unassigned": {
+    "message": "Klasör yok"
+  },
+  "blockera.library.new-folder": {
+    "message": "Yeni klasör"
+  },
+  "blockera.library.folder-name": {
+    "message": "Klasör adı"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Klasörü yeniden adlandır"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Klasörü kaldır"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "“{name}” klasörü kaldırılsın mı? Profiller kitaplıkta klasörsüz kalır."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Klasöre taşı…"
+  },
+  "blockera.library.move-build": {
+    "message": "“{name}” adlı profili taşı"
+  },
+  "blockera.library.move": {
+    "message": "Taşı"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "{name} klasörüne taşı"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Bu klasör adı zaten kullanılıyor."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Bir klasör adı gir."
+  },
+  "blockera.library.organization": {
+    "message": "Düzenleme"
+  },
+  "blockera.library.recent-world": {
+    "message": "Son dünya"
+  },
+  "blockera.library.in-game": {
+    "message": "Oyunda"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Son dünyaya ait veri yok"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Dünyalar okunamadı"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Klasörleri göster"
+  },
+  "blockera.library.folder-options": {
+    "message": "Klasör seçenekleri"
+  },
+  "blockera.library.empty-folder": {
+    "message": "Bu klasörde henüz profil yok."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Bir dakikadan az"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} dk."
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} sa. {minutes} dk."
   }
 }

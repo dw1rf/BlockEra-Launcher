@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.91913ae05549": {
     "message": "Padam sandaran dunia “{name}”?"
+  },
+  "blockera.library.folders": {
+    "message": "Folder"
+  },
+  "blockera.library.favorites": {
+    "message": "Kegemaran"
+  },
+  "blockera.library.unassigned": {
+    "message": "Tiada folder"
+  },
+  "blockera.library.new-folder": {
+    "message": "Folder baharu"
+  },
+  "blockera.library.folder-name": {
+    "message": "Nama folder"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Namakan semula folder"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Buang folder"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Buang folder “{name}”? Instans akan kekal dalam pustaka tanpa folder."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Alihkan ke folder…"
+  },
+  "blockera.library.move-build": {
+    "message": "Alihkan “{name}”"
+  },
+  "blockera.library.move": {
+    "message": "Alihkan"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Alihkan ke {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Nama folder ini sudah digunakan."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Masukkan nama folder."
+  },
+  "blockera.library.organization": {
+    "message": "Penyusunan"
+  },
+  "blockera.library.recent-world": {
+    "message": "Dunia terakhir"
+  },
+  "blockera.library.in-game": {
+    "message": "Dalam permainan"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Tiada data dunia terkini"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Gagal membaca dunia"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Papar folder"
+  },
+  "blockera.library.folder-options": {
+    "message": "Pilihan folder"
+  },
+  "blockera.library.empty-folder": {
+    "message": "Belum ada instans dalam folder ini."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Kurang daripada seminit"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} min"
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} jam {minutes} min"
   }
 }

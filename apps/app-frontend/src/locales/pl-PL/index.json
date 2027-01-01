@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.c48a1dce3f77": {
     "message": "Utworzono kopię zapasową „{name}”."
+  },
+  "blockera.library.folders": {
+    "message": "Foldery"
+  },
+  "blockera.library.favorites": {
+    "message": "Ulubione"
+  },
+  "blockera.library.unassigned": {
+    "message": "Bez folderu"
+  },
+  "blockera.library.new-folder": {
+    "message": "Nowy folder"
+  },
+  "blockera.library.folder-name": {
+    "message": "Nazwa folderu"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Zmień nazwę folderu"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Usuń folder"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Usunąć folder „{name}”? Instancje pozostaną w bibliotece bez folderu."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Przenieś do folderu…"
+  },
+  "blockera.library.move-build": {
+    "message": "Przenieś „{name}”"
+  },
+  "blockera.library.move": {
+    "message": "Przenieś"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Przenieś do {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Folder o tej nazwie już istnieje."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Wpisz nazwę folderu."
+  },
+  "blockera.library.organization": {
+    "message": "Organizacja"
+  },
+  "blockera.library.recent-world": {
+    "message": "Ostatni świat"
+  },
+  "blockera.library.in-game": {
+    "message": "W grze"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Brak danych o ostatnim świecie"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Nie udało się odczytać światów"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Pokaż foldery"
+  },
+  "blockera.library.folder-options": {
+    "message": "Opcje folderu"
+  },
+  "blockera.library.empty-folder": {
+    "message": "W tym folderze nie ma jeszcze instancji."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Mniej niż minuta"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} min"
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} godz. {minutes} min"
   }
 }

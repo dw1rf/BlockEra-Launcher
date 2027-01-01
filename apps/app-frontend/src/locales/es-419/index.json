@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d096f6958ae8": {
     "message": "¿Eliminar el registro anterior «{name}»?"
+  },
+  "blockera.library.folders": {
+    "message": "Carpetas"
+  },
+  "blockera.library.favorites": {
+    "message": "Favoritos"
+  },
+  "blockera.library.unassigned": {
+    "message": "Sin carpeta"
+  },
+  "blockera.library.new-folder": {
+    "message": "Nueva carpeta"
+  },
+  "blockera.library.folder-name": {
+    "message": "Nombre de la carpeta"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Cambiar nombre de la carpeta"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Eliminar carpeta"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "¿Eliminar la carpeta «{name}»? Las instancias permanecerán en la biblioteca sin carpeta."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Mover a carpeta…"
+  },
+  "blockera.library.move-build": {
+    "message": "Mover «{name}»"
+  },
+  "blockera.library.move": {
+    "message": "Mover"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Mover a {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Ya hay una carpeta con este nombre."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Introduce un nombre para la carpeta."
+  },
+  "blockera.library.organization": {
+    "message": "Organización"
+  },
+  "blockera.library.recent-world": {
+    "message": "Último mundo"
+  },
+  "blockera.library.in-game": {
+    "message": "En juego"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Sin datos del último mundo"
+  },
+  "blockera.library.world-read-error": {
+    "message": "No se pudieron leer los mundos"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Mostrar carpetas"
+  },
+  "blockera.library.folder-options": {
+    "message": "Opciones de carpeta"
+  },
+  "blockera.library.empty-folder": {
+    "message": "Todavía no hay instancias en esta carpeta."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Menos de un minuto"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} min"
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} h {minutes} min"
   }
 }

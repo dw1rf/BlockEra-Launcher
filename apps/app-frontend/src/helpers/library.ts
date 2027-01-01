@@ -31,9 +31,19 @@ export function latestPlayedWorld<T extends PlayedWorld>(worlds: T[]): T | undef
 	}, undefined)
 }
 
-export function libraryPlaytime(seconds: number) {
+export function libraryPlaytime(
+	seconds: number,
+	translate?: (key: string, values?: Record<string, string | number>) => string,
+) {
 	const minutes = Math.floor(Math.max(0, seconds || 0) / 60)
-	if (minutes < 1) return seconds > 0 ? 'Меньше минуты' : '0 мин.'
-	if (minutes < 60) return `${minutes} мин.`
-	return `${Math.floor(minutes / 60)} ч. ${minutes % 60} мин.`
+	if (minutes < 1 && seconds > 0)
+		return translate?.('blockera.library.playtime-under-minute') ?? 'Меньше минуты'
+	if (minutes < 60)
+		return translate?.('blockera.library.playtime-minutes', { minutes }) ?? `${minutes} мин.`
+	const hours = Math.floor(minutes / 60)
+	const remainder = minutes % 60
+	return (
+		translate?.('blockera.library.playtime-hours', { hours, minutes: remainder }) ??
+		`${hours} ч. ${remainder} мин.`
+	)
 }

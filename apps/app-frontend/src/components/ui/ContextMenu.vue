@@ -14,6 +14,10 @@
 				<div
 					v-else-if="!(isLinkedData(item) && option.name === `add_content`)"
 					class="item clickable"
+					role="button"
+					tabindex="0"
+					@keydown.enter.prevent.stop="optionClicked(option.name)"
+					@keydown.space.prevent.stop="optionClicked(option.name)"
 					:class="[option.color ?? 'base']"
 				>
 					<slot :name="option.name" />
@@ -43,23 +47,39 @@ defineExpose({
 		// show to get dimensions
 		shown.value = true
 
+		const keyboard = event.type === 'click' && event.detail === 0
+		const anchor = event.currentTarget?.getBoundingClientRect?.()
 		// then, adjust position if overflowing
 		nextTick(() => {
 			const menuWidth = contextMenu.value?.clientWidth || 200
 			const menuHeight = contextMenu.value?.clientHeight || 100
 			const minFromEdge = 10
+			const pageX = keyboard ? (anchor?.right ?? event.pageX) : event.pageX
+			const pageY = keyboard ? (anchor?.bottom ?? event.pageY) : event.pageY
 
-			if (event.pageX + menuWidth + minFromEdge >= window.innerWidth) {
-				left.value = Math.max(minFromEdge, event.pageX - menuWidth - minFromEdge) + 'px'
+			if (pageX + menuWidth + minFromEdge >= window.innerWidth) {
+				left.value =
+					Math.max(
+						minFromEdge,
+						Math.min(window.innerWidth - menuWidth - minFromEdge, pageX - menuWidth - minFromEdge),
+					) + 'px'
 			} else {
-				left.value = event.pageX + minFromEdge + 'px'
+				left.value = pageX + minFromEdge + 'px'
 			}
 
-			if (event.pageY + menuHeight + minFromEdge >= window.innerHeight) {
-				top.value = Math.max(minFromEdge, event.pageY - menuHeight - minFromEdge) + 'px'
+			if (pageY + menuHeight + minFromEdge >= window.innerHeight) {
+				top.value =
+					Math.max(
+						minFromEdge,
+						Math.min(
+							window.innerHeight - menuHeight - minFromEdge,
+							pageY - menuHeight - minFromEdge,
+						),
+					) + 'px'
 			} else {
-				top.value = event.pageY + minFromEdge + 'px'
+				top.value = pageY + minFromEdge + 'px'
 			}
+			if (keyboard) contextMenu.value?.querySelector('[role="button"]')?.focus()
 		})
 	},
 })
@@ -123,7 +143,9 @@ onBeforeUnmount(() => {
 	margin: 0;
 	position: fixed;
 	z-index: 1000000;
-	overflow: hidden;
+	overflow: auto;
+	max-height: calc(100vh - 20px);
+	max-width: calc(100vw - 20px);
 	padding: var(--gap-sm);
 
 	.item {
@@ -135,6 +157,7 @@ onBeforeUnmount(() => {
 		padding: var(--gap-sm);
 		border-radius: var(--radius-sm);
 
+		&:focus-visible,
 		&:hover,
 		&:active {
 			&.base {

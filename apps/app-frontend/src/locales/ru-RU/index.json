@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d096f6958ae8": {
     "message": "Удалить исторический лог «{name}»?"
+  },
+  "blockera.library.folders": {
+    "message": "Папки"
+  },
+  "blockera.library.favorites": {
+    "message": "Избранные"
+  },
+  "blockera.library.unassigned": {
+    "message": "Без папки"
+  },
+  "blockera.library.new-folder": {
+    "message": "Новая папка"
+  },
+  "blockera.library.folder-name": {
+    "message": "Название папки"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Переименовать папку"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Удалить папку"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Удалить папку «{name}»? Сборки останутся в библиотеке без папки."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Переместить в папку…"
+  },
+  "blockera.library.move-build": {
+    "message": "Переместить «{name}»"
+  },
+  "blockera.library.move": {
+    "message": "Переместить"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Переместить в {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Папка с таким названием уже существует."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Введите название папки."
+  },
+  "blockera.library.organization": {
+    "message": "Организация"
+  },
+  "blockera.library.recent-world": {
+    "message": "Последний мир"
+  },
+  "blockera.library.in-game": {
+    "message": "В игре"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Нет данных о последнем мире"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Не удалось прочитать миры"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Показать папки"
+  },
+  "blockera.library.folder-options": {
+    "message": "Действия с папкой"
+  },
+  "blockera.library.empty-folder": {
+    "message": "В этой папке пока нет сборок."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Меньше минуты"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} мин."
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} ч. {minutes} мин."
   }
 }

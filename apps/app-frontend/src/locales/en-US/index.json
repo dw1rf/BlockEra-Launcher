@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d096f6958ae8": {
     "message": "Delete historical log “{name}”?"
+  },
+  "blockera.library.folders": {
+    "message": "Folders"
+  },
+  "blockera.library.favorites": {
+    "message": "Favorites"
+  },
+  "blockera.library.unassigned": {
+    "message": "No folder"
+  },
+  "blockera.library.new-folder": {
+    "message": "New folder"
+  },
+  "blockera.library.folder-name": {
+    "message": "Folder name"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Rename folder"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Remove folder"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Remove folder “{name}”? Builds will remain in the library without a folder."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Move to folder…"
+  },
+  "blockera.library.move-build": {
+    "message": "Move “{name}”"
+  },
+  "blockera.library.move": {
+    "message": "Move"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Move to {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "This folder name is already in use."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Enter a folder name."
+  },
+  "blockera.library.organization": {
+    "message": "Organization"
+  },
+  "blockera.library.recent-world": {
+    "message": "Last world"
+  },
+  "blockera.library.in-game": {
+    "message": "In game"
+  },
+  "blockera.library.world-not-played": {
+    "message": "No recent world data"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Could not read worlds"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Show folders"
+  },
+  "blockera.library.folder-options": {
+    "message": "Folder options"
+  },
+  "blockera.library.empty-folder": {
+    "message": "No builds in this folder yet."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Less than a minute"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} min"
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} h {minutes} min"
   }
 }

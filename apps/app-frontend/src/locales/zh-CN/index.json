@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d73b93b57847": {
     "message": "BlockEra Launcher 中的实例启动日志"
+  },
+  "blockera.library.folders": {
+    "message": "文件夹"
+  },
+  "blockera.library.favorites": {
+    "message": "收藏"
+  },
+  "blockera.library.unassigned": {
+    "message": "未分组"
+  },
+  "blockera.library.new-folder": {
+    "message": "新建文件夹"
+  },
+  "blockera.library.folder-name": {
+    "message": "文件夹名称"
+  },
+  "blockera.library.rename-folder": {
+    "message": "重命名文件夹"
+  },
+  "blockera.library.remove-folder": {
+    "message": "移除文件夹"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "移除文件夹“{name}”？整合包将保留在库中，但不再归类到文件夹。"
+  },
+  "blockera.library.move-to-folder": {
+    "message": "移动到文件夹…"
+  },
+  "blockera.library.move-build": {
+    "message": "移动“{name}”"
+  },
+  "blockera.library.move": {
+    "message": "移动"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "移动到{name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "该文件夹名称已被使用。"
+  },
+  "blockera.library.folder-name-required": {
+    "message": "请输入文件夹名称。"
+  },
+  "blockera.library.organization": {
+    "message": "管理"
+  },
+  "blockera.library.recent-world": {
+    "message": "上次游玩的世界"
+  },
+  "blockera.library.in-game": {
+    "message": "游戏中"
+  },
+  "blockera.library.world-not-played": {
+    "message": "没有最近游玩世界的数据"
+  },
+  "blockera.library.world-read-error": {
+    "message": "无法读取世界"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "显示文件夹"
+  },
+  "blockera.library.folder-options": {
+    "message": "文件夹选项"
+  },
+  "blockera.library.empty-folder": {
+    "message": "此文件夹中还没有整合包。"
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "不到一分钟"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} 分钟"
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} 小时 {minutes} 分钟"
   }
 }

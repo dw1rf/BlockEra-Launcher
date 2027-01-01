@@ -4,7 +4,6 @@ import { Button, injectNotificationManager } from '@modrinth/ui'
 import { computed, onUnmounted, ref, shallowRef } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { NewInstanceImage } from '@/assets/icons'
 import heroVibrant from '@/assets/launcher/cinematic/hero-cinematic-v2.webp'
 import InstanceCreationModal from '@/components/ui/InstanceCreationModal.vue'
 import NavTabs from '@/components/ui/NavTabs.vue'
@@ -82,17 +81,7 @@ onUnmounted(() => {
 					{ label: 'Saved', href: `/library/saved`, shown: false },
 				]"
 			/>
-			<template v-if="instances.length > 0 || route.path.startsWith('/library/recommended')">
-				<RouterView :instances="instances" />
-			</template>
-			<div v-else class="no-instance">
-				<div class="icon"><NewInstanceImage /></div>
-				<h3>{{ $t('blockera.localized.ru.be0fe13def6f') }}</h3>
-				<p>{{ $t('blockera.localized.ru.fd7171b97c1c') }}</p>
-				<Button color="primary" :disabled="offline" @click="$refs.installationModal.show()">
-					<PlusIcon /> {{ $t('blockera.localized.6e157c5da441') }}
-				</Button>
-			</div>
+			<RouterView :instances="instances" />
 		</section>
 		<InstanceCreationModal ref="installationModal" />
 	</main>
@@ -218,7 +207,7 @@ onUnmounted(() => {
 }
 
 :deep(.library-workspace .instances) {
-	grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
 	gap: 0.8rem;
 }
 

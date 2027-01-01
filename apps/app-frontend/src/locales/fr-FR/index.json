@@ -4183,5 +4183,80 @@
   },
   "blockera.ui.final.d096f6958ae8": {
     "message": "Supprimer l'ancien journal « {name} » ?"
+  },
+  "blockera.library.folders": {
+    "message": "Dossiers"
+  },
+  "blockera.library.favorites": {
+    "message": "Favoris"
+  },
+  "blockera.library.unassigned": {
+    "message": "Sans dossier"
+  },
+  "blockera.library.new-folder": {
+    "message": "Nouveau dossier"
+  },
+  "blockera.library.folder-name": {
+    "message": "Nom du dossier"
+  },
+  "blockera.library.rename-folder": {
+    "message": "Renommer le dossier"
+  },
+  "blockera.library.remove-folder": {
+    "message": "Supprimer le dossier"
+  },
+  "blockera.library.remove-folder-confirm": {
+    "message": "Supprimer le dossier « {name} » ? Les instances resteront dans la bibliothèque sans dossier."
+  },
+  "blockera.library.move-to-folder": {
+    "message": "Déplacer vers un dossier…"
+  },
+  "blockera.library.move-build": {
+    "message": "Déplacer « {name} »"
+  },
+  "blockera.library.move": {
+    "message": "Déplacer"
+  },
+  "blockera.library.drop-in-folder": {
+    "message": "Déplacer vers {name}"
+  },
+  "blockera.library.duplicate-folder": {
+    "message": "Ce nom de dossier est déjà utilisé."
+  },
+  "blockera.library.folder-name-required": {
+    "message": "Saisissez un nom de dossier."
+  },
+  "blockera.library.organization": {
+    "message": "Organisation"
+  },
+  "blockera.library.recent-world": {
+    "message": "Dernier monde"
+  },
+  "blockera.library.in-game": {
+    "message": "En jeu"
+  },
+  "blockera.library.world-not-played": {
+    "message": "Aucune donnée sur le dernier monde"
+  },
+  "blockera.library.world-read-error": {
+    "message": "Impossible de lire les mondes"
+  },
+  "blockera.library.folders-toggle": {
+    "message": "Afficher les dossiers"
+  },
+  "blockera.library.folder-options": {
+    "message": "Options du dossier"
+  },
+  "blockera.library.empty-folder": {
+    "message": "Ce dossier ne contient pas encore d’instances."
+  },
+  "blockera.library.playtime-under-minute": {
+    "message": "Moins d’une minute"
+  },
+  "blockera.library.playtime-minutes": {
+    "message": "{minutes} min"
+  },
+  "blockera.library.playtime-hours": {
+    "message": "{hours} h {minutes} min"
   }
 }

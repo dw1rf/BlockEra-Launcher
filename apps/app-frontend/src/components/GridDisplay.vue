@@ -2,11 +2,15 @@
 import {
 	ClipboardCopyIcon,
 	DownloadIcon,
+	EditIcon,
 	EyeIcon,
+	FolderIcon,
 	FolderOpenIcon,
+	LibraryIcon,
 	PlayIcon,
 	PlusIcon,
 	SearchIcon,
+	StarIcon,
 	StopCircleIcon,
 	TrashIcon,
 	XIcon,
@@ -20,10 +24,18 @@ import { computed, ref, watch } from 'vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import Instance from '@/components/ui/Instance.vue'
 import ConfirmModalWrapper from '@/components/ui/modal/ConfirmModalWrapper.vue'
-import { launcherText } from '@/helpers/launcher-language'
+import { launcherMessage, launcherText } from '@/helpers/launcher-language'
 import { duplicate, edit, remove } from '@/helpers/profile.js'
 import { get_profile_worlds } from '@/helpers/worlds'
 import { libraryMatches, latestPlayedWorld, normalizedTags } from '@/helpers/library'
+import {
+	assignLibraryFolder,
+	folderCatalog,
+	folderNameError,
+	matchesLibraryView,
+	removeLibraryFolder,
+	renameLibraryFolder,
+} from '@/helpers/library-folders'
 
 const { handleError } = injectNotificationManager()
 
@@ -67,8 +79,12 @@ async function duplicateProfile(p) {
 }
 
 const handleRightClick = (event, profilePathId) => {
-	const item = instanceComponents.value.find((x) => x.instance.path === profilePathId)
+	const item = instanceComponents.value?.find((x) => x.instance.path === profilePathId)
+	if (!item) return
 	const baseOptions = [
+		{ name: 'move_folder' },
+		{ name: organization.value[profilePathId]?.favorite ? 'unfavorite' : 'favorite' },
+		{ type: 'divider' },
 		{ name: 'add_content' },
 		{ type: 'divider' },
 		{ name: 'settings' },
@@ -112,6 +128,13 @@ const handleRightClick = (event, profilePathId) => {
 
 const handleOptionsClick = async (args) => {
 	switch (args.option) {
+		case 'move_folder':
+			showMoveDialog(args.item.instance)
+			break
+		case 'favorite':
+		case 'unfavorite':
+			toggleFavorite(args.item.instance.path)
+			break
 		case 'play':
 			args.item.play(null, 'InstanceGridContextMenu')
 			break
@@ -162,27 +185,207 @@ const handleOptionsClick = async (args) => {
 const state = useStorage(
 	`${props.label}-grid-display-state`,
 	{
-		group: 'Папка',
+		group: 'None',
 		sortBy: 'Last played',
 	},
 	localStorage,
 	{ mergeDefaults: true },
 )
 
+if (!state.value.folderLayoutMigrated) {
+	state.value = {
+		...state.value,
+		group: state.value.group === 'Папка' ? 'None' : state.value.group,
+		folderLayoutMigrated: true,
+	}
+}
 const search = ref('')
 const organization = useStorage('blockera-library-organization', {})
-const favoritesOnly = ref(false)
-const folderFilter = ref('')
+const catalog = useStorage('blockera-library-folders', [])
+const view = ref({ type: 'all', name: '' })
 const tagFilter = ref('')
-const folders = computed(() =>
-	[
-		...new Set(props.instances.map((i) => organization.value[i.path]?.folder).filter(Boolean)),
-	].sort(),
-)
+const foldersExpanded = ref(false)
+const folders = computed(() => folderCatalog(catalog.value, organization.value))
 const tags = computed(() => [...new Set(props.instances.flatMap((i) => i.groups ?? []))].sort())
-watch(folders, (values) => {
-	if (folderFilter.value && !values.includes(folderFilter.value)) folderFilter.value = ''
-})
+// Snapshot legacy folder memberships into a durable catalog, so an empty folder survives.
+watch(
+	folders,
+	(names) => {
+		if (JSON.stringify(names) !== JSON.stringify(catalog.value)) catalog.value = names
+		if (view.value.type === 'folder' && !names.includes(view.value.name)) {
+			view.value = { type: 'all', name: '' }
+		}
+	},
+	{ immediate: true },
+)
+const sidebarViews = computed(() =>
+	[
+		{
+			type: 'all',
+			name: '',
+			label: launcherMessage('blockera.localized.d3a274f90fa3'),
+			icon: LibraryIcon,
+		},
+		{
+			type: 'favorites',
+			name: '',
+			label: launcherMessage('blockera.library.favorites'),
+			icon: StarIcon,
+		},
+		...folders.value.map((name) => ({ type: 'folder', name, label: name, icon: FolderIcon })),
+		{
+			type: 'unassigned',
+			name: '',
+			label: launcherMessage('blockera.library.unassigned'),
+			icon: FolderIcon,
+		},
+	].map((item) => ({
+		...item,
+		count: props.instances.filter((instance) =>
+			matchesLibraryView(organization.value[instance.path] ?? {}, item),
+		).length,
+	})),
+)
+function activeView(item) {
+	return view.value.type === item.type && view.value.name === item.name
+}
+function selectView(item) {
+	view.value = { type: item.type, name: item.name }
+	foldersExpanded.value = false
+}
+function canDrop(item) {
+	return draggingPath.value && (item.type === 'folder' || item.type === 'unassigned')
+}
+const draggingPath = ref('')
+const dropView = ref(null)
+function dragStart(path, event) {
+	if (!event.dataTransfer || event.target.closest('button, input, select, a')) {
+		event.preventDefault()
+		return
+	}
+	draggingPath.value = path
+	event.dataTransfer.setData('application/x-blockera-library-profile', path)
+	event.dataTransfer.effectAllowed = 'move'
+}
+function dragOver(item, event) {
+	if (
+		!canDrop(item) ||
+		!event.dataTransfer?.types.includes('application/x-blockera-library-profile')
+	)
+		return
+	event.preventDefault()
+	event.dataTransfer.dropEffect = 'move'
+	dropView.value = item
+}
+function dragLeave(item, event) {
+	if (
+		!event.currentTarget.contains(event.relatedTarget) &&
+		dropView.value?.type === item.type &&
+		dropView.value?.name === item.name
+	)
+		dropView.value = null
+}
+function endDrag() {
+	draggingPath.value = ''
+	dropView.value = null
+}
+function dropOnFolder(item, event) {
+	if (!canDrop(item)) return
+	event.preventDefault()
+	const path = event.dataTransfer?.getData('application/x-blockera-library-profile')
+	if (path === draggingPath.value && props.instances.some((instance) => instance.path === path)) {
+		organization.value = assignLibraryFolder(organization.value, path, item.name)
+	}
+	endDrag()
+}
+const folderDialog = ref(null)
+const folderDialogMode = ref('create')
+const folderTarget = ref('')
+const folderDraft = ref('')
+const folderError = ref('')
+const moveTarget = ref(null)
+const moveFolder = ref('')
+const creatingForMove = ref(false)
+function openFolderDialog(mode, item = null) {
+	folderDialogMode.value = mode
+	folderTarget.value = item?.name ?? ''
+	folderDraft.value = mode === 'rename' ? folderTarget.value : ''
+	folderError.value = ''
+	creatingForMove.value = false
+	folderDialog.value.showModal()
+}
+function createFromMove() {
+	folderDraft.value = ''
+	folderError.value = ''
+	creatingForMove.value = true
+	folderDialogMode.value = 'create'
+}
+function showMoveDialog(instance) {
+	moveTarget.value = instance
+	moveFolder.value = organization.value[instance.path]?.folder ?? ''
+	folderDialogMode.value = 'move'
+	folderError.value = ''
+	creatingForMove.value = false
+	folderDialog.value.showModal()
+}
+function returnFromCreate() {
+	if (creatingForMove.value) {
+		folderDialogMode.value = 'move'
+		creatingForMove.value = false
+	} else {
+		folderDialog.value.close()
+	}
+}
+function saveFolderDialog() {
+	const mode = folderDialogMode.value
+	if (mode === 'move') {
+		if (
+			!moveTarget.value ||
+			!props.instances.some((instance) => instance.path === moveTarget.value.path)
+		)
+			return
+		if (moveFolder.value && !folders.value.includes(moveFolder.value)) return
+		organization.value = assignLibraryFolder(
+			organization.value,
+			moveTarget.value.path,
+			moveFolder.value,
+		)
+		folderDialog.value.close()
+		return
+	}
+	if (mode === 'remove') {
+		const next = removeLibraryFolder(organization.value, folders.value, folderTarget.value)
+		organization.value = next.organization
+		catalog.value = next.folders
+		if (view.value.type === 'folder' && view.value.name === folderTarget.value)
+			selectView({ type: 'all', name: '' })
+		folderDialog.value.close()
+		return
+	}
+	const name = folderDraft.value.trim().slice(0, 64)
+	const error = folderNameError(name, folders.value, mode === 'rename' ? folderTarget.value : null)
+	if (error) {
+		folderError.value = error
+		return
+	}
+	if (mode === 'rename') {
+		const next = renameLibraryFolder(organization.value, folders.value, folderTarget.value, name)
+		if (!next) return
+		organization.value = next.organization
+		catalog.value = next.folders
+		if (view.value.type === 'folder' && view.value.name === folderTarget.value)
+			selectView({ type: 'folder', name })
+	} else {
+		catalog.value = [...folders.value, name]
+		if (creatingForMove.value) {
+			moveFolder.value = name
+			returnFromCreate()
+			return
+		}
+		selectView({ type: 'folder', name })
+	}
+	folderDialog.value.close()
+}
 watch(tags, (values) => {
 	if (tagFilter.value && !values.includes(tagFilter.value)) tagFilter.value = ''
 })
@@ -212,9 +415,9 @@ watch(
 						worlds.filter((world) => world.display_status !== 'hidden'),
 					)
 					worldCache.set(path, { played })
-					worldSummaries.value[path] = world?.name ?? 'Нет данных о последнем мире'
+					worldSummaries.value[path] = world?.name ?? null
 				} catch {
-					if (!cancelled) worldSummaries.value[path] = 'Не удалось прочитать миры'
+					if (!cancelled) worldSummaries.value[path] = false
 				}
 			}
 		}
@@ -224,8 +427,6 @@ watch(
 )
 function resetFilters() {
 	search.value = ''
-	favoritesOnly.value = false
-	folderFilter.value = ''
 	tagFilter.value = ''
 }
 
@@ -252,10 +453,12 @@ async function saveOrganization() {
 	try {
 		const path = organizeTarget.value.path
 		await edit(path, { groups: normalizedTags(draftTags.value) })
-		organization.value = {
-			...organization.value,
-			[path]: { ...organization.value[path], folder: draftFolder.value.trim().slice(0, 64) },
-		}
+		const name = draftFolder.value.trim().slice(0, 64)
+		const existing = folders.value.find(
+			(folder) => folder.toLocaleLowerCase() === name.toLocaleLowerCase(),
+		)
+		if (name && !existing) catalog.value = [...folders.value, name]
+		organization.value = assignLibraryFolder(organization.value, path, existing ?? name)
 		organizeDialog.value.close()
 	} catch (error) {
 		handleError(error)
@@ -265,13 +468,12 @@ async function saveOrganization() {
 }
 
 const filteredResults = computed(() => {
-	const { group = 'Папка', sortBy = 'Last played' } = state.value
+	const { group = 'None', sortBy = 'Last played' } = state.value
 
 	const instances = props.instances.filter((instance) => {
 		const meta = organization.value[instance.path] ?? {}
 		return (
-			(!favoritesOnly.value || meta.favorite) &&
-			(!folderFilter.value || meta.folder === folderFilter.value) &&
+			matchesLibraryView(meta, view.value) &&
 			(!tagFilter.value || instance.groups?.includes(tagFilter.value)) &&
 			libraryMatches(instance, meta.folder ?? '', search.value)
 		)
@@ -328,9 +530,10 @@ const filteredResults = computed(() => {
 		})
 	} else if (group === 'Папка') {
 		instances.forEach((instance) => {
-			const folder = organization.value[instance.path]?.folder || 'Без папки'
-			if (!instanceMap.has(folder)) instanceMap.set(folder, [])
-			instanceMap.get(folder).push(instance)
+			const folder = organization.value[instance.path]?.folder
+			const folderKey = folder ? 'folder:' + folder : 'folder-unassigned'
+			if (!instanceMap.has(folderKey)) instanceMap.set(folderKey, [])
+			instanceMap.get(folderKey).push(instance)
 		})
 	} else if (group === 'Group') {
 		instances.forEach((instance) => {
@@ -382,137 +585,293 @@ const filteredResults = computed(() => {
 })
 </script>
 <template>
-	<div class="flex gap-2 flex-wrap">
-		<div class="iconified-input flex-1">
-			<SearchIcon />
-			<input
-				v-model="search"
-				type="text"
-				:placeholder="$t('blockera.localized.ru.ddf4ba7f27ee')"
-				:aria-label="$t('blockera.localized.ru.f16bfc1e05f5')"
-			/>
-			<Button class="r-btn" @click="() => (search = '')">
-				<XIcon />
-			</Button>
-		</div>
-		<DropdownSelect
-			v-slot="{ selected }"
-			v-model="state.sortBy"
-			name="Sort Dropdown"
-			class="max-w-[16rem]"
-			:display-name="launcherText"
-			:options="['Name', 'Last played', 'Date created', 'Date modified', 'Game version']"
-			:placeholder="$t('blockera.ui.b92e64f8b332')"
+	<div class="library-organization">
+		<aside
+			class="library-folders"
+			:class="{ expanded: foldersExpanded }"
+			:aria-label="$t('blockera.library.folders')"
 		>
-			<span class="font-semibold text-primary">{{ $t('blockera.ui.9bb640e5a014') }} </span>
-			<span class="font-semibold text-secondary">{{ launcherText(selected) }}</span>
-		</DropdownSelect>
-		<DropdownSelect
-			v-slot="{ selected }"
-			v-model="state.group"
-			class="max-w-[16rem]"
-			name="Group Dropdown"
-			:display-name="launcherText"
-			:options="['Папка', 'Group', 'Loader', 'Game version', 'None']"
-			:placeholder="$t('blockera.ui.b92e64f8b332')"
-		>
-			<span class="font-semibold text-primary">{{ $t('blockera.ui.e357306c9e50') }} </span>
-			<span class="font-semibold text-secondary">{{ launcherText(selected) }}</span>
-		</DropdownSelect>
-	</div>
-	<div class="library-filters">
-		<button
-			type="button"
-			:aria-pressed="favoritesOnly"
-			:class="{ active: favoritesOnly }"
-			@click="favoritesOnly = !favoritesOnly"
-		>
-			{{ $t('blockera.localized.ru.ba7cbe9dcf25') }}
-		</button>
-		<select v-model="folderFilter" :aria-label="$t('blockera.localized.ru.7bee9adac8cc')">
-			<option value="">{{ $t('blockera.localized.ru.d6f0a59388a5') }}</option>
-			<option v-for="folder in folders" :key="folder" :value="folder">{{ folder }}</option>
-		</select>
-		<select v-model="tagFilter" :aria-label="$t('blockera.localized.ru.5213ee2316e4')">
-			<option value="">{{ $t('blockera.localized.ru.4c3689f4bd55') }}</option>
-			<option v-for="tag in tags" :key="tag" :value="tag">{{ tag }}</option>
-		</select>
-		<button
-			v-if="search || favoritesOnly || folderFilter || tagFilter"
-			type="button"
-			@click="resetFilters"
-		>
-			{{ $t('blockera.localized.ru.03ead01c5b2d') }}
-		</button>
-	</div>
-	<p v-if="![...filteredResults.values()].some((items) => items.length)" role="status">
-		{{ $t('blockera.localized.ru.1c94fb0290aa') }}
-	</p>
-	<dialog
-		ref="organizeDialog"
-		class="organize-dialog"
-		aria-labelledby="organize-title"
-		@cancel="savingOrganization && $event.preventDefault()"
-	>
-		<form @submit.prevent="saveOrganization">
-			<h2 id="organize-title">{{ organizeTarget?.name }} · Организация</h2>
-			<label
-				>{{ $t('blockera.localized.ru.bc5431b599ff')
-				}}<input
-					v-model="draftFolder"
-					list="library-folder-names"
-					maxlength="64"
-					:placeholder="$t('blockera.localized.ru.a4108805102c')"
-			/></label>
-			<datalist id="library-folder-names">
-				<option v-for="folder in folders" :key="folder" :value="folder" />
-			</datalist>
-			<label
-				>{{ $t('blockera.localized.ru.d8203fae6b31')
-				}}<input
-					v-model="draftTags"
-					maxlength="700"
-					:placeholder="$t('blockera.localized.ru.3e3844ac77b4')"
-			/></label>
-			<p>{{ $t('blockera.localized.ru.edc9d383b6cb') }}</p>
+			<button
+				class="folders-toggle"
+				type="button"
+				:aria-expanded="foldersExpanded"
+				@click="foldersExpanded = !foldersExpanded"
+			>
+				<FolderIcon /> {{ $t('blockera.library.folders') }} ·
+				{{ sidebarViews.find(activeView)?.label }}
+			</button>
+			<h2>{{ $t('blockera.library.folders') }}</h2>
+			<nav class="folder-list" :aria-label="$t('blockera.library.folders')">
+				<div
+					v-for="item in sidebarViews"
+					:key="item.type + ':' + item.name"
+					class="folder-row"
+					:class="{
+						active: activeView(item),
+						'drop-target': canDrop(item),
+						'drop-hover': dropView?.type === item.type && dropView?.name === item.name,
+					}"
+					@dragover="dragOver(item, $event)"
+					@dragleave="dragLeave(item, $event)"
+					@drop="dropOnFolder(item, $event)"
+				>
+					<button
+						type="button"
+						class="folder-select"
+						:aria-pressed="activeView(item)"
+						@click="selectView(item)"
+					>
+						<component :is="item.icon" aria-hidden="true" />
+						<span :title="item.label">{{ item.label }}</span>
+						<small>{{ item.count }}</small>
+					</button>
+					<div v-if="item.type === 'folder'" class="folder-actions">
+						<button
+							type="button"
+							:aria-label="$t('blockera.library.rename-folder')"
+							:title="$t('blockera.library.rename-folder')"
+							@click="openFolderDialog('rename', item)"
+						>
+							<EditIcon />
+						</button>
+						<button
+							type="button"
+							:aria-label="$t('blockera.library.remove-folder')"
+							:title="$t('blockera.library.remove-folder')"
+							@click="openFolderDialog('remove', item)"
+						>
+							<TrashIcon />
+						</button>
+					</div>
+				</div>
+				<button type="button" class="folder-add" @click="openFolderDialog('create')">
+					<PlusIcon /> {{ $t('blockera.library.new-folder') }}
+				</button>
+			</nav>
+		</aside>
+		<section class="library-content">
+			<div class="library-toolbar">
+				<div class="iconified-input flex-1">
+					<SearchIcon />
+					<input
+						v-model="search"
+						type="text"
+						:placeholder="$t('blockera.localized.ru.ddf4ba7f27ee')"
+						:aria-label="$t('blockera.localized.ru.f16bfc1e05f5')"
+					/>
+					<Button class="r-btn" @click="() => (search = '')">
+						<XIcon />
+					</Button>
+				</div>
+				<DropdownSelect
+					v-slot="{ selected }"
+					v-model="state.sortBy"
+					name="Sort Dropdown"
+					class="max-w-[16rem]"
+					:display-name="launcherText"
+					:options="['Name', 'Last played', 'Date created', 'Date modified', 'Game version']"
+					:placeholder="$t('blockera.ui.b92e64f8b332')"
+				>
+					<span class="font-semibold text-primary">{{ $t('blockera.ui.9bb640e5a014') }} </span>
+					<span class="font-semibold text-secondary">{{ launcherText(selected) }}</span>
+				</DropdownSelect>
+				<DropdownSelect
+					v-slot="{ selected }"
+					v-model="state.group"
+					class="max-w-[16rem]"
+					name="Group Dropdown"
+					:display-name="launcherText"
+					:options="['Папка', 'Group', 'Loader', 'Game version', 'None']"
+					:placeholder="$t('blockera.ui.b92e64f8b332')"
+				>
+					<span class="font-semibold text-primary">{{ $t('blockera.ui.e357306c9e50') }} </span>
+					<span class="font-semibold text-secondary">{{ launcherText(selected) }}</span>
+				</DropdownSelect>
+			</div>
 			<div class="library-filters">
-				<button type="button" :disabled="savingOrganization" @click="organizeDialog.close()">
-					{{ $t('blockera.ui.77dfd2135f4d') }}</button
-				><button type="submit" :disabled="savingOrganization">
-					{{
-						savingOrganization ? $t('blockera.skin-studio.saving') : $t('blockera.ui.efc007a393f6')
-					}}
+				<select v-model="tagFilter" :aria-label="$t('blockera.localized.ru.5213ee2316e4')">
+					<option value="">{{ $t('blockera.localized.ru.4c3689f4bd55') }}</option>
+					<option v-for="tag in tags" :key="tag" :value="tag">{{ tag }}</option>
+				</select>
+				<button v-if="search || tagFilter" type="button" @click="resetFilters">
+					{{ $t('blockera.localized.ru.03ead01c5b2d') }}
 				</button>
 			</div>
-		</form>
-	</dialog>
-	<div
-		v-for="instanceSection in Array.from(filteredResults, ([key, value]) => ({
-			key,
-			value,
-		}))"
-		:key="instanceSection.key"
-		class="row"
-	>
-		<div v-if="instanceSection.key !== 'None'" class="divider">
-			<p>{{ instanceSection.key }}</p>
-			<hr aria-hidden="true" />
-		</div>
-		<section class="instances">
-			<Instance
-				v-for="instance in instanceSection.value"
-				ref="instanceComponents"
-				:key="instance.path + instance.install_stage"
-				:instance="instance"
-				:library-meta="{
-					...organization[instance.path],
-					tags: instance.groups ?? [],
-					world: worldSummaries[instance.path] ?? 'Читаем миры…',
-				}"
-				@favorite="toggleFavorite(instance.path)"
-				@organize="organize(instance)"
-				@contextmenu.prevent.stop="(event) => handleRightClick(event, instance.path)"
-			/>
+			<p v-if="draggingPath" class="drop-hint" aria-live="polite">
+				<FolderIcon />
+				{{
+					dropView
+						? $t('blockera.library.drop-in-folder', { name: dropView.label })
+						: $t('blockera.library.move-to-folder')
+				}}
+			</p>
+			<p
+				v-if="![...filteredResults.values()].some((items) => items.length)"
+				class="library-empty"
+				role="status"
+			>
+				{{
+					view.type === 'folder' && !search && !tagFilter
+						? $t('blockera.library.empty-folder')
+						: $t('blockera.localized.ru.1c94fb0290aa')
+				}}
+			</p>
+			<dialog
+				ref="folderDialog"
+				class="organize-dialog folder-dialog"
+				aria-labelledby="folder-dialog-title"
+			>
+				<form @submit.prevent="saveFolderDialog">
+					<h2 id="folder-dialog-title">
+						{{
+							folderDialogMode === 'move'
+								? $t('blockera.library.move-build', { name: moveTarget?.name })
+								: folderDialogMode === 'remove'
+									? $t('blockera.library.remove-folder')
+									: folderDialogMode === 'rename'
+										? $t('blockera.library.rename-folder')
+										: $t('blockera.library.new-folder')
+						}}
+					</h2>
+					<template v-if="folderDialogMode === 'move'">
+						<label
+							>{{ $t('blockera.localized.ru.bc5431b599ff') }}
+							<select v-model="moveFolder">
+								<option value="">{{ $t('blockera.library.unassigned') }}</option>
+								<option v-for="folder in folders" :key="folder" :value="folder">
+									{{ folder }}
+								</option>
+							</select>
+						</label>
+						<button type="button" class="folder-add" @click="createFromMove">
+							<PlusIcon /> {{ $t('blockera.library.new-folder') }}
+						</button>
+					</template>
+					<p v-else-if="folderDialogMode === 'remove'">
+						{{ $t('blockera.library.remove-folder-confirm', { name: folderTarget }) }}
+					</p>
+					<label v-else
+						>{{ $t('blockera.library.folder-name') }}
+						<input v-model="folderDraft" maxlength="64" required @input="folderError = ''" />
+					</label>
+					<p v-if="folderError" role="alert" class="folder-error">
+						{{
+							folderError === 'duplicate'
+								? $t('blockera.library.duplicate-folder')
+								: $t('blockera.library.folder-name-required')
+						}}
+					</p>
+					<div class="folder-dialog-actions">
+						<button type="button" @click="returnFromCreate">
+							{{ $t('blockera.ui.77dfd2135f4d') }}
+						</button>
+						<button
+							type="submit"
+							class="folder-confirm"
+							:class="{ danger: folderDialogMode === 'remove' }"
+						>
+							{{
+								folderDialogMode === 'move'
+									? $t('blockera.library.move')
+									: folderDialogMode === 'remove'
+										? $t('blockera.ui.f6fdbe48dc54')
+										: folderDialogMode === 'rename'
+											? $t('blockera.ui.efc007a393f6')
+											: $t('blockera.localized.6e157c5da441')
+							}}
+						</button>
+					</div>
+				</form>
+			</dialog>
+			<dialog
+				ref="organizeDialog"
+				class="organize-dialog"
+				aria-labelledby="organize-title"
+				@cancel="savingOrganization && $event.preventDefault()"
+			>
+				<form @submit.prevent="saveOrganization">
+					<h2 id="organize-title">
+						{{ organizeTarget?.name }} · {{ $t('blockera.library.organization') }}
+					</h2>
+					<label
+						>{{ $t('blockera.localized.ru.bc5431b599ff')
+						}}<input
+							v-model="draftFolder"
+							list="library-folder-names"
+							maxlength="64"
+							:placeholder="$t('blockera.localized.ru.a4108805102c')"
+					/></label>
+					<datalist id="library-folder-names">
+						<option v-for="folder in folders" :key="folder" :value="folder" />
+					</datalist>
+					<label
+						>{{ $t('blockera.localized.ru.d8203fae6b31')
+						}}<input
+							v-model="draftTags"
+							maxlength="700"
+							:placeholder="$t('blockera.localized.ru.3e3844ac77b4')"
+					/></label>
+					<p>{{ $t('blockera.localized.ru.edc9d383b6cb') }}</p>
+					<div class="library-filters">
+						<button type="button" :disabled="savingOrganization" @click="organizeDialog.close()">
+							{{ $t('blockera.ui.77dfd2135f4d') }}</button
+						><button type="submit" :disabled="savingOrganization">
+							{{
+								savingOrganization
+									? $t('blockera.skin-studio.saving')
+									: $t('blockera.ui.efc007a393f6')
+							}}
+						</button>
+					</div>
+				</form>
+			</dialog>
+			<div
+				v-for="instanceSection in Array.from(filteredResults, ([key, value]) => ({
+					key,
+					value,
+				}))"
+				:key="instanceSection.key"
+				class="row"
+			>
+				<div v-if="instanceSection.key !== 'None'" class="divider">
+					<p>
+						{{
+							instanceSection.key.startsWith('folder:') && state.group === 'Папка'
+								? instanceSection.key.slice(7)
+								: instanceSection.key === 'folder-unassigned' && state.group === 'Папка'
+									? $t('blockera.library.unassigned')
+									: instanceSection.key
+						}}
+					</p>
+					<hr aria-hidden="true" />
+				</div>
+				<section class="instances">
+					<Instance
+						v-for="instance in instanceSection.value"
+						ref="instanceComponents"
+						:key="instance.path + instance.install_stage"
+						:instance="instance"
+						:library-meta="{
+							...organization[instance.path],
+							tags: instance.groups ?? [],
+							world:
+								worldSummaries[instance.path] === null
+									? $t('blockera.library.world-not-played')
+									: worldSummaries[instance.path] === false
+										? $t('blockera.library.world-read-error')
+										: (worldSummaries[instance.path] ?? $t('blockera.localized.ru.c15b97007396')),
+						}"
+						:draggable="true"
+						:class="{ 'dragging-card': draggingPath === instance.path }"
+						@dragstart="dragStart(instance.path, $event)"
+						@dragend="endDrag"
+						@menu="(event) => handleRightClick(event, instance.path)"
+						@favorite="toggleFavorite(instance.path)"
+						@organize="organize(instance)"
+						@contextmenu.prevent.stop="(event) => handleRightClick(event, instance.path)"
+					/>
+				</section>
+			</div>
 		</section>
 	</div>
 	<ConfirmModalWrapper
@@ -524,6 +883,9 @@ const filteredResults = computed(() => {
 		@proceed="deleteProfile"
 	/>
 	<ContextMenu ref="instanceOptions" @option-clicked="handleOptionsClick">
+		<template #move_folder><FolderIcon /> {{ $t('blockera.library.move-to-folder') }}</template>
+		<template #favorite><StarIcon /> {{ $t('blockera.localized.ru.e6794c0df674') }}</template>
+		<template #unfavorite><StarIcon /> {{ $t('blockera.localized.ru.d9f48a75fd7a') }}</template>
 		<template #play> <PlayIcon /> {{ $t('blockera.ui.5d12bd53552c') }} </template>
 		<template #stop> <StopCircleIcon /> {{ $t('blockera.ui.9e253470c876') }} </template>
 		<template #add_content> <PlusIcon /> {{ $t('blockera.ui.3ba372ed53e9') }} </template>
@@ -547,6 +909,215 @@ const filteredResults = computed(() => {
 	</ContextMenu>
 </template>
 <style lang="scss" scoped>
+.library-organization {
+	display: grid;
+	grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+	gap: 1.4rem;
+	align-items: start;
+	min-width: 0;
+}
+.library-folders {
+	min-width: 0;
+	padding: 0.6rem 1rem 1rem 0;
+	border-right: 1px solid rgba(226, 232, 240, 0.16);
+}
+.library-folders h2 {
+	margin: 0 0 0.85rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--color-secondary);
+}
+.folder-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+.folder-row {
+	display: flex;
+	align-items: center;
+	gap: 0.2rem;
+	min-width: 0;
+	border: 1px solid transparent;
+	border-radius: 0.65rem;
+	transition:
+		background-color 140ms ease,
+		border-color 140ms ease;
+}
+.folder-row.active {
+	background: rgba(167, 107, 238, 0.14);
+	border-color: rgba(192, 132, 252, 0.55);
+}
+.folder-row:hover {
+	background: rgba(226, 232, 240, 0.06);
+}
+.folder-row.drop-target {
+	border-style: dashed;
+	border-color: rgba(192, 132, 252, 0.55);
+}
+.folder-row.drop-hover {
+	background: rgba(168, 85, 247, 0.25);
+	border-color: #d8b4fe;
+	box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.25);
+}
+.folder-select,
+.folder-add,
+.folders-toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.65rem 0.75rem;
+	min-width: 0;
+	background: transparent;
+	color: var(--color-contrast);
+	border: 0;
+	text-align: left;
+	font-weight: 600;
+	cursor: pointer;
+}
+.folder-select {
+	flex: 1;
+}
+.folder-select svg,
+.folder-add svg,
+.folders-toggle svg {
+	flex-shrink: 0;
+	width: 1.1rem;
+	height: 1.1rem;
+}
+.folder-select span {
+	min-width: 0;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.folder-select small {
+	font-size: 0.75rem;
+	color: var(--color-secondary);
+}
+.folder-actions {
+	display: flex;
+	gap: 0.1rem;
+	padding-right: 0.2rem;
+}
+.folder-actions button {
+	border: 0;
+	background: transparent;
+	color: var(--color-secondary);
+	padding: 0.35rem;
+	border-radius: 0.35rem;
+}
+.folder-actions button:hover {
+	background: #a855f733;
+	color: var(--color-contrast);
+}
+.folder-add {
+	color: #d8b4fe;
+	margin-top: 0.4rem;
+}
+.folder-add:hover {
+	color: #f3e8ff;
+}
+.folder-select:focus-visible,
+.folder-actions button:focus-visible,
+.folder-add:focus-visible,
+.folders-toggle:focus-visible {
+	outline: 2px solid #c084fc;
+	outline-offset: 2px;
+}
+.folders-toggle {
+	display: none;
+}
+.library-content {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+}
+.library-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	min-width: 0;
+	gap: 0.5rem;
+}
+.library-toolbar .iconified-input {
+	flex: 1 1 13rem;
+	min-width: 0;
+}
+.library-toolbar input {
+	min-width: 0;
+	padding-right: 3rem;
+}
+.library-empty,
+.drop-hint {
+	padding: 1.1rem;
+	margin: 0;
+	border-radius: 0.75rem;
+	color: var(--color-secondary);
+	border: 1px solid rgba(226, 232, 240, 0.15);
+}
+.drop-hint {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	border: 1px dashed #c084fc;
+	color: #e9d5ff;
+	background: #a855f719;
+}
+.dragging-card {
+	opacity: 0.55;
+}
+.folder-dialog select,
+.folder-dialog-actions button {
+	padding: 0.55rem 0.75rem;
+	border: 1px solid var(--color-divider);
+	border-radius: 0.6rem;
+	background: var(--color-bg);
+	color: var(--color-contrast);
+}
+.folder-dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.55rem;
+}
+.folder-dialog-actions .folder-confirm {
+	background: #c084fc;
+	border-color: #c084fc;
+	color: #160926;
+	font-weight: 700;
+}
+.folder-dialog-actions .folder-confirm.danger {
+	color: #fecaca;
+	border-color: #f87171;
+	background: #7f1d1d;
+}
+.folder-dialog .folder-error {
+	color: #fca5a5;
+}
+@media (max-width: 850px) {
+	.library-organization {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.7rem;
+	}
+	.library-folders {
+		padding: 0;
+		border-right: 0;
+	}
+	.library-folders h2,
+	.library-folders:not(.expanded) .folder-list {
+		display: none;
+	}
+	.folders-toggle {
+		display: flex;
+		width: 100%;
+		border: 1px solid rgba(226, 232, 240, 0.15);
+		border-radius: 0.65rem;
+		margin-bottom: 0.3rem;
+	}
+}
 .library-filters {
 	display: flex;
 	flex-wrap: wrap;
@@ -663,7 +1234,7 @@ const filteredResults = computed(() => {
 
 .instances {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
 	width: 100%;
 	gap: 0.75rem;
 	grid-auto-rows: 1fr;
