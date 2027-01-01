@@ -45,6 +45,7 @@ import {
 import {
 	catalogPreviewUrl,
 	catalogTextureUrl,
+	loadBundledSkinCatalog,
 	loadSkinCatalog,
 	searchSkinCatalog,
 	type SkinCatalogItem,
@@ -135,7 +136,12 @@ async function refreshCatalog() {
 	catalogError.value = false
 	catalogItems.value = []
 	try {
-		const items = await loadSkinCatalog(catalogKind.value)
+		const kind = catalogKind.value
+		const bundled = await loadBundledSkinCatalog(kind)
+		if (request !== catalogRequest) return
+		catalogItems.value = bundled
+		catalogLoading.value = false
+		const items = await loadSkinCatalog(kind)
 		if (request === catalogRequest) catalogItems.value = items
 	} catch {
 		if (request === catalogRequest) catalogError.value = true
@@ -1338,6 +1344,9 @@ onMounted(async () => {
 								:key="item.id"
 								type="button"
 								class="dress-item catalog-item"
+								:title="
+									item.source ? item.source.name + ' · ' + item.source.license : 'Mint · CC0-1.0'
+								"
 								:aria-pressed="donor?.id === 'catalog:' + item.id"
 								:disabled="busy || donorLoading"
 								@click="selectCatalogItem(item)"

@@ -1,4 +1,9 @@
 import type { DressCategory } from './skin-dress'
+import {
+	type CatalogAttribution,
+	fetchOnlineSkinCatalog,
+	mergeSkinCatalog,
+} from './skin-catalog-online'
 
 export type CatalogKind = DressCategory | 'skins'
 export interface SkinCatalogItem {
@@ -8,6 +13,7 @@ export interface SkinCatalogItem {
 	category: CatalogKind
 	texture: string
 	preview: string
+	source?: CatalogAttribution
 }
 
 const loaders = import.meta.glob<SkinCatalogItem[]>('../assets/skins/dress-catalog/*-*.json', {
@@ -16,7 +22,7 @@ const loaders = import.meta.glob<SkinCatalogItem[]>('../assets/skins/dress-catal
 const cache = new Map<CatalogKind, Promise<SkinCatalogItem[]>>()
 
 /** Load only the requested, bundled CC0 collection. No network service is required. */
-export function loadSkinCatalog(kind: CatalogKind): Promise<SkinCatalogItem[]> {
+export function loadBundledSkinCatalog(kind: CatalogKind): Promise<SkinCatalogItem[]> {
 	const existing = cache.get(kind)
 	if (existing) return existing
 	const paths = Object.keys(loaders)
@@ -35,6 +41,14 @@ export function loadSkinCatalog(kind: CatalogKind): Promise<SkinCatalogItem[]> {
 		})
 	cache.set(kind, pending)
 	return pending
+}
+
+export async function loadSkinCatalog(kind: CatalogKind): Promise<SkinCatalogItem[]> {
+	const [bundled, online] = await Promise.all([
+		loadBundledSkinCatalog(kind),
+		fetchOnlineSkinCatalog(kind),
+	])
+	return mergeSkinCatalog(bundled, online)
 }
 
 export function searchSkinCatalog(items: SkinCatalogItem[], search: string, group: string) {
