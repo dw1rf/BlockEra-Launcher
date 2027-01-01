@@ -131,6 +131,56 @@
 								· {{ formatDownloadBytes(launcherUpdateDownloadedBytes) }}
 							</p>
 						</div>
+						<article
+							v-for="task in modTasks"
+							:key="`mod:${modUpdateTaskKey(task)}`"
+							class="download-task mod-update-task"
+							:data-phase="task.phase"
+						>
+							<div class="task-title">
+								<strong>{{ modTaskTitle(task) }}</strong
+								><b>{{
+									modUpdateTaskProgress(task) === null ? '' : `${modUpdateTaskProgress(task)}%`
+								}}</b>
+							</div>
+							<div
+								v-if="task.phase !== 'queued' || task.cancellationRequested"
+								class="task-progress"
+								role="progressbar"
+								:aria-label="modTaskTitle(task)"
+								:aria-valuenow="modUpdateTaskProgress(task) ?? undefined"
+								aria-valuemin="0"
+								aria-valuemax="100"
+								:class="{ indeterminate: modUpdateTaskProgress(task) === null }"
+							>
+								<span :style="{ width: `${modUpdateTaskProgress(task) ?? 40}%` }" />
+							</div>
+							<div class="task-details">
+								<span>{{ modTaskStatus(task) }}</span>
+								<span v-if="modTaskProfile(task)" class="mod-task-profile">{{
+									modTaskProfile(task)
+								}}</span>
+							</div>
+							<div
+								v-if="
+									canCancelModUpdate(task) ||
+									(task.cancellationRequested &&
+										(task.phase === 'queued' ||
+											task.phase === 'starting' ||
+											task.phase === 'download'))
+								"
+								class="task-actions"
+							>
+								<button
+									type="button"
+									:aria-label="$t('blockera.dynamic.6a088346ae47', { name: modTaskTitle(task) })"
+									:disabled="!canCancelModUpdate(task)"
+									@click="cancelTrackedMod(task)"
+								>
+									{{ $t('blockera.localized.ru.555ad1c0c33d') }}
+								</button>
+							</div>
+						</article>
 						<article v-for="task in tasks" :key="task.loading_bar_uuid" class="download-task">
 							<div class="task-title">
 								<strong>{{ taskTitle(task) }}</strong
@@ -305,8 +355,21 @@ import {
 	taskFileName,
 	visibleDownloadTasks,
 } from '@/helpers/download-progress'
+import {
+	isVisibleModUpdate,
+	modUpdateTaskKey,
+	modUpdateTaskProgress,
+	reconcileNativeModBars,
+} from '@/helpers/download-center-mod-tasks'
+import { updateCenterOpen, updateCenterTab } from '@/helpers/download-center-view-state'
 import { loading_listener } from '@/helpers/events'
 import { downloadMessage, launcherMessage } from '@/helpers/launcher-language'
+import {
+	type ModUpdateTask,
+	canCancelModUpdate,
+	cancelModUpdate,
+	listModUpdateTasks,
+} from '@/helpers/mod-update-progress'
 import { download_control, progress_bars_list } from '@/helpers/state'
 import {
 	availableUpdate,
@@ -326,19 +389,32 @@ import {
 const root = ref<HTMLElement>()
 const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLElement>()
-const open = ref(false)
+const open = updateCenterOpen
 const openedFromTrigger = ref(false)
 const drawerStyle = ref<CSSProperties>({})
-const activeTab = ref<'updates' | 'notes'>('updates')
+const activeTab = updateCenterTab
 const currentVersion = ref('')
 
+const nativeSnapshot = ref<DownloadTask[]>([])
+const registeredModTasks = computed(listModUpdateTasks)
+const modTasks = computed(() => registeredModTasks.value.filter(isVisibleModUpdate))
 const tasks = ref<DownloadTask[]>([])
+watch(
+	[nativeSnapshot, registeredModTasks],
+	([native, tracked]) => {
+		tasks.value = reconcileNativeModBars(native, tracked)
+	},
+	{ immediate: true, flush: 'sync', deep: true },
+)
 const tasksError = ref('')
 const pendingActions = ref(new Set<string>())
-const taskCount = computed(() => tasks.value.length + Number(installState.value))
+const taskCount = computed(
+	() => tasks.value.length + modTasks.value.length + Number(installState.value),
+)
 const totalProgress = computed(() =>
 	combinedTaskProgress([
 		...tasks.value.map(downloadTaskProgress),
+		...modTasks.value.map(modUpdateTaskProgress),
 		...(installState.value ? [launcherUpdateProgress.value] : []),
 	]),
 )
@@ -366,6 +442,36 @@ function taskTitle(task: DownloadTask): string {
 	)
 }
 
+function modTaskTitle(task: ModUpdateTask): string {
+	return (
+		task.projectName ||
+		taskFileName(task.projectPath) ||
+		launcherMessage('blockera.ui.final.f1cc1543f5b3')
+	)
+}
+
+function modTaskProfile(task: ModUpdateTask): string | undefined {
+	return task.profileName || taskFileName(task.profilePath)
+}
+
+function modTaskStatus(task: ModUpdateTask): string {
+	if (task.cancellationRequested && task.phase !== 'commit' && task.phase !== 'finished')
+		return launcherMessage('blockera.ui.final.407101aeec57')
+	if (task.phase === 'queued') return launcherMessage('blockera.ui.final.667828322d91')
+	if (task.phase === 'starting') return launcherMessage('blockera.localized.f440b52bcf7a')
+	if (task.phase === 'commit') return launcherMessage('blockera.ui.final.6729fa914e57')
+	if (task.phase === 'finished') return launcherMessage('blockera.ui.final.1f5eae23721c')
+	return launcherMessage('blockera.localized.ru.7ee9dd10e2c2')
+}
+
+async function cancelTrackedMod(task: ModUpdateTask) {
+	try {
+		await cancelModUpdate(task)
+	} catch (error) {
+		tasksError.value = formatUpdaterError(error)
+	}
+}
+
 let disposed = false
 let refreshing = false
 let refreshAgain = false
@@ -383,7 +489,7 @@ async function refreshTasks() {
 			refreshAgain = false
 			const snapshot = await progress_bars_list()
 			if (!disposed) {
-				tasks.value = visibleDownloadTasks(snapshot)
+				nativeSnapshot.value = visibleDownloadTasks(snapshot)
 				tasksError.value = ''
 			}
 		} while (refreshAgain && !disposed)
@@ -456,6 +562,17 @@ function handleOutside(event: MouseEvent) {
 	// A task button may be removed during the click (e.g. cancelling a download).
 	// Its original composed path still identifies the drawer as the intended target.
 	const path = event.composedPath()
+	// The download drawer is nonmodal; shell navigation must not drop its state.
+	if (
+		path.some(
+			(target) =>
+				target instanceof Element &&
+				target.matches(
+					'.cinematic-nav-link[href], .cinematic-brand[href], .cinematic-project-back',
+				),
+		)
+	)
+		return
 	if (
 		open.value &&
 		root.value &&
@@ -516,6 +633,10 @@ onMounted(async () => {
 		tasksError.value = launcherMessage('blockera.dynamic.44569b55fce5')
 	}
 	void refreshTasks()
+	if (open.value) {
+		await nextTick()
+		positionDrawer()
+	}
 	try {
 		currentVersion.value = await getVersion()
 	} catch {
@@ -527,9 +648,11 @@ onMounted(async () => {
 		releaseNotes.some((note) => note.version === currentVersion.value) &&
 		localStorage.getItem(seenKey) !== currentVersion.value
 	) {
-		activeTab.value = 'notes'
-		positionDrawer()
-		open.value = true
+		if (!open.value) {
+			activeTab.value = 'notes'
+			positionDrawer()
+			open.value = true
+		}
 		localStorage.setItem(seenKey, currentVersion.value)
 	}
 	void checkLauncherUpdate()
@@ -824,6 +947,14 @@ onBeforeUnmount(() => {
 	color: #e9d5ff !important;
 	background: transparent;
 	text-decoration: underline;
+}
+.task-actions button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.mod-task-profile {
+	max-width: 100%;
+	color: #a5aebe;
 }
 .task-actions button:hover {
 	background: #383145;
