@@ -47,7 +47,8 @@ import SkinMediaStudio from '@/components/ui/skin/SkinMediaStudio.vue'
 import {
 	addSkinAccessory,
 	composeSkinPart,
-	extractAccessoryOverlay,
+	donorPartPreview,
+	dressLayerMask,
 	DRESS_CATEGORIES,
 	DRESS_PRESETS,
 	type DressCategory,
@@ -130,9 +131,21 @@ const hasDetailView = computed(() =>
 	['head', 'top', 'pants', 'shoes'].includes(dressCategory.value),
 )
 const dressFrame = computed<DressCategory>(() =>
-	donor.value?.whole || dressFullView.value ? 'base' : dressCategory.value,
+	dressFullView.value ? 'base' : dressCategory.value,
 )
 const dressLayer = ref<DressLayer>('both')
+// Never select the entire outer layer by default.
+const accessoryParts = ref<SkinPart[]>(['head'])
+const donorCanvas = document.createElement('canvas')
+donorCanvas.width = donorCanvas.height = SKIN_SIZE
+const donorContext = donorCanvas.getContext('2d', { willReadFrequently: true })!
+const donorRevision = ref(0)
+function toggleAccessoryPart(part: SkinPart) {
+	accessoryParts.value = accessoryParts.value.includes(part)
+		? accessoryParts.value.filter((selected) => selected !== part)
+		: [...accessoryParts.value, part]
+}
+
 const dressCanvas = document.createElement('canvas')
 dressCanvas.width = dressCanvas.height = SKIN_SIZE
 const dressContext = dressCanvas.getContext('2d', { willReadFrequently: true })!
@@ -150,6 +163,21 @@ const donor = shallowRef<{
 	variant: 'CLASSIC' | 'SLIM'
 	preset: boolean
 }>()
+const donorFrame = computed<DressCategory>(() => {
+	if (donor.value?.whole) return 'base'
+	if (dressCategory.value !== 'accessories') return dressCategory.value
+	const parts = accessoryParts.value
+	if (!parts.length) return 'base'
+	if (parts.every((part) => part === 'head')) return 'head'
+	if (parts.every((part) => part === 'torso' || part.endsWith('arm'))) return 'top'
+	if (parts.every((part) => part.endsWith('leg'))) return 'pants'
+	return 'base'
+})
+const donorOutline = computed<SkinPart | ''>(() =>
+	dressCategory.value === 'accessories' && !donor.value?.whole && accessoryParts.value.length === 1
+		? accessoryParts.value[0]
+		: '',
+)
 const donorLoading = ref(false)
 const donorError = ref('')
 const dressApplied = ref(false)
@@ -207,13 +235,9 @@ const dressLayerMode = computed<DressLayer>(() =>
 			: dressLayer.value,
 )
 const dressHasPreview = computed(() => !!donor.value && (donor.value.whole || dressChanged.value))
-const displayVariant = computed(() =>
-	editorMode.value === 'dress' && donor.value?.whole ? donor.value.variant : variant.value,
-)
-const dressedRevision = computed(() =>
-	editorMode.value === 'dress' ? dressRevision.value : revision.value,
-)
-const activeTexture = computed(() => (editorMode.value === 'dress' ? dressCanvas : texture))
+const displayVariant = computed(() => variant.value)
+const dressedRevision = computed(() => revision.value)
+const activeTexture = computed(() => texture)
 const visibleView = computed(() => (editorMode.value === 'dress' ? 'model' : view.value))
 
 function modelType(model: SkinModel): 'CLASSIC' | 'SLIM' {
@@ -278,7 +302,6 @@ async function loadDonor(
 			remoteSkin,
 			whole: !!remoteSkin && (dressCategory.value === 'base' || !canRemixMosaicary(remoteSkin)),
 		}
-		if (remoteSkin || dressLayerMode.value !== 'base') outerVisible.value = true
 		donorModel.value = source.variant
 		refreshDressPreview()
 	} catch (err) {
@@ -336,8 +359,8 @@ function selectMosaicarySkin(skin: MosaicarySkin) {
 	const controller = new AbortController()
 	mosaicaryController = controller
 	mosaicaryEquipped.value = false
-	dressFullView.value = dressCategory.value === 'base' || !canRemixMosaicary(skin)
-	const label = !dressFullView.value && skin.by ? skin.name + ' · ' + skin.by + ' · CC0' : skin.name
+	const wholePreview = dressCategory.value === 'base' || !canRemixMosaicary(skin)
+	const label = !wholePreview && skin.by ? skin.name + ' · ' + skin.by + ' · CC0' : skin.name
 	void loadDonor(
 		'mosaicary:' + skin.id,
 		label,
@@ -377,13 +400,11 @@ function remixMosaicaryPart() {
 		accessory: dressCategory.value === 'accessories',
 		label: skin.name + (credit ? ' · ' + credit : ''),
 	}
-	dressFullView.value = false
 	refreshDressPreview()
 }
 function restoreMosaicaryWhole() {
 	if (!donor.value?.remoteSkin || busy.value) return
 	donor.value = { ...donor.value, whole: true }
-	dressFullView.value = true
 	refreshDressPreview()
 }
 function viewMosaicarySource() {
@@ -422,7 +443,6 @@ onBeforeUnmount(() => mosaicaryController?.abort())
 
 function selectPreset(preset: DressPreset) {
 	cancelDressPreview()
-	outerVisible.value = true
 	const pixels = ctx.createImageData(SKIN_SIZE, SKIN_SIZE)
 	const model = modelType(variant.value)
 	pixels.data.set(presetPixels(preset, model))
@@ -531,11 +551,32 @@ const presetImages = Object.fromEntries(
 )
 function effectiveDonorPixels() {
 	const source = donor.value!
-	return source.remoteSkin && source.accessory
-		? extractAccessoryOverlay(source.pixels.data, donorModel.value)
-		: source.pixels.data
+	if (dressCategory.value === 'accessories' || dressLayerMode.value === 'outer')
+		return source.pixels.data
+	// Enforce Minecraft's opaque base rule only on the part being copied. Keep
+	// exact outer alpha and retain the same data for later outfit replay.
+	const pixels = source.pixels.data.slice()
+	dressLayerMask(donorModel.value, dressCategory.value, 'base').forEach((region, i) => {
+		if (region) pixels[i * 4 + 3] = 255
+	})
+	return pixels
 }
 function refreshDressPreview() {
+	if (donor.value) {
+		const data = donorContext.createImageData(SKIN_SIZE, SKIN_SIZE)
+		data.data.set(
+			donorPartPreview(
+				donor.value.pixels.data,
+				donorModel.value,
+				dressCategory.value,
+				dressLayerMode.value,
+				accessoryParts.value,
+				!!donor.value.whole,
+			),
+		)
+		donorContext.putImageData(data, 0, 0)
+		donorRevision.value++
+	}
 	const base = ctx.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE)
 	if (donor.value?.whole) {
 		dressContext.putImageData(donor.value.pixels, 0, 0)
@@ -550,6 +591,7 @@ function refreshDressPreview() {
 					effectiveDonorPixels(),
 					modelType(variant.value),
 					donorModel.value,
+					accessoryParts.value,
 				)
 			: composeSkinPart(
 					base.data,
@@ -558,6 +600,7 @@ function refreshDressPreview() {
 					donorModel.value,
 					dressCategory.value,
 					dressLayerMode.value,
+					accessoryParts.value,
 				)
 		dressChanged.value = result.some((pixel, i) => pixel !== base.data[i])
 		base.data.set(result)
@@ -612,8 +655,11 @@ async function applyDressPart() {
 		donorModel: donorModel.value,
 		layer: dressLayerMode.value,
 		additive: !!donor.value.accessory,
+		accessoryParts:
+			dressCategory.value === 'accessories' ? accessoryParts.value.slice() : undefined,
 	})
 	ctx.putImageData(dressContext.getImageData(0, 0, SKIN_SIZE, SKIN_SIZE), 0, 0)
+	if (dressLayerMode.value !== 'base') outerVisible.value = true
 	cancelDressPreview()
 	dressApplied.value = true
 	updated()
@@ -642,6 +688,13 @@ const atlasZoom = ref(10)
 const view = ref<'split' | 'model' | 'texture'>('split')
 const tool = ref<'brush' | 'auto-tone' | 'fill' | 'erase' | 'sample' | 'rotate'>('brush')
 const color = ref('#a855f7')
+const pixelAlpha = ref(255)
+const opacity = computed({
+	get: () => Math.round((pixelAlpha.value * 100) / 255),
+	set: (percent: number) => {
+		pixelAlpha.value = Math.round((Math.min(100, Math.max(0, percent)) * 255) / 100)
+	},
+})
 const brushSize = ref(1)
 const brushShape = ref<'square' | 'round'>('square')
 const toneStrength = ref(16)
@@ -793,7 +846,9 @@ function setSkinModel(model: SkinModel) {
 }
 function rgba() {
 	if (tool.value === 'erase') return layer.value === 'outer' ? [0, 0, 0, 0] : neutral
-	return [1, 3, 5].map((index) => parseInt(color.value.slice(index, index + 2), 16)).concat(255)
+	return [1, 3, 5]
+		.map((index) => parseInt(color.value.slice(index, index + 2), 16))
+		.concat(layer.value === 'outer' ? pixelAlpha.value : 255)
 }
 function drawPixel(pixel: Pixel) {
 	if (!before || busy.value) return
@@ -869,6 +924,7 @@ function startStroke(pixel: Pixel) {
 		const [r, g, b, a] = ctx.getImageData(pixel.x, pixel.y, 1, 1).data
 		if (a)
 			color.value = '#' + [r, g, b].map((channel) => channel.toString(16).padStart(2, '0')).join('')
+		if (layer.value === 'outer') pixelAlpha.value = a
 		return
 	}
 	before = snapshot()
@@ -1125,9 +1181,7 @@ watch([catalogSearch, catalogGroup], () => {
 	catalogLimit.value = 30
 })
 watch([mask, view, editorMode], refreshAtlas, { flush: 'post' })
-watch([dressLayer, donorModel], () => {
-	if (editorMode.value === 'dress' && donor.value && dressLayerMode.value !== 'base')
-		outerVisible.value = true
+watch([dressLayer, donorModel, accessoryParts], () => {
 	refreshDressPreview()
 })
 watch(saveDialogOpen, async (open) => {
@@ -1297,7 +1351,16 @@ onMounted(async () => {
 				<div class="wardrobe-model" role="group" :aria-label="tr('model')">
 					<span>{{ tr('model') }}</span>
 					<div class="wardrobe-model-options">
-						<button v-for="model in ['CLASSIC','SLIM'] as const" :key="model" type="button" :disabled="busy" :aria-pressed="variant === model" @click="setSkinModel(model)">{{ tr(model === 'CLASSIC' ? 'classic' : 'slim') }}</button>
+						<button
+							v-for="model in ['CLASSIC', 'SLIM'] as const"
+							:key="model"
+							type="button"
+							:disabled="busy"
+							:aria-pressed="variant === model"
+							@click="setSkinModel(model)"
+						>
+							{{ tr(model === 'CLASSIC' ? 'classic' : 'slim') }}
+						</button>
 					</div>
 				</div>
 				<label class="toggle wardrobe-toggle">
@@ -1398,6 +1461,25 @@ onMounted(async () => {
 				<label class="color-field"
 					><input v-model="color" type="color" :disabled="busy" />{{ color.toUpperCase() }}</label
 				>
+				<label class="field opacity-control">
+					<span>{{ tr('pixel-opacity') }} · {{ layer === 'base' ? 100 : opacity }}%</span>
+					<div class="opacity-preview">
+						<span
+							:style="{ backgroundColor: color, opacity: (layer === 'base' ? 100 : opacity) / 100 }"
+						/>
+					</div>
+					<input
+						v-model.number="opacity"
+						type="range"
+						min="0"
+						max="100"
+						step="1"
+						:disabled="busy || layer === 'base'"
+					/>
+					<small class="account-hint">{{
+						tr(layer === 'base' ? 'pixel-opacity-base-hint' : 'pixel-opacity-outer-hint')
+					}}</small>
+				</label>
 				<div class="swatches">
 					<button
 						v-for="swatch in palette"
@@ -1434,7 +1516,7 @@ onMounted(async () => {
 			<section class="workshop-canvas" :aria-label="tr('workspace')">
 				<div v-if="editorMode === 'dress'" class="canvas-toolbar dress-preview-toolbar">
 					<div
-						v-if="hasDetailView && !donor?.whole"
+						v-if="hasDetailView"
 						class="segments dress-camera-segments"
 						role="group"
 						:aria-label="tr('workspace')"
@@ -1447,7 +1529,7 @@ onMounted(async () => {
 						</button>
 					</div>
 					<strong v-else>{{ tr('dress-full-view') }}</strong>
-					<span v-if="dressHasPreview" class="dress-status">{{ tr('dress-preview') }}</span>
+					<span v-if="dressHasPreview" class="dress-status">{{ tr('dress-main-unchanged') }}</span>
 					<span v-else-if="dressApplied" class="dress-status"
 						><CheckIcon />{{ tr('dress-applied') }}</span
 					>
@@ -1497,9 +1579,7 @@ onMounted(async () => {
 							:revision="dressedRevision"
 							:variant="displayVariant"
 							:layer="layer"
-							:show-outer="
-								donor?.whole || outerVisible || (editorMode === 'paint' && layer === 'outer')
-							"
+							:show-outer="outerVisible || (editorMode === 'paint' && layer === 'outer')"
 							:hidden-parts="editorMode === 'dress' ? { base: [], outer: [] } : hiddenParts"
 							:locked-part="editorMode === 'dress' ? '' : lockedPart"
 							:rotate="editorMode === 'dress' || tool === 'rotate'"
@@ -1559,10 +1639,26 @@ onMounted(async () => {
 					/>
 					<div class="catalog-actions">
 						<template v-if="dressCategory === 'base'">
-							<button type="button" :disabled="busy" @click="blankSkin"><SparklesIcon />{{ tr('blank') }}</button>
-							<button v-if="initialSkin" type="button" :disabled="busy" @click="selectDonor(initialSkin)"><UserIcon />{{ tr('original') }}</button>
+							<button type="button" :disabled="busy" @click="blankSkin">
+								<SparklesIcon />{{ tr('blank') }}
+							</button>
+							<button
+								v-if="initialSkin"
+								type="button"
+								:disabled="busy"
+								@click="selectDonor(initialSkin)"
+							>
+								<UserIcon />{{ tr('original') }}
+							</button>
 						</template>
-						<button type="button" :disabled="busy || donorLoading" :title="tr('dress-import')" @click="donorInput?.click()"><UploadIcon />{{ tr('dress-import') }}</button>
+						<button
+							type="button"
+							:disabled="busy || donorLoading"
+							:title="tr('dress-import')"
+							@click="donorInput?.click()"
+						>
+							<UploadIcon />{{ tr('dress-import') }}
+						</button>
 					</div>
 				</header>
 				<div class="dress-source-tabs" role="group" :aria-label="tr('dress-source')">
@@ -1592,6 +1688,45 @@ onMounted(async () => {
 						}}
 					</button>
 				</div>
+				<section v-if="donor" class="donor-preview-panel" :aria-label="tr('dress-donor-preview')">
+					<h2>{{ tr('dress-donor-preview') }}</h2>
+					<fieldset
+						v-if="dressCategory === 'accessories' && !donor.whole"
+						class="accessory-part-picker"
+					>
+						<legend>{{ tr('dress-accessory-parts') }}</legend>
+						<div class="accessory-part-grid">
+							<button
+								v-for="part in SKIN_PARTS"
+								:key="part"
+								type="button"
+								:aria-pressed="accessoryParts.includes(part)"
+								:disabled="busy"
+								@click="toggleAccessoryPart(part)"
+							>
+								{{ tr(part) }}
+							</button>
+						</div>
+					</fieldset>
+					<div class="donor-mannequin">
+						<SkinPaintPreview
+							:texture="donorCanvas"
+							:active="true"
+							:revision="donorRevision"
+							:variant="donorModel"
+							layer="outer"
+							:show-outer="true"
+							:hidden-parts="{ base: [], outer: [] }"
+							:locked-part="donorOutline"
+							:rotate="true"
+							:disabled="busy"
+							:frame-category="donorFrame"
+						/>
+					</div>
+					<p class="donor-legend">
+						{{ tr(donor.whole ? 'dress-donor-whole-hint' : 'dress-donor-highlight-hint') }}
+					</p>
+				</section>
 				<div v-if="donor?.whole && donor.remoteSkin" class="dress-selection mosaicary-selection">
 					<strong>{{ donor.remoteSkin.name }}</strong>
 					<p class="account-hint">
@@ -1673,16 +1808,19 @@ onMounted(async () => {
 						</select>
 						<span v-else>{{ tr(dressLayerMode) }}</span>
 					</label>
+
 					<p v-if="!donor.preset || donor.accessory" class="account-hint">
 						{{
 							tr(
-								dressHasPreview
-									? donor.accessory
-										? 'dress-accessory-hint'
-										: dressCategory === 'accessories'
-											? 'dress-outer-all-hint'
-											: 'dress-preview-hint'
-									: 'dress-no-changes',
+								dressCategory === 'accessories' && !accessoryParts.length
+									? 'dress-no-parts'
+									: dressHasPreview
+										? donor.accessory
+											? 'dress-accessory-selected-add'
+											: dressCategory === 'accessories'
+												? 'dress-accessory-selected-replace'
+												: 'dress-preview-hint'
+										: 'dress-no-changes',
 							)
 						}}
 					</p>
@@ -2139,6 +2277,70 @@ select {
 	align-items: center;
 	gap: 0.35rem;
 	font: 0.73rem monospace;
+}
+.opacity-control input {
+	width: 100%;
+	accent-color: #b775f0;
+}
+.opacity-preview {
+	height: 1.15rem;
+	overflow: hidden;
+	border-radius: 0.3rem;
+	background: repeating-conic-gradient(#796b8c 0 25%, #292337 0 50%) 0 0 / 12px 12px;
+}
+.opacity-preview span {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+.accessory-part-picker {
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+}
+.accessory-part-picker legend {
+	color: #c8bad9;
+	font-size: 0.75rem;
+	margin-bottom: 0.35rem;
+}
+.accessory-part-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.3rem;
+}
+.accessory-part-grid button {
+	font-size: 0.72rem;
+	white-space: normal;
+}
+.donor-preview-panel {
+	display: grid;
+	gap: 0.45rem;
+	min-width: 0;
+}
+.donor-mannequin {
+	height: clamp(12rem, 26vh, 17rem);
+	position: relative;
+	overflow: hidden;
+	border: 1px solid #d8b4fe35;
+	border-radius: 0.6rem;
+	background: radial-gradient(ellipse at center, #27203e, #0b101b 70%);
+}
+.donor-legend {
+	font-size: 0.72rem;
+	color: #cdb9e2;
+	display: flex;
+	align-items: flex-start;
+	gap: 0.4rem;
+}
+.donor-legend::before {
+	content: '';
+	width: 0.62rem;
+	height: 0.62rem;
+	border-radius: 0.15rem;
+	background: #c084fc;
+	flex-shrink: 0;
+	margin-top: 0.2rem;
 }
 .color-field input {
 	width: 1.85rem;
@@ -2619,19 +2821,86 @@ select {
 	gap: 0.5rem;
 	flex-wrap: wrap;
 }
-.catalog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-.wardrobe-model { display:grid; gap:.35rem; font-size:.75rem; color:#bfc3d1; }
-.wardrobe-model-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.2rem; padding:.2rem; background:#0e121f; border:1px solid #343a50; border-radius:.55rem; }
-.wardrobe-model-options button { min-width:0; min-height:2rem; padding:.25rem .25rem; font-size:.69rem; line-height:1.15; border-color:transparent; background:transparent; }
-.wardrobe-model-options button[aria-pressed="true"] { background:#62319c; color:#fff; }
-.wardrobe-toggle { position:relative; gap:.5rem; min-height:2rem; cursor:pointer; }
-.wardrobe-toggle input { position:absolute; opacity:0; width:1px; height:1px; }
-.wardrobe-switch { flex:none; width:2rem; height:1.15rem; display:inline-flex; align-items:center; padding:2px; background:#363e51; border-radius:1rem; }
-.wardrobe-switch::before { content:""; width:.85rem; height:.85rem; border-radius:50%; background:#e9e4f2; transform:translateX(0); transition:transform .16s; }
-.wardrobe-toggle input:checked + .wardrobe-switch { background:#8b42d8; }
-.wardrobe-toggle input:checked + .wardrobe-switch::before { transform:translateX(.85rem); }
-.wardrobe-toggle input:focus-visible + .wardrobe-switch { outline:2px solid #d8b4fe; outline-offset:3px; }
-@media (prefers-reduced-motion: reduce) { .wardrobe-switch::before { transition:none; } }
+.catalog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+}
+.wardrobe-model {
+	display: grid;
+	gap: 0.35rem;
+	font-size: 0.75rem;
+	color: #bfc3d1;
+}
+.wardrobe-model-options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.2rem;
+	padding: 0.2rem;
+	background: #0e121f;
+	border: 1px solid #343a50;
+	border-radius: 0.55rem;
+}
+.wardrobe-model-options button {
+	min-width: 0;
+	min-height: 2rem;
+	padding: 0.25rem 0.25rem;
+	font-size: 0.69rem;
+	line-height: 1.15;
+	border-color: transparent;
+	background: transparent;
+}
+.wardrobe-model-options button[aria-pressed='true'] {
+	background: #62319c;
+	color: #fff;
+}
+.wardrobe-toggle {
+	position: relative;
+	gap: 0.5rem;
+	min-height: 2rem;
+	cursor: pointer;
+}
+.wardrobe-toggle input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+.wardrobe-switch {
+	flex: none;
+	width: 2rem;
+	height: 1.15rem;
+	display: inline-flex;
+	align-items: center;
+	padding: 2px;
+	background: #363e51;
+	border-radius: 1rem;
+}
+.wardrobe-switch::before {
+	content: '';
+	width: 0.85rem;
+	height: 0.85rem;
+	border-radius: 50%;
+	background: #e9e4f2;
+	transform: translateX(0);
+	transition: transform 0.16s;
+}
+.wardrobe-toggle input:checked + .wardrobe-switch {
+	background: #8b42d8;
+}
+.wardrobe-toggle input:checked + .wardrobe-switch::before {
+	transform: translateX(0.85rem);
+}
+.wardrobe-toggle input:focus-visible + .wardrobe-switch {
+	outline: 2px solid #d8b4fe;
+	outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.wardrobe-switch::before {
+		transition: none;
+	}
+}
 .catalog-heading h2 {
 	font-size: 1.15rem;
 }
@@ -2658,12 +2927,15 @@ select {
 	border-color: transparent;
 	border-radius: 0.35rem;
 }
-.dress-source-tabs button[aria-pressed='true'] { background: #6534a1; color: #fff; }
+.dress-source-tabs button[aria-pressed='true'] {
+	background: #6534a1;
+	color: #fff;
+}
 .catalog-actions button {
-	font-size: .74rem;
+	font-size: 0.74rem;
 	flex: 0 1 auto;
 	min-height: 1.85rem;
-	padding: .25rem .55rem;
+	padding: 0.25rem 0.55rem;
 	border-color: #363d50;
 	background: #181e2b;
 }

@@ -34,6 +34,10 @@ const root = new THREE.Group()
 const highlightBounds = new THREE.Box3()
 const highlight = new THREE.Box3Helper(highlightBounds, 0xd8b4fe)
 highlight.visible = false
+const highlightLine = highlight.material as THREE.LineBasicMaterial
+highlightLine.depthTest = false
+highlightLine.depthWrite = false
+highlight.renderOrder = 1000
 scene.add(highlight)
 scene.add(root, new THREE.HemisphereLight(0xf3eaff, 0x8a749e, 2.3))
 const light = new THREE.DirectionalLight(0xffffff, 1.4)
@@ -46,8 +50,14 @@ texture.magFilter = texture.minFilter = THREE.NearestFilter
 texture.generateMipmaps = false
 const material = new THREE.MeshLambertMaterial({
 	map: texture,
-	alphaTest: 0.1,
 	side: THREE.DoubleSide,
+})
+const outerMaterial = new THREE.MeshLambertMaterial({
+	map: texture,
+	transparent: true,
+	alphaTest: 0.0001,
+	depthWrite: false,
+	side: THREE.FrontSide,
 })
 const raycaster = new THREE.Raycaster()
 const cursor = new THREE.Vector2()
@@ -175,8 +185,8 @@ async function loadSkinModel() {
 				capes.push(mesh)
 				return
 			}
-			mesh.material = material
 			mesh.userData.outer = mesh.name.endsWith('_Layer')
+			mesh.material = mesh.userData.outer ? outerMaterial : material
 			const parts: Record<string, SkinPart> = {
 				Head: 'head',
 				Hat: 'head',
@@ -197,6 +207,7 @@ async function loadSkinModel() {
 		model.position.copy(center.multiplyScalar(-scale))
 		root.clear()
 		root.add(model)
+		root.updateMatrixWorld(true)
 		meshes = body
 		syncLayers()
 		frameWardrobe(false)
@@ -303,6 +314,7 @@ onBeforeUnmount(() => {
 	controls?.dispose()
 	texture.dispose()
 	material.dispose()
+	outerMaterial.dispose()
 	highlight.dispose()
 	renderer?.dispose()
 	for (const model of models.values()) {

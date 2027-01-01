@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Udostępniając, podaj autora i źródło."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Krycie"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "Minecraft wymaga całkowicie nieprzezroczystej warstwy podstawowej."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0% to przezroczystość, 100% to pełne krycie. Każdy pomalowany piksel zachowuje tę wartość alfa."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Części ciała warstwy zewnętrznej"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Dodane zostaną tylko widoczne piksele akcesorium na wybranych częściach. Pozostałe pozostaną bez zmian."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Zastąpione zostaną tylko wybrane części warstwy zewnętrznej; wszystkie pozostałe pozostaną bez zmian."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Podgląd dawcy"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Pełna skórka dawcy. Twoja postać pozostaje bez zmian."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Przenoszone piksele mają oryginalne kolory. Pozostałe są przyciemnione lub ukryte."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "Wybierz co najmniej jedną część ciała."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Twoja skórka pozostaje bez zmian"
   }
 }

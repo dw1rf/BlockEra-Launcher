@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Nyatakan pencipta dan sumber apabila berkongsi."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Kelegapan"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "Minecraft memerlukan lapisan asas yang legap sepenuhnya."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0% ialah lutsinar, 100% ialah legap. Setiap piksel yang dilukis mengekalkan alfa ini."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Bahagian badan lapisan luar"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Hanya piksel aksesori yang kelihatan pada bahagian dipilih akan ditambah. Piksel lain tidak berubah."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Hanya bahagian luar yang dipilih akan diganti; bahagian lain kekal."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Pratonton penderma"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Skin penderma penuh. Watak anda tidak berubah."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Piksel yang dipindahkan ditunjukkan dalam warna asal. Selebihnya dimalapkan atau disembunyikan."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "Pilih sekurang-kurangnya satu bahagian badan."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Skin anda tidak berubah"
   }
 }

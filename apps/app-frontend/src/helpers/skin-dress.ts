@@ -4,6 +4,8 @@ import {
 	SKIN_SIZE,
 	skinFaceMask,
 	type SkinLayer,
+	type SkinPart,
+	SKIN_PARTS,
 } from './skin-paint.ts'
 import type { SkinModel } from './skins.ts'
 
@@ -34,9 +36,13 @@ export function dressLayerMask(
 	model: KnownModel,
 	category: DressCategory,
 	layer: SkinLayer,
+	accessoryParts: readonly SkinPart[] = SKIN_PARTS,
 ): Uint8Array {
 	return skinFaceMask(model, layer).map((region, index) =>
-		matchesCategory(category, layer, region, index) ? region : 0,
+		matchesCategory(category, layer, region, index) &&
+		(category !== 'accessories' || accessoryParts.includes(partForRegion(region)!))
+			? region
+			: 0,
 	)
 }
 
@@ -48,6 +54,7 @@ export function composeSkinPart(
 	donorModel: KnownModel,
 	category: DressCategory,
 	layer: DressLayer,
+	accessoryParts: readonly SkinPart[] = SKIN_PARTS,
 ): Uint8ClampedArray {
 	const length = SKIN_SIZE * SKIN_SIZE * 4
 	if (target.length !== length || donor.length !== length)
@@ -64,7 +71,7 @@ export function composeSkinPart(
 					? ['base', 'outer']
 					: [layer]
 	for (const which of layers) {
-		const mask = dressLayerMask(targetModel, category, which)
+		const mask = dressLayerMask(targetModel, category, which, accessoryParts)
 		for (let index = 0; index < mask.length; index++) {
 			if (!mask[index]) continue
 			const pixel = index * 4
@@ -181,6 +188,7 @@ export function addSkinAccessory(
 	donor: Uint8ClampedArray,
 	targetModel: KnownModel,
 	donorModel: KnownModel,
+	accessoryParts: readonly SkinPart[] = SKIN_PARTS,
 ): Uint8ClampedArray {
 	const length = SKIN_SIZE * SKIN_SIZE * 4
 	if (target.length !== length || donor.length !== length)
@@ -188,7 +196,7 @@ export function addSkinAccessory(
 	const result = target.slice()
 	const aligned = donor.slice()
 	resizeSkinArms(aligned, donorModel, targetModel)
-	const mask = dressLayerMask(targetModel, 'accessories', 'outer')
+	const mask = dressLayerMask(targetModel, 'accessories', 'outer', accessoryParts)
 	for (let pixel = 0; pixel < mask.length; pixel++) {
 		const i = pixel * 4
 		if (!mask[pixel] || !aligned[i + 3]) continue
@@ -216,6 +224,45 @@ export function extractAccessoryOverlay(
 		if (!headDetail && !collar) continue
 		const offset = pixel * 4
 		result.set(donor.subarray(offset, offset + 4), offset)
+	}
+	return result
+}
+
+/** Donor mannequin preserves every selected pixel; the rest of the base
+ * silhouette is dimmed for context, and unrelated outer clothing is hidden.
+ * This display-only texture is never committed or exported. */
+export function donorPartPreview(
+	donor: Uint8ClampedArray,
+	model: KnownModel,
+	category: DressCategory,
+	layer: DressLayer,
+	accessoryParts: readonly SkinPart[] = SKIN_PARTS,
+	whole = false,
+) {
+	if (whole) return donor.slice()
+	const result = donor.slice()
+	const base = skinFaceMask(model, 'base')
+	const outer = skinFaceMask(model, 'outer')
+	const baseSelection = dressLayerMask(model, category, 'base', accessoryParts)
+	const outerSelection = dressLayerMask(model, category, 'outer', accessoryParts)
+	for (let pixel = 0; pixel < base.length; pixel++) {
+		const i = pixel * 4
+		const baseSelected =
+			category !== 'accessories' &&
+			(category === 'base' || layer !== 'outer') &&
+			baseSelection[pixel]
+		const outerSelected =
+			category !== 'base' &&
+			(category === 'accessories' || layer !== 'base') &&
+			outerSelection[pixel]
+		if (baseSelected || outerSelected) continue
+		if (outer[pixel]) result.fill(0, i, i + 4)
+		else if (base[pixel]) {
+			const gray = Math.round(
+				(donor[i] * 0.2126 + donor[i + 1] * 0.7152 + donor[i + 2] * 0.0722) * 0.38 + 25,
+			)
+			result.set([gray, gray, gray, 255], i)
+		}
 	}
 	return result
 }

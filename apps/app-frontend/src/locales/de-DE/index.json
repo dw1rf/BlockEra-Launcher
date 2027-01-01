@@ -4705,5 +4705,38 @@
   },
   "blockera.skin-studio.mosaicary-attribution": {
     "message": "Nenne beim Teilen den Urheber und die Quelle."
+  },
+  "blockera.skin-studio.pixel-opacity": {
+    "message": "Deckkraft"
+  },
+  "blockera.skin-studio.pixel-opacity-base-hint": {
+    "message": "Minecraft erfordert eine vollständig deckende Basisebene."
+  },
+  "blockera.skin-studio.pixel-opacity-outer-hint": {
+    "message": "0 % ist transparent, 100 % deckend. Jeder gemalte Pixel behält diesen Alphawert."
+  },
+  "blockera.skin-studio.dress-accessory-parts": {
+    "message": "Körperteile der äußeren Ebene"
+  },
+  "blockera.skin-studio.dress-accessory-selected-add": {
+    "message": "Nur sichtbare Accessoire-Pixel der ausgewählten Teile werden hinzugefügt. Andere Pixel bleiben unverändert."
+  },
+  "blockera.skin-studio.dress-accessory-selected-replace": {
+    "message": "Nur die ausgewählten äußeren Körperteile werden ersetzt. Alle anderen bleiben erhalten."
+  },
+  "blockera.skin-studio.dress-donor-preview": {
+    "message": "Spender-Vorschau"
+  },
+  "blockera.skin-studio.dress-donor-whole-hint": {
+    "message": "Vollständiger Spender-Skin. Dein Charakter bleibt unverändert."
+  },
+  "blockera.skin-studio.dress-donor-highlight-hint": {
+    "message": "Zu übertragende Pixel werden in ihren Originalfarben angezeigt. Der Rest ist abgedunkelt oder verborgen."
+  },
+  "blockera.skin-studio.dress-no-parts": {
+    "message": "Wähle mindestens ein Körperteil aus."
+  },
+  "blockera.skin-studio.dress-main-unchanged": {
+    "message": "Dein Skin bleibt unverändert"
   }
 }

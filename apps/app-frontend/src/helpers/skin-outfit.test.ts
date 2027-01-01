@@ -93,3 +93,40 @@ test('full skin accessory extraction preserves just the outer head detail and co
 		expect(selected).toBeGreaterThan(0)
 	}
 })
+
+test('replay/removal keeps the exact selected limb mask of an accessory operation', () => {
+	const original = overlay(20)
+	const donor = overlay(120)
+	const leftLeg = ['left-leg'] as const
+	const selectedPixel =
+		dressLayerMask('CLASSIC', 'accessories', 'outer', leftLeg).findIndex(Boolean) * 4
+	donor.set([12, 34, 56, 127], selectedPixel)
+	const first = recordOutfit(base, original, {
+		category: 'accessories',
+		label: 'One leg',
+		pixels: donor,
+		donorModel: 'CLASSIC',
+		layer: 'outer',
+		additive: false,
+		accessoryParts: leftLeg,
+	})
+	const dressed = composeSkinPart(
+		original,
+		donor,
+		'CLASSIC',
+		'CLASSIC',
+		'accessories',
+		'outer',
+		leftLeg,
+	)
+	const second = recordOutfit(first, dressed, {
+		category: 'top',
+		label: 'Shirt',
+		pixels: overlay(200),
+		donorModel: 'CLASSIC',
+		layer: 'outer',
+		additive: false,
+	})
+	expect(dressed[selectedPixel + 3]).toBe(127)
+	expect(removeOutfitCategory(second, 'top', 'CLASSIC')?.pixels).toEqual(dressed)
+})

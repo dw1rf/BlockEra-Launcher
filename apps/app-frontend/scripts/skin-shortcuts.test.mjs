@@ -188,3 +188,27 @@ test('auto tone draws varying pixel shades, does not compound on revisit, and is
 	state.history('redo')
 	assert.deepEqual(pixels(), painted)
 })
+
+test('outer brush writes exact selected alpha and base brush stays opaque', () => {
+	const { state, pixels } = editor()
+	state.layer.value = 'outer'
+	state.opacity.value = 50
+	state.startStroke({ x: 8, y: 8 })
+	state.endStroke()
+	assert.equal(pixels()[(8 * 64 + 8) * 4 + 3], 128)
+	state.pixelAlpha.value = 127
+	state.startStroke({ x: 9, y: 8 })
+	state.endStroke()
+	assert.equal(pixels()[(8 * 64 + 9) * 4 + 3], 127)
+	state.layer.value = 'base'
+	state.startStroke({ x: 10, y: 8 })
+	state.endStroke()
+	assert.equal(pixels()[(8 * 64 + 10) * 4 + 3], 255)
+	state.layer.value = 'outer'
+	state.opacity.value = 0
+	state.startStroke({ x: 8, y: 8 })
+	state.endStroke()
+	assert.equal(pixels()[(8 * 64 + 8) * 4 + 3], 0)
+	state.history('undo')
+	assert.equal(pixels()[(8 * 64 + 8) * 4 + 3], 128)
+})

@@ -57,28 +57,32 @@ export async function loadTexture(
 
 export function applyTexture(model: THREE.Object3D, texture: THREE.Texture): void {
 	model.traverse((child) => {
-		if ((child as THREE.Mesh).isMesh) {
-			const mesh = child as THREE.Mesh
-			const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
-
-			materials.forEach((mat: THREE.Material) => {
-				if (mat instanceof THREE.MeshStandardMaterial) {
-					if (mat.name !== 'cape') {
-						mat.map = texture
-						mat.metalness = 0
-						mat.color.set(0xffffff)
-						mat.toneMapped = false
-						mat.flatShading = true
-						mat.roughness = 1
-						mat.needsUpdate = true
-						mat.depthTest = true
-						mat.side = THREE.DoubleSide
-						mat.alphaTest = 0.1
-						mat.depthWrite = true
-					}
-				}
-			})
+		const mesh = child as THREE.Mesh
+		if (!mesh.isMesh) return
+		const outer = mesh.name.endsWith('_Layer')
+		const update = (original: THREE.Material): THREE.Material => {
+			if (!(original instanceof THREE.MeshStandardMaterial) || original.name === 'cape')
+				return original
+			// The GLTF uses one shared material for both shells. Clone once per mesh
+			// instead of mutating the cache or letting the last mesh decide opacity.
+			const layer = outer ? 'outer' : 'base'
+			const mat = original.userData.blockeraSkinAlphaLayer === layer ? original : original.clone()
+			mat.userData.blockeraSkinAlphaLayer = layer
+			mat.map = texture
+			mat.metalness = 0
+			mat.color.set(0xffffff)
+			mat.toneMapped = false
+			mat.flatShading = true
+			mat.roughness = 1
+			mat.depthTest = true
+			mat.side = outer ? THREE.FrontSide : THREE.DoubleSide
+			mat.transparent = outer
+			mat.alphaTest = outer ? 0.0001 : 0
+			mat.depthWrite = !outer
+			mat.needsUpdate = true
+			return mat
 		}
+		mesh.material = Array.isArray(mesh.material) ? mesh.material.map(update) : update(mesh.material)
 	})
 }
 
