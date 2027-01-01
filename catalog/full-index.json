@@ -1,0 +1,86 @@
+{
+  "schema": 2,
+  "mint": {
+    "skins": [
+      "skins-00.json",
+      "skins-01.json",
+      "skins-02.json",
+      "skins-03.json",
+      "skins-04.json",
+      "skins-05.json",
+      "skins-06.json",
+      "skins-07.json",
+      "skins-08.json",
+      "skins-09.json",
+      "skins-10.json",
+      "skins-11.json",
+      "skins-12.json",
+      "skins-13.json",
+      "skins-14.json",
+      "skins-15.json",
+      "skins-16.json",
+      "skins-17.json"
+    ],
+    "head": [
+      "head-00.json",
+      "head-01.json",
+      "head-02.json",
+      "head-03.json",
+      "head-04.json",
+      "head-05.json"
+    ],
+    "top": [
+      "top-00.json",
+      "top-01.json",
+      "top-02.json",
+      "top-03.json",
+      "top-04.json",
+      "top-05.json",
+      "top-06.json",
+      "top-07.json",
+      "top-08.json",
+      "top-09.json",
+      "top-10.json",
+      "top-11.json",
+      "top-12.json"
+    ],
+    "pants": [
+      "pants-00.json",
+      "pants-01.json",
+      "pants-02.json",
+      "pants-03.json",
+      "pants-04.json",
+      "pants-05.json",
+      "pants-06.json",
+      "pants-07.json",
+      "pants-08.json",
+      "pants-09.json",
+      "pants-10.json",
+      "pants-11.json"
+    ],
+    "shoes": [
+      "shoes-00.json",
+      "shoes-01.json",
+      "shoes-02.json",
+      "shoes-03.json",
+      "shoes-04.json",
+      "shoes-05.json",
+      "shoes-06.json",
+      "shoes-07.json",
+      "shoes-08.json",
+      "shoes-09.json",
+      "shoes-10.json"
+    ],
+    "accessories": [
+      "accessories-00.json"
+    ]
+  },
+  "counts": {
+    "skins": 205,
+    "head": 61,
+    "top": 145,
+    "pants": 140,
+    "shoes": 132,
+    "accessories": 11
+  }
+}
